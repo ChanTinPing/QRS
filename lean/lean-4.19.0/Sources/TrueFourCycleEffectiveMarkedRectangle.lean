@@ -28,14 +28,14 @@ theorem effective_marked_lifetime_rectangle {I X : Type*} [Fintype I]
   change (Measure.pi ν) {z : I→ℝ | p x ∧ ∀ i,z i∈effectiveDeadlineSet (l x i) ∧
     z i∈effectiveDeadlineSet (r x i)} = _
   by_cases hx : p x
-  · rw [if_pos hx]
+  · rw [ite_eq_left hx]
     have hFib : {z : I→ℝ | p x ∧ ∀ i,z i∈effectiveDeadlineSet (l x i) ∧
         z i∈effectiveDeadlineSet (r x i)} =
         Set.univ.pi (fun i=>effectiveDeadlineSet (effectiveDeadlineMerge (l x i) (r x i))) := by
       ext z
       simp [hx,effectiveDeadlineSet_merge]
     rw [hFib,Measure.pi_pi]
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     have hFib : {z : I→ℝ | p x ∧ ∀ i,z i∈effectiveDeadlineSet (l x i) ∧
         z i∈effectiveDeadlineSet (r x i)} = ∅ := by ext z; simp [hx]
     rw [hFib,measure_empty]

@@ -98,7 +98,7 @@ theorem eventually_native_open_wedge_exterior_full_stopped_named_sum (W : ℝ) :
             nativeOpenWedgeFullNamedPrefixMass n T (k.val+1) v y.val.val (cfg k y))
         else 0) ≤ F k+(n:ℝ)^k.val*p^(2*k.val)*cost := by
     by_cases hk : 2≤k.val+1
-    · simp only [F,if_pos hk]
+    · simp only [F,ite_eq_left hk]
       apply le_trans (Finset.sum_le_sum (fun y _=>hComp T (k.val+1) v y.val.val (cfg k y) (by have := k.isLt; omega)))
       rw [Finset.sum_add_distrib,add_le_add_iff_left]
       have hCard : Fintype.card (ValidAnchoredInitialLink n (k.val+1) v a c)≤n^k.val := by
@@ -127,7 +127,7 @@ theorem eventually_native_open_wedge_exterior_full_stopped_named_sum (W : ℝ) :
       rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,←mul_assoc]
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (by exact_mod_cast hCard) (by positivity)) hCost
-    · simp only [if_neg hk,F,zero_add]
+    · simp only [ite_eq_right hk,F,zero_add]
       positivity
   refine (Finset.sum_le_sum (fun k _=>hEach k)).trans ?_
   rw [Finset.sum_add_distrib,←Finset.sum_mul,Fin.sum_univ_eq_sum_range (fun k => (n:ℝ)^k*p^(2*k))]

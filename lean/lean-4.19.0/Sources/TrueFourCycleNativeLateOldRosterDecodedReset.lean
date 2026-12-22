@@ -82,7 +82,7 @@ theorem actual_old_paid_row_reset_and_pin_exactly_in_decoded_preplant
   let T := trimmedPresentType ban p hp
   let ts := ordinaryPrivateTail ban trail
   have hW₁ : ordinaryPrivateTail ban c.history.back=T::ts := by
-    rw [hW₀,ordinaryPrivateTail,dif_neg hp]
+    rw [hW₀,ordinaryPrivateTail,dite_eq_right hp]
   have hHeadIn : T∈w := by
     apply take_reverse_mem_original (i:=i)
     rw [←hStem,privateCallWord,List.reverse_reverse,hW₁]

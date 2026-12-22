@@ -62,12 +62,12 @@ theorem native_0795_uniform_padded_critical_tv (t ε : ℝ) (hε : 0<ε) :
     (Nat.cast_nonneg _) hrU).2.1
   rw [show R^2=(n:ℝ) from Real.sq_sqrt (Nat.cast_nonneg n)] at hQ2
   let e := Fin.castLEEmb hk
-  letI : Fintype (Fin r↪↥S) := Fintype.ofFinite _
-  letI : Fintype (Fin k↪↥S) := Fintype.ofFinite _
-  letI : Nonempty (Fin r↪↥S) :=
+  let : Fintype (Fin r↪↥S) := Fintype.ofFinite _
+  let : Fintype (Fin k↪↥S) := Fintype.ofFinite _
+  let : Nonempty (Fin r↪↥S) :=
     ⟨(Fin.castLEEmb (show r≤Fintype.card ↥S from by simpa only [Fintype.card_coe] using hr)).trans
        (Fintype.equivFin ↥S).symm.toEmbedding⟩
-  letI : Nonempty (Fin k↪↥S) := ⟨e.trans (Classical.choice inferInstance)⟩
+  let : Nonempty (Fin k↪↥S) := ⟨e.trans (Classical.choice inferInstance)⟩
   rw [native_er_uniform_relabel_is_same_TF_law] at hS
   have hC := native_true_induced_padding_two_replica_tv G S hkU hr d e q R (ε/2)
     hq h1 hr3 hrU hQ2 hLarge hS

@@ -32,7 +32,7 @@ theorem open_wedge_passive_marginal_l1
         |K v a c*((L c d-b)*(L d a-b)-(m c d-b)*(m d a-b))| else 0)≤
         F v a c d*Δ c d+G v a c d*Δ d a := by
     by_cases hk : keep v a c d
-    · rw [if_pos hk,abs_mul,
+    · rw [ite_eq_left hk,abs_mul,
         show (L c d-b)*(L d a-b)-(m c d-b)*(m d a-b)=
           (L c d-m c d)*(L d a-b)+(m c d-b)*(L d a-m d a) by ring]
       have h := abs_add_le ((L c d-m c d)*(L d a-b)) ((m c d-b)*(L d a-m d a))
@@ -41,7 +41,7 @@ theorem open_wedge_passive_marginal_l1
       have hfirst := mul_le_mul_of_nonneg_left (hL d a) (abs_nonneg (L c d-m c d))
       have hsecond := mul_le_mul_of_nonneg_right (hm c d) (abs_nonneg (L d a-m d a))
       refine (mul_le_mul_of_nonneg_left (add_le_add hfirst hsecond) (abs_nonneg _)).trans_eq ?_
-      simp only [F,G,Δ,if_pos hk]
+      simp only [F,G,Δ,ite_eq_left hk]
       ring
     · simp [hk,F,G]
   let T₁ := ∑ v,∑ a,∑ c,∑ d,F v a c d*Δ c d

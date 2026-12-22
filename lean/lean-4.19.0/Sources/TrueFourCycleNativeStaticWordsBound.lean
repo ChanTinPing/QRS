@@ -90,7 +90,7 @@ theorem clean_bounded_port_words_bound_retained_ancestry
     · obtain ⟨w,hw,hL⟩ := hWords e he
       exact (registered_port_word_ancestor_card L ban hw).trans (Nat.add_le_add_right hL 1)
     · have hN : physicalAncestors L.asResourceForest e=∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro x hx
         obtain ⟨hm,hR⟩ := Finset.mem_filter.mp hx
         rcases hR.cases_tail with rfl|⟨y,_,hStep⟩
@@ -182,14 +182,18 @@ theorem retained_births_card_le_physical_ancestry (L : BirthLog m) (marks : Fins
   have hW (i : Fin m) (hi : i∈L.retainedBirths marks) :
       ∃ b,L.bornEdge i b∈L.asResourceForest.retain marks := (Finset.mem_filter.mp hi).2
   let f (i : Fin m) := if h : i∈L.retainedBirths marks then L.bornEdge i (Classical.choose (hW i h)) else (0,0)
+  have hEval (i : Fin m) (hi : i ∈ L.retainedBirths marks) :
+      f i = L.bornEdge i (Classical.choose (hW i hi)) := by
+    unfold f
+    exact dite_eq_left hi
   apply Finset.card_le_card_of_injOn f
   · intro i hi
-    simpa only [f,dif_pos hi] using Classical.choose_spec (hW i hi)
+    change f i ∈ L.asResourceForest.retain marks
+    rw [hEval i hi]
+    exact Classical.choose_spec (hW i hi)
   · intro i hi j hj hEq
-    have hi' : i∈L.retainedBirths marks := hi
-    have hj' : j∈L.retainedBirths marks := hj
-    simp only [f,dif_pos hi',dif_pos hj'] at hEq
-    have hPair : (i,Classical.choose (hW i hi'))=(j,Classical.choose (hW j hj')) :=
+    rw [hEval i hi, hEval j hj] at hEq
+    have hPair : (i,Classical.choose (hW i hi))=(j,Classical.choose (hW j hj)) :=
       L.birth_code_injective hEq
     exact congrArg Prod.fst hPair
 

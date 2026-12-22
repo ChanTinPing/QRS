@@ -65,8 +65,7 @@ theorem effective_proxy_boundary_joint_positive {k : ℕ}
     have X := effective_proxy_uniform_arm_unit w hW hB a t
     have hPA := mul_nonneg hP.1 X.1
     exact ⟨mul_nonneg (mul_nonneg H.1 R.1) hPA,
-      mul_le_one₀ (mul_le_one₀ (H.2.2.trans M.2) R.1 R.2) hPA
-        (mul_le_one₀ hP.2 X.1 X.2)⟩
+      ((mul_le_of_le_one_left hPA (((mul_le_of_le_one_left R.1 (H.2.2.trans M.2)).trans R.2))).trans (((mul_le_of_le_one_left X.1 hP.2).trans X.2)))⟩
   have hAI : IntervalIntegrable A volume 0 t := by
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht0]
     exact (integrable_const (1:ℝ)).mono' hMeas.aestronglyMeasurable
@@ -99,7 +98,6 @@ theorem effective_proxy_boundary_joint_positive {k : ℕ}
     _ = (P*offLifetimeTail m s)*((κ^2)^k*κ/(D^k*D))*
       ((Real.exp (-x)*Real.exp (2*x))*((U-x)^k/(k.factorial:ℝ))) := by
         field_simp [hD.ne',hk]
-        ring
     _ = _ := by rw [hE]
 
 set_option maxHeartbeats 4000000 in
@@ -116,7 +114,7 @@ theorem effective_proxy_path_right_empty_joint_positive {p : ℕ}
         (offLifetimeTail (ν (.inl 0)) t*offLifetimeTail (ν (.inl (Fin.last (p+1)))) s)*
         ((κ^2)^p*κ/D^(p+1))*(Real.exp x*((U-x)^p/(p.factorial:ℝ))) := by
   intro t s
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hφ0 (x : ℝ) (hx : 0≤x) : 0≤effectiveLinkPhysicalTime D x := by
     unfold effectiveLinkPhysicalTime
     exact div_nonneg (sub_nonneg.mpr (Real.one_le_exp (by linarith))) (by positivity)
@@ -141,7 +139,7 @@ theorem effective_proxy_path_right_empty_joint_positive {p : ℕ}
         unfold clockMeasure at hArm
         rw [hArm.1]
         by_cases ha : a<t
-        · simp only [effectiveProxyRightEmptyJointCenter,if_pos ha,A,w]
+        · simp only [effectiveProxyRightEmptyJointCenter,ite_eq_left ha,A,w]
         · simp [effectiveProxyRightEmptyJointCenter,ha]
       _ = _ := effective_proxy_tetra_strict_mark_clip A hcut
   rw [hExact]
@@ -170,7 +168,7 @@ theorem effective_proxy_path_left_empty_joint_positive {p : ℕ}
         (offLifetimeTail (ν (.inl (Fin.last (p+1)))) s*offLifetimeTail (ν (.inl 0)) t)*
         ((κ^2)^p*κ/D^(p+1))*(Real.exp x*((V-x)^p/(p.factorial:ℝ))) := by
   intro t s
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hφ0 (x : ℝ) (hx : 0≤x) : 0≤effectiveLinkPhysicalTime D x := by
     unfold effectiveLinkPhysicalTime
     exact div_nonneg (sub_nonneg.mpr (Real.one_le_exp (by linarith))) (by positivity)
@@ -195,7 +193,7 @@ theorem effective_proxy_path_left_empty_joint_positive {p : ℕ}
         unfold clockMeasure at hArm
         rw [hArm.2]
         by_cases ha : a<s
-        · simp only [effectiveProxyLeftEmptyJointCenter,if_pos ha,A,w]
+        · simp only [effectiveProxyLeftEmptyJointCenter,ite_eq_left ha,A,w]
           have hm : offLifetimeTail (ν (.inl 0)) (max t a) =
               offLifetimeTail (ν (.inl 0)) (max a t) := by
             rw [max_comm]

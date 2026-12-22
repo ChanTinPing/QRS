@@ -39,7 +39,7 @@ theorem adjacent_open_native_passive_debt_of_target_rows {n : ℕ}
       (if keep w d then |K w*(L w.c d*L d w.a-B w.c d*B d w.a)| else 0)≤
         U w d*Δ w.c d+V w d*Δ d w.a := by
     by_cases h : keep w d
-    · rw [if_pos h,abs_mul,show L w.c d*L d w.a-B w.c d*B d w.a =
+    · rw [ite_eq_left h,abs_mul,show L w.c d*L d w.a-B w.c d*B d w.a =
         (L w.c d-B w.c d)*L d w.a+B w.c d*(L d w.a-B d w.a) by ring]
       have H := abs_add_le ((L w.c d-B w.c d)*L d w.a) (B w.c d*(L d w.a-B d w.a))
       simp only [abs_mul] at H
@@ -47,7 +47,7 @@ theorem adjacent_open_native_passive_debt_of_target_rows {n : ℕ}
       have a := mul_le_mul_of_nonneg_left (hL d w.a) (abs_nonneg (L w.c d-B w.c d))
       have b := mul_le_mul_of_nonneg_right (hB w.c d) (abs_nonneg (L d w.a-B d w.a))
       refine (mul_le_mul_of_nonneg_left (add_le_add a b) (abs_nonneg _)).trans_eq ?_
-      simp only [U,V,Δ,if_pos h]
+      simp only [U,V,Δ,ite_eq_left h]
       ring
     · simp [U,V,h]
   have hSum₁ (d : Fin n) :
@@ -57,7 +57,7 @@ theorem adjacent_open_native_passive_debt_of_target_rows {n : ℕ}
       rw [Finset.sum_eq_single w.c]
       · simp
       · intro c _ hc
-        rw [if_neg (Ne.symm hc)]
+        rw [ite_eq_right (Ne.symm hc)]
       · simp
     simp_rw [hSel]
     rw [Finset.sum_comm]
@@ -84,7 +84,7 @@ theorem adjacent_open_native_passive_debt_of_target_rows {n : ℕ}
       rw [Finset.sum_eq_single w.a]
       · simp
       · intro a _ ha
-        rw [if_neg (Ne.symm ha)]
+        rw [ite_eq_right (Ne.symm ha)]
       · simp
     simp_rw [hSel]
     rw [Finset.sum_comm]

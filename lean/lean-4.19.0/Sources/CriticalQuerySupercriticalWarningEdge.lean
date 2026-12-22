@@ -21,7 +21,7 @@ theorem native_warning_messages_give_survivor (G : SimpleGraph V) [DecidableRel 
     have hIn : v∈F := mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,huv⟩,
       native_peel_warning_decreasing G d t v u hV⟩
     have he : (((nativePeelNeighbours G u).erase v).filter (fun w=>nativePeelWarning G d t w u=true))=
-      F.erase v := by ext w; simp [F,and_assoc,and_left_comm]
+      F.erase v := by ext w; simp [F,and_assoc]
     have hD := of_decide_eq_true hU
     change d-1≤(((nativePeelNeighbours G u).erase v).filter (fun w=>nativePeelWarning G d t w u=true)).card at hD
     rw [he] at hD

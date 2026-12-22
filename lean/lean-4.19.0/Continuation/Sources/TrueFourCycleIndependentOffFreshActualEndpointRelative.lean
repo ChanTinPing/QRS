@@ -83,7 +83,7 @@ theorem off_fresh_actual_simple_endpoint_relative {I : Type*} [Fintype I] [Decid
       (m+1)*((m+1)+F.card) by rw [Nat.mul_add,←pow_two]; exact Nat.add_le_add hRepN hBanN)
   have hhP : 0<h^m := pow_pos hh _
   have hRes := mul_le_mul_of_nonneg_right
-    (hM.trans (add_le_add_left (mul_le_mul_of_nonneg_right hTag (by positivity)) (δ/D))) hhP.le
+    (hM.trans (add_le_add_right (mul_le_mul_of_nonneg_right hTag (by positivity)) (δ/D))) hhP.le
   have hLeft :
       |(good.card:ℝ)*(h⁻¹)^m-D⁻¹| * h^m=|(good.card:ℝ)-h^m/D| := by
     have hUnit : (h⁻¹)^m*h^m=1 := by rw [←mul_pow,inv_mul_cancel₀ hh.ne',one_pow]

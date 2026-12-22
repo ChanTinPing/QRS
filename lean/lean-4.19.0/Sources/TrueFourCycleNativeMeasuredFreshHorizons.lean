@@ -38,7 +38,7 @@ theorem named_and_private_fresh_competitors_with_measurable_horizons
     ∫⁻ t in F,∏ i,failMass (a i) (fuel i) (horizon t i)
        ∂(PriorityClockLaw.clockMeasure clockMeasure) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro W key
   have h := actual_unequal_bank_gate_sections clockMeasure key F hF
     (fun i (t : P→ℝ)=>freshCandidateConeMass (a i) (fuel i) (horizon t i))

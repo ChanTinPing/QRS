@@ -36,7 +36,7 @@ theorem adjacent_open_safe_passive_gram_absolute {I : Type*} [Fintype I]
   have hEq (d : I) :
       (c+A d)*(c+C d) = c^2+c*A d+c*C d+l^2*(if d∈H a∩H b then 1 else 0) := by
     by_cases ha : d∈H a <;> by_cases hb : d∈H b <;>
-      simp only [A,C,Finset.mem_inter,ha,hb,and_self,and_true,and_false,false_and,if_true,if_false] <;> ring
+      simp only [A,C,Finset.mem_inter,ha,hb,and_self,and_true,and_false,ite_true,ite_false] <;> ring
   have hSum (S : Finset I) (z : ℝ) : (∑ d : I,if d∈S then z else 0)=(S.card:ℝ)*z := by
     rw [←Finset.sum_filter]
     simp

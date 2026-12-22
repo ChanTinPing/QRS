@@ -52,7 +52,7 @@ theorem native_owned_cell_raw_score_eq_original_cell
   unfold nativeOwnedCellRawScore
   dsimp only
   by_cases hv : F.valid T g first
-  · rw [if_pos hv]
+  · rw [ite_eq_left hv]
     have hC : Chronology P S full := by
       apply mixedTrace_chronology P q _ S
       intro J hJ
@@ -73,7 +73,7 @@ theorem native_owned_cell_raw_score_eq_original_cell
     by_cases hN : S⊆advance P (faceVerts T) full <;>
       by_cases hClear : extraSnapshot P seed S full=∅ <;>
       simp [OwnedMarkedCore.owns,S,seed,hv,hN,hClear,signedEventCut]
-  · rw [if_neg hv]
+  · rw [ite_eq_right hv]
     exact (signedEventCut_false (fun h=>hv h.1) _).symm
 
 theorem native_owned_cell_raw_score_measurable [Fintype Root]
@@ -88,12 +88,12 @@ theorem native_owned_cell_raw_score_measurable [Fintype Root]
           (os.toFinset.filter (fun U=>faceEdges U⊆within (F.support T) g.toFinset)) phys p q r t
           (fun z=>F.support T⊆advance (actualPresentation Root g os B hinit) (faceVerts T) z) := by
         funext x
-        simp only [nativeOwnedCellRawScore,if_pos hv]
+        simp only [nativeOwnedCellRawScore,ite_eq_left hv]
     rw [hFn]
     exact original_owned_raw_core_measurable hinit _ _ _ phys p q r t _
   · have hFn : nativeOwnedCellRawScore hinit T first F phys p q r t = fun _ => 0 := by
       funext x
-      simp only [nativeOwnedCellRawScore,if_neg hv]
+      simp only [nativeOwnedCellRawScore,ite_eq_right hv]
     rw [hFn]
     exact measurable_const
 
@@ -134,8 +134,8 @@ theorem literal_native_capped_six_integral_is_owned_cells [Fintype Root]
       ∫ x,nativeOwnedCellRawScore hinit T (a 0).val F phys p q r t x ∂ν := by
   classical
   intro P full mark ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hFoc (j : Fin 3) : coversFocus (faceVerts T) (physicalCall (r j)).focus := by
     rw [hR]
     intro e he
@@ -161,8 +161,8 @@ theorem literal_native_capped_six_integral_is_owned_cells [Fintype Root]
     exact literal_native_capped_signed_six_partition hinit T phys q n hB hQ r t x a tag hR hA hOrigin
       hHost hCanon hBound hSeed hEnabled hComplete
   simp_rw [←hExact]
-  rw [integral_finset_sum _ (fun F _=>integrable_finset_sum _ (fun p _=>hI F p))]
-  exact Finset.sum_congr rfl (fun F _=>integral_finset_sum _ (fun p _=>hI F p))
+  rw [integral_finsetSum _ (fun F _=>integrable_finsetSum _ (fun p _=>hI F p))]
+  exact Finset.sum_congr rfl (fun F _=>integral_finsetSum _ (fun p _=>hI F p))
 
 end
 end JSP960.TrueFourCycle

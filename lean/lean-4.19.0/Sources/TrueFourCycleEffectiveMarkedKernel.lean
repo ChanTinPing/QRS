@@ -22,7 +22,7 @@ theorem effective_many_shared_marks_joint_weight_zero {L k l : ℕ}
     (hk : k≤L) (hl : l≤L) (h : L+2≤k+l) (marks : Fin L→ℝ) (t s : ℝ)
     (ν : EffectivePathLifeKey L→Measure ℝ) :
     effectiveJointMarkWeight ν k l t s marks=0 := by
-  rw [effectiveJointMarkWeight,if_neg]
+  rw [effectiveJointMarkWeight,ite_eq_right]
   exact fun hOrd=>effective_two_shared_marks_no_joint hk hl h marks t s hOrd.1 hOrd.2
 
 theorem effective_shared_mark_joint_weight_exact {L k l : ℕ}
@@ -61,7 +61,7 @@ theorem effective_vertex_joint_minus_product_mark_weight {L k l : ℕ} (h : k+l=
   by_cases hL : EffectiveOrderedMarkPrefix marks k t
   · by_cases hR : EffectiveOrderedMarkPrefix (fun i=>marks i.rev) l s
     · simp only [effectiveJointMarkWeight,effectiveLeftMarkWeight,effectiveRightMarkWeight,hL,hR,
-        and_self,if_true]
+        and_self,ite_true]
       obtain ⟨x,y,hx,hy,hcov⟩ := effective_vertex_meeting_conditional_covariance h ν marks t s
       rw [hcov,hx,hy]
       simp [effectiveDeadlineMerge,effectiveDeadlineSet,effectiveDeadlineTail,offLifetimeTail]

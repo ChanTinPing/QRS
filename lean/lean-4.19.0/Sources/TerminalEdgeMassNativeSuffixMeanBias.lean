@@ -56,6 +56,7 @@ theorem thin_suffix_edge_sum_mean_bias_amortized (n : ℕ) (G : Graph) (base : O
     have hne := ((degree_physical_site_iff G v y).mp hy).1
     unfold degreePhysicalGraph
     simp [hne,BookJointSurvival.edge,canonicalEdge]
+    rfl
   have hMean : PrefixMixture.mean (suffixLaw T G) (fun w=>(∑ v,lateDegreeActual n (suffixTerminal T G w) v)/2)=
       ((∑ v,∑ y∈A v,M v y)/2) := by
     unfold PrefixMixture.mean

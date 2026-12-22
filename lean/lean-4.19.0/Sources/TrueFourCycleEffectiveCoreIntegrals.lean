@@ -62,6 +62,7 @@ theorem integrated_shared_spoke_triangle {d t : ℝ} (hd : 0 < d) (ht : 0 ≤ t)
   let A := ∫ s, q s ∂ν
   have hQ (s : ℝ) : 0 ≤ q s := inv_nonneg.mpr (Real.sqrt_nonneg _)
   have hInt : Integrable q ν := by
+    change IntegrableOn (fun s => benchmark d s) (Ioc 0 t) volume
     simpa only [Real.rpow_one] using benchmark_rpow_integrableOn_window (t := t) (a := 1) hd.le zero_le_one
   have hMono : (∫ x : ℝ × (ℝ × ℝ), min (q x.1) (q x.2.1) *
       min (q x.2.1) (q x.2.2) * min (q x.2.2) (q x.1) ∂ν.prod (ν.prod ν)) ≤

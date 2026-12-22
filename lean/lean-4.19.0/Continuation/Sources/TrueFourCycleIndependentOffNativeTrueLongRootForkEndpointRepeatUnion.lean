@@ -27,15 +27,15 @@ theorem off_long_root_endpoint_repeat_union
       apply Finset.sum_le_sum
       intro w _
       by_cases h : Function.Injective (Fin.cons (α := fun _ : Fin (j+1) => I) s w)
-      · rw [if_neg ((fun nh=>nh h))]
+      · rw [ite_eq_right ((fun nh=>nh h))]
         apply Finset.sum_nonneg
         intro q _
         unfold K
         split <;> first | exact hW w | exact le_rfl
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         classical
         unfold Function.Injective at h
-        push_neg at h
+        push Not at h
         obtain ⟨b,c,hEq,hne⟩ := h
         have pick : ∃ q∈Q,Fin.cons (α := fun _ : Fin (j+1) => I) s w q.1=Fin.cons (α := fun _ : Fin (j+1) => I) s w q.2 := by
           rcases lt_or_gt_of_ne hne with hlt|hgt

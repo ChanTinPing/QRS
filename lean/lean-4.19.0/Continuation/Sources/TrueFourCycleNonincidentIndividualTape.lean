@@ -55,13 +55,20 @@ theorem native_forward_active_value
   have hEq : (T=(K.label K.pivot).val)↔u=K.label K.pivot :=
     ⟨fun h=>Subtype.ext h,fun h=>congrArg Subtype.val h⟩
   simp only [Bool.true_and,hEq]
+  have hkey (i : OfferType K.os) :
+      (K.activePhysicalKey i).val = K.embed (i,decide (i=K.label K.pivot)) := rfl
   by_cases h : u=K.label K.pivot
-  · have hne : (u,true)≠(K.label K.pivot,false) := by simp
-    simp [u,h,NativeNonincidentCase.activePhysicalKey,NativeNonincidentCase.localTape,
-      NativeNonincidentCase.localFree,fillOffClock,hne]
+  · simp [u,h,NativeNonincidentCase.localTape,NativeNonincidentCase.localFree,fillOffClock]
+    apply congrArg x
+    apply Subtype.ext
+    rw [hkey]
+    simp
   · have hne : (u,false)≠(K.label K.pivot,false) := fun he=>h (congrArg Prod.fst he)
-    simp [u,h,NativeNonincidentCase.activePhysicalKey,NativeNonincidentCase.localTape,
-      NativeNonincidentCase.localFree,fillOffClock,hne]
+    simp [u,h,NativeNonincidentCase.localTape,NativeNonincidentCase.localFree,fillOffClock,hne]
+    apply congrArg x
+    apply Subtype.ext
+    rw [hkey]
+    simp [show (⟨T,List.mem_toFinset.mpr hT⟩ : OfferType K.os) ≠ K.label K.pivot from h]
 
 /-- On the kept OFF roster the physical priority agrees with the very
 same active tape. This avoids pretending the two compared survival
@@ -92,14 +99,14 @@ theorem opened_order_equal_of_clocks_equal_on_roster
       rw [mem_openedOrder,mem_openedOrder]
       by_cases hT : T∈os <;> simp [hT,h])
   let R (A B : Offer) := p A<p B ∨ A=B
-  letI : IsAntisymm Offer R := ⟨by
+  let : Std.Antisymm R := ⟨by
     intro A B hAB hBA
     rcases hAB with hAB|rfl
     · rcases hBA with hBA|rfl
       · exact False.elim (lt_asymm hAB hBA)
       · rfl
     · rfl⟩
-  apply List.eq_of_perm_of_sorted (r:=R) hP
+  refine List.Perm.eq_of_pairwise' (r:=R) ?_ ?_ hP
   · exact (openedOrder_sorted hN p hI s).imp Or.inl
   · apply (openedOrder_sorted hN q hI' s).imp_of_mem
     intro A B hA hB hAB
@@ -166,7 +173,7 @@ theorem native_physical_diff_exact_iid_mass
   calc
     _ = (PriorityClockLaw.clockMeasure clockMeasure)
         ((fun x : ClockWithout off→ℝ=>x ∘ K.activePhysicalKey) ⁻¹' {x | K.directPhysicalDiff s x}) :=
-      measure_congr ((native_physical_diff_same_clock_coupling K s).mono fun _ hx=>propext hx)
+      measure_congr ((native_physical_diff_same_clock_coupling K s).mono fun _ hx=>hx)
     _ = _ := (native_active_physical_projection_preserving K).measure_preimage hMeas.nullMeasurableSet
 
 
@@ -184,7 +191,7 @@ theorem opened_order_measurable_fibers
     | .inr ij => decide (get x (key ij.1)≤get x (key ij.2))
   have hTape : MeasurableFibers tape := by
     intro v
-    simp only [funext_iff,Set.setOf_forall]
+    simp only [funext_iff,Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro j
     cases j with
@@ -200,7 +207,7 @@ theorem opened_order_measurable_fibers
     (fun j=>v (.inl j))).mergeSort (fun i j=>v (.inr (i,j)))).map key
   have hEq (x : Ω) : out (tape x)=openedOrder os (get x) s := by
     have hList : (List.finRange os.length).map key=os := by
-      exact List.finRange_map_get os
+      exact List.map_get_finRange os
     have hTrans : (((List.finRange os.length).filter
         (fun j=>decide (get x (key j)≤s))).map key) =
       os.filter (fun T=>decide (get x T≤s)) := by
@@ -264,7 +271,7 @@ theorem actual_nonincident_survival_marginals_paid
       (K.os.filter fun T=>decide (T≠z)) get hGet s).event (fun l=>K.e.val∈(scan g l).1)
   have hB : MeasurableSet B := (opened_order_measurable_fibers
       K.os get hGet s).event (fun l=>K.e.val∈(scan g l).1)
-  letI : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hM := actual_coupled_survival_marginal_change μ A B hA hB
   have hSet : (A\B)∪(B\A)={x | K.directPhysicalDiff s x} := by
     ext x
@@ -273,7 +280,7 @@ theorem actual_nonincident_survival_marginals_paid
   have hAE := native_nonincident_ambient_physical_scan_ae K s hs
   have hE : ν {x | K.physicalDiff s x} =
       ν {x | nativeCutoffDiscrepant K.label K.pivot (K.localTape x) s K.e} :=
-    measure_congr (hAE.mono fun _ hx=>propext hx.symm)
+    measure_congr (hAE.mono fun _ hx=>hx.symm)
   rwa [hE] at hM
 
 end

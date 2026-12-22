@@ -29,12 +29,12 @@ theorem effective_closed_repeat_bonferroni_mass {Y : Type*} (R : Finset Y)
   have hPt (y) (hy : y∈R) :
       (if ∃ ab∈A,equal ab y then w y else 0)≤∑ ab∈A,if equal ab y then w y else 0 := by
     by_cases he : ∃ ab∈A,equal ab y
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       obtain ⟨ab,hab,hEq⟩ := he
       have h1 := Finset.single_le_sum (s:=A)
         (f:=fun j=>if equal j y then w y else 0) (fun j _=>by by_cases he : equal j y <;> simp [he,hw y hy]) hab
-      simpa only [if_pos hEq] using h1
-    · rw [if_neg he]
+      simpa only [ite_eq_left hEq] using h1
+    · rw [ite_eq_right he]
       exact Finset.sum_nonneg (fun j _=>by by_cases he : equal j y <;> simp [he,hw y hy])
   calc
     _ ≤ ∑ y∈R,∑ ab∈A,if equal ab y then w y else 0 :=

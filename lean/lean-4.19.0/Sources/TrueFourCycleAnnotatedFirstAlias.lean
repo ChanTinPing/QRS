@@ -67,9 +67,9 @@ theorem alias_marker_next [DecidableEq Q] [DecidableEq K] (kind : Q→K)
       exact (List.prefix_cons_inj e').mpr (ih _ _ h)
     | some r' =>
       by_cases hR : r'=q'
-      · simp only [stopBeforeAlias,hS,hR,if_true,run] at h ⊢
+      · simp only [stopBeforeAlias,hS,hR,ite_true,run] at h ⊢
         exact (List.prefix_cons_inj e').mpr (ih _ _ h)
-      · simp only [stopBeforeAlias,hS,hR,if_false,run,Sum.inr.injEq,Prod.mk.injEq] at h ⊢
+      · simp only [stopBeforeAlias,hS,hR,ite_false,run,Sum.inr.injEq,Prod.mk.injEq] at h ⊢
         rw [←h.2.2]
         exact ⟨(run get (next (get q'))).1,rfl⟩
 

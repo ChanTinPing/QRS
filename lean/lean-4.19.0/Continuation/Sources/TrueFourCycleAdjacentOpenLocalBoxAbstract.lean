@@ -1,7 +1,11 @@
 module
 
 -- Source only. Isolated deterministic finite core of the local box.
-public import Mathlib
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -39,7 +43,7 @@ theorem adjacent_open_local_box_gram_bound {I : Type*} [Fintype I] [DecidableEq 
     have h₄ : |B a d|≤c+lam*A d := (hB a d).trans_eq (congrArg (c+·) (hBnd lam (H a) d))
     rw [show X a d*X d b-B a d*B d b =
         (X a d-B a d)*X d b+B a d*(X d b-B d b) by ring]
-    refine (abs_add _ _).trans ?_
+    refine (abs_add_le _ _).trans ?_
     rw [abs_mul,abs_mul]
     exact add_le_add
       (mul_le_mul h₁ h₃ (abs_nonneg _) (mul_nonneg hEps (hA d)))

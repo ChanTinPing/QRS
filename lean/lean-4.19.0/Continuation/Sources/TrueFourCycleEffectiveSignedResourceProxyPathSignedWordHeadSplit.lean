@@ -33,7 +33,7 @@ theorem effective_proxy_signed_word_head_split {L : ℕ}
   classical
   rw [effective_proxy_path_covariance_sectors_exact]
   unfold effectiveProxySignedMainSector effectiveProxySignedWordCut
-  simp only [Bool.false_eq_true,if_false,if_true]
+  simp only [Bool.false_eq_true,ite_false,ite_true]
   rw [mul_sum,mul_sum]
   have hA := sum_filter_add_sum_filter_not (univ : Finset (Fin (L+1)))
     (effectiveProxySpokeIndexHead L d₀ d₂) (effectiveProxySignedSpokePiece μ ν t s)

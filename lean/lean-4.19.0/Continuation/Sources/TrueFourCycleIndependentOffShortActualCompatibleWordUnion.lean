@@ -72,7 +72,7 @@ theorem off_short_actual_compatible_word_union
       intro k _
       rw [Finset.sum_eq_single_of_mem p.val.2.2 (hType p)]
       · simp
-      · exact fun t _ ht=>if_neg (Ne.symm ht)
+      · exact fun t _ ht=>ite_eq_right (Ne.symm ht)
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

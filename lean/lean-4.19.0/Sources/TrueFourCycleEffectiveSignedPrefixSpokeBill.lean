@@ -33,7 +33,7 @@ theorem effective_spoke_integrated_numerical_bill {U V B P : ℝ}
   let s := fun z : ℝ×ℝ=>effectiveHeadBudget 2 z.1 U k
   have hs : Continuous s := by
     unfold s effectiveHeadBudget
-    exact continuous_finset_sum _ (fun i _=>
+    exact continuous_finsetSum _ (fun i _=>
       ((continuous_const.mul (continuous_const.sub continuous_fst)).pow i).div_const _)
   have hI₁ : Integrable (fun z : ℝ×ℝ => B*((U-z.1)^k/(k.factorial:ℝ))*(d z*P)) (volume.restrict K) := ((continuous_const.mul (((continuous_const.sub continuous_fst).pow k).div_const
      (k.factorial:ℝ))).mul (hd.mul (show Continuous (fun _ : ℝ×ℝ=>P) from continuous_const))).continuousOn.integrableOn_compact

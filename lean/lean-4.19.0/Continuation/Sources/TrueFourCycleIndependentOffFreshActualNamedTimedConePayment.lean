@@ -53,7 +53,7 @@ theorem off_fresh_actual_named_timed_witness_payment
   change F o y = R o y
   by_cases h : o.1=m ∨ o.1=n
   · unfold R
-    rw [if_pos h]
+    rw [ite_eq_left h]
     rcases h with h|h
     · have heq : degreeGateMarkedClock τ a (o.1.1,o.1.2) n =
           degreeGateMarkedClock τ a m n := by rw [Prod.eta, h]
@@ -73,7 +73,7 @@ theorem off_fresh_actual_named_timed_witness_payment
         (by simpa only [Prod.eta,h] using hnm) (time o y)
       simp_rw [heq] at hN
       exact hN
-  · exact (show R o y = F o y from if_neg h).symm
+  · exact (show R o y = F o y from ite_eq_right h).symm
 
 #print axioms off_fresh_actual_named_timed_witness_payment
 end

@@ -15,10 +15,10 @@ private theorem off_short_old_live_edge_label_lt
     (x y : ℕ) (h : edge x y∈G.toFinset) : x<N ∧ y<N := by
   have hL := physicalCompleteGraph_labels N (hG.subset (List.mem_toFinset.mp h))
   by_cases he : x≤y
-  · simp [edge,canonicalEdge,min_eq_left he,max_eq_right he] at hL
+  · simp [edge,min_eq_left he,max_eq_right he] at hL
     omega
   · have he' := (lt_of_not_ge he).le
-    simp [edge,canonicalEdge,min_eq_right he',max_eq_left he'] at hL
+    simp [edge,min_eq_right he',max_eq_left he'] at hL
     omega
 
 /-- Every compact wheel label belongs to Fin N because its spoke

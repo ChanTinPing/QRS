@@ -21,7 +21,7 @@ theorem effective_proxy_phase_arm_product_exact {k : ℕ}
   induction k generalizing b with
   | zero =>
     simp [effectiveOrderedArmMass,EffectiveOrderedMarkWindow,EffectiveOrderedMarkPrefix,
-      effectiveArmOrderedConvolution,Measure.real,Measure.pi_univ]
+      effectiveArmOrderedConvolution,Measure.real]
   | succ k ih =>
     rw [effective_finite_ordered_arm_mass_succ _ _ hm hw]
     let A := fun z=>w 0 z *

@@ -25,7 +25,6 @@ theorem off_native_root_closed_collision_pay {V : Type*} [Fintype V]
   have hm₂ : b+(m-c)≤ m := by omega
   have hscalar : C/h*(C/d)=C^2/(d*h) := by
     field_simp [hh.ne', hd.ne']
-    ring
   have hscalar' : C/d*(C/h)=C^2/(d*h) := by rw [mul_comm, hscalar]
   by_cases hM : K≤c-b
   · calc

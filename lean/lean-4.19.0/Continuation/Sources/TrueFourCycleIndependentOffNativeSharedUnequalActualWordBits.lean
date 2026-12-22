@@ -22,7 +22,7 @@ theorem off_native_atlas_paint_append (C : DegreeGateCoverChart)
     offShortAtlasPaintArm C (A++B)=offShortAtlasPaintArm C A++offShortAtlasPaintArm C B := by
   induction A with
   | nil => rfl
-  | cons z A ih => simp [offShortAtlasPaintArm,ih]
+  | cons z A ih => simp [offShortAtlasPaintArm]
 
 /-- Exact globally ordered actual wire: after the first posttrunk
 positive entry on a common-anchor arm, every recorded bit is true.
@@ -64,7 +64,7 @@ theorem off_native_actual_word_forced_after_prefix
     have hOut : x∈offExposeEndpoints t := hKeep _ List.mem_cons_self
     have htX : t.1=x := by
       rcases hc with h|h <;> rw [h] at hOut ⊢ <;>
-        simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hIn hOut
+        simp only [offExposeEndpoints,degreeGateBirthParent,mem_insert,mem_singleton] at hIn hOut
       all_goals have := τ.ab; have := τ.bc; omega
     have hPos : 0<j-P.length := by omega
     have hGet :

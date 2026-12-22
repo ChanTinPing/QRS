@@ -83,7 +83,7 @@ theorem true_open_cone_stopped_old_named_assays_and_unread_new_named
   have hPre : oldTrace<+:mixedTrace P D J :=
     true_answer_sweep_stop_is_prefix_of_physical_jobs hinit seed ban D Js guard x
   have hClean0 : extraSnapshot P seed seen []=∅ := by
-    simp [P,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [P,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hClean : extraSnapshot P seed seen oldTrace=∅ :=
     U.markerGuard_all_available_prefixes_good (fun ys=>extraSnapshot P seed seen ys=∅)
       x [] hClean0 List.prefix_rfl

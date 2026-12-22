@@ -1,23 +1,24 @@
-# Triangle removal · Lean 4.19
+# Triangle removal · Lean 4.37.1
 
 [Manuscript](../../papers/triangle-removal/README.md) · [Collection](../../README.md)
 
-This is the Lean 4.19.0 project. It preserves the flat module names and pinned dependencies of the original development. Run the following in this directory on a machine with Lean via elan, Git and Python 3.10+.
+The directory name preserves historical links. Use the [repository project](../../docs/palomar/README.md) for the three statement families. [Whole graph](../../Palomar/TriangleWhole/README.md), [sampled graphs](../../Palomar/TriangleSampling/README.md) and [maximum codegree](../../Palomar/Triangle/README.md) have separate comparison files.
+
+The independent base replay below has five proof roots. The sample proofs use the fork-decoding lemma and the associated import from the continuation, bringing the base closure to 3,618 modules. Run these commands in this directory with elan, Git and Python 3.10+.
 
 ```sh
 python replay.py --plan
-lake update
 lake exe cache get
 lake env python replay.py
 ```
 
 The first command only counts the import closure. The last one compiles it serially into a fresh temporary directory and checks the named declarations for unexpected axioms. To run just the maximum-codegree proof, append `--root BookJointSurvivalUniformDeletionTheorem` to that last command. The full run involves thousands of modules. The script discards its temporary objects on exit.
 
-[Lean 4.37.1 maximum-codegree replay](checks/lean-4.37.1-first-root/README.md): the first base root passed. This does not replace historical receipts for the remaining roots.
+The [earlier Lean 4.37.1 codegree replay](checks/lean-4.37.1-first-root/README.md) predates the module headers. See the [current records](../../docs/palomar/ACCEPTANCE.md) for this edition.
 
 ## Whole-graph comparison
 
-The [separate continuation](Continuation/README.md) contains a pinned source selection and replay instructions for the $8/3$ coefficient and both total-variation statements. Its 7,485 project modules include 5,003 files from the base directory. Eight module names have different sources in the two developments. Use the supplied manifest to select the right ones. All 7,485 modules passed strict replay. The [five-theorem audit and separate kernel replay](Continuation/checks/README.md) include the uniform deletion law and the normalization of the graph statistic.
+The [separate continuation](Continuation/README.md) contains a pinned source selection and replay instructions for the $8/3$ coefficient and both total-variation statements. Its 7,485 project modules include 5,003 files from the base directory. Eight module names have files in both source directories. Use the supplied manifest to select the right ones. The earlier 7,485-module strict replay used Lean 4.19.0. The [five-theorem audit and separate kernel replay](Continuation/checks/README.md) include the uniform deletion law and the normalization of the graph statistic.
 
 ## Coverage in the original verification records
 

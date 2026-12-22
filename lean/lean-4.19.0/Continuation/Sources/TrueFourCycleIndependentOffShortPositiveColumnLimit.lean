@@ -19,7 +19,7 @@ theorem off_short_positive_column_limit {ι : Type*} [Fintype ι]
   classical
   have hLim : Tendsto (fun n : ℕ=>∑ i, |(∑ k∈range n,A k i)-(∑ k∈range J,A k i)|)
       atTop (𝓝 (∑ i,|E i-∑ k∈range J,A k i|)) := by
-    exact tendsto_finset_sum _ (fun i _=>(hLimit i).sub tendsto_const_nhds |>.abs)
+    exact tendsto_finsetSum _ (fun i _=>(hLimit i).sub tendsto_const_nhds |>.abs)
   apply le_of_tendsto hLim
   filter_upwards [eventually_ge_atTop J] with n hn
   have hDiff (i : ι) :

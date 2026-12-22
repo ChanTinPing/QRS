@@ -27,7 +27,7 @@ theorem ordinary_adjacent_pair_charge (D S : V → V → ℝ)
         D a b*D b c*K := by
     by_cases h : a=c
     · have hz (d : V) : ¬ distinctCycle a b c d := fun hd=>hd.2.1 h
-      simp only [hz,if_false,sum_const_zero]
+      simp only [hz,ite_false,sum_const_zero]
       exact mul_nonneg (mul_nonneg (hD a b) (hD b c)) hK
     · calc
         _ ≤ ∑ d,D a b*D b c*(S c d*S d a) := by

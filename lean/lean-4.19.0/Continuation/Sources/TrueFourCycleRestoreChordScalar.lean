@@ -25,6 +25,7 @@ theorem restore_shifted_sqrt_integrand (s z : ℝ) (hs : 0≤s) (hz : 0<z) :
     nlinarith only [hProd,hSS]
   · have hId : s/Real.sqrt (s+z)=Real.sqrt (s+z)-z/Real.sqrt (s+z) := by
       field_simp [hP.ne']
+      rw [Real.sq_sqrt (add_nonneg hs hz.le),add_sub_cancel_right]
     have hZE : z/Real.sqrt (s+z)≤Real.sqrt z := (div_le_iff₀ hP).mpr
       (by nlinarith only [hProdZ,hZZ])
     rw [hId]
@@ -74,7 +75,6 @@ theorem restore_benchmark_chord_rescale (D : ℝ) (hD : 0<D) :
   dsimp only [benchmark]
   rw [hEq,Real.sqrt_mul h2.le]
   field_simp [hA,hB]
-  ring
 
 theorem restore_shared_chord_coefficient (D : ℝ) (hD : 0<D) :
     0≤(4/3:ℝ)-Real.sqrt (2*D)*(2*(∫ s in (0:ℝ)..1,s*benchmark D s)) ∧

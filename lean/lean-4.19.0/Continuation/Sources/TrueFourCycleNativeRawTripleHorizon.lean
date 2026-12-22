@@ -35,7 +35,7 @@ theorem native_physical_read_locally_constant {d : ℕ} {S : Finset Offer} (labe
     apply List.filter_congr
     intro J hJ
     have hj := Finset.mem_toList.mp hJ
-    simp only [c,rosterClock,dif_pos hj]
+    simp only [c,rosterClock,dite_eq_left hj]
     exact Bool.decide_congr (by simpa only [not_lt] using not_congr (hs (label.symm ⟨J,hj⟩)))
   change pind (e∈ (scan G (openedOrder S.toList c s)).1)=
     pind (e∈(scan G (openedOrder S.toList c t)).1)
@@ -47,9 +47,9 @@ theorem native_physical_triple_connected_continuous {d : ℕ} {S : Finset Offer}
       (physicalRootFunction label G (e 0) (t 0)) (physicalRootFunction label G (e 1) (t 1))
       (physicalRootFunction label G (e 2) (t 2))) := by
   let μ : Measure (Fin d→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let A (j : Fin 3) (t : Fin 3→ℝ) (x : Fin d→ℝ) := physicalRootFunction label G (e j) (t j) x
   have hA (j : Fin 3) (t : Fin 3→ℝ) : Measurable (A j t) := measurable_physicalRootFunction _ _ _ _
   have hB (j : Fin 3) (t : Fin 3→ℝ) (x : Fin d→ℝ) : |A j t x|≤1 :=

@@ -44,8 +44,10 @@ theorem off_thin_integrated_signed_abs_half (F : ℝ→ℝ) (hF : Continuous F)
   have hPoly : (∫ b in (0:ℝ)..1,(1-b)*P)=P/2 := by
     have hDiff (b : ℝ) : HasDerivAt (fun t=>P*(t-t^2/2)) ((1-b)*P) b := by
       convert (((hasDerivAt_id b).sub (((hasDerivAt_id b).pow 2).div_const 2)).const_mul P) using 1
-      simp only [id_eq]
-      ring
+      · funext t
+        simp [div_eq_mul_inv]
+      · simp only [id_eq]
+        ring
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one
       (by fun_prop) (fun b _=>hDiff b) hB]
     ring
@@ -101,7 +103,7 @@ theorem off_thin_positive_fresh_host_abs_price
     unfold P
     ring
   have hContinuous (e : Edge) : Continuous (W e) :=
-    continuous_finset_sum _ (fun w _=>continuous_finset_sum _
+    continuous_finsetSum _ (fun w _=>continuous_finsetSum _
       (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z))
   rw [off_thin_positive_fresh_native_score_roster,abs_div,Nat.abs_cast]
   change |∑ e∈G.toFinset,offShortReleaseActualGradient N base G e*

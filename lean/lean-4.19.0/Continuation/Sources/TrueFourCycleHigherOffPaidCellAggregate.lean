@@ -30,7 +30,7 @@ theorem higher_off_accepted_paid_one_cell {H : Type*} {X : H→Type*}
   · simp [h]
     positivity
   · change (if keep w = true then |f w| else 0) ≤ _
-    rw [if_pos h]
+    rw [ite_eq_left h]
     have hh := hQH w hw h
     exact (hPoint w hw h).trans
       (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hh.1 hh.2 ell) (by positivity))
@@ -49,7 +49,7 @@ theorem higher_off_accepted_abs_roster_aggregate {H I C : Type*}
     apply mul_le_mul_of_nonneg_left _ (D.weight_nonneg w hw)
     cases h : keep w
     · simp [h]
-    · simp only [h,if_true,hTotal w hw h]
+    · simp only [h,ite_true,hTotal w hw h]
       apply (abs_sum_le_sum_abs _ _).trans
       exact Finset.sum_le_sum (fun i _=>abs_sum_le_sum_abs _ _)
   have hEnv : mean D (fun h=>∑ i,∑ c,if keep h then |f h i c| else 0) =

@@ -134,7 +134,7 @@ theorem private_history_prefix_was_read_in_same_attachment
       have hWord : privateCallWord ban (nextCall o)=privateCallWord ban o.1++[trimmedPresentType ban o.2 hT] := by
         unfold privateCallWord
         change (ordinaryPrivateTail ban (o.1.history.push o.2).back).reverse=_
-        rw [History.push_back_of_lt _ _ hLen,ordinaryPrivateTail,dif_neg hT,List.reverse_cons]
+        rw [History.push_back_of_lt _ _ hLen,ordinaryPrivateTail,dite_eq_right hT,List.reverse_cons]
       rw [hWord,hEq] at hW
       by_cases hShort : w.length≤(privateCallWord ban c).length
       · exact hG o.2 e ((show o=(c,o.2) from Prod.ext hEq rfl) ▸ hPort) w hw

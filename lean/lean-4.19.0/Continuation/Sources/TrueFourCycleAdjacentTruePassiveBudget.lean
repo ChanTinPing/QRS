@@ -20,7 +20,7 @@ theorem true_adjacent_passive_absolute_row
   have hEntry (u v : V) : |L u v-b|≤A u v+|b| := by
     have h := abs_sub_le (L u v) 0 b
     simp only [sub_zero,zero_sub,abs_neg,abs_of_nonneg (hL0 u v)] at h
-    exact h.trans (add_le_add_right (hL1 u v) _)
+    exact h.trans (add_le_add_left (hL1 u v) _)
   calc
     _ ≤ ∑ d,(A c d+|b|)*(A d a+|b|) := by
       refine sum_le_sum fun d _=>?_

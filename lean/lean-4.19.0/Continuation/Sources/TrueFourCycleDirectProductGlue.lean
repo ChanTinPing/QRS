@@ -23,7 +23,7 @@ theorem clipped_four_rim_coefficients (c : Fin 4→ℝ) (live : Fin 4→Bool) (p
   rw [show (Finset.univ : Finset (Fin 4))={0,1,2,3} by decide]
   cases h0 : live 0 <;> cases h1 : live 1 <;> cases h2 : live 2 <;> cases h3 : live 3 <;>
     simp (disch := decide) [w, z, h0, h1, h2, h3, Finset.filter_insert, Finset.filter_singleton,
-      Finset.card_insert_of_not_mem] <;> ring
+      Finset.card_insert_of_notMem] <;> ring
   exact Or.inl True.intro
 
 theorem direct_raw_product_from_clipped_and_defect

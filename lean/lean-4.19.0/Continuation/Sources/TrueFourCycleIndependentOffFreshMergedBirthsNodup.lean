@@ -44,8 +44,8 @@ theorem off_fresh_actual_merged_formal_birth_list_nodup
   have hArms : (L.drop k).Disjoint (R.drop k) :=
     off_fresh_actual_outward_birth_lists_disjoint S hs e f he hf k hCut
   have hSplit : (R.take k).Nodup ∧ (R.drop k).Nodup ∧ (R.take k).Disjoint (R.drop k) :=
-    List.nodup_append.mp (by rw [List.take_append_drop]; exact hN₂)
-  refine List.nodup_append.mpr ⟨hN₁,hSplit.2.1,?_⟩
+    List.nodup_append'.mp (by rw [List.take_append_drop]; exact hN₂)
+  refine List.nodup_append'.mpr ⟨hN₁,hSplit.2.1,?_⟩
   apply List.disjoint_left.mpr
   intro t ht hr
   have hL : t∈L.take k++L.drop k := by rwa [List.take_append_drop]

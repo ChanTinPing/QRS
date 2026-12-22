@@ -38,7 +38,7 @@ theorem degree_gate_live_incidence_mean_from_triangles (G : Graph) (T : Finset O
     |∑ e∈G.toFinset,(degreeGateIncDegree T e/h-1)|≤D*(G.toFinset.card:ℝ) := by
   rw [degree_gate_live_incidence_mean _ _ hT]
   rw [show 3*(T.card:ℝ)/h-(G.toFinset.card:ℝ)=
-    (3*(T.card:ℝ)-(G.toFinset.card:ℝ)*h)/h by field_simp; ring,
+    (3*(T.card:ℝ)-(G.toFinset.card:ℝ)*h)/h by field_simp,
     abs_div,abs_of_nonneg hh.le]
   exact (div_le_iff₀ hh).mpr hQ
 

@@ -58,23 +58,24 @@ theorem actual_stopped_signed_answers_equal_effective
       ∫ x : Tape Q K ℝ,score (E.run (fun q=>x (.inl q))) ∂PriorityClockLaw.clockMeasure clockMeasure := by
   classical
   intro Q K P good G E
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let A := Action (Call Root g os B) (Address Root g os B)
   let U := scopedCatalogueAnswerHistory catalog seed ban D Js
   let U₀ := scopedTimedHistory seed ban D Js
   let guard := sequenceGuard good
   let G₀ := U₀.stopAtMarkerGuard guard []
   let kind : Q→K := scopedReplayClockPhysical ban
-  let S := G.stopWithMarkers kind (fun _=>none)
-  let S₀ := G₀.stopWithMarkers kind (fun _=>none)
+  let noMarkers : SeenMarkers Q K A := fun _ => none
+  let S := G.stopWithMarkers kind noMarkers
+  let S₀ := G₀.stopWithMarkers kind noMarkers
   have hEraseU : U.mapOutcome (fun _=>())=U₀ :=
     (scoped_catalogue_answer_history_erase catalog seed ban D Js).trans (scopedCatalogueHistory_native seed ban D Js)
   have hEraseG : G.mapOutcome (Sum.map (fun _=>()) id)=G₀ := by
     rw [←mapOutcome_markerGuard]
     exact congrArg (fun X=>X.stopAtMarkerGuard guard []) hEraseU
-  have hEraseS : S.mapOutcome (Sum.map (Sum.map (fun _=>()) id) id)=S₀ := by
-    rw [←mapOutcome_stopWithMarkers]
-    exact congrArg (fun X=>X.stopWithMarkers kind (fun _=>none)) hEraseG
+  have hEraseS : S.mapOutcome (Sum.map (Sum.map (fun _=>()) id) id)=S₀ :=
+    (mapOutcome_stopWithMarkers (Sum.map (fun _ : List Bool => ()) id) G kind noMarkers).symm.trans
+      (congrArg (fun X => X.stopWithMarkers kind noMarkers) hEraseG)
   have hEqual (x : Q→ℝ) : S.run x=((G.run x).1,.inl (G.run x).2) := by
     cases h : (S.run x).2 with
     | inl a =>

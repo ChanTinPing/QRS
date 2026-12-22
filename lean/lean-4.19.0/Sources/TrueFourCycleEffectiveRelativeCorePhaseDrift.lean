@@ -30,7 +30,9 @@ theorem effective_relative_core_phase_drift (C D : Catalog (E:=E) (T:=T)) (J J' 
       ∑ a∈D.offers e,w a*((1+Z e a)*(1+Z (C.left e a) a)*(1+Z (C.right e a) a)-(1+z))) v := by
   intro t z Z w
   have hD := effective_relative_core_root_drift C D J J' hJ hJ' hc hd e ht hm hSub hLeft hRight hOmit
-  convert hD.comp v (effective_link_physical_time_deriv h v hh) using 1
+  have hDeriv := hD.comp v (effective_link_physical_time_deriv h v hh)
+  change HasDerivAt (fun s => effectiveCoreRootRatio C D J J' e (effectiveLinkPhysicalTime h s)) _ v at hDeriv
+  convert hDeriv using 1
   unfold w
   simp only [mul_assoc,←Finset.mul_sum,←mul_sub]
   ring

@@ -82,7 +82,7 @@ theorem off_short_original_accepted_one_sided
         linarith only [hNeg, hSumLow]
       have hB : b n < B n z := by
         unfold B
-        simp only [if_pos hG]
+        simp only [ite_eq_left hG]
         exact hAbsLow.trans_le hAbs
       simp [hG,hB]
     · have h0 : good n z=false := Bool.eq_false_iff.mpr hG

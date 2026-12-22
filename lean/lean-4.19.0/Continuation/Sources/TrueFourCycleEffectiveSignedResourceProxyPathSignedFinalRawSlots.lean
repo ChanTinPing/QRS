@@ -39,7 +39,7 @@ theorem effective_proxy_signed_final_raw_slots
     have hO : w q i*(m (e q i))⁻¹≤4 := by
       refine (mul_le_mul hW.2 hInv (inv_nonneg.mpr (hp (e q i)).le) (by positivity)).trans_eq ?_
       field_simp [hQ.ne']
-      change 2 * Q * 2 = 4 * Q
+      change (2 : ℝ)^2 * Q = Q * 4
       ring
     rw [abs_mul,abs_of_nonneg hK]
     apply mul_le_mul_of_nonneg_left _ hK
@@ -79,7 +79,6 @@ theorem effective_proxy_signed_final_raw_slots
         _ = (2*A+4*B)*(Real.exp (2*u)*Q) := by
           unfold K
           field_simp [hD.ne',hQ.ne']
-          ring
         _ = _ := by rw [H]
 
 #print axioms effective_proxy_signed_final_raw_slots

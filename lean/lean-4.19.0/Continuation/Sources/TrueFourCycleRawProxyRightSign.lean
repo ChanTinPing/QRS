@@ -1,7 +1,8 @@
 module
 
 -- Unverified source: right derivative of the actual L1 sign test.
-public import Mathlib
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Abs
 @[expose] public section
 
 /-! At a zero difference the right derivative of absolute value is the
@@ -33,15 +34,15 @@ theorem raw_proxy_right_derivative_signed_bit {f : ℝ→ℝ} {v t : ℝ}
       HasDerivWithinAt (fun s=>|f s|) (rawProxySignedBit b*v) (Ici t) t := by
   rcases lt_trichotomy (f t) 0 with hm|hz|hp
   · refine ⟨false,?_,?_⟩
-    · simp only [rawProxySignedBit,Bool.false_eq_true,if_false,neg_one_mul]
+    · simp only [rawProxySignedBit,Bool.false_eq_true,ite_false,neg_one_mul]
       exact neg_nonneg.mpr hm.le
     · simpa [rawProxySignedBit] using (hf.hasFDerivWithinAt.abs_of_neg hm).hasDerivWithinAt
   · by_cases hv : 0≤v
     · refine ⟨true,by simp [hz],?_⟩
-      simpa only [rawProxySignedBit,if_true,one_mul,abs_of_nonneg hv] using
+      simpa only [rawProxySignedBit,ite_true,one_mul,abs_of_nonneg hv] using
         raw_proxy_right_derivative_abs_of_zero hf hz
     · refine ⟨false,by simp [hz],?_⟩
-      simpa only [rawProxySignedBit,Bool.false_eq_true,if_false,neg_one_mul,abs_of_neg (lt_of_not_ge hv)] using
+      simpa only [rawProxySignedBit,Bool.false_eq_true,ite_false,neg_one_mul,abs_of_neg (lt_of_not_ge hv)] using
         raw_proxy_right_derivative_abs_of_zero hf hz
   · refine ⟨true,by simpa [rawProxySignedBit] using hp.le,?_⟩
     simpa [rawProxySignedBit] using (hf.hasFDerivWithinAt.abs_of_pos hp).hasDerivWithinAt

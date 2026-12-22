@@ -14,7 +14,7 @@ def effectiveTetraWinnerSet : Set ((ℝ×ℝ×ℝ)×EffectiveTetraOtherLives) :=
 theorem effective_tetra_winner_measurable :
     MeasurableSet effectiveTetraWinnerSet := by
   unfold effectiveTetraWinnerSet effectiveTetraLiteralWinner
-  simp only [mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   let F := (ℝ×ℝ×ℝ)×EffectiveTetraOtherLives
   have hlt (f g : F→ℝ) (hf : Measurable f) (hg : Measurable g) :
       MeasurableSet {p | f p<g p} := measurableSet_lt hf hg

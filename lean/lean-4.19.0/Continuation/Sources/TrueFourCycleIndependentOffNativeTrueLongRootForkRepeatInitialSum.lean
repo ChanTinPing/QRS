@@ -41,7 +41,7 @@ theorem off_long_root_initial_repeat_tape_factor
       List.ofFn t=offLongInitialList s u := by
     let L := List.ofFn t
     have hs : t ⟨a,ha⟩=s := (mem_filter.mp ht).2
-    have hL : L[a]?=some s := by simpa only [L,List.getElem?_ofFn,dif_pos ha] using congrArg some hs
+    have hL : L[a]?=some s := by simpa only [L,List.getElem?_ofFn,dite_eq_left ha] using congrArg some hs
     have h₁ : (L.take a).length=a := by simp [L]; omega
     have h₂ : (L.drop (a+1)).length=b := by simp [L,j]
     refine ⟨(offLongRootEncodeList a _ h₁,offLongRootEncodeList b _ h₂),?_⟩
@@ -51,7 +51,7 @@ theorem off_long_root_initial_repeat_tape_factor
     have hs : (List.ofFn t)[a]?=some s := by
       rw [ht,List.getElem?_append_right (by simp)]
       simp
-    exact ⟨t,mem_filter.mpr ⟨mem_univ _,by simpa only [List.getElem?_ofFn,dif_pos ha,Option.some.injEq] using hs⟩,ht⟩
+    exact ⟨t,mem_filter.mpr ⟨mem_univ _,by simpa only [List.getElem?_ofFn,dite_eq_left ha,Option.some.injEq] using hs⟩,ht⟩
   let f (t) (ht : t∈R) := Classical.choose (hRaw t ht)
   let g (u : OffLongInitialBlocks I a b) (_ : u∈S) := Classical.choose (hSeg u)
   let W (u : OffLongInitialBlocks I a b) :=

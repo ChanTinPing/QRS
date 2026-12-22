@@ -55,7 +55,7 @@ theorem genuine_open_wedge_frame_realizes_indexed_cone
       omega
     · intro h
       rw [h] at hC
-      have hE : ({s,r,s}:Finset ℕ)={r,s} := by ext u; simp [or_comm,or_left_comm]
+      have hE : ({s,r,s}:Finset ℕ)={r,s} := by ext u; simp [or_comm]
       rw [hE] at hC
       have hB : ({r,s}:Finset ℕ).card≤2 := Finset.card_le_two
       omega
@@ -90,14 +90,13 @@ theorem genuine_open_wedge_frame_realizes_indexed_cone
     have hBad := hCanon (edge v v) (hKnown _ (hV v hz))
     rw [edge_of_le le_rfl] at hBad
     exact (lt_irrefl v hBad)
-  have hC : F.labels.Chain' (fun x y=>edge x y∈g.toFinset) := by
-    have hF₁ : (r::F.forward.rest).Chain' (fun x y=>edge x y∈g.toFinset) :=
+  have hC : F.labels.IsChain (fun x y=>edge x y∈g.toFinset) := by
+    have hF₁ : (r::F.forward.rest).IsChain (fun x y=>edge x y∈g.toFinset) :=
       F₁.edges.imp (fun x y h=>hKnown _ h.2.2.2.2.2.1)
-    have hF₂ : (s::F.backward.rest).reverse.Chain' (fun x y=>edge x y∈g.toFinset) := by
-      apply List.chain'_reverse.mpr
+    have hF₂ : (s::F.backward.rest).reverse.IsChain (fun x y=>edge x y∈g.toFinset) := by
+      apply List.isChain_reverse.mpr
       apply F₂.edges.imp
       intro x y h
-      change edge y x∈g.toFinset
       rw [edge_comm y x]
       exact hKnown _ h.2.2.2.2.2.1
     apply hF₁.append hF₂
@@ -128,7 +127,7 @@ theorem genuine_open_wedge_frame_realizes_indexed_cone
       faceEdges_card,faceVerts_card] at hCard
     have hSSize : S.card=1+F.labels.length := by
       unfold S
-      rw [Finset.card_insert_of_not_mem (fun hz=>hvN (List.mem_toFinset.mp hz)),
+      rw [Finset.card_insert_of_notMem (fun hz=>hvN (List.mem_toFinset.mp hz)),
         List.toFinset_card_of_nodup hN]
       omega
     omega

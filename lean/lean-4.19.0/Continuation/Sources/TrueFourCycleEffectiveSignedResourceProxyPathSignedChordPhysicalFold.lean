@@ -36,7 +36,7 @@ theorem effective_proxy_signed_chord_physical_fold
       (∀ j : Fin L,A u (w j.castSucc) (w j.succ)≠0) ∧ A u xy.2 xy.1≠0 ∧
       ¬effectiveProxyWordInduced u hSort w
   let Z := Σ u : GraphVertex g,Σ xy : I u×I u,{w : W u // P u xy w}
-  letI : ∀ u xy, Fintype {w : W u // P u xy w} := fun u xy => Fintype.ofFinite _
+  let : ∀ u xy, Fintype {w : W u // P u xy w} := fun u xy => Fintype.ofFinite _
   let G (z : Z) := F z.1 z.2.2.val
   have hEq :
       (∑ u : GraphVertex g,∑ x : I u,∑ y : I u,(D*A u y x)*
@@ -62,18 +62,18 @@ theorem effective_proxy_signed_chord_physical_fold
       intro hne
       rw [hMask.resolve_left hne,mul_inv_cancel₀ hD.ne']
     by_cases hC : A u y x=0
-    · simp [P,hC]
+    · simp [hC]
     rw [hClose hC,one_mul]
     by_cases hR : ∀ j : Fin L,A u (w j.castSucc) (w j.succ)≠0
-    · simp only [P,hC,hR,true_and,and_true,ne_eq,not_false_eq_true,forall_true_iff]
+    · simp only [hC,hR,true_and,ne_eq,not_false_eq_true,forall_true_iff]
       by_cases hEnds : w 0=x ∧ w (Fin.last L)=y
-      · simp only [hEnds.1,hEnds.2,true_and,if_true]
+      · simp only [hEnds.1,hEnds.2,true_and,ite_true]
       · have hNo : ¬(w 0=x∧w (Fin.last L)=y∧
           Function.Injective w∧¬effectiveProxyWordInduced u hSort w) :=
           fun h=>hEnds ⟨h.1,h.2.1⟩
-        simp only [hEnds,hNo,if_false]
+        simp only [hEnds,hNo,ite_false]
     · have hMiss : ∃ j : Fin L,A u (w j.castSucc) (w j.succ)=0 := by
-        push_neg at hR
+        push Not at hR
         exact hR
       have hF0 := hZero u w hMiss
       simp only [hF0,abs_zero,ite_self]

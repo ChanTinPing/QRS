@@ -22,7 +22,7 @@ private theorem off_thin_minimal_membership
       offNativeMinimalDisjointPred equal N d z.2.1.1.length z.2.1.2.length
         (longInjectiveCommonCount z) G base ⟨z,h⟩ := by
   unfold offThinMinimalDisjointSelect offNativeMinimalDisjointSideRoster
-  simp only [Bool.false_eq_true,if_false,if_true]
+  simp only [Bool.false_eq_true,ite_false,ite_true]
   rw [←mem_union,(off_native_minimal_disjoint_roster_partition equal N d _ _ _ G base).2]
   constructor
   · intro hz
@@ -75,7 +75,7 @@ theorem off_thin_original_minimal_disjoint_roster_iff
   rw [off_thin_minimal_membership equal N d G base z h]
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   change J.sector J.third k (offThinRectangleCutoff L z)=offThinMinimalDisjointTag equal ↔ _
   rw [off_thin_native_mark_sector_readout J hRoot L]
   unfold offNativeMinimalDisjointPred

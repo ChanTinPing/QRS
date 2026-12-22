@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveSharedFactorFactorialTail
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

@@ -46,14 +46,14 @@ theorem off_thin_tape_getElem {I : Type*} (m : ℕ) :
 
 theorem off_thin_reached_code_closed_iff {I : Type*} (A : I→I→Prop) (s t : I) (R : List I) :
     offFreshWalkClosedOK A R.length s (offThinReachedCode R) t ↔
-      (s::R).Chain' A ∧ R.getLast?.getD s=t := by
+      (s::R).IsChain A ∧ R.getLast?.getD s=t := by
   induction R generalizing s with
   | nil => simp [offThinReachedCode,offFreshWalkClosedOK]
   | cons v R ih =>
     change (_ ∧ offFreshWalkClosedOK A R.length v (offThinReachedCode R) t) ↔ _
     have hLast : (v::R).getLast?.getD s=R.getLast?.getD v := by
       cases R <;> simp [List.getLast?]
-    rw [ih,hLast,List.chain'_cons]
+    rw [ih,hLast,List.isChain_cons_cons]
     tauto
 
 /-- The physical endpoint-conditioned count is equivalent to
@@ -63,7 +63,7 @@ theorem off_thin_simple_endpoint_iff_list {I : Type*} [Fintype I]
     (A : I→I→Prop) (s t : I) (F : Finset I) (R : List I) :
     let U := s::R
     offThinReachedCode R∈offFreshSimpleEndpointRoster A R.length s t F ↔
-      U.Chain' A ∧ R.getLast?.getD s=t ∧
+      U.IsChain A ∧ R.getLast?.getD s=t ∧
       (∀ (i j : ℕ) (hi : i<U.length) (hj : j<U.length), i<j →
         ¬(i=0 ∧ j=R.length) → U[i]≠U[j]) ∧
       (∀ (j : ℕ) (hj : j<U.length), 0<j → j<R.length → U[j]∉F) := by

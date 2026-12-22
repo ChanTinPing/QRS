@@ -31,7 +31,7 @@ theorem off_portable_catalogue_normalized_row {N M i : ℕ} {η γ : ℝ} (G : G
     exact mul_pos (by exact_mod_cast (show 0<N by omega)) (pow_pos hp' 2)
   have hEq : edgeHitChoices T e.val=trackingWedges (physicalCompleteOffers N) G e.val := by
     ext t
-    simp [T,edgeHitChoices,liveProposals,trackingWedges,mem_offerEdges,and_assoc]
+    simp [T,edgeHitChoices,liveProposals,trackingWedges,and_assoc]
   rw [degree_gate_physical_offers_card_exact,hEq]
   have hRaw := (portableBFL_state_live hN hM hη hη1 hMcut hG).2.2.2.2 e.val
     (List.mem_toFinset.mp e.2)

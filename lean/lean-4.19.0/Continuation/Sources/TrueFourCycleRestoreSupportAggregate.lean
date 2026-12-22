@@ -35,14 +35,13 @@ theorem restore_double_raw_has_literal_bins (n : ℕ) (w : PrefixTrace (lowerCom
     change (if distinctCycle a b c d then
         if edge a.val c.val∈g ∧ edge b.val d.val∈g then _ else 0 else 0) =
       restoreDoubleLiteralCell n v got w
-    simp only [restoreDoubleLiteralCell,v,←hA,←hB,show got=higherOffNativeCell g v from rfl,
-      true_and]
+    simp only [restoreDoubleLiteralCell,v,←hA,←hB,show got=higherOffNativeCell g v from rfl]
     by_cases hd : distinctCycle a b c d <;> simp [hd,g]
   · intro M _ hM
     have hL : ¬(distinctCycle v.1 v.2.1 v.2.2.1 v.2.2.2 ∧
         M=higherOffNativeCell g v ∧ 1∈M ∧ 4∈M) := fun h=>hM h.2.1
     change restoreDoubleLiteralCell n v M w=0
-    exact if_neg hL
+    exact ite_eq_right hL
   · simp
 
 theorem eventually_restore_double_diagonal_mean :
@@ -110,9 +109,9 @@ theorem restore_single_diagonal_compare_annealed_cell {H : Type*}
     refine Finset.sum_congr rfl fun w _ => ?_
     dsimp only
     by_cases hs : keep w=true
-    · rw [if_pos hs,if_pos hs,abs_div,abs_of_pos (by norm_num : (0:ℝ)<4)]
+    · rw [ite_eq_left hs,ite_eq_left hs,abs_div,abs_of_pos (by norm_num : (0:ℝ)<4)]
       ring
-    · simp only [if_neg hs,mul_zero]
+    · simp only [ite_eq_right hs,mul_zero]
   rw [hScale]
   refine (mul_le_mul_of_nonneg_left hP (by norm_num)).trans ?_
   rw [mul_add]

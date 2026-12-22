@@ -70,8 +70,8 @@ theorem ActualTwoSeedPivot.native_first_extra_frame
     obtain ⟨e,_,he⟩ := exceptional_has_extra hAdm hBirth
     change e∈L.extra at he
     rw [hEmpty] at he
-    exact Finset.not_mem_empty e he
-  have hPos := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hNotEmpty)
+    exact Finset.notMem_empty e he
+  have hPos := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hNotEmpty)
   obtain ⟨e,hE⟩ := Finset.card_eq_one.mp (by omega : L.extra.card=1)
   have he := hE.symm ▸ Finset.mem_singleton_self e
   have hCan : e.1<e.2 := L.hostCanonical e (Finset.mem_filter.mp (Finset.mem_sdiff.mp he).1).1

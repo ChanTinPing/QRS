@@ -157,7 +157,7 @@ theorem forward_zero_fork_closed_certificate
       if ha : a∈S then (Finset.mem_image.mp ha).choose else i
     have hPick (a : Fin _) (ha : a∈S) : pos (pick a)=a := by
       unfold pick
-      rw [dif_pos ha]
+      rw [dite_eq_left ha]
       exact (Finset.mem_image.mp ha).choose_spec.2
     let face : Fin _ → Offer := F ∘ pick
     have hFaceS (a : Fin _) (ha : a∈S) : faceVerts (face a)=L.birthVertices a := by

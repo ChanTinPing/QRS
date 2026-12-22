@@ -26,8 +26,8 @@ theorem effective_core_original_gated_face_weight
     (Real.exp (2*s)/h)*effectiveCoreTriangleWeight C (extendMap K) e a (degreeGateTime h s) =
       Real.exp ((C.degreeGateParameterFaceExponent Z Y e a).v 0)/h := by
   intro Z Y
-  letI : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by simp⟩
-  letI : Fact ((0:ℝ≥0∞)≤1) := ⟨by simp⟩
+  let : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by simp⟩
+  let : Fact ((0:ℝ≥0∞)≤1) := ⟨by simp⟩
   have hPlainAt (b : ℝ≥0∞) (hb : b=0) [Fact (b≤1)] :
       Tendsto (C.degreeGateDepthMap τ b) atTop (𝓝 K) := by
     subst b

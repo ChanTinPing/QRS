@@ -28,7 +28,7 @@ structure DirectCrossPrice (n : ℕ) (V : Finset ℕ) (Z : Offer) (e : Edge) whe
 
 private theorem direct_real_mixed_clock_integrable (K : Finset Offer) (Z : Offer)
     (g : Graph) (e : Edge) : Integrable (rawGateMixedMean K Z g e 1) clockMeasure := by
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure clockMeasure : Measure (K→ℝ)) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure clockMeasure : Measure (K→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   have hm : Measurable (rawGateMixedMean K Z g e 1) :=
@@ -40,7 +40,7 @@ private theorem direct_real_mixed_clock_integrable (K : Finset Offer) (Z : Offer
     unfold rawGateMixedMean
     exact (abs_integral_le_integral_abs).trans (by
       let ν : Measure (K→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-      letI : IsProbabilityMeasure ν := by dsimp [ν]; infer_instance
+      let : IsProbabilityMeasure ν := by dsimp [ν]; infer_instance
       have hM : Measurable (fun x : K→ℝ=>offMixedSurvival
           K.toList (rosterClock K x) Z g e 1 s) :=
         (measurable_offMixedSurvival_joint K Z g e 1).comp (measurable_id.prodMk measurable_const)
@@ -108,7 +108,9 @@ theorem eventually_direct_actual_gate_integral :
         (if ok h then nativeDirectNuisanceDiff n V U i t h else 0))≤nuisance := by
     have h := hNuis U C.complete i C.partner S C.vertex t ht C.partnerFace C.absent
       C.onEdge C.disjoint C.unequal (by omega) hi
-    simpa [ok,C.roots,nuisance,θ,η,q,k,D,H,T,G,Q] using h
+    dsimp only at h
+    rw [C.roots] at h
+    exact h
   have hFix (s : ℝ) (hs : s∈Ioc (0:ℝ) 1) :
       (∑ h∈Q.outcomes,Q.weight h*F h s) ≤
       (q^S.card*((1+η)^3*benchmark D 1))*weight D s+
@@ -133,7 +135,7 @@ theorem eventually_direct_actual_gate_integral :
       intro h hh
       apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
       by_cases ho : ok h
-      · simp only [F,ho,if_true]
+      · simp only [F,ho,ite_true]
         have hn := host_nodup G (completeInitial_nodup n) h
         have hM := native_direct_mixed_background_budget n V h A B Z hne hAv hBv
           e f d opp hOA hOB hAf hBd hE s hs.2 hn
@@ -142,7 +144,7 @@ theorem eventually_direct_actual_gate_integral :
     have h0 : (∑ h∈Q.outcomes,Q.weight h*(if ok h then p0 h else 0)) ≤
         q^S.card*((1+η)^3*benchmark D 1*weight D s) +
           directDirtySeries n q D η S.card+(n:ℝ)^(-23:ℝ) := by
-      simpa only [decide_eq_true_eq, if_true, ok, p0, η, D, G, T, H, q, Q] using hCl
+      simpa only [decide_eq_true_eq, ite_true, ok, p0, η, D, G, T, H, q, Q] using hCl
     have h1 := hPrice A e CA (by simpa using hRoots 0) 1 le_rfl
     have h2 := hPrice A d CA' (by simpa using hRoots 2) s hs.2
     have h3 := hPrice B e CB (by simpa using hRoots 0) 1 le_rfl

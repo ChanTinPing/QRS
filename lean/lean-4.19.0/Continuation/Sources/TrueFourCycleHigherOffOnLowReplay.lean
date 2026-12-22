@@ -30,8 +30,8 @@ theorem higher_off_rank_cell_of_on_low_replay
       (Measure.pi (fun _ : I=>ν) excessTwo).toReal := by
   classical
   let P (y : I→ℝ) := if y∈low then p y else Equiv.refl I
-  have hPHi (y) (hy : y∈low) : P y=p y := if_pos hy
-  have hPLo (y) (hy : y∉low) : P y=Equiv.refl I := if_neg hy
+  have hPHi (y) (hy : y∈low) : P y=p y := ite_eq_left hy
+  have hPLo (y) (hy : y∉low) : P y=Equiv.refl I := ite_eq_right hy
   have hId (y : I→ℝ) : readPerm (Equiv.refl I) y=y := by
     funext i
     rfl

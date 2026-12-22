@@ -24,7 +24,7 @@ theorem effective_proxy_path_right_empty_positive {p : ℕ}
         (offLifetimeTail (ν (.inl 0)) t*offLifetimeTail (ν (.inl (Fin.last (p+1)))) s)*
         ((κ^2)^p*κ/D^(p+1))*(Real.exp x*((U-x)^p/(p.factorial:ℝ))) := by
   intro t s
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hφ0 (x : ℝ) (hx : 0≤x) : 0≤effectiveLinkPhysicalTime D x := by
     unfold effectiveLinkPhysicalTime
     exact div_nonneg (sub_nonneg.mpr (Real.one_le_exp (by linarith))) (by positivity)
@@ -49,7 +49,7 @@ theorem effective_proxy_path_right_empty_positive {p : ℕ}
         unfold clockMeasure at hArm
         rw [hArm.1]
         by_cases ha : a<t
-        · simp only [effectiveRightEmptySpokeCenter,if_pos ha,A,w]
+        · simp only [effectiveRightEmptySpokeCenter,ite_eq_left ha,A,w]
         · simp [effectiveRightEmptySpokeCenter,ha]
       _ = _ := effective_proxy_tetra_strict_mark_clip A hcut
   rw [hExact]
@@ -78,7 +78,7 @@ theorem effective_proxy_path_left_empty_positive {p : ℕ}
         (offLifetimeTail (ν (.inl (Fin.last (p+1)))) s*offLifetimeTail (ν (.inl 0)) t)*
         ((κ^2)^p*κ/D^(p+1))*(Real.exp x*((V-x)^p/(p.factorial:ℝ))) := by
   intro t s
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hφ0 (x : ℝ) (hx : 0≤x) : 0≤effectiveLinkPhysicalTime D x := by
     unfold effectiveLinkPhysicalTime
     exact div_nonneg (sub_nonneg.mpr (Real.one_le_exp (by linarith))) (by positivity)
@@ -103,7 +103,7 @@ theorem effective_proxy_path_left_empty_positive {p : ℕ}
         unfold clockMeasure at hArm
         rw [hArm.2]
         by_cases ha : a<s
-        · simp only [effectiveLeftEmptySpokeCenter,if_pos ha,A,w]
+        · simp only [effectiveLeftEmptySpokeCenter,ite_eq_left ha,A,w]
           have hm : effectivePathSpokeCov (ν (.inl 0)) t a =
               effectivePathSpokeCov (ν (.inl 0)) a t := by
             simp [effectivePathSpokeCov,max_comm,min_comm]

@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectivePathDeadlines
+public import Mathlib.MeasureTheory.Integral.Prod
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

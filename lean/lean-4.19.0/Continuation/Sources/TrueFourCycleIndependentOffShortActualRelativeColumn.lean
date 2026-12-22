@@ -49,7 +49,7 @@ theorem off_short_actual_relative_column_count
       let Q := Σ p : {p : P // p.val∈offShortCleanLocalPorts N d a b G ∧ p.val.2.2=t},
         {w // w∈(W p.val).filter (fun w=>B≤w.length ∧ w.length+1+a+b≤J ∧
           ∀ j,¬offFreshActualBadLabelAt (offShortActualLocalStart N d a b G p.val) w j)}
-      letI : Fintype Q := Fintype.ofEquiv _ E
+      let : Fintype Q := Fintype.ofEquiv _ E
       let F (x : Q) : M := ⟨⟨x.1.val,x.2.val⟩,Finset.mem_sigma.mpr
         ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,x.1.property.2⟩,
          (Finset.mem_filter.mp x.2.property).1⟩⟩
@@ -69,7 +69,7 @@ theorem off_short_actual_relative_column_count
             cases hSub
             rfl
       have hCard := Fintype.card_le_of_injective F hF
-      rw [offShortActualRelativeWordBankPrice,dif_pos ok]
+      rw [offShortActualRelativeWordBankPrice,dite_eq_left ok]
       change (∑ _x : Q,C) ≤ _
       simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
       calc
@@ -81,7 +81,7 @@ theorem off_short_actual_relative_column_count
           apply Finset.sum_congr rfl
           intro p _
           by_cases hp : p.val.2.2=t <;> simp [hp,mul_comm]
-    · rw [offShortActualRelativeWordBankPrice,dif_neg ok]
+    · rw [offShortActualRelativeWordBankPrice,dite_eq_right ok]
       exact Finset.sum_nonneg (fun p _=>by split <;> positivity)
   calc
     _ ≤ ∑ τ∈T,∑ p : P,if p.val.2.2=τ then C*((W p).card:ℝ) else 0 :=
@@ -93,10 +93,10 @@ theorem off_short_actual_relative_column_count
       by_cases hm : p.val.2.2∈T
       · rw [Finset.sum_eq_single_of_mem p.val.2.2 hm]
         · simp
-        · exact fun t _ ht=>if_neg (Ne.symm ht)
+        · exact fun t _ ht=>ite_eq_right (Ne.symm ht)
       · refine le_trans (b:=(0:ℝ)) (Finset.sum_nonpos ?_) ?_
         · intro t ht
-          rw [if_neg (show p.val.2.2 ≠ t from fun he=>hm (he.symm ▸ ht))]
+          rw [ite_eq_right (show p.val.2.2 ≠ t from fun he=>hm (he.symm ▸ ht))]
         exact mul_nonneg hC (Nat.cast_nonneg _)
     _ = _ := by simp only [hCount,C]; rfl
 

@@ -33,19 +33,19 @@ theorem successful_timedBatch_child_included
         · rfl
         · simp [timedBatch,hv,hB] at hPass
       have hOK : (timedBatch run c t l).2=true := by
-        simpa only [timedBatch,hv,if_pos,hR,Bool.false_eq_true,if_false] using hPass
+        simpa only [timedBatch,hv,ite_eq_left,hR,Bool.false_eq_true,ite_false] using hPass
       rcases List.mem_cons.mp hq with rfl|hq
       · refine ⟨hR,?_,?_⟩
         · simp [timedBatch,hv,hR]
         · intro z hz
-          simp only [timedBatch,hv,if_pos,hR,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append]
+          simp only [timedBatch,hv,ite_eq_left,hR,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append]
           exact Or.inr (Or.inl hz)
       · obtain ⟨hF,hI,hS⟩ := ih hOK hq
         refine ⟨hF,?_,?_⟩
-        · simp only [timedBatch,hv,if_pos,hR,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append]
+        · simp only [timedBatch,hv,ite_eq_left,hR,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append]
           exact Or.inr (Or.inr hI)
         · intro z hz
-          simp only [timedBatch,hv,if_pos,hR,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append]
+          simp only [timedBatch,hv,ite_eq_left,hR,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append]
           exact Or.inr (Or.inr (hS hz))
     · rcases List.mem_cons.mp hq with rfl|hq
       · exact (hv ht).elim
@@ -90,7 +90,7 @@ theorem timedBatch_restrict_successful_stamps
       refine ⟨?_,?_⟩
       · simp [timedBatch,ht,hA,hR]
       · intro z hz
-        simp only [timedBatch,ht,if_pos,hA,Bool.false_eq_true,if_false,
+        simp only [timedBatch,ht,ite_eq_left,hA,Bool.false_eq_true,ite_false,
           invocationCode,invocations_invoke,invocations_append,List.map_cons,List.map_append,
           List.mem_cons,List.mem_append] at hz
         rcases hz with rfl|h|h

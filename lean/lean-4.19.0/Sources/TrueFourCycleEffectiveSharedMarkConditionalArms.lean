@@ -74,11 +74,11 @@ theorem effective_joint_shared_mark_weight_as_conditional_arms {L : ℕ} (j : Fi
   · by_cases h2 : marks j<s
     · by_cases h3 : EffectiveOrderedMarkWindow marks j.val (marks j) t
       · by_cases h4 : EffectiveOrderedMarkWindow (fun i=>marks i.rev) j.rev.val (marks j) s
-        · simp only [h1,h2,h3,h4,mul_assoc,true_and,and_true,false_and,and_false,if_true,if_false,zero_mul,mul_zero]
-        · simp only [h1,h2,h3,h4,true_and,and_true,false_and,and_false,if_true,if_false,zero_mul,mul_zero]
-      · simp only [h1,h2,h3,true_and,and_true,false_and,and_false,if_true,if_false,zero_mul,mul_zero]
-    · simp only [h1,h2,true_and,and_true,false_and,and_false,if_true,if_false,zero_mul,mul_zero]
-  · simp only [h1,true_and,and_true,false_and,and_false,if_true,if_false,zero_mul,mul_zero]
+        · simp only [h1,h2,h3,h4,mul_assoc,and_true,ite_true]
+        · simp only [h1,h2,h3,h4,and_true,and_false,ite_true,ite_false,mul_zero]
+      · simp only [h1,h2,h3,true_and,and_true,false_and,and_false,ite_true,ite_false,zero_mul,mul_zero]
+    · simp only [h1,h2,true_and,false_and,and_false,ite_false,zero_mul]
+  · simp only [h1,false_and,ite_false,zero_mul]
 
 theorem effective_shared_mark_conditional_arm_probability {L : ℕ} (j : Fin L)
     (μ : Fin L→Measure ℝ) [∀ i,IsProbabilityMeasure (μ i)]

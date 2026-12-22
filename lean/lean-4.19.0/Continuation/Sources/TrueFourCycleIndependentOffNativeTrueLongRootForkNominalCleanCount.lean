@@ -36,8 +36,8 @@ theorem off_long_root_physical_nominal_clean_count
       P u v=@ite ℝ (A u v) (Classical.propDecidable (A u v)) h⁻¹ 0 := by
     rw [hP]
     by_cases hm : A u v
-    · simp only [if_pos hm]
-    · simp only [if_neg hm]
+    · simp only [ite_eq_left hm]
+    · simp only [ite_eq_right hm]
   exact off_long_root_native_clean_count_from_link A P h d C e hh hd hC hModel (l+r) K s hLong
     (off_long_root_link_pow_nonneg P hNon) hEntry hMixed hRel
 
@@ -67,14 +67,12 @@ theorem off_long_root_clean_count_from_actual_nominal_window
   have hNorm : h/d=p := by
     change (N:ℝ)*p^2/((N:ℝ)*p)=p
     field_simp [hN0.ne',hp.ne']
-    ring
   have hRel : |d*(P^(l+r+1)) s s-1|≤ξ := by
     have ht := mul_le_mul_of_nonneg_left (hReturn (l+r+1) (by omega) (by omega) s s) hd.le
     have hCancel : d*(ξ/d)=ξ := by field_simp [hd.ne']
     rw [hCancel] at ht
     have hScale : d*(P^(l+r+1)) s s-1=d*((P^(l+r+1)) s s-1/d) := by
       field_simp [hd.ne']
-      ring
     rwa [hScale,abs_mul,abs_of_pos hd]
   have H := off_long_root_physical_nominal_clean_count N l r z.graph hG x s h d 2 ξ hh hd (by norm_num)
     (q+1) hMin hLong (fun j hj hj' u v=>hEntry j hj (by omega) u v)

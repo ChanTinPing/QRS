@@ -32,7 +32,7 @@ theorem effective_first_owner_is_the_true_focus
   have h : ∃ f : HostEdge g,f∈c.focus ∧ f.val∈faceEdges T.val := ⟨e,he⟩
   refine ⟨e,he.1,he.2,?_,fun f hf hfT=>hU f ⟨hf,hfT⟩⟩
   unfold effectiveActualFirstOwner
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg some (hU _ (Classical.choose_spec h))
 
 abbrev RealRoutedEffectiveCall (Root : Type*) (g : Graph) (os : List Offer) (ban : Finset Offer) (B : ℕ) :=

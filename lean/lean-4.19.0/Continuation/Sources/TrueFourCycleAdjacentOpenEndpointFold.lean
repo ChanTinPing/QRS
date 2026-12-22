@@ -34,7 +34,7 @@ theorem adjacent_open_right_endpoint_fold {n : ℕ} (F : AdjacentWedgeKey n→�
   rw [Finset.sum_eq_single c]
   · simp
   · intro x _ hx
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
   · simp
 
 theorem adjacent_open_left_endpoint_fold {n : ℕ} (F : AdjacentWedgeKey n→ℝ) (a : Fin n) :
@@ -62,7 +62,7 @@ theorem adjacent_open_left_endpoint_fold {n : ℕ} (F : AdjacentWedgeKey n→ℝ
   rw [Finset.sum_eq_single a]
   · simp
   · intro x _ hx
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
   · simp
 
 /-- This bound charges only anchors with a real spoke to the fixed
@@ -81,9 +81,9 @@ theorem adjacent_open_fixed_right_anchors {n : ℕ} (F : AdjacentWedgeKey n→�
       apply Finset.sum_le_sum
       intro v _
       by_cases hv : v∈H c
-      · rw [if_pos hv]
+      · rw [ite_eq_left hv]
         exact hRow v ((hSym v c).mpr hv)
-      · rw [if_neg hv]
+      · rw [ite_eq_right hv]
         have hcv : c∉H v := fun hh=>hv ((hSym v c).mp hh)
         have h (a : Fin n) : adjacentOpenDenseWedge F v a c=0 := by
           unfold adjacentOpenDenseWedge

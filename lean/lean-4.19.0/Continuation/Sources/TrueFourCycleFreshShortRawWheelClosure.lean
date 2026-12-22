@@ -30,7 +30,7 @@ theorem off_fresh_short_raw_same_start_wheel {N r u : ℕ} (G : Graph)
     (L : List ℕ) (hLen : L.length=r+3) (hN : L.Nodup)
     (hBound : ∀ v∈L,v<N)
     (x : ℕ) (hHead : L.head?=some x)
-    (hClosed : (L++[x]).Chain' (offFreshPhysicalLink G u)) :
+    (hClosed : (L++[x]).IsChain (offFreshPhysicalLink G u)) :
     ∃ W : WheelEmbedding N r u,
       offFreshShortWheelRead W=L ∧
       wheelRequired W⊆G.toFinset ∧ (wheelRequired W).card=2*(r+3) := by
@@ -46,8 +46,8 @@ theorem off_fresh_short_raw_same_start_wheel {N r u : ℕ} (G : Graph)
     have hM := congrArg List.head? hRead
     rw [List.head?_map,ha',hHead] at hM
     exact Option.some.inj hM
-  have hLink : (R++[a]).Chain' (fun a b=>offFreshPhysicalLink G u a.val b.val) := by
-    apply (List.chain'_map Fin.val).mp
+  have hLink : (R++[a]).IsChain (fun a b=>offFreshPhysicalLink G u a.val b.val) := by
+    apply (List.isChain_map Fin.val).mp
     rw [List.map_append,hRead,List.map_singleton,ha]
     exact hClosed
   obtain ⟨W,hRim,hW,hCard⟩ := off_fresh_short_real_same_start_closure G R hRL hRN hLink
@@ -57,7 +57,7 @@ theorem off_fresh_short_raw_distinct_start_wheel {N r u : ℕ} (G : Graph)
     (L : List ℕ) (hLen : L.length=r+3) (hN : L.Nodup)
     (hBound : ∀ v∈L,v<N)
     (x y : ℕ) (hHead : L.head?=some x) (hLast : L.getLast?=some y)
-    (hChain : L.Chain' (offFreshPhysicalLink G u))
+    (hChain : L.IsChain (offFreshPhysicalLink G u))
     (hXY : x≠y) (hX : x≠u) (hY : y≠u)
     (hSX : edge u x∈G.toFinset) (hSY : edge u y∈G.toFinset)
     (hParent : edge x y∈G.toFinset) :

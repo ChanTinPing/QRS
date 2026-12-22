@@ -43,12 +43,12 @@ theorem two_singletons_or_one_pair_purchase_one_weight {J : Type*} [Fintype J] [
     exact Finset.prod_subtype (Finset.univ.filter (fun x=>slot x=j)) (fun x=>by simp) M
   rw [hRewrite]
   rw [hCut,←Finset.prod_const,←Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod'
+  apply Finset.prod_le_prod
   intro j hj
   rcases hKind j hj with ⟨a,hA,hM⟩|⟨a,b,hNe,hAB,hMa,hMb⟩
   · have h : f j=M a := by simp [f,hA]
     rw [h]
-    exact hM.trans (mul_le_mul_right' (by norm_num) _)
+    exact hM.trans (mul_le_mul_left (by norm_num) _)
   · unfold f
     rw [hAB,Finset.prod_insert (by simp [hNe]),Finset.prod_singleton]
     exact (named_pair_from_two_retained_singleton_envelopes hD (ht j) (by norm_num : (0:ℝ)≤4)

@@ -55,7 +55,7 @@ theorem effective_proxy_native_effective_remove_long (B : ℝ) :
           |nativeConeCanonicalEffectiveCell n T.val v xs (roots T) (t T) h|
       else 0
     rw [sum_filter,effective_proxy_actual_roster_sum]
-    have h₀ : ∀ L<3,W L=0 := by intro L hL; unfold W; exact if_neg (fun hh=>Nat.not_lt_of_ge hh.1 hL)
+    have h₀ : ∀ L<3,W L=0 := by intro L hL; unfold W; exact ite_eq_right (fun hh=>Nat.not_lt_of_ge hh.1 hL)
     have hShift := effective_proxy_occupied_native_length_shift (2*q) W h₀
     have hG : (∑ L∈range (2*q+1),∑ v∈range n,∑ xs∈nativeBoundedConeWords n L,
       if isLong (.cone v L xs) then |f T (.cone v L xs)| else 0)=
@@ -64,11 +64,11 @@ theorem effective_proxy_native_effective_remove_long (B : ℝ) :
       intro L _
       by_cases hl : 3≤L∧4*L≤q∧effectiveProxyNativeLongRosterStart n≤L/2
       · simp [W,hl,isLong,effectiveProxyLongEffectiveMask,q,f,nativeEffectiveHalfBraceAtPrefix]
-      · simp [W,hl,isLong,effectiveProxyLongEffectiveMask,q,f,nativeEffectiveHalfBraceAtPrefix]
+      · simp [W,hl,isLong,effectiveProxyLongEffectiveMask,q]
     change (∑ L∈range (2*q+1),_)+(∑ z∈range n,
       if isLong (.tetra z) then |f T (.tetra z)| else 0)=_
     rw [hG,hShift]
-    simp only [isLong,effectiveProxyLongEffectiveMask,if_false,sum_const_zero,add_zero]
+    simp only [isLong,effectiveProxyLongEffectiveMask,ite_false,sum_const_zero,add_zero]
     rw [show K=(Finset.Icc 1 (2*q-2)).filter
       (fun k=>4*(k+2)≤q∧effectiveProxyNativeLongRosterStart n≤(k+2)/2) by rfl,sum_filter]
     apply sum_congr rfl

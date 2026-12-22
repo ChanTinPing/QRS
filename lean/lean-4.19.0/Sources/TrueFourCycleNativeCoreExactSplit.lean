@@ -64,7 +64,7 @@ theorem actual_clean_core_root_exact_split
       (hCap : (Action.invoke c z.1::(R z.1 z.2).1)<+(timedBatch R c t ord).1) :
       (normal z.1 z.2).2=(R z.1 z.2).2 := by
     by_cases hB : z.1.2.val∈ban
-    · simp only [normal,hB,dif_pos]
+    · simp only [normal,hB,dite_eq_left]
     · have hInv : Action.invoke c z.1∈full := hBlock
         (List.mem_append_right _ (hCap.subset List.mem_cons_self))
       have hSub : (R z.1 z.2).1 ⊆full := fun a ha=> hBlock
@@ -77,7 +77,7 @@ theorem actual_clean_core_root_exact_split
         hInv (fun h => hB ((hBan _ (List.mem_toFinset.mp z.1.2.property)).mpr h))
         p hp k z.2 hSub ban
         hBanInternal _ hMatch).2
-      exact (by simpa only [normal,hB,dif_neg,R,S,p₀,p₁] using hT.symm)
+      exact (by simpa only [normal,dite_eq_right hB,R,S,p₀,p₁] using hT.symm)
   change (timedBatch R c t ord).2=true ↔
      (timedBatch S d t ord').2=true ∧ _
   rw [timedBatch_replacement_split_captured R normal c t ord isCore hNorm]
@@ -87,10 +87,10 @@ theorem actual_clean_core_root_exact_split
       (∀ o∈catalog c,o.2.val∈ban → p o.2<t → (R o (p o.2)).2=false) := by
     constructor
     · intro h o ho hB hT
-      simpa only [normal,hB,dif_pos,p₀] using h (o,p₀ o) (hj o ho) (decide_eq_true hB) hT
+      simpa only [normal,hB,dite_eq_left,p₀] using h (o,p₀ o) (hj o ho) (decide_eq_true hB) hT
     · intro h z hz hB hT
       have h' : z.1.2.val∈ban := of_decide_eq_true hB
-      simpa only [normal,h',dif_pos,(hi z hz).2,p₀] using h z.1 (hi z hz).1 h'
+      simpa only [normal,h',dite_eq_left,(hi z hz).2,p₀] using h z.1 (hi z hz).1 h'
         (by simpa only [(hi z hz).2,p₀] using hT)
   have hOutside :
       (∀ z∈ord, (!isCore z.1)=true → z.2<t → (normal z.1 z.2).2=false) ↔
@@ -106,14 +106,14 @@ theorem actual_clean_core_root_exact_split
         (catalog_mem.mp ha).1 (Subtype.ext (congrArg (fun T : OfferType os=>T.val) he.symm))
       have hw : z.2=p₀ a := by rw [(hi' z hz).2]; exact congrArg p he.symm
       have hA := h (a,p₀ a) (hj a (List.mem_of_mem_filter ha₀)) (by simp [isCore,hB]) (hw ▸ ht)
-      simpa only [normal,hB,dif_neg,←hD,←hw] using hA
+      simpa only [normal,dite_eq_right hB,←hD,←hw] using hA
     · intro h z hz hb ht
       have hB : z.1.2.val∉ban := by simpa [isCore] using hb
       let a : O' := (d,trimmedPresentType ban z.1.2 hB)
       have ha : a∈catalog d := trimmedNext_root_member ban B' c z.1 (hi z hz).1 hB
       have hw : z.2=p₁ a := (hi z hz).2
       have hA := h (a,p₁ a) (hj' a ha) (hw ▸ ht)
-      simpa only [normal,hB,dif_neg,hw,a] using hA
+      simpa only [normal,dite_eq_right hB,hw,a] using hA
   have hN : (∀ z,(z∈ord ∧ (!isCore z.1)=true)→ z.2<t → (normal z.1 z.2).2=false) ↔
        (∀ z∈ord',z.2<t → (S z.1 z.2).2=false) := by
     simpa only [and_imp] using hOutside

@@ -16,14 +16,14 @@ theorem effective_proxy_column_operator_inputs (g : Graph) (T : Finset Offer)
     (hw : ∀ t∈T,Eligible g t) {D R S δ P : ℝ}
     (hD : 0<D) (hR : 0≤R) (hδ : 0≤δ)
     (hCard : ∀ e : CutEdge g,((edgeHitChoices T e.val).card:ℝ)/D≤R)
-    (hFix : ∀ u∈Set.Icc 0 S,‖exp ℝ ((-u) • physicalTransition g T hw D)‖≤P)
+    (hFix : ∀ u∈Set.Icc 0 S,‖exp ((-u) • physicalTransition g T hw D)‖≤P)
     (α : ℝ→CutEdge g→CutFace T→ℝ)
     (hα : ∀ e q,Continuous (fun t=>α t e q))
     (hBand : ∀ t e q,e∈physicalFace g T hw q→|α t e q-1|≤δ) :
     let F := resourceOpEuclidean (physicalTransition g T hw D)
     let W := fun u=>effectiveMatrixCLM (I:=CutEdge g) (effectiveResourceWeightedMatrix g T hw D α u)
     Continuous W ∧
-      (∀ u∈Set.Icc 0 S,∀ j,columnAbs (effectiveOperatorMatrix (exp ℝ ((-u) • F))) j≤P) ∧
+      (∀ u∈Set.Icc 0 S,∀ j,columnAbs (effectiveOperatorMatrix (exp ((-u) • F))) j≤P) ∧
       ∀ u j,columnAbs (effectiveOperatorMatrix (W u-F)) j≤2*R*δ := by
   intro F W
   let M := effectiveOperatorMatrix F
@@ -37,7 +37,7 @@ theorem effective_proxy_column_operator_inputs (g : Graph) (T : Finset Offer)
     intro f
     unfold A effectiveResourceWeightedMatrix
     apply continuous_const.mul
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro q _
     split_ifs
     · exact hα e q

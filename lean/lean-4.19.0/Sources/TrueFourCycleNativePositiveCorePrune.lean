@@ -33,18 +33,18 @@ theorem successful_timedBatch_filtered_subword
     · have hR : (R o w).2=false := (timedBatch_bit_iff_all_eligible_rejected _ _ _ _).mp
         hPass (o,w) List.mem_cons_self hw
       have hp : (timedBatch R c t zs).2=true := by
-        simpa only [timedBatch,hw,if_true,hR,Bool.false_eq_true,if_false] using hPass
+        simpa only [timedBatch,hw,ite_true,hR,Bool.false_eq_true,ite_false] using hPass
       obtain ⟨hSub,hS⟩ := ih hp (fun z hz=>hChild z (List.mem_cons_of_mem _ hz))
       cases hK : keep o
-      · simp only [List.filter_cons,hK,Bool.false_eq_true,if_false,timedBatch,hw,if_true,hR]
+      · simp only [List.filter_cons,hK,Bool.false_eq_true,ite_false,timedBatch,hw,ite_true,hR]
         exact ⟨(hSub.trans (List.sublist_append_right _ _)).cons _,hS⟩
       · have hh := hChild (o,w) List.mem_cons_self hw hK
         change S o w=R o w at hh
-        simp only [List.filter_cons,hK,if_true,timedBatch,hw,hh,hR,Bool.false_eq_true,if_false]
-        exact ⟨(hSub.append_left _).cons₂ _,hS⟩
-    · have hp : (timedBatch R c t zs).2=true := by simpa only [timedBatch,hw,if_false] using hPass
+        simp only [List.filter_cons,hK,ite_true,timedBatch,hw,hh,hR,Bool.false_eq_true,ite_false]
+        exact ⟨(hSub.append_left _).cons_cons _,hS⟩
+    · have hp : (timedBatch R c t zs).2=true := by simpa only [timedBatch,hw,ite_false] using hPass
       have hTail := ih hp (fun q hq=>hChild q (List.mem_cons_of_mem _ hq))
-      cases hK : keep o <;> simpa only [List.filter_cons,hK,Bool.false_eq_true,if_false,if_true,timedBatch,hw] using hTail
+      cases hK : keep o <;> simpa only [List.filter_cons,hK,Bool.false_eq_true,ite_false,ite_true,timedBatch,hw] using hTail
 
 set_option maxHeartbeats 2000000 in
 theorem actual_clean_successful_core_trim_is_captured_subword

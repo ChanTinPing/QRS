@@ -35,14 +35,14 @@ theorem degree_gate_physical_aggregate_tape_second_integral (g : Graph) (T : Fin
   have hW := degree_gate_parameter_clamped_wellFormed C τ M hM h S hh hS hCut
   have hZj (e : Edge) : DegreeGateParameterJet.JointContinuous (fun s=>Z s e) := by
     by_cases he : e∈g.toFinset
-    · simpa only [Z,degreeGateLiftCutJet,dif_pos he] using
+    · simpa only [Z,degreeGateLiftCutJet,dite_eq_left he] using
         degree_gate_parameter_clamped_log_joint C τ M hM h S hh hS hCut ⟨e,he⟩
-    · simp only [Z,degreeGateLiftCutJet,dif_neg he]
+    · simp only [Z,degreeGateLiftCutJet,dite_eq_right he]
       apply DegreeGateParameterJet.const_joint
       exact ⟨continuous_const,continuous_const,continuous_const,continuous_const⟩
   have hYj (e : Edge) (q : Offer) : DegreeGateParameterJet.JointContinuous (fun s=>Y s e q) := by
     by_cases he : e∈g.toFinset <;> by_cases hq : q∈T
-    · simpa only [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet,dif_pos he,dif_pos hq] using
+    · simpa only [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet,dite_eq_left he,dite_eq_left hq] using
         degree_gate_parameter_clamped_hit_joint M h S (⟨e,he⟩ : CutEdge g) (⟨q,hq⟩ : CutFace T)
     all_goals
       simp [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet, *]
@@ -50,25 +50,25 @@ theorem degree_gate_physical_aggregate_tape_second_integral (g : Graph) (T : Fin
       exact ⟨continuous_const,continuous_const,continuous_const,continuous_const⟩
   have hZw (s : ℝ) (_ : s∈Icc 0 S) (e : Edge) : (Z s e).WellFormed (Ioo (0:ℝ) 1) := by
     by_cases he : e∈g.toFinset
-    · simpa only [Z,degreeGateLiftCutJet,dif_pos he] using hW.2 s (⟨e,he⟩ : CutEdge g)
-    · simp only [Z,degreeGateLiftCutJet,dif_neg he]
+    · simpa only [Z,degreeGateLiftCutJet,dite_eq_left he] using hW.2 s (⟨e,he⟩ : CutEdge g)
+    · simp only [Z,degreeGateLiftCutJet,dite_eq_right he]
       exact DegreeGateParameterJet.const_wellFormed _ _
   have hYw (s : ℝ) (_ : s∈Icc 0 S) (e : Edge) (q : Offer) :
       (Y s e q).WellFormed (Ioo (0:ℝ) 1) := by
     by_cases he : e∈g.toFinset <;> by_cases hq : q∈T
-    · simpa only [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet,dif_pos he,dif_pos hq] using
+    · simpa only [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet,dite_eq_left he,dite_eq_left hq] using
         hW.1 s (⟨e,he⟩ : CutEdge g) (⟨q,hq⟩ : CutFace T)
     all_goals
       simp [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet, *]
       exact DegreeGateParameterJet.const_wellFormed _ _
   have hY₁ (s : ℝ) (e : Edge) (q : Offer) (b : ℝ) : (Y s e q).v b<1 := by
     by_cases he : e∈g.toFinset <;> by_cases hq : q∈T
-    · simpa only [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet,dif_pos he,dif_pos hq] using
+    · simpa only [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet,dite_eq_left he,dite_eq_left hq] using
         degree_gate_parameter_clamped_hit_lt_one C τ M hM h S hh hS hCut s ⟨e,he⟩ ⟨q,hq⟩ b
     all_goals
       simp [Y,degreeGateLiftFaceJet,degreeGateLiftCutJet,DegreeGateParameterJet.const, *]
   have h0 (e : Edge) (he : e∈g.toFinset) (b : ℝ) (hb : b∈Icc (0:ℝ) 1) : (Z 0 e).v b=0 := by
-    simpa only [Z,degreeGateLiftCutJet,dif_pos he] using
+    simpa only [Z,degreeGateLiftCutJet,dite_eq_left he] using
       (degree_gate_parameter_clamped_initial C τ M hM b hb h S hS).2 ⟨e,he⟩
   have hLZ (s b : ℝ) (e : Edge) : (Z s e).v b =
       degreeGateLiftCutEdge g (fun i=>(C.degreeGateParameterClampedLog M h S s i).v b) e := by
@@ -94,10 +94,10 @@ theorem degree_gate_physical_aggregate_tape_second_integral (g : Graph) (T : Fin
         (mem_physicalCatalog g T hw τ e).trans mem_faceEdges
       unfold degreeGateAggregateRootMark
       by_cases he : τ∈C.offers e
-      · rw [if_pos he,if_pos (hP.mp he)]
-      · rw [if_neg he,if_neg (fun h=>he (hP.mpr h))]
+      · rw [ite_eq_left he,ite_eq_left (hP.mp he)]
+      · rw [ite_eq_right he,ite_eq_right (fun h=>he (hP.mpr h))]
     have hN := (degree_gate_native_tape_jet_is_normalized_exp C τ M hM e h S t hh hS hCut ht).2.2.1 ha
-    simpa only [f,hEq,Z,degreeGateLiftCutJet,dif_pos e.property] using hN
+    simpa only [f,hEq,Z,degreeGateLiftCutJet,dite_eq_left e.property] using hN
   simp_rw [hE]
   rw [univ_eq_attach,sum_attach g.toFinset f]
 

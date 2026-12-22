@@ -58,7 +58,7 @@ theorem fresh_effective_suffix_section_paid
   classical
   by_cases hX : ∀ j, x j ∈ Icc (0:ℝ) 1
   · unfold freshEffectiveSuffixSection
-    rw [if_pos hX]
+    rw [ite_eq_left hX]
     have hLim (j : EffectiveLateSlot old) : x j.val ≤ (2:ℝ) :=
       (hX j.val).2.trans (by norm_num)
     change (Measure.pi (fun _ : EffectiveLateSlot old => privateShapeTapeLaw g os F B))
@@ -68,7 +68,7 @@ theorem fresh_effective_suffix_section_paid
     change (Measure.pi (fun _ : EffectiveLateSlot old => privateShapeTapeLaw g os F B))
       {y | ∀ j : EffectiveLateSlot old, x j.val≤shapePrivateLifetime F B k 2 (q j) (y j)} = _ at hJ
     rw [hJ]
-    refine (Finset.prod_le_prod' (fun j _ => hCall j _ (hX j.val))).trans_eq ?_
+    refine (Finset.prod_le_prod (fun j _ => hCall j _ (hX j.val))).trans_eq ?_
     rw [Finset.prod_mul_distrib]
     have hSub (i : Fin m) : i ∈ Finset.univ \ old ↔ i ∉ old := by simp
     rw [Finset.prod_subtype (Finset.univ \ old) hSub]
@@ -77,8 +77,8 @@ theorem fresh_effective_suffix_section_paid
       Finset.card_univ.trans (Fintype.card_of_subtype (Finset.univ \ old) hSub)
     rw [hCard]
   · unfold freshEffectiveSuffixSection
-    rw [if_neg hX,measure_empty]
-    exact zero_le _
+    rw [ite_eq_right hX,measure_empty]
+    exact zero_le
 
 theorem true_cut_paid_chain_with_actual_occurrence_suffix
     {Y : Type*} [MeasurableSpace Y] (ν : Measure Y) [SFinite ν]
@@ -131,7 +131,7 @@ theorem fresh_effective_two_lane_section_paid
   classical
   by_cases hX : ∀ j, x j ∈ Icc (0:ℝ) 1
   · unfold freshEffectiveTwoLaneSection
-    rw [if_pos hX]
+    rw [ite_eq_left hX]
     let J := EffectiveLateSlot old × Bool
     have hLim (j : J) : x j.1.val ≤ (2:ℝ) := (hX j.1.val).2.trans (by norm_num)
     have hJ := joint_shape_private_lifetime_law (g:=g) (os:=os) F B k 2
@@ -141,7 +141,7 @@ theorem fresh_effective_two_lane_section_paid
     rw [hJ,Fintype.prod_prod_type]
     simp only [Fintype.prod_bool,mul_comm (a :=
       callMass (rootCall () (requestHostFocus g (q _ true))) k _)]
-    refine (Finset.prod_le_prod' (fun j _ => hCall j _ (hX j.val))).trans_eq ?_
+    refine (Finset.prod_le_prod (fun j _ => hCall j _ (hX j.val))).trans_eq ?_
     rw [Finset.prod_mul_distrib]
     have hSub (i : Fin m) : i ∈ Finset.univ \ old ↔ i ∉ old := by simp
     rw [Finset.prod_subtype (Finset.univ \ old) hSub]
@@ -150,8 +150,8 @@ theorem fresh_effective_two_lane_section_paid
       Finset.card_univ.trans (Fintype.card_of_subtype (Finset.univ \ old) hSub)
     rw [hCard]
   · unfold freshEffectiveTwoLaneSection
-    rw [if_neg hX,measure_empty]
-    exact zero_le _
+    rw [ite_eq_right hX,measure_empty]
+    exact zero_le
 
 theorem true_cut_paid_chain_with_two_occurrence_lanes
     {Y : Type*} [MeasurableSpace Y] (ν : Measure Y) [SFinite ν]

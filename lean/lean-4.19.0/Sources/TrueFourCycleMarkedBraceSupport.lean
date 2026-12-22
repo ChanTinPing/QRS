@@ -48,7 +48,7 @@ def GoodPhysicalTwoTape {d : ℕ} (x : RawTwoTape d) (times : List ℝ) : Prop :
 theorem ae_goodPhysicalTwoTape (d : ℕ) (times : List ℝ) :
     ∀ᵐ x : RawTwoTape d ∂(PriorityClockLaw.clockMeasure BookPrivateCavity.clockMeasure),
       GoodPhysicalTwoTape x times := by
-  letI : NoAtoms BookPrivateCavity.clockMeasure := by
+  let : NullSingletonClass BookPrivateCavity.clockMeasure := by
     unfold BookPrivateCavity.clockMeasure
     infer_instance
   let M : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure BookPrivateCavity.clockMeasure
@@ -169,8 +169,8 @@ theorem ae_independentPassiveBrace_has_two_paths {d : ℕ} {S : Finset Offer}
   dsimp only
   let μ : Measure (Fin d → ℝ) := PriorityClockLaw.clockMeasure BookPrivateCavity.clockMeasure
   let ν : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure BookPrivateCavity.clockMeasure
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hS : (μ.prod ν).map Prod.snd = ν := Measure.snd_prod
   have hAE : ∀ᵐ z ∂(μ.prod ν), GoodPhysicalTwoTape z.2 [t₂,t₃] := by
     apply ae_of_ae_map (μ:=μ.prod ν) (p:=fun x => GoodPhysicalTwoTape x [t₂,t₃])

@@ -22,7 +22,7 @@ theorem restore_homogeneous_missing_product (R : Finset (Fin 4)) (b : ℝ)
     refine prod_congr rfl fun i hi=>?_
     rw [hA i (mem_sdiff.mp hi).2,abs_neg,abs_of_nonneg hb.1]
   rw [h0]
-  have h1 : (∏ i∈R,|X i|)≤1 := prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>hB i)
+  have h1 : (∏ i∈R,|X i|)≤1 := prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>hB i)
   exact (mul_le_mul_of_nonneg_left h1 (pow_nonneg hb.1 _)).trans_eq (mul_one _)
 
 /-- If the physical triangle occupies its three required edges, both
@@ -41,7 +41,8 @@ theorem restore_one_axis_passive_pair_missing
       by_contra h
       have hi' : i=0 ∨ i=1 := by fin_cases i <;> simp_all
       exact hi (hi'.elim (fun h=>h.symm ▸ h0) (fun h=>h.symm ▸ h1))
-    simp [Y,hI,hA i hi]
+    change (if i.val < 2 then 1 else X i) = -b
+    rw [ite_eq_right hI, hA i hi]
   have hh := restore_homogeneous_missing_product R b hb Y hY hZ
   simpa [Y,Fin.prod_univ_four] using hh
 

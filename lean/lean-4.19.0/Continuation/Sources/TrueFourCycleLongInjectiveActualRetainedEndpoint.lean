@@ -79,7 +79,7 @@ theorem longInjective_native_retained_lower_from_roots
   rw [show 12*(N:ℝ)^(1/2-gain)*((N:ℝ)^(-1/2+gain/2)*Real.sqrt h)=
     12*((N:ℝ)^(1/2-gain)*(N:ℝ)^(-1/2+gain/2))*Real.sqrt h by ring,he]
   field_simp [hh.ne',(Real.sqrt_pos.2 hh).ne']
-  rw [mul_assoc _ (Real.sqrt h) (Real.sqrt h),Real.mul_self_sqrt hh.le]
+  exact Real.sq_sqrt hh.le
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

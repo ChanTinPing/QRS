@@ -61,12 +61,12 @@ theorem raw_proxy_nonlinear_terminal_comparison {I T : Type*}
   have hδc (a : I) : Continuous (fun t=>δ t a) := (hrc a).sub (hzc a)
   have hYc (j : T) (i : Fin 3) : Continuous (fun t=>Y t j i) :=
     ((hLc j i).sub (hrc (f j i))).sub ((hMc j i).sub (hzc (f j i)))
-  have hXc : Continuous X := continuous_finset_sum _ (fun a _=>(hδc a).abs)
-  have hE₁c : Continuous E₁ := continuous_finset_sum _ (fun j _=>continuous_finset_sum _ (fun i _=>hBc j i))
-  have hE₀c : Continuous E₀ := continuous_finset_sum _ (fun j _=>continuous_finset_sum _ (fun i _=>(hEc j i).abs))
-  have hWc : Continuous W := continuous_finset_sum _ (fun j _=>continuous_finset_sum _ (fun i _=>(hYc j i).abs))
-  have hVc (u : ℝ) : Continuous (V u) := continuous_finset_sum _ (fun j _=>
-    continuous_finset_sum _ (fun i _=>continuous_const.mul (hYc j i).abs))
+  have hXc : Continuous X := continuous_finsetSum _ (fun a _=>(hδc a).abs)
+  have hE₁c : Continuous E₁ := continuous_finsetSum _ (fun j _=>continuous_finsetSum _ (fun i _=>hBc j i))
+  have hE₀c : Continuous E₀ := continuous_finsetSum _ (fun j _=>continuous_finsetSum _ (fun i _=>(hEc j i).abs))
+  have hWc : Continuous W := continuous_finsetSum _ (fun j _=>continuous_finsetSum _ (fun i _=>(hYc j i).abs))
+  have hVc (u : ℝ) : Continuous (V u) := continuous_finsetSum _ (fun j _=>
+    continuous_finsetSum _ (fun i _=>continuous_const.mul (hYc j i).abs))
   have hBn (t : ℝ) (ht : t∈Icc (0:ℝ) 1) (j : T) (i : Fin 3) : 0≤B t j i :=
     (abs_nonneg _).trans (hA t ht j i)
   have hB (t : ℝ) (ht : t∈Icc (0:ℝ) 1) : 0≤E₁ t :=

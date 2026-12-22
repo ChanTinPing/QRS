@@ -43,7 +43,7 @@ theorem off_native_raw_forward_face_footprint
       Finset.union_eq_left.mpr hSub
     have hIH := ih f (some τ) hTail
     simp only [degreeGatePhysicalWordLabels, degreeGatePhysicalWordLabel, List.map_cons,
-      Prod.fst, List.toFinset_cons, offRawFaceVerts]
+      List.toFinset_cons, offRawFaceVerts]
     change ({e.1,e.2}:Finset ℕ) ∪
       insert z (((degreeGatePhysicalWordLabels f W).map Prod.fst).toFinset) =
       ({e.1,e.2}:Finset ℕ) ∪ (faceVerts τ∪offRawFaceVerts W)

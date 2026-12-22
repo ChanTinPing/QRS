@@ -49,7 +49,7 @@ theorem native_disabled_first_mean_is_raw_proxy_L (n : ℕ) (T : Offer) (i : Fin
       Eligible (host (physicalCompleteGraph n) h) T := ⟨hGood,hElig⟩
   unfold nativeDisabledFirstMeanAtPrefix rawProxyNativeL
   dsimp only
-  rw [if_pos hGuard,physicalRootFunction_mean,native_physical_role_swap_reads_actual_slot,
+  rw [ite_eq_left hGuard,physicalRootFunction_mean,native_physical_role_swap_reads_actual_slot,
     native_seed_disabled_finset_eq_erase]
 
 theorem native_raw_proxy_effective_source_literal (n : ℕ) (T : Offer) (i : Fin 3)

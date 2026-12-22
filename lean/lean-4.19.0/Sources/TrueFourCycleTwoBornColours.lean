@@ -94,7 +94,7 @@ theorem actual_two_born_colours_unique_gate_and_passive
     rcases hf with rfl | rfl | rfl
     · have heR : registryAncestor L (edge x y) (edge x y) :=
         ⟨Finset.mem_union_right _ hX,(Finset.mem_sdiff.mp hX).1,
-          Finset.not_mem_empty _,Relation.ReflTransGen.refl⟩
+          Finset.notMem_empty _,Relation.ReflTransGen.refl⟩
       have heq := registryAncestor_unique L hRoot heR
       exact (Finset.mem_sdiff.mp hX).2 (heq ▸ Finset.mem_union_left _ a.property)
     · have hK : edgeColour A h0 d (edge x z) = k :=

@@ -237,7 +237,8 @@ theorem effective_proxy_full_native_window (Γ : Catalog (E:=E) (T:=T)) (hit : E
       exact H.trans (add_le_add hYU hzU)
     have hD' : 400*p/D^3≤p/D^2 := by
       apply sub_nonneg.mp
-      rw [show p/D^2-400*p/D^3=p*(D-400)/D^3 by field_simp [hD₀.ne']; ring]
+      have hSub : p/D^2-400*p/D^3=p*(D-400)/D^3 := by field_simp [hD₀.ne']
+      rw [hSub]
       exact div_nonneg (mul_nonneg hp (by linarith)) (by positivity)
     have HZ := ((hA.trans (add_le_add (HF.2.1.trans (mul_le_mul_of_nonneg_right hD' (Real.exp_nonneg _))) HF.2.2))).trans_eq
       (by ring : (p/D^2)*Real.exp (3*u)+(12*p/D^2)*Real.exp (3*u)=(13*p/D^2)*Real.exp (3*u))

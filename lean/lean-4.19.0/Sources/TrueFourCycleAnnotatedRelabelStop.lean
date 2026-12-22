@@ -49,10 +49,10 @@ theorem stopWithMarkers_relabel_run (emb : Q↪Q') (key : K↪K')
         simpa only [hs,Option.map_some,mapMarker] using hS'
       by_cases h : r=q
       · subst r
-        simp only [relabel,stopWithMarkers,hs,hh,mapMarker,if_true,run,
+        simp only [relabel,stopWithMarkers,hs,hh,ite_true,run,
           Function.comp_apply,ih _ _ _ hState]
       · have h' : emb r≠emb q := fun he=>h (emb.injective he)
-        simp only [relabel,stopWithMarkers,hs,hh,mapMarker,h',h,if_false,run,mapAliasAnswer,Sum.map_inr]
+        simp only [relabel,stopWithMarkers,hs,hh,mapMarker,h',h,ite_false,run,mapAliasAnswer,Sum.map_inr]
 
 theorem empty_stopWithMarkers_relabel_run (emb : Q↪Q') (key : K↪K')
     (kind : Q→K) (kind' : Q'→K') (hKind : ∀ q,kind' (emb q)=key (kind q))

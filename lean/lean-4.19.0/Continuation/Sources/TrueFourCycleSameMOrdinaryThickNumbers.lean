@@ -52,8 +52,8 @@ theorem ordinary_thick_private_rates (N d k P r : ℝ)
   have hRe : r^4*(2*(2*D+4)*L)≤48*P*N^(11/8:ℝ)*(1+1/d) := by
     have H : (k^4)⁻¹*(48*P*N*d*(d+1)/k)=48*P*(N^2/k^3)*(1+1/d) := by
       calc
-        _ = 48*P*(N*d^2/k^5)*(1+1/d) := by field_simp [hk'.ne',hd'.ne']; ring
-        _ = _ := by rw [hd2]; field_simp [hk'.ne',hd'.ne']; ring
+        _ = 48*P*(N*d^2/k^5)*(1+1/d) := by field_simp [hk'.ne',hd'.ne']
+        _ = _ := by rw [hd2]; field_simp [hk'.ne',hd'.ne']
     have hh : N^2/k^3≤N^(11/8:ℝ) := by
       have hp : N^(3/4:ℝ)≤k^3 := by
         have hh := pow_le_pow_left₀ (Real.rpow_nonneg hN'.le _) hCut 3
@@ -72,7 +72,6 @@ theorem ordinary_thick_private_rates (N d k P r : ℝ)
       have H : k^2*√k=k^(5/2:ℝ) := by rw [Real.sqrt_eq_rpow,←Real.rpow_two k,←Real.rpow_add hk']; congr 1; norm_num
       rw [←H]
       field_simp [hk'.ne',hs.ne']
-      ring
     rw [hId]
     have hK : N^(5/8:ℝ)≤k^(5/2:ℝ) := by
       have H := Real.rpow_le_rpow (Real.rpow_nonneg hN'.le _) hCut (by norm_num : (0:ℝ)≤5/2)

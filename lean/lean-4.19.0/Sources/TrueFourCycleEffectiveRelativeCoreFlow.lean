@@ -19,7 +19,7 @@ theorem effective_core_directed_flow (C D : Catalog (E:=E) (T:=T)) (J J' : E→T
     (hh : 0<h) (hS : 0≤S) (hSR : S≤R) (hRX : R≤X) (hx : 1≤X)
     (hj : 0≤j) (hjX : j≤X) (hδ : 0≤δ)
     (hTiny : X^5/h≤1/10^12) (hWeight : X^2*δ≤1/1000)
-    (hOp : ∀ s∈Set.Icc 0 R,‖NormedSpace.exp ℝ (s • A)‖≤X)
+    (hOp : ∀ s∈Set.Icc 0 R,‖NormedSpace.exp (s • A)‖≤X)
     (hSub : ∀ e,D.offers e⊆C.offers e)
     (hL : ∀ e a,a∈D.offers e → D.left e a=C.left e a)
     (hR : ∀ e a,a∈D.offers e → D.right e a=C.right e a)

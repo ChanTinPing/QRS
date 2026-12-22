@@ -71,10 +71,10 @@ theorem endpoint_word_restricted_pay {V : Type*} [Fintype V]
         M x y*endpointWordPay target W y≤M x y*L+(if trap y then M x y else 0)*s^W.length := by
       have hm := h0 M (by simp) x y
       by_cases hy : trap y
-      · rw [if_pos hy]
+      · rw [ite_eq_left hy]
         exact (mul_le_mul_of_nonneg_left (hRest y) hm).trans
           (le_add_of_nonneg_left (mul_nonneg hm hL))
-      · rw [if_neg hy,zero_mul,add_zero]
+      · rw [ite_eq_right hy,zero_mul,add_zero]
         exact mul_le_mul_of_nonneg_left (hGood y hy) hm
     change (∑ y,M x y*endpointWordPay target W y)≤_
     calc

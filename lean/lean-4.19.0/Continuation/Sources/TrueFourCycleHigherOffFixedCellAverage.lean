@@ -39,7 +39,7 @@ theorem higher_off_prefix_fixed_cells_sum {W C : Type*} [Fintype C] [DecidableEq
     rw [sum_eq_single (cell w)]
     · simp
     · intro c _ hc
-      simp [hc,Ne.symm hc]
+      simp [Ne.symm hc]
     · simp
   exact hAbs.trans (hSplit.trans_le (sum_le_sum (fun c _ => hBudget c)))
 
@@ -59,12 +59,12 @@ theorem higher_off_prefix_passive_budget {W C : Type*}
   rw [← mul_assoc r, mul_comm r (D.weight w),mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (D.weight_nonneg w hw)
   by_cases h : good w=true ∧ cell w=c
-  · simp only [h.1,h.2,decide_true,Bool.and_self,if_true]
+  · simp only [h.1,h.2,decide_true,Bool.and_self,ite_true]
     exact mul_le_mul_of_nonneg_right (hPassive w h.1 h.2) (hDebt w)
   · have hFalse : (good w && decide (cell w=c))=false := by
       cases hg : good w
-      · simp [hg]
-      · simp [hg,show cell w≠c from fun hc=>h ⟨hg,hc⟩]
+      · simp
+      · simp [show cell w≠c from fun hc=>h ⟨hg,hc⟩]
     simp [hFalse]
 
 #print axioms higher_off_prefix_fixed_cells_sum

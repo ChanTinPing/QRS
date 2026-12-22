@@ -14,7 +14,7 @@ theorem off_fresh_actual_formal_steps_live
     ∀ q∈offFreshActualFormalSteps S hs e he, q.1∈S.roster ∧ q.2∈S.graph := by
   generalize hk : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : e=(0,1)
     · subst e
       simp [offFreshActualFormalSteps]
@@ -23,7 +23,7 @@ theorem off_fresh_actual_formal_steps_live
       let p := degreeGateBirthParent t
       have hp := degree_gate_tree_parent_decreases S e t ht.1 ht.2
       intro q hq
-      rw [offFreshActualFormalSteps,dif_neg h,List.mem_append] at hq
+      rw [offFreshActualFormalSteps,dite_eq_right h,List.mem_append] at hq
       rcases hq with hq|hq
       · exact ih p.2 (hp.2.trans_le hk.le) p hp.1 rfl q hq
       · have hEq : q=(t,e) := by simpa only [List.mem_singleton] using hq

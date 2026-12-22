@@ -47,11 +47,11 @@ theorem rank_compatible_route_orders_card [Fintype A] [Fintype C]
     {m : ℕ} (color : A→C) (rk : A→ℕ) :
     Nat.card (RankCompatibleRouteOrders (m:=m) color rk)≤(Fintype.card C)^m := by
   classical
-  letI : Fintype (RankCompatibleRouteOrders (m:=m) color rk) := Subtype.fintype _
+  let : Fintype (RankCompatibleRouteOrders (m:=m) color rk) := Subtype.fintype _
   rw [Nat.card_eq_fintype_card]
   calc
     _ ≤ Fintype.card (Fin m→C) := ?_
-    _ = _ := by simp [Fintype.card_fun]
+    _ = _ := by simp
   apply Fintype.card_le_of_injective (fun z : RankCompatibleRouteOrders (m:=m) color rk=>fun j=>color (z.val j))
   intro x y hh
   let l := List.ofFn (fun j=>x.val j)
@@ -79,7 +79,7 @@ theorem strictly_sorted_paid_clocks_fit_rank_chamber
     (hWithin : ∀ a b,color a=color b → clock a<clock b → rk a<rk b) :
     ∃ σ : RankCompatibleRouteOrders (m:=m) color rk, StrictMono (clock∘σ.val) := by
   classical
-  letI : LinearOrder A := LinearOrder.lift' clock hNoTie
+  let : LinearOrder A := LinearOrder.lift' clock hNoTie
   let σ := Fintype.orderIsoFinOfCardEq A hm
   have hMo : StrictMono (clock∘σ.toEquiv) := σ.strictMono
   refine ⟨⟨σ.toEquiv,?_⟩,hMo⟩

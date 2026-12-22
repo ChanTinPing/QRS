@@ -46,7 +46,7 @@ theorem effective_actual_occupied_closure_after_flat {N Δ : ℕ}
     (hA : ∀ i j,|A i j|≤c*(Fintype.card (effectivePhysicalSpoke g u):ℝ)⁻¹)
     (hB : ∀ j,columnAbs B j≤P) :
     (∑ i,∑ j,(D*effectivePhysicalLink g u D i j) * |(A*B) i j|) ≤ (Δ:ℝ)*c*P := by
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   let k : ℝ := Fintype.card (effectivePhysicalSpoke g u)
   have hk : 0<k := by unfold k; exact_mod_cast Fintype.card_pos
   let M := fun i j=>D*effectivePhysicalLink g u D i j

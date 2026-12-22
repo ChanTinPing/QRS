@@ -25,8 +25,8 @@ theorem effective_column_entry_integral
       simpa only [Real.norm_eq_abs] using
         norm_integral_le_integral_norm (fun x => A x i j) (μ := μ)
     _ = ∫ x, columnAbs (A x) j ∂μ := by
-      exact (integral_finset_sum Finset.univ (fun i _ => (hA i).abs)).symm
-    _ ≤ _ := integral_mono_ae (integrable_finset_sum _ (fun i _ => (hA i).abs)) hw hBound
+      exact (integral_finsetSum Finset.univ (fun i _ => (hA i).abs)).symm
+    _ ≤ _ := integral_mono_ae (integrable_finsetSum _ (fun i _ => (hA i).abs)) hw hBound
 
 theorem effective_column_integral_three_factors
     (μ : Measure X) (F R A : X → Matrix I I ℝ) {f r : ℝ} (hf : 0≤f) (hr : 0≤r)

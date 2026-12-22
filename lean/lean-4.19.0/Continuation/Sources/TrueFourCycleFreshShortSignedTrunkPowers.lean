@@ -15,22 +15,22 @@ theorem off_fresh_signed_trunk_power_series {I : Type*} [Fintype I] [DecidableEq
     (A : OffShortEnd I) (s : ℝ) (f : I→ℝ) (i : I) :
     Tendsto (fun k : ℕ => ∑ j∈Finset.range k,
       ((j.factorial:ℝ)⁻¹*(-s)^j)*(A^j) f i)
-      atTop (𝓝 ((exp ℝ ((-s) • A)) f i)) := by
+      atTop (𝓝 ((exp ((-s) • A)) f i)) := by
   let B : OffShortEnd I := (-s) • A
   let g (j : ℕ) : OffShortEnd I := ((j.factorial:ℝ)⁻¹) • B^j
-  have hg : HasSum g (exp ℝ B) := exp_series_hasSum_exp' B
+  have hg : HasSum g (exp B) := exp_series_hasSum_exp' (𝕂 := ℝ) B
   have hC : Continuous (fun L : OffShortEnd I=>L f i) :=
     (continuous_apply i).comp (continuous_id.clm_apply continuous_const)
-  have hT := ((hC.tendsto (exp ℝ B)).comp hg.tendsto_sum_nat)
+  have hT := ((hC.tendsto (exp B)).comp hg.tendsto_sum_nat)
   apply hT.congr'
   apply Filter.Eventually.of_forall
   intro k
   change (∑ j∈Finset.range k, g j) f i =
     ∑ j∈Finset.range k, ((j.factorial:ℝ)⁻¹*(-s)^j)*(A^j) f i
-  simp only [ContinuousLinearMap.sum_apply,Finset.sum_apply]
+  simp only [sum_apply,Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro j _
-  simp only [g,B,smul_pow,smul_smul,ContinuousLinearMap.smul_apply,Pi.smul_apply,smul_eq_mul]
+  simp only [g,B,smul_pow,smul_smul,smul_apply,Pi.smul_apply,smul_eq_mul]
 
 end
 end JSP960.TrueFourCycle

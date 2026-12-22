@@ -62,20 +62,20 @@ theorem adjacent_open_canonical_cell_is_active
     exact mem_insert_self _ _
   have hFake := open_wedge_virtual_closed_port_tail_one (physicalCompleteOffers n) T
     (conePathClosure xs) hf hSeed ban (2*q) (q/2-1) y.e₂ y.h2 ht
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI (i : EffectivePathLifeKey L) : IsProbabilityMeasure (ν i) := by
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let (i : EffectivePathLifeKey L) : IsProbabilityMeasure (ν i) := by
     unfold ν nativeEffectivePortLifeLaw PriorityClockLaw.clockMeasure
-    exact isProbabilityMeasure_map (measurable_effective_port_life_on_block ban _ (q/2-1)).aemeasurable
+    infer_instance
   have hG : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h ∧
       conePathClosure xs∉G.toFinset ∧ Eligible (conePathClosure xs::G) T ∧
       (OpenWedgeChartCore.mk L xs).valid T (conePathClosure xs::G) v (roots 0).val (conePathClosure xs) :=
     ⟨hg,hf,hT,hValid⟩
   unfold nativeOpenWedgeCanonicalEffectiveCell
   dsimp only
-  rw [if_pos hG,hy]
+  rw [ite_eq_left hG,hy]
   unfold OpenWedgeNativeConeCfg.effectiveScore
   dsimp only
-  rw [if_neg (Nat.not_lt.mpr hL),hyT]
+  rw [ite_eq_right (Nat.not_lt.mpr hL),hyT]
   exact adjacent_passive_cone_eq_active_covariance (fun _=>clockMeasure) ν _ (t 0) (t 1) (t 2) hFake
 
 #print axioms adjacent_open_canonical_cell_is_active

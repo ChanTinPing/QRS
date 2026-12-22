@@ -19,7 +19,9 @@ theorem off_short_actual_reciprocal_log_step (m : ℝ) (hm : 3< m) :
   have hn : 0< m-3 := by linarith
   have hLog := Real.log_le_sub_one_of_pos (div_pos hn hm₀)
   rw [Real.log_div hn.ne' hm₀.ne'] at hLog
-  have hFrac : (m-3)/m-1= -(3/m) := by field_simp [hm₀.ne']
+  have hFrac : (m-3)/m-1= -(3/m) := by
+    field_simp [hm₀.ne']
+    ring
   rw [hFrac] at hLog
   linarith
 

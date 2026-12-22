@@ -45,7 +45,7 @@ theorem stopped_queries_eq_clip [DecidableEq Q] [DecidableEq K] (kind : Q→K)
     | some z =>
       rcases z with ⟨p,d⟩
       by_cases hP : p=q <;>
-        simp only [stopWithMarkers,hs,hP,if_true,if_false,queryProgram,Program.run,observedRun,
+        simp only [stopWithMarkers,hs,hP,ite_true,ite_false,queryProgram,Program.run,observedRun,
           clipQueries,ih]
 
 theorem measurableFibers_stopped_readProgram [MeasurableSpace X] [Countable Q] [Countable E]
@@ -91,10 +91,10 @@ theorem exact_stopped_signed_of_full_observed_fibers [Fintype Q] [Fintype K]
     exact marked_stopped_reads_noConflict kind get (fun _=>none) P
   have hEqP (x : Tape Q K ℝ) :
       physicalSigned kind U (fun z=>score z.2) x=score (S.run (fun q=>x (.inr (kind q)))) := by
-    simp only [physicalSigned,hNC,if_true,U,readProgram_run]
+    simp only [physicalSigned,hNC,ite_true,U,readProgram_run]
   have hEqL (x : Tape Q K ℝ) :
       logicalSigned kind U (fun z=>score z.2) x=score (S.run (fun q=>x (.inl q))) := by
-    simp only [logicalSigned,hNC,if_true,U,readProgram_run]
+    simp only [logicalSigned,hNC,ite_true,U,readProgram_run]
   simpa only [hEqP,hEqL] using h
 
 end JSP960.TrueFourCycle.AnnotatedProgram

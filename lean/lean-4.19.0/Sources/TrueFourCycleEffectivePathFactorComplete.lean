@@ -50,17 +50,17 @@ theorem effective_joint_shared_factor_lifetimes {L k l : ℕ}
     hSide.1 hSide.2 (fun i _=>?_ )
   by_cases hleft : i=Sum.inl j.castSucc
   · subst i
-    rw [effectiveSharedFactorRest,if_pos rfl]
+    rw [effectiveSharedFactorRest,ite_eq_left rfl]
     change effectiveDeadlineMerge (a (.inl j.castSucc)) (b (.inl j.castSucc))=a (.inl j.castSucc)
     rw [hx,hSpoke.2]
     simp [effectiveDeadlineMerge,max_eq_left hmx]
   · by_cases hright : i=Sum.inl j.succ
     · subst i
-      rw [effectiveSharedFactorRest,if_neg hDiff,if_pos rfl]
+      rw [effectiveSharedFactorRest,ite_eq_right hDiff,ite_eq_left rfl]
       change effectiveDeadlineMerge (a (.inl j.succ)) (b (.inl j.succ))=b (.inl j.succ)
       rw [hSpoke.1,hy]
       exact effective_merge_of_earlier_order hmy
-    · rw [effectiveSharedFactorRest,if_neg hleft,if_neg hright]
+    · rw [effectiveSharedFactorRest,ite_eq_right hleft,ite_eq_right hright]
 
 #print axioms effective_joint_shared_factor_lifetimes
 end

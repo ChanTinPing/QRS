@@ -1,6 +1,11 @@
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -49,7 +54,7 @@ theorem effective_adjacent_coarse_gram_budget {P V : Type*} [Fintype P] [Fintype
     have H := sum_sdiff (show bad p ⊆ univ from subset_univ _)
       (f:=fun z=>B (ends p).1 z*B (ends p).2 z)
     dsimp [g,qbad]
-    rw [if_neg (hne p)]
+    rw [ite_eq_right (hne p)]
     linarith
   have hGroup : (∑ p,w p*g (ends p)) =
       ∑ a : V×V,effectivePathEndpointMass ends w a*g a := by

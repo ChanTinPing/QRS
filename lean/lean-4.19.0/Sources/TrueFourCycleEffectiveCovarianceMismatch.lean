@@ -49,7 +49,7 @@ theorem effective_unit_read_l1_le_mismatch {X : Type*} [MeasurableSpace X]
     have hx : x∈{y | f y≠g y} := h
     rw [show effectiveProbeEventWeight {y | f y≠g y} x=1 by
       unfold effectiveProbeEventWeight
-      exact if_pos hx]
+      exact ite_eq_left hx]
     change |f x-g x|≤1
     exact abs_le.mpr ⟨by linarith [h1.1,h2.2],by linarith [h1.2,h2.1]⟩
 
@@ -76,9 +76,11 @@ theorem effective_bounded_covariance_mismatch {X : Type*} [MeasurableSpace X]
   have hLF := effective_unit_read_l1_le_mismatch P F F' hF hF' bF bF'
   have hLG := effective_unit_read_l1_le_mismatch P G G' hG hG' bG bG'
   have hFP : Integrable (fun x=>F x*G x) P := effective_integrable_unit_read P _ (hF.mul hG)
-    (fun x=>⟨mul_nonneg (bF x).1 (bG x).1,mul_le_one₀ (bF x).2 (bG x).1 (bG x).2⟩)
+    (fun x => ⟨mul_nonneg (bF x).1 (bG x).1,
+      (mul_le_of_le_one_left (bG x).1 (bF x).2).trans (bG x).2⟩)
   have hFP' : Integrable (fun x=>F' x*G' x) P := effective_integrable_unit_read P _ (hF'.mul hG')
-    (fun x=>⟨mul_nonneg (bF' x).1 (bG' x).1,mul_le_one₀ (bF' x).2 (bG' x).1 (bG' x).2⟩)
+    (fun x => ⟨mul_nonneg (bF' x).1 (bG' x).1,
+      (mul_le_of_le_one_left (bG' x).1 (bF' x).2).trans (bG' x).2⟩)
   have hJ : |(∫ x,F x*G x ∂P)-(∫ x,F' x*G' x ∂P)|≤eF+eG := by
     refine (effective_unit_read_mean_l1_bound P _ _ hFP hFP').trans ?_
     calc

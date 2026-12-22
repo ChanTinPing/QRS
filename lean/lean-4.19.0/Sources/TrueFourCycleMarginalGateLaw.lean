@@ -28,14 +28,14 @@ private theorem gate_on_orders_agree (L R : List Offer) (c d : Offer → ℝ)
     exact ⟨fun ⟨h,h'⟩ => ⟨h, (hd _ h).symm ▸ h'⟩,
       fun ⟨h,h'⟩ => ⟨h, hd _ h ▸ h'⟩⟩
   let r (u v : Offer) : Prop := c u < c v ∨ u = v
-  letI : IsAntisymm Offer r := ⟨by
+  let : Std.Antisymm r := ⟨by
     intro u v huv hvu
     rcases huv with h | h
     · rcases hvu with h' | h'
       · exact (lt_asymm h h').elim
       · exact h'.symm
     · exact h⟩
-  apply List.eq_of_perm_of_sorted (r:=r) hP
+  refine List.Perm.eq_of_pairwise' (r:=r) ?_ ?_ hP
   · exact (openedOrder_sorted hL c hc s).imp Or.inl
   · apply (openedOrder_sorted hR d hi s).imp_of_mem
     intro u v hu hv h
@@ -57,7 +57,7 @@ theorem rawResourceMarginal_eq_on_integral (S : Finset Offer) (T : Offer) (hT : 
     onSurvival (S.erase T).toList (rosterClock (S.erase T) z.1) T g e t z.2
   have hB : Measurable B := measurable_onSurvival_joint (S.erase T) T g e t
   let μ : Measure (S → ℝ) := PriorityClockLaw.clockMeasure U₁
-  letI : NoAtoms U₁ := by unfold BookPrivateCavity.clockMeasure; infer_instance
+  let : NullSingletonClass U₁ := by unfold BookPrivateCavity.clockMeasure; infer_instance
   have ha : ∀ᵐ x ∂μ, offSurvival S.toList (rosterClock S x) g e t =
       B (splitGateCoordinate S T hT x) := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=↥S) U₁] with x hx
@@ -71,7 +71,7 @@ theorem rawResourceMarginal_eq_on_integral (S : Finset Offer) (T : Offer) (hT : 
       intro u hu v hv he
       have hu' := Finset.mem_toList.mp hu
       have hv' := Finset.mem_toList.mp hv
-      exact congrArg Subtype.val (hx (by simpa only [rosterClock,dif_pos hu',dif_pos hv'] using he))
+      exact congrArg Subtype.val (hx (by simpa only [rosterClock,dite_eq_left hu',dite_eq_left hv'] using he))
     have hN : (T :: A.toList).Nodup :=
       List.nodup_cons.mpr ⟨by simp [A],Finset.nodup_toList A⟩
     have hE := gate_on_orders_agree S.toList (T :: A.toList) (rosterClock S x)

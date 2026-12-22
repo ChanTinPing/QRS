@@ -56,7 +56,7 @@ theorem actual_original_cone_cell_to_config_effective
       hHost y.canonical hFoc root v xs,←hRT,←hTT]
     unfold nativeOwnedCellRawScore
     dsimp only
-    rw [if_pos hValid]
+    rw [ite_eq_left hValid]
     simp only [OwnedMarkedCore.support]
     let seed₀ := within (conePathVertices v xs) g.toFinset
     let seed₁ := conePathCore v xs

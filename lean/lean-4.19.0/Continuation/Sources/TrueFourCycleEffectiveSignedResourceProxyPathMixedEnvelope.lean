@@ -34,7 +34,7 @@ theorem effective_proxy_physical_mixed_from_roster
     (|Ψ t s e q|+2*Real.exp (-u)*|C s e q|)
   have hR : Continuous R := by
     unfold R
-    exact continuous_finset_sum _ fun q _=>continuous_finset_sum _ fun e _=>
+    exact continuous_finsetSum _ fun q _=>continuous_finsetSum _ fun e _=>
       (hψ e q).abs.add (continuous_const.mul (hc e q).abs)
   have hQt : effectiveProxySafeProfile D t=Real.exp (-u) :=
     effective_proxy_safe_profile_phase hD hu
@@ -70,12 +70,12 @@ theorem effective_proxy_physical_mixed_from_roster
       have hRow (q : CutFace T) :
           IntervalIntegrable (fun s=>∑ e∈physicalFace g T hw q,
             (|Ψ t s e q|+2*Real.exp (-u)*|C s e q|)) volume 0 t := by
-        exact (continuous_finset_sum (physicalFace g T hw q) fun e _=>
+        exact (continuous_finsetSum (physicalFace g T hw q) fun e _=>
           (hψ e q).abs.add (continuous_const.mul (hc e q).abs)).intervalIntegrable _ _
-      rw [intervalIntegral.integral_finset_sum (s:=Finset.univ) (fun q _=>hRow q)]
+      rw [intervalIntegral.integral_finsetSum (s:=Finset.univ) (fun q _=>hRow q)]
       apply sum_congr rfl
       intro q _
-      exact intervalIntegral.integral_finset_sum (fun e _=>hInt q e)
+      exact intervalIntegral.integral_finsetSum (fun e _=>hInt q e)
     rw [hEq]
     simp_rw [←Finset.sum_div]
     ring

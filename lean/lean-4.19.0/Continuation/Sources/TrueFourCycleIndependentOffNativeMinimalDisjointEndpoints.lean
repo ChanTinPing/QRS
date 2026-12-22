@@ -24,8 +24,8 @@ theorem off_native_minimal_endpoint_loss_exact
   have hEp : (E.image paint).card=2 := (Finset.card_image_of_injOn hEP).trans hE
   have hFp : (F.image paint).card=2 := (Finset.card_image_of_injOn hFP).trans hF
   by_cases he : E.image paint=F.image paint
-  · rw [if_pos he,hFour,Finset.image_union,he,Finset.union_self,hFp]
-  · rw [if_neg he,hFour,Finset.image_union]
+  · rw [ite_eq_left he,hFour,Finset.image_union,he,Finset.union_self,hFp]
+  · rw [ite_eq_right he,hFour,Finset.image_union]
     have hUpper : (E.image paint∪F.image paint).card≤3 := by
       rw [←Finset.image_union,←hType]
       exact Finset.card_le_card hOn

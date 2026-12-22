@@ -44,7 +44,7 @@ theorem effective_tetra_native_winner_event_measurable (τ : Fin 3→ℝ) (i : F
     ext z
     simp [winsGate,imp_iff_not_or]
   unfold effectiveTetraNativeWinnerEvent
-  simp only [setOf_and]
+  simp only [ofPred_and]
   rw [hW]
   exact ((hL i).inter (MeasurableSet.iInter (fun j=>(hL j).compl.union
     (measurableSet_le (hM i) (hM j))))).inter (measurableSet_lt (hM i) measurable_const)
@@ -53,7 +53,7 @@ theorem effective_tetra_native_seed_box_eq (J : Finset (Fin 3)) (τ : Fin 3→�
     (⋂ i∈J,effectiveTetraNativeSeedEvent τ i) =
       (univ : Set (Fin 3→ℝ)) ×ˢ (Set.univ.pi (effectiveTetraSeedBox J τ)) := by
   ext ⟨m,z⟩
-  simp only [mem_iInter,effectiveTetraNativeSeedEvent,mem_setOf_eq,mem_prod,mem_univ,
+  simp only [mem_iInter,effectiveTetraNativeSeedEvent,mem_ofPred_eq,mem_prod,mem_univ,
     true_and,mem_univ_pi]
   constructor
   · intro h e
@@ -71,7 +71,7 @@ theorem effective_tetra_native_seed_mass (μ : TetraPortKey→Measure ℝ)
       (Measure.pi (fun _ : Fin 3=>clockMeasure)).prod (Measure.pi μ)
     Ω.real (⋂ i∈J,effectiveTetraNativeSeedEvent τ i)=∏ i∈J,offLifetimeTail (μ (.inl i)) (τ i) := by
   intro Ω
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   rw [effective_tetra_native_seed_box_eq]
   unfold Ω Measure.real
   rw [Measure.prod_prod,measure_univ,one_mul,Measure.pi_pi,ENNReal.toReal_prod,Fintype.prod_sum_type]

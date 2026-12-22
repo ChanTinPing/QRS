@@ -81,7 +81,8 @@ theorem ordinary_thick_occupied_defect_numbers (N d k P Q : ℝ)
       div_le_div_of_nonneg_left (by positivity) (by positivity) hQ
     _ = 1872*P^3*d/√k := by
       field_simp [hN.ne',hd0.ne',hk0.ne',hkS.ne']
-      linear_combination (1872*P^3*N*d^2*k) * hK2
+      ring_nf
+      rw [hK2]
     _ ≤ _ := div_le_div_of_nonneg_right (by nlinarith only [show 0≤P^3*d by positivity]) hkS.le
 
 #print axioms ordinary_thick_mean_codegree_difference

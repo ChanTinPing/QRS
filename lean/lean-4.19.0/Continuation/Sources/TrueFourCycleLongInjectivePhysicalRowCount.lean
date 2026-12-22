@@ -20,7 +20,7 @@ theorem longInjective_physical_link_row_exact
       ((edgeHitChoices (liveProposals (physicalCompleteOffers N) G) (edge u.val x.val)).card:ℝ)*D⁻¹ := by
   classical
   intro E
-  letI : Fintype (LongInjectiveNeighbour G u) := Fintype.ofEquiv _ E.symm
+  let : Fintype (LongInjectiveNeighbour G u) := Fintype.ofEquiv _ E.symm
   let T := liveProposals (physicalCompleteOffers N) G
   let R (v : LongInjectiveNeighbour G u) := v.val≠x.val ∧ edge x.val v.val∈G
   let Hit := edgeHitChoices T (edge u.val x.val)
@@ -73,7 +73,7 @@ theorem longInjective_physical_link_row_exact
         refine ⟨?_,hD.2.1,hD.1⟩
         rw [hF]
         ext z
-        simp [or_comm,or_assoc,or_left_comm]
+        simp [or_left_comm]
     have hEdges := JSP960.BookSingleSurvival.AllPairPool.face_edges_three t.val u.val x.val v
       x.property.1.symm hSet.2.1 hSet.2.2 hSet.1
     have hLive (e : Edge) (he : e∈({edge u.val x.val,edge u.val v,edge x.val v}:Finset Edge)) : e∈G :=

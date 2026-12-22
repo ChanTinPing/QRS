@@ -145,7 +145,6 @@ theorem eventually_native_open_wedge_exterior_actual_prefix_sum_scaled :
     intro b _
     apply Finset.sum_congr rfl
     intro s _
-    dsimp only
     rw [long_exterior_plans_card,hCard]
     have hExp : 2*k.val+4+1+2*(b+1)=7+2*(k.val+b) := by omega
     have hOld : p^(7+2*(k.val+b))=p^(7+2*(k.val+b)-1)*p := by

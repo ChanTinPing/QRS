@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveDysonSolution
-public import Mathlib.Analysis.NormedSpace.FunctionSeries
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 @[expose] public section
 

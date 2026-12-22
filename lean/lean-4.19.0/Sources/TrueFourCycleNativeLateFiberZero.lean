@@ -69,7 +69,7 @@ theorem routed_left_flip_eq_zero_if_not_read_on_clean_genuine_base
     nextCall get q a t (logical_effective_catalog_initial_eq ban a hStart).symm hCat
   have hG₀ : get₀∘sc=get := by
     funext o
-    simp [get₀,get,scopedFullSelector,Function.comp_def]
+    simp [get₀,get,scopedFullSelector]
   have hBits := timed_answer_congr_on_actual_reads get (get₁∘sc)
     (logicalEffectiveCatalog ban) nextCall q a t (by
       intro c o ho
@@ -78,7 +78,7 @@ theorem routed_left_flip_eq_zero_if_not_read_on_clean_genuine_base
         rwa [congrArg Prod.fst hSame]
       have hn := hNever c o ho'
       have hu : num (sc o)≠num pivot := fun e=>hn (num.injective e)
-      simp [get₁,get,scopedFullSelector,hu,hn])
+      simp [get₁,get,scopedFullSelector,hn])
   have hBase := routed_effective_bits_equal_original_on_induced_core hinit seed seen ban hAll hBan
     get₀ q a t hSup hFocus (by rw [hStart]; rfl) (by simpa [hStart] using hCap)
   have hSwap := routed_effective_bits_equal_original_on_induced_core hinit seed seen ban hAll hBan

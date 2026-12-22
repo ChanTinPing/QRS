@@ -35,11 +35,13 @@ theorem effective_proxy_tetra_rival_bracket (P R S : ℝ→ℝ) {u : ℝ} (hu : 
     (fun v hv=>mul_nonneg (hS v hv).1 (hP v hv).1)
   have hI₂ : I≤1 := by
     refine (intervalIntegral.integral_mono_on hu.1 ((hRc.mul hPc).intervalIntegrable _ _)
-      (_root_.intervalIntegrable_const (c:=(1:ℝ))) (fun v hv=>mul_le_one₀ (hR v hv).2 (hP v hv).1 (hP v hv).2)).trans ?_
+      (_root_.intervalIntegrable_const (c:=(1:ℝ)))
+      (fun v hv => (mul_le_of_le_one_left (hP v hv).1 (hR v hv).2).trans (hP v hv).2)).trans ?_
     simpa [intervalIntegral.integral_const] using hu.2
   have hJ₂ : J≤1 := by
     refine (intervalIntegral.integral_mono_on hu.1 ((hSc.mul hPc).intervalIntegrable _ _)
-      (_root_.intervalIntegrable_const (c:=(1:ℝ))) (fun v hv=>mul_le_one₀ (hS v hv).2 (hP v hv).1 (hP v hv).2)).trans ?_
+      (_root_.intervalIntegrable_const (c:=(1:ℝ)))
+      (fun v hv => (mul_le_of_le_one_left (hP v hv).1 (hS v hv).2).trans (hP v hv).2)).trans ?_
     simpa [intervalIntegral.integral_const] using hu.2
   let A := fun (v w : ℝ)=>R v*S w*P (max v w)
   have hAc : Continuous (Function.uncurry A) := by
@@ -62,6 +64,7 @@ theorem effective_proxy_tetra_rival_bracket (P R S : ℝ→ℝ) {u : ℝ} (hu : 
     rw [h2]
     apply intervalIntegral.integral_mono_on hu.1 ((continuous_const.mul (hSc.mul hPc)).intervalIntegrable _ _) ((hA1 v).intervalIntegrable _ _)
     intro w hw
+    change (R v * P v) * (S w * P w) ≤ A v w
     have hPW : P v*P w≤P (max v w) := by
       rcases le_total v w with h|h
       · rw [max_eq_right h]

@@ -49,7 +49,7 @@ theorem measurableSet_actualSixClean {Root : Type*} [Fintype Root] {g : Graph} {
     (A : ActualSixOverflowHost Root g os B D n sparsity seed seen d eta) :
     MeasurableSet (actualSixClean A) := by
   unfold actualSixClean
-  rw [Set.setOf_and]
+  rw [Set.ofPred_and]
   exact (measurableSet_seedSixRaw os D).inter
     (measurableSet_native_six_excess A.init A.label A.pivot A.a A.b A.c A.t₁ A.t₂ A.t₃ D seed seen (·≤1))
 
@@ -78,7 +78,7 @@ theorem integral_signed_discard_by_outer_mass {X : Type*} [MeasurableSpace X] (�
   refine abs_integral_le_integral_abs.trans ((integral_mono_ae (hA.sub hg).abs hI hPt).trans_eq ?_)
   unfold target
   rw [integral_indicator (measurableSet_toMeasurable _ _)]
-  simp [D,measure_toMeasurable,Measure.real]
+  simp [Measure.real]
 
 set_option maxHeartbeats 1600000 in
 theorem native_seed_true_signed_discard {n : ℕ} {all : Finset Offer} {g : Graph} {T : Offer} {a eta : ℝ}
@@ -99,9 +99,9 @@ theorem native_seed_true_signed_discard {n : ℕ} {all : Finset Offer} {g : Grap
   let k := nativeTerminalDepth n
   let e (j : Fin 3) : HostEdge g :=
     ⟨(roots j).val,List.mem_toFinset.mpr (eligible_iff_edges.mp hT _ (mem_faceEdges.mp (roots j).property))⟩
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hf : Measurable f := (measurable_activePassiveBrace A.pivot (F 0) (F 1) (F 2)
     (measurable_physicalRootFunction ..) (measurable_physicalRootFunction ..)
     (measurable_physicalRootFunction ..)).comp (braceTape_preserving A.label clockMeasure).measurable

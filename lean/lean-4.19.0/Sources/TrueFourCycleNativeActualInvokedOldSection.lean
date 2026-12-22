@@ -26,7 +26,7 @@ theorem overwritePinned_at_pinned_coordinate
   classical
   have h : key a∈range key := mem_range_self a
   unfold overwritePinned
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg pins (key.injective (Classical.choose_spec h))
 
 set_option maxHeartbeats 2600000 in

@@ -27,12 +27,12 @@ theorem longInjective_phase_signed_cube (S : ℝ) (K J L : ℕ) (hL : L≤J) :
       (longInjectivePhaseTerm a (-u)*longInjectivePhaseTerm b (-u)) else 0
   have hContinuous (k a b : ℕ) : Continuous (F k a b) := by
     by_cases h : L<a∨L<b
-    · simp only [F,h,if_true]
+    · simp only [F,h,ite_true]
       exact (continuous_const.mul ((longInjective_phase_term_continuous k).comp
         (continuous_const.sub continuous_id))).mul
         (((longInjective_phase_term_continuous a).comp continuous_id.neg).mul
           ((longInjective_phase_term_continuous b).comp continuous_id.neg))
-    · simp only [F,h,if_false]
+    · simp only [F,h,ite_false]
       exact continuous_const
   have hInt (k a b : ℕ) : IntervalIntegrable (F k a b) volume 0 S :=
     (hContinuous k a b).intervalIntegrable _ _
@@ -60,16 +60,16 @@ theorem longInjective_phase_signed_cube (S : ℝ) (K J L : ℕ) (hL : L≤J) :
   simp_rw [hP,Finset.sum_neg_distrib]
   simp_rw [←hFold]
   congr 1
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · apply sum_congr rfl
     intro k _
-    rw [intervalIntegral.integral_finset_sum]
-    · exact sum_congr rfl (fun a _=> (intervalIntegral.integral_finset_sum (fun b _=>hInt k a b)).symm)
+    rw [intervalIntegral.integral_finsetSum]
+    · exact sum_congr rfl (fun a _=> (intervalIntegral.integral_finsetSum (fun b _=>hInt k a b)).symm)
     · intro a _
-      exact (continuous_finset_sum _ (fun b _=>hContinuous k a b)).intervalIntegrable _ _
+      exact (continuous_finsetSum _ (fun b _=>hContinuous k a b)).intervalIntegrable _ _
   · intro k _
-    exact (continuous_finset_sum _ (fun a _=>
-      continuous_finset_sum _ (fun b _=>hContinuous k a b))).intervalIntegrable _ _
+    exact (continuous_finsetSum _ (fun a _=>
+      continuous_finsetSum _ (fun b _=>hContinuous k a b))).intervalIntegrable _ _
 
 #print axioms longInjective_phase_signed_cube
 end

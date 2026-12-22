@@ -39,11 +39,11 @@ theorem adjacent_marked_block_exact_labels {p q r : ℕ}
   let j : Fin (p+(q+(r+1))) := Fin.natAdd p (Fin.natAdd q (0:Fin (r+1)))
   let j₀ : Fin (p+(q+(r+1))) := Fin.natAdd p (0:Fin (q+(r+1)))
   have hp : j₀.castSucc = ⟨p,by omega⟩ := Fin.ext (by
-    simp only [j₀,Fin.coe_castSucc,Fin.coe_natAdd,Fin.val_zero,Nat.add_zero])
+    simp only [j₀,Fin.val_castSucc,Fin.val_natAdd,Fin.val_zero,Nat.add_zero])
   have hq : j.castSucc = ⟨p+q,by omega⟩ := Fin.ext (by
-    simp only [j,Fin.coe_castSucc,Fin.coe_natAdd,Fin.val_zero,Nat.add_zero])
+    simp only [j,Fin.val_castSucc,Fin.val_natAdd,Fin.val_zero,Nat.add_zero])
   have hr : j.succ = ⟨p+q+1,by omega⟩ := Fin.ext (by
-    simp only [j,Fin.val_succ,Fin.coe_natAdd,Fin.val_zero,Nat.add_zero])
+    simp only [j,Fin.val_succ,Fin.val_natAdd,Fin.val_zero,Nat.add_zero])
   refine ⟨?_,?_,?_⟩
   · rw [←hp]
     change (Fin.cons (α:=fun _ : Fin (p+(q+(r+1))+1)=>I) z (Fin.append a (Fin.append b W)))

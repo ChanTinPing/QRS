@@ -24,7 +24,7 @@ theorem effective_proxy_signed_word_long_four {L : ℕ} (hL : 0 < L)
   classical
   intro A C
   unfold effectiveProxySignedWordCut
-  simp only [Bool.false_eq_true,if_false,sum_filter]
+  simp only [Bool.false_eq_true,ite_false,sum_filter]
   change (∑ k,A k) + (∑ j,C j) = _
   rw [effective_proxy_signed_spoke_boundaries hL A]
   ring

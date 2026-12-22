@@ -71,7 +71,7 @@ theorem tetra_exterior_actual_marker_deck_covers
       x∈tetraExteriorCataloguedEvent hinit seed hSix seen ban q phys r t hCanon hAll code j w s := by
   classical
   rcases u with a|⟨e,p⟩
-  · exact (Set.not_mem_empty _ hx).elim
+  · exact (Set.notMem_empty _ hx).elim
   obtain ⟨hX,hU,⟨mark,hReject⟩,hRaw,hRouted,hNon⟩ := hx
   have h := actual_rejected_tetra_exterior_is_in_decoded_chart_event hinit seed seen ban offers
     hCanon hN hAll hBan hSix hSparse hInitial phys localOrd e p q hCap D hRows r t hFocus hStart hSup

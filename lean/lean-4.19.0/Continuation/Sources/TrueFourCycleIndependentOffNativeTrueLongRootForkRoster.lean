@@ -28,7 +28,7 @@ theorem off_native_true_root_fork_split
   classical
   by_cases h : L<a ∨ L<b
   · have hEmpty : offShortTrueRootForkRoster N d L a b G base=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro z hz
       obtain ⟨w,hw,_⟩ := mem_map.mp hz
       obtain ⟨ha,hb,_,_⟩ := (mem_filter.mp hw).2

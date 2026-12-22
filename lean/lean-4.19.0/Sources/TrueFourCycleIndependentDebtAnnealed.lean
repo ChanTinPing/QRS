@@ -30,14 +30,14 @@ theorem independent_debt_weighted_bad_le {Ω : Type*}
   cases hBool : good x with
   | false =>
     by_cases hxB : B < D x
-    · simpa only [hBool, if_true, hxB] using le_add_of_nonneg_right hn
-    · simpa only [hBool, if_true, hxB, if_false] using add_nonneg (hw x hx) hn
+    · simpa only [hBool, ite_true, hxB] using le_add_of_nonneg_right hn
+    · simpa only [hBool, ite_true, hxB, ite_false] using add_nonneg (hw x hx) hn
   | true =>
     by_cases hxB : B < D x
     · have hterm := (le_div_iff₀ hB).2
         (mul_le_mul_of_nonneg_left (hxB.le.trans (hD x hx hBool)) (hw x hx))
-      simpa only [hBool, hxB, if_true, Bool.true_eq_false, if_false, zero_add] using hterm
-    · simpa only [hBool, hxB, if_false, Bool.true_eq_false, zero_add] using hn
+      simpa only [hBool, hxB, ite_true, Bool.true_eq_false, ite_false, zero_add] using hterm
+    · simpa only [hBool, hxB, ite_false, Bool.true_eq_false, zero_add] using hn
 
 /-- Sequence endpoint: errors are already normalized by the desired
 threshold (in the application B = epsilon * n^(3/2)). -/

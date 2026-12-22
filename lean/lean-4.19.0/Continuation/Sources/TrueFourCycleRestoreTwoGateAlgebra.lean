@@ -71,7 +71,7 @@ theorem restore_centered_pair_error (c d e : ℝ) (hc : c ∈ Set.Icc (0:ℝ) 1)
     |(d-c)*(e-c)-d*e| ≤ 2*c := by
   have hE : |e-c| ≤ 1 := abs_le.mpr ⟨by linarith [he.1,hc.2],by linarith [he.2,hc.1]⟩
   rw [show (d-c)*(e-c)-d*e = -(c*(e-c)+d*c) by ring,abs_neg]
-  refine (abs_add _ _).trans ?_
+  refine (abs_add_le _ _).trans ?_
   rw [abs_mul c (e-c),abs_mul d c,abs_of_nonneg hc.1,abs_of_nonneg hd.1]
   linarith only [mul_le_mul_of_nonneg_left hE hc.1,mul_le_mul_of_nonneg_right hd.2 hc.1]
 
@@ -80,7 +80,7 @@ theorem restore_interaction_right_error (c a b d e : ℝ) (hc : c ∈ Set.Icc (0
     (hd : d ∈ Set.Icc (0:ℝ) 1) (he : e ∈ Set.Icc (0:ℝ) 1) :
     |(-restoreRimRightIncrement c a b d e true) - a*b*d*e| ≤ 4*c := by
   rw [restore_rim_right_increment]
-  simp only [if_true]
+  simp only [ite_true]
   rw [show -((a-c)*(b-c)*(-d*e+c*(d+e)))-a*b*d*e =
     (((a-c)*(b-c)-a*b)*(d*e))-((a-c)*(b-c))*(c*(d+e)) by ring]
   refine (abs_sub _ _).trans ?_
@@ -102,17 +102,17 @@ theorem restore_rim_interaction_center_error (c a b d e : ℝ) (g h earlier : Bo
       restoreRimInteraction 0 a b d e g h earlier| ≤ (if g && h then 4*c else 0) := by
   rw [restore_rim_interaction_exact,restore_rim_interaction_zero]
   cases hBoth : g && h
-  · simp only [Bool.false_eq_true,if_false,sub_self,abs_zero,le_refl]
-  · simp only [if_true]
+  · simp only [Bool.false_eq_true,ite_false,sub_self,abs_zero,le_refl]
+  · simp only [ite_true]
     cases earlier
-    · simp only [Bool.false_eq_true,if_false]
+    · simp only [Bool.false_eq_true,ite_false]
       rw [show -restoreRimLeftIncrement c a b d e true - a*b*d*e =
           -restoreRimRightIncrement c d e a b true - d*e*a*b by
         rw [restore_rim_left_increment,restore_rim_right_increment]
-        simp only [if_true]
+        simp only [ite_true]
         ring]
       exact restore_interaction_right_error c d e a b hc hd he ha hb
-    · simp only [if_true]
+    · simp only [ite_true]
       exact restore_interaction_right_error c a b d e hc ha hb hd he
 
 end

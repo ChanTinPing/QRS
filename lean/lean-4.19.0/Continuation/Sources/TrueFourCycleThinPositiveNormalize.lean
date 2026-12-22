@@ -41,7 +41,7 @@ theorem off_thin_actual_ordinary_host_harmonic_normalize
     rw [Real.sqrt_mul hN0.le,Real.sqrt_sq hp.le]
   have hPort : 6*h/((N:ℝ)*p)=6*p := by
     change 6*((N:ℝ)*p^2)/((N:ℝ)*p)=6*p
-    field_simp [hN0.ne',hp.ne']; ring
+    field_simp [hN0.ne',hp.ne']
   rw [hPort] at hPrice
   have hMass : 0< m*h/6 := by positivity
   have hT : 0<(T.card:ℝ) := hMass.trans_le hLive

@@ -19,9 +19,15 @@ theorem weighted_linear_kernel_integral (u : ℝ) :
   let F (x : ℝ) := (u+1-x) * Real.exp (x-u)
   have hDeriv (x : ℝ) : HasDerivAt F ((u-x)*Real.exp (x-u)) x := by
     unfold F
-    have hA := (hasDerivAt_const x (u+1)).sub (hasDerivAt_id x)
-    have hB := ((hasDerivAt_id x).sub_const u).exp
-    convert hA.mul hB using 1; simp [id]; ring
+    have hA : HasDerivAt (fun y : ℝ => u + 1 - y) (-1) x := by
+      have hfun : ((fun _ : ℝ => u + 1) - id) = (fun y : ℝ => u + 1 - y) := by
+        funext y
+        rfl
+      simpa only [hfun, zero_sub] using (hasDerivAt_const x (u + 1)).sub (hasDerivAt_id x)
+    have hB : HasDerivAt (fun y : ℝ => Real.exp (y - u)) (Real.exp (x - u)) x := by
+      simpa using ((hasDerivAt_id x).sub_const u).exp
+    convert hA.mul hB using 1
+    ring
   have hC : Continuous (fun x => (u-x)*Real.exp (x-u)) :=
     (continuous_const.sub continuous_id).mul (Real.continuous_exp.comp (continuous_id.sub continuous_const))
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hDeriv x)
@@ -72,14 +78,14 @@ theorem weighted_volterra_absorption {S P b A : ℝ} {X Y : ℝ → ℝ}
         dsimp only
         rw [Real.exp_sub]
         have hp : Real.exp u ≠ 0 := (Real.exp_pos u).ne'
-        field_simp [hp]; ring
+        field_simp [hp]
       _ ≤ M*Real.exp u := by
         simpa only [mul_one] using mul_le_mul_of_nonneg_left
           (exp_weighted_linear_kernel_le_one hu.1) (mul_nonneg hM0 (Real.exp_pos _).le)
   have hAll (u : ℝ) (hu : u ∈ Icc 0 S) :
       X u ≤ ((P+P^2)*A+P^2*b*M)*Real.exp u := by
     have H := (hMain u hu).trans
-      (mul_le_mul_of_nonneg_left (add_le_add_left (hAux u hu) _) hP)
+      (mul_le_mul_of_nonneg_left (add_le_add_right (hAux u hu) _) hP)
     have H' := mul_le_mul_of_nonneg_left (hInt u hu) (mul_nonneg (sq_nonneg P) hb)
     nlinarith
   have hAt : M ≤ (P+P^2)*A+P^2*b*M :=

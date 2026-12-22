@@ -16,7 +16,9 @@ theorem off_native_mass_step_inv_le_log {m : ℝ} (hm : 3 < m) :
   have hm₁ : 0 < m-3 := by linarith
   have hh := Real.log_le_sub_one_of_pos (div_pos hm₁ hm₀)
   rw [Real.log_div hm₁.ne' hm₀.ne',
-    show (m-3)/m-1 = -(3/m) by field_simp [hm₀.ne']] at hh
+    show (m-3)/m-1 = -(3/m) by
+      field_simp [hm₀.ne']
+      ring] at hh
   linarith only [hh]
 
 theorem off_native_accepted_log_telescope (m : ℝ) (L : ℕ)

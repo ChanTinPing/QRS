@@ -24,7 +24,7 @@ theorem degree_gate_face_weighted_matrix (G : Graph) (T : Finset Offer)
     unfold degreeGateWeightedAdj
     by_cases hh : f=e
     · simp [hh]
-    · rw [if_neg hh,mul_assoc,Finset.sum_mul,←sum_filter]
+    · rw [ite_eq_right hh,mul_assoc,Finset.sum_mul,←sum_filter]
       simp [hh]
   simp_rw [hD,←mul_sum]
   rw [sum_comm]
@@ -34,7 +34,7 @@ theorem degree_gate_face_weighted_matrix (G : Graph) (T : Finset Offer)
   apply sum_congr rfl
   intro q hq
   by_cases he : e∈q.edges
-  · simp only [he,true_and,if_true]
+  · simp only [he,true_and,ite_true]
     rw [←sum_filter,←mul_sum]
     have hE : q.edges.toFinset.erase e=
         G.toFinset.filter (fun f=>f∈q.edges ∧ f≠e) := by
@@ -51,9 +51,9 @@ theorem degree_gate_weighted_adj_has_support (T : Finset Offer) (h : ℝ)
   unfold degreeGateWeightedAdj
   by_cases hh : f=e
   · simp [hh]
-  · rw [if_neg hh]
+  · rw [ite_eq_right hh]
     have hE : T.filter (fun q=>e∈q.edges ∧ f∈q.edges)=∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply eq_empty_iff_forall_notMem.mpr
       intro q hq
       exact hs ⟨Ne.symm hh,q,(mem_filter.mp hq).1,(mem_filter.mp hq).2⟩
     simp [hE]

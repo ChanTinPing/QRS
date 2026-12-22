@@ -66,19 +66,18 @@ theorem guardedTimedBatch_congr_at_entered_children
                     guard (pre'++first.1)).run get).1) : ok a := by
                 apply hAll' d a
                 refine List.mem_cons_of_mem _ ?_
-                change _∈((A.stopAtMarkerGuard guard pre').run get).1
                 unfold A
                 rw [markerGuard_bind_run]
-                simp only [he,cont₁,Bool.false_eq_true,if_false]
+                simp only [he,cont₁,Bool.false_eq_true,ite_false]
                 exact List.mem_append_right _ ha
-              simp only [he,cont₁,cont₂,Bool.false_eq_true,if_false]
+              simp only [he,cont₁,cont₂,Bool.false_eq_true,ite_false]
               exact congrArg (fun z : List (Action C O)×(Bool⊕Action C O)=>(first.1++z.1,z.2))
                 (ih (pre'++first.1) hLater)
             · simp [he,cont₁,cont₂]
         simpa [annotatedTimedBatch,hv,stopAtMarkerGuard,hg,e,pre',A,B,cont₁,cont₂,run] using
           congrArg (fun z : List (Action C O)×(Bool⊕Action C O)=>(e::z.1,z.2)) hBind
-    · simpa only [annotatedTimedBatch,hv,if_false] using
-        ih pre (by simpa only [annotatedTimedBatch,hv,if_false] using hAll)
+    · simpa only [annotatedTimedBatch,hv,ite_false] using
+        ih pre (by simpa only [annotatedTimedBatch,hv,ite_false] using hAll)
 
 set_option maxHeartbeats 2500000 in
 theorem guardedTimed_congr_at_entered_callers

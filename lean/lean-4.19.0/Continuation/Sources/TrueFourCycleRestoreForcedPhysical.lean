@@ -70,8 +70,8 @@ theorem restore_timedBatch_succeeds {O C : Type*} (F : O→V→List (Action C O)
   | cons p ps ih =>
     obtain ⟨o,v⟩ := p
     by_cases hv : v<t
-    · cases hb : (F o v).2 <;> simp [timedBatch,hv,hb,ih,List.forall_mem_cons]
-    · simp [timedBatch,hv,ih,List.forall_mem_cons]
+    · cases hb : (F o v).2 <;> simp [timedBatch,hv,hb,ih]
+    · simp [timedBatch,hv,ih]
 
 set_option maxHeartbeats 700000 in
 /-- Literal ON survival, evaluated through the exterior catalogue with actual scheduled
@@ -94,7 +94,7 @@ theorem restore_forced_timed_is_ON {O C : Type*} {g : Graph} (off : Offer→Bool
     rw [restore_physical_focus_recurrence off prio g hg L hs _ (P.focusInHost c) _ _ hPar]
     by_cases hSafe : restoreForceSafe off g L prio (P.data c).focus t
     · have hOk : ok c t=true := decide_eq_true hSafe
-      simp only [restoreForcedTimed,hOk,if_true,Prod.snd,true_and,hSafe]
+      simp only [restoreForcedTimed,hOk,ite_true,true_and,hSafe]
       rw [restore_timedBatch_succeeds]
       have hChild (o : O) (ho : o ∈ P.catalog c) (ht : prio (P.kind o)<t) :
           (restoreForcedTimed ok (prio ∘ P.kind) P.catalog P.next k
@@ -122,7 +122,7 @@ theorem restore_forced_timed_is_ON {O C : Type*} {g : Graph} (off : Offer→Bool
         obtain ⟨hT,hC⟩ := P.sound c x.1 hxC
         exact (hChild x.1 hxC ht).mpr (h (P.kind x.1) hT hC ht)
     · have hOk : ok c t=false := decide_eq_false hSafe
-      simp only [restoreForcedTimed,hOk,Bool.false_eq_true,if_false,Prod.snd,hSafe,false_and]
+      simp only [restoreForcedTimed,hOk,Bool.false_eq_true,ite_false,hSafe,false_and]
 
 end
 end JSP960.TrueFourCycle

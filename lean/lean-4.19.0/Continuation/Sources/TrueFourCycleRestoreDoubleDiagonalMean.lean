@@ -99,7 +99,7 @@ theorem eventually_restore_native_double_diagonal_cell :
           exact (completeInitial_mem n e.1 e.2).mp he |>.1
         have hKeep' := hKeep
         simp only [higherOffNativeKeep,Bool.and_eq_true,decide_eq_true_eq] at hKeep'
-        rw [if_pos hKeep]
+        rw [ite_eq_left hKeep]
         by_cases hMask : M=higherOffNativeCell G v
         · have hSeed : restoreRimSeed G v.1 v.2.1 v.2.2.1 v.2.2.2=F :=
             (restore_seed_eq_literal_mask v G hCan).trans (congrArg (fun B=>B.image (higherOffSixEdges v)) hMask.symm)
@@ -117,14 +117,14 @@ theorem eventually_restore_native_double_diagonal_cell :
           have hCond : distinctCycle v.1 v.2.1 v.2.2.1 v.2.2.2 ∧
               M=higherOffNativeCell G v ∧ 1∈M ∧ 4∈M := ⟨hV.1,hMask,hV.2⟩
           simp only [G,g] at hCond
-          simpa only [restoreDoubleLiteralCell,if_pos hCond,hS,bit,if_true,mul_one] using
+          simpa only [restoreDoubleLiteralCell,ite_eq_left hCond,hS,bit,ite_true,mul_one] using
             hRaw.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hb0 hbQ _) (by norm_num))
         · have hNot : ¬(distinctCycle v.1 v.2.1 v.2.2.1 v.2.2.2 ∧
               M=higherOffNativeCell G v ∧ 1∈M ∧ 4∈M) := fun h=>hMask h.2.1
           simp only [G,g] at hNot
-          simp only [restoreDoubleLiteralCell,if_neg hNot,abs_zero]
+          simp only [restoreDoubleLiteralCell,ite_eq_right hNot,abs_zero]
           by_cases H : seed w=true <;> simp [bit,H,hq]
-      · rw [if_neg hKeep]
+      · rw [ite_eq_right hKeep]
         by_cases hs : seed w=true <;> simp [bit,hs,hq]
     calc
       _ ≤ (2*q^m)*p^r := hBound.trans (mul_le_mul_of_nonneg_left (hP F hr)
@@ -141,7 +141,7 @@ theorem eventually_restore_native_double_diagonal_cell :
   · have hZero (w : PrefixTrace J) : restoreDoubleLiteralCell n v M w=0 := by
       unfold restoreDoubleLiteralCell
       dsimp only
-      rw [if_neg (fun h=>hV ⟨h.1,h.2.2⟩)]
+      rw [ite_eq_right (fun h=>hV ⟨h.1,h.2.2⟩)]
     have hMean : mean Λ (fun w=>if higherOffNativeKeep n w then
         |restoreDoubleLiteralCell n v M w| else 0)=0 := by
       unfold mean

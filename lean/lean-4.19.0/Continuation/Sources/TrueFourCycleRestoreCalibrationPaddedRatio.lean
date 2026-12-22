@@ -23,7 +23,7 @@ theorem eventually_restore_pad_near_cut :
   have hN : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
   have h : (n:ℝ)*(higherOffNativePad n)^2≤(11/10:ℝ)*((n:ℝ)*(t4CutP n)^2) := hC
   have hSq : (higherOffNativePad n)^2≤(2*t4CutP n)^2 := by
-    apply (mul_le_mul_left hN).mp
+    apply (mul_le_mul_iff_right₀ hN).mp
     refine h.trans ?_
     nlinarith only [mul_nonneg hN.le (sq_nonneg (t4CutP n))]
   exact ⟨hP.1,(sq_le_sq₀ hP.1 (by positivity)).mp hSq⟩
@@ -32,7 +32,8 @@ theorem eventually_restore_calibration_epsilon_small :
     ∀ᶠ n : ℕ in atTop,(3:ℝ)*(n:ℝ)^(-nativeC4CutA/4)∈Icc (0:ℝ) (1/10) := by
   have ha : 0<nativeC4CutA/4 := by have ha := native_c4_cut_a_pos; positivity
   have ht : Tendsto (fun n : ℕ=>(3:ℝ)*(n:ℝ)^(-(nativeC4CutA/4))) atTop (𝓝 0) := by
-    simpa only [mul_zero] using ((tendsto_rpow_neg_atTop ha).comp tendsto_natCast_atTop_atTop).const_mul (3:ℝ)
+    simpa only [Function.comp_def,mul_zero] using
+      ((tendsto_rpow_neg_atTop ha).comp tendsto_natCast_atTop_atTop).const_mul (3:ℝ)
   filter_upwards [ht.eventually_le_const (by norm_num : (0:ℝ)<1/10)] with n h
   exact ⟨by positivity,by simpa only [neg_div] using h⟩
 

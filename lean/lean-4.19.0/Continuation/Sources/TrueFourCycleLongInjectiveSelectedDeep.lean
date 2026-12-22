@@ -35,7 +35,6 @@ theorem longInjective_raw_selected_deep_curvature
       intro m n R hM hB
       have hPerm := degree_gate_mark_remainder_perm A.toList (Finset.nodup_toList _) m n R hM
       rw [Finset.toList_toFinset] at hPerm
-      dsimp only
       rw [degree_gate_mean_perm _ hPerm]
       have hDeep := of_decide_eq_true (Bool.and_eq_true_iff.mp hB).1
       exact degree_gate_raw_deep_coefficient g T hT e he p τ a d L m n s hs hDeep)

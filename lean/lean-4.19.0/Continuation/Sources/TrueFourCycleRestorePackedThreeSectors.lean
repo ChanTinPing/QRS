@@ -47,16 +47,16 @@ theorem restore_gate_read_weight_left_exact (c t : ℝ) (z : RestorePorts→ℝ)
   rw [←Bool.decide_congr (restore_left_gate_mark_event z t)]
   by_cases h : restoreReadCuts (restoreGateProbe ({0,1}:Finset (Fin 4)) t) z
   · have hGate : restoreReadCuts (restoreGateProbe restoreLeftPair t) z := h
-    simp only [h,hGate,decide_true,restorePhysicalProbeDelta,restoreRealBit,if_true,one_mul,
-      restoreRimLeftIncrement,restoreRimTwoScore,restoreRimPair,Bool.false_eq_true,if_false,
-      Fin.prod_univ_four,restoreKillMask,restoreLeftPair,Finset.mem_insert,Finset.mem_singleton,eq_self_iff_true,
+    simp only [h,decide_true,restorePhysicalProbeDelta,restoreRealBit,ite_true,one_mul,
+      restoreRimLeftIncrement,restoreRimTwoScore,restoreRimPair,Bool.false_eq_true,ite_false,
+      Fin.prod_univ_four,restoreKillMask,restoreLeftPair,Finset.mem_insert,Finset.mem_singleton,
       show (1:Fin 4)≠0 by decide,show (2:Fin 4)≠0 by decide,show (2:Fin 4)≠1 by decide,
       show (3:Fin 4)≠0 by decide,show (3:Fin 4)≠1 by decide,false_or,true_or]
     change c*c*((x 2-c)*(x 3-c))-(x 0-c)*(x 1-c)*((x 2-c)*(x 3-c))=_
     unfold x restoreRealBit
     ring
   · have hGate : ¬restoreReadCuts (restoreGateProbe restoreLeftPair t) z := h
-    simp [h,hGate,restorePhysicalProbeDelta,restoreRimLeftIncrement,restoreRealBit]
+    simp [hGate,restorePhysicalProbeDelta,restoreRimLeftIncrement,restoreRealBit]
 
 theorem restore_gate_read_weight_right_exact (c t : ℝ) (z : RestorePorts→ℝ) :
     let x (i : Fin 4) := restoreRealBit (1<z (.inl i))
@@ -67,16 +67,16 @@ theorem restore_gate_read_weight_right_exact (c t : ℝ) (z : RestorePorts→ℝ
   rw [←Bool.decide_congr (restore_right_gate_mark_event z t)]
   by_cases h : restoreReadCuts (restoreGateProbe ({2,3}:Finset (Fin 4)) t) z
   · have hGate : restoreReadCuts (restoreGateProbe restoreRightPair t) z := h
-    simp only [h,hGate,decide_true,restorePhysicalProbeDelta,restoreRealBit,if_true,one_mul,
-      restoreRimRightIncrement,restoreRimTwoScore,restoreRimPair,Bool.false_eq_true,if_false,
-      Fin.prod_univ_four,restoreKillMask,restoreRightPair,Finset.mem_insert,Finset.mem_singleton,eq_self_iff_true,
+    simp only [h,decide_true,restorePhysicalProbeDelta,restoreRealBit,ite_true,one_mul,
+      restoreRimRightIncrement,restoreRimTwoScore,restoreRimPair,Bool.false_eq_true,ite_false,
+      Fin.prod_univ_four,restoreKillMask,restoreRightPair,Finset.mem_insert,Finset.mem_singleton,
       show (0:Fin 4)≠2 by decide,show (0:Fin 4)≠3 by decide,show (1:Fin 4)≠2 by decide,
       show (1:Fin 4)≠3 by decide,show (3:Fin 4)≠2 by decide,false_or,true_or]
     change (x 0-c)*(x 1-c)*(c*c)-(x 0-c)*(x 1-c)*((x 2-c)*(x 3-c))=_
     unfold x restoreRealBit
     ring
   · have hGate : ¬restoreReadCuts (restoreGateProbe restoreRightPair t) z := h
-    simp [h,hGate,restorePhysicalProbeDelta,restoreRimRightIncrement,restoreRealBit]
+    simp [hGate,restorePhysicalProbeDelta,restoreRimRightIncrement,restoreRealBit]
 
 /-- At a fixed named mark pair the true packed score decomposes
     exactly. The positive interaction is not part of either signed
@@ -100,12 +100,12 @@ theorem restore_packed_three_sectors (l : Finset (Fin 4)) (z : RestorePorts→�
       if onL then restorePhysicalProbeDelta restoreLeftPair c (restoreGateProbe restoreLeftPair t) z else 0 := by
     cases hL : onL
     · simp [g,hL,restoreRimLeftIncrement]
-    · simpa only [g,hL,Bool.true_and,if_true,life] using restore_gate_read_weight_left_exact c t z
+    · simpa only [g,hL,Bool.true_and,ite_true,life] using restore_gate_read_weight_left_exact c t z
   have hR : restoreRimRightIncrement c (x 0) (x 1) (x 2) (x 3) h =
       if onR then restorePhysicalProbeDelta restoreRightPair c (restoreGateProbe restoreRightPair s) z else 0 := by
     cases hR : onR
     · simp [h,hR,restoreRimRightIncrement]
-    · simpa only [h,hR,Bool.true_and,if_true,life] using restore_gate_read_weight_right_exact c s z
+    · simpa only [h,hR,Bool.true_and,ite_true,life] using restore_gate_read_weight_right_exact c s z
   unfold restorePackedRimScore
   dsimp only
   rw [hX 0,hX 1,hX 2,hX 3,←hL,←hR]

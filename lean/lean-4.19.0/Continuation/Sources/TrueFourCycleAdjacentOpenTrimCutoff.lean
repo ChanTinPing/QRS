@@ -41,7 +41,7 @@ theorem adjacent_open_short_trim_log_square {c η : ℝ} (hc : 0<c) (hη : 0<η)
     push_cast
     exact (mul_le_mul_of_nonneg_left hlog hL0).trans hProd
   have H := Real.exp_le_exp.mpr hExp
-  rw [Real.exp_nat_mul,Real.exp_log hp,Real.exp_log (by norm_num : (0:ℝ)<2)] at H
+  rw [Real.exp_natCast_mul,Real.exp_log hp,Real.exp_log (by norm_num : (0:ℝ)<2)] at H
   rwa [hK]
 
 #print axioms adjacent_open_short_trim_log_square

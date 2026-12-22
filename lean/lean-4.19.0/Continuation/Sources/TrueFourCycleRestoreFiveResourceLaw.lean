@@ -96,8 +96,8 @@ theorem restore_real_five_port_pushforward {n J : ℕ} (v : HigherOffTuple n) (g
       restoreSparseRead live inc := by
     funext z i
     by_cases hi : i∈live
-    · rw [restoreSparseRead,dif_pos hi,←hPhys ⟨i,hi⟩,restore_private_life_live_slot]
-    · rw [restoreSparseRead,dif_neg hi,restore_private_life_absent e z _ hi]
+    · rw [restoreSparseRead,dite_eq_left hi,←hPhys ⟨i,hi⟩,restore_private_life_live_slot]
+    · rw [restoreSparseRead,dite_eq_right hi,restore_private_life_absent e z _ hi]
   rw [ht]
   exact restore_sparse_read_preserving live inc ν
 

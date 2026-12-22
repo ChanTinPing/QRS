@@ -59,7 +59,7 @@ theorem off_native_actual_disjoint_exposing_endpoint_loss
     intro u hu v hv h
     change u∈E at hu
     change v∈E at hv
-    simp only [E,offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hu hv
+    simp only [E,offExposeEndpoints,degreeGateBirthParent,mem_insert,mem_singleton] at hu hv
     rcases hu with rfl|rfl <;> rcases hv with rfl|rfl
     · rfl
     · exact False.elim (ha h)
@@ -69,7 +69,7 @@ theorem off_native_actual_disjoint_exposing_endpoint_loss
     intro u hu v hv h
     change u∈F at hu
     change v∈F at hv
-    simp only [F,offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hu hv
+    simp only [F,offExposeEndpoints,degreeGateBirthParent,mem_insert,mem_singleton] at hu hv
     rcases hu with rfl|rfl <;> rcases hv with rfl|rfl
     · rfl
     · exact False.elim (hb h)
@@ -78,7 +78,7 @@ theorem off_native_actual_disjoint_exposing_endpoint_loss
   have hAll : (E∪F).image C.φ⊆offNativeOfferLabels q := by
     intro w hw
     obtain ⟨u,hu,rfl⟩ := mem_image.mp hw
-    simp only [E,F,offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,
+    simp only [E,F,offExposeEndpoints,degreeGateBirthParent,
       mem_union,mem_insert,mem_singleton] at hu
     rcases hu with (rfl|rfl)|(rfl|rfl)
     · exact ha₁
@@ -94,7 +94,7 @@ theorem off_native_actual_disjoint_exposing_endpoint_loss
     · intro h
       have hh₁ : C.φ m.a∈F.image C.φ := by rw [←h]; simp [E,offExposeEndpoints,degreeGateBirthParent]
       have hh₂ : C.φ m.b∈F.image C.φ := by rw [←h]; simp [E,offExposeEndpoints,degreeGateBirthParent]
-      simp only [F,offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,
+      simp only [F,offExposeEndpoints,degreeGateBirthParent,
         image_insert,image_singleton,mem_insert,mem_singleton] at hh₁ hh₂
       rcases hh₁ with hA|hA <;> rcases hh₂ with hB|hB
       · exact False.elim (ha (hA.trans hB.symm))

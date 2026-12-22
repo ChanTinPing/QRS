@@ -49,8 +49,8 @@ theorem off_short_actual_footprint_table_full
   let h := off_short_original_native_marked_footprints N d W.length V.length k G base (e.val,(W,V),τ) hz hSort
   have hh := Classical.choose_spec (Classical.choose_spec h)
   refine ⟨?_,?_⟩
-  · simpa only [Q,offShortActualFootprintTable,dif_pos hz,h,J,C,hs] using hh.2.2.2.1
-  · simpa only [Q,offShortActualFootprintTable,dif_pos hz,h,J,C,hs] using hh.2.2.2.2.1
+  · simpa only [Q,offShortActualFootprintTable,dite_eq_left hz,h,J,C,hs] using hh.2.2.2.1
+  · simpa only [Q,offShortActualFootprintTable,dite_eq_left hz,h,J,C,hs] using hh.2.2.2.2.1
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

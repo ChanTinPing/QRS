@@ -41,7 +41,7 @@ theorem remove_unpaid_mark_slots_factorial_cost
     rw [show α^m=α^k*α^d by rw [←pow_add,←hm]]
     have hAp : α^d≠0 := pow_ne_zero _ hA.ne'
     rw [show ((↑(m+1):ℝ)^d/α^d)*(α^k*α^d/(m.factorial:ℝ))=
-        (α^k*((↑(m+1):ℝ)^d))/(m.factorial:ℝ) by field_simp [hAp]; ring]
+        (α^k*((↑(m+1):ℝ)^d))/(m.factorial:ℝ) by field_simp [hAp]]
     apply (div_le_div_iff₀ hK hZero).mpr
     have h := mul_le_mul_of_nonneg_left hFact (by positivity : 0≤α^k)
     convert h using 1; ring

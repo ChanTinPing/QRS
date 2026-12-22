@@ -66,7 +66,6 @@ theorem eventually_adjacent_open_actual_private_masked_contraction :
       rw [hDval,hPval]
       refine le_of_eq_of_le ?_ (hMask r g hg K hK hF hTriple w)
       refine Finset.sum_congr rfl fun d _=>?_
-      dsimp only
       split_ifs <;> rfl)
   refine ⟨fun w=>hAbs w.c w.a w.property.2.2.symm,?_⟩
   unfold nativeAdjacentSignedContraction nativeAdjacentOpenMask openWedgeFourthLabels
@@ -76,7 +75,6 @@ theorem eventually_adjacent_open_actual_private_masked_contraction :
   apply congrArg abs
   refine Finset.sum_congr rfl fun w _=>congrArg (K' w * ·) ?_
   refine Finset.sum_congr rfl fun d _=>?_
-  dsimp only
   split_ifs <;> rfl
 
 #print axioms eventually_adjacent_open_actual_private_masked_contraction

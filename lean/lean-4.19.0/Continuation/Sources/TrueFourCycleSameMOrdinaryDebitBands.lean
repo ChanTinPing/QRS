@@ -86,8 +86,8 @@ theorem ordinary_native_window_debit_eq_Ico (n r A : ℕ) (a : ℝ) (base : Offe
       (fun G=>if A ≤ i then ordinaryNativeNegativeDebit n base q₀ i G else 0) i 0
         (physicalCompleteGraph n) = if A ≤ i then ordinaryNativeGuardedDebit n r a base q₀ i else 0 := by
     by_cases hi : A ≤ i
-    · simp only [if_pos hi,ordinaryNativeGuardedDebit]
-    · simp only [if_neg hi,ordinary_guarded_zero_score]
+    · simp only [ite_eq_left hi,ordinaryNativeGuardedDebit]
+    · simp only [ite_eq_right hi,ordinary_guarded_zero_score]
   unfold ordinaryNativeWindowDebit ordinaryNativeDebitOn
   simp_rw [hPoint]
   rw [←Finset.sum_filter]
@@ -152,7 +152,7 @@ theorem ordinary_native_accumulated_debit_le_bands_plus_unpaid_early
       ordinaryNativeDebitOn n r a base q₀ (Ico 0 A)+
       ((∑ i∈Ico A J,Bthick i)+(∑ i∈Ico J (lowerCommonSteps n),Bthin i)) := by
   rw [ordinary_native_accumulated_debit_split n r A J a base q₀ hAJ hJH]
-  exact add_le_add_left (add_le_add (ordinary_native_debit_on_le n r a base q₀ _ _ hThick)
+  exact add_le_add_right (add_le_add (ordinary_native_debit_on_le n r a base q₀ _ _ hThick)
     (ordinary_native_debit_on_le n r a base q₀ _ _ hThin)) _
 
 def ordinaryQuarterJoin (n : ℕ) : ℕ := actualCut (3/20:ℝ) n

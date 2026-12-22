@@ -70,8 +70,8 @@ private theorem raw_proxy_prefix_outcome_markov {W : Type*} (P : OutcomeLaw W)
   apply mul_le_mul_of_nonneg_left _ (P.weight_nonneg _ hw)
   unfold bit
   by_cases h : t<f w
-  · simpa only [h,decide_true,if_true,one_mul] using h.le
-  · simp only [h,decide_false,Bool.false_eq_true,if_false,zero_mul]
+  · simpa only [h,decide_true,ite_true,one_mul] using h.le
+  · simp only [h,decide_false,Bool.false_eq_true,ite_false,zero_mul]
     exact hf w hw
 
 theorem eventually_native_raw_proxy_error_amount_tail :

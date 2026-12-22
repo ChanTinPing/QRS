@@ -66,7 +66,7 @@ theorem effective_proxy_accepted_tip_chart_roster
     have E : (fun j : Fin k=>w z ⟨j.val+1,by omega⟩)=xs := congrArg Prod.fst e
     exact E ▸ hz'
   have H := effective_proxy_accepted_weighted_roster (k:=k) hn hLate hg center u v ok hOk hK
-  letI (a : Fin k→I) (b : I) : Decidable (ok a b) := Classical.propDecidable _
+  let (a : Fin k→I) (b : I) : Decidable (ok a b) := Classical.propDecidable _
   refine (show (∑ x∈roster,|m x|)=(∑ y : Y,if ok y.1 y.2 then |m₀ y| else 0) from ?_).le.trans ?_
   · have E : (∑ y : Y,if ok y.1 y.2 then |m₀ y| else 0)=∑ y∈B,|m₀ y| := by
       rw [←Finset.sum_filter (p:=fun y : Y=>ok y.1 y.2)]

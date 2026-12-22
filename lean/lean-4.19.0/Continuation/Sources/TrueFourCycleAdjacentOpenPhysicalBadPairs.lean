@@ -19,11 +19,11 @@ private theorem adjacent_sum_existence_le_sum_fibres {X I : Type*} [Fintype X] [
   apply Finset.sum_le_sum
   intro x _
   by_cases hx : p x
-  · rw [if_pos hx]
+  · rw [ite_eq_left hx]
     obtain ⟨i,hi⟩ := h x hx
-    exact (show P x=(if E i x then P x else 0) by rw [if_pos hi]).le.trans
+    exact (show P x=(if E i x then P x else 0) by rw [ite_eq_left hi]).le.trans
       (Finset.single_le_sum (f:=fun j=>if E j x then P x else 0) (fun j _=>ite_nonneg (hP x) le_rfl) (Finset.mem_univ i))
-  · rw [if_neg hx]
+  · rw [ite_eq_right hx]
     exact Finset.sum_nonneg (fun j _=>ite_nonneg (hP x) le_rfl)
 
 theorem adjacent_open_physical_bad_pair_sum

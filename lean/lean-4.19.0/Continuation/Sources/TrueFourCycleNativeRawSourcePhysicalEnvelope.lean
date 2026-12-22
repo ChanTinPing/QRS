@@ -37,7 +37,7 @@ def nativeSourceMixedError (n : ℕ) (T : Offer) (ρ : Equiv.Perm (Fin 3)) (t s 
 
 theorem native_source_unit_square_both :
     ∀ᵐ z ∂clockMeasure.prod clockMeasure, z.1∈Ioc (0:ℝ) 1∧z.2∈Ioc (0:ℝ) 1 := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have h : ∀ᵐ x ∂clockMeasure,x∈Ioc (0:ℝ) 1 := ae_restrict_mem measurableSet_Ioc
   apply (Measure.ae_prod_iff_ae_ae
     ((measurable_fst measurableSet_Ioc).inter (measurable_snd measurableSet_Ioc))).mpr
@@ -81,7 +81,7 @@ theorem eventually_native_raw_sources_physical_weighted (W : ℝ) :
               |nativeSourceMixedError n T (ρ T) z.1 z.2 h| else 0
           ∂clockMeasure.prod clockMeasure))≤nativeConnectedTransferBudget W n := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hU : ∀ᵐ t ∂clockMeasure,t∈Ioc (0:ℝ) 1 := ae_restrict_mem measurableSet_Ioc
   have h1 : clockMeasure.real univ≤1 := by simp
   have h2 : (clockMeasure.prod clockMeasure).real univ≤1 := by simp
@@ -98,7 +98,7 @@ theorem eventually_native_raw_sources_physical_weighted (W : ℝ) :
     let w (t : ℝ) := Real.sqrt (1+2*D*t)
     let b (T : Offer) (h : PrefixTrace (lowerCommonSteps n)) (t : ℝ) :=
       signedPhysicalWeight (nativeSourceOrderedEqualError n T (ρ T) t h) (w t)
-    have hM (T : Offer) : Measurable (a T) := measurable_pi_lambda _ (fun _=>measurable_id)
+    have hM (T : Offer) : Measurable (a T) := Measurable.of_eval (fun _=>measurable_id)
     have hW : Measurable w := by fun_prop
     have hB (T : Offer) (h : PrefixTrace (lowerCommonSteps n)) : Measurable (b T h) := by
       have hE : Measurable (fun t=>nativeSourceOrderedEqualError n T (ρ T) t h) :=
@@ -129,7 +129,7 @@ theorem eventually_native_raw_sources_physical_weighted (W : ℝ) :
     let b (T : Offer) (h : PrefixTrace (lowerCommonSteps n)) (z : ℝ×ℝ) :=
       if z.2≤z.1 then signedPhysicalWeight (nativeSourceMixedError n T (ρ T) z.1 z.2 h) (w z) else 0
     have hM (T : Offer) : Measurable (a T) := by
-      apply measurable_pi_lambda
+      apply Measurable.of_eval
       intro i
       fin_cases i <;> simp [a,nativeGateCutoffs,measurable_fst,measurable_snd]
     have hW : Measurable w := by unfold w effectiveLinkPhysicalProfile; fun_prop
@@ -145,7 +145,7 @@ theorem eventually_native_raw_sources_physical_weighted (W : ℝ) :
     have hWeight : ∀ᵐ z ∂clockMeasure.prod clockMeasure,∀ T∈physicalCompleteOffers n,∀ h∈Q.outcomes,|b T h z|≤1 := by
       filter_upwards [native_source_unit_square_both] with z hz T _ h _
       by_cases htz : z.2≤z.1
-      · simp only [b,if_pos htz]
+      · simp only [b,ite_eq_left htz]
         rw [signed_physical_weight_abs_eq (by unfold w effectiveLinkPhysicalProfile; positivity)]
         exact (native_source_profile_unit_le_one hD hz.1.1.le).2
       · simp [b,htz]

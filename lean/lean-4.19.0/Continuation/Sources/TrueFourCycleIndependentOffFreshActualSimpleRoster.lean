@@ -38,12 +38,12 @@ theorem off_fresh_endpoint_mask_cover {I : Type*} [Fintype I]
   · have hBan : ¬∀ j∈offFreshInteriorTags m,offFreshWalkVertex m x w j∉F := by
       intro h
       exact hBad (Finset.mem_filter.mpr ⟨hAll,hRep,h⟩)
-    push_neg at hBan
+    push Not at hBan
     obtain ⟨j,hj,hHit⟩ := hBan
     exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
       ⟨(j,offFreshWalkVertex m x w j),Finset.mem_product.mpr ⟨hj,hHit⟩,
         Finset.mem_filter.mpr ⟨hAll,rfl⟩⟩)
-  · push_neg at hRep
+  · push Not at hRep
     obtain ⟨q,hq,hHit⟩ := hRep
     exact Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨q,hq,Finset.mem_filter.mpr ⟨hAll,hHit⟩⟩)
 

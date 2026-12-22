@@ -65,7 +65,7 @@ theorem native_C4_prefix_good_to_terminal (W : Type*) [Fintype W] [DecidableEq W
     change |M/b-8/3|<1/16 at hMean
     have h := mul_lt_mul_of_pos_right hMean hb0
     rw [←abs_of_pos hb0,←abs_mul,abs_of_pos hb0] at h
-    have he : (M/b-8/3)*b=M-(8/3:ℝ)*b := by field_simp; ring
+    have he : (M/b-8/3)*b=M-(8/3:ℝ)*b := by field_simp
     rw [he] at h
     linarith only [h]
   have hT : |T-M|<c4PrefixErr*X := hNoise
@@ -74,15 +74,15 @@ theorem native_C4_prefix_good_to_terminal (W : Type*) [Fintype W] [DecidableEq W
     rw [abs_mul,abs_of_nonneg (by norm_num : 0≤(8/3:ℝ)),abs_sub_comm]
     exact mul_le_mul_of_nonneg_left hShift (by norm_num)
   have h := (abs_add_le ((S-T)+(T-M)+(M-(8/3:ℝ)*b)) ((8/3:ℝ)*(b-c))).trans
-    (add_le_add_right ((abs_add_le ((S-T)+(T-M)) (M-(8/3:ℝ)*b)).trans
-      (add_le_add_right (abs_add_le (S-T) (T-M)) _)) _)
+    (add_le_add_left ((abs_add_le ((S-T)+(T-M)) (M-(8/3:ℝ)*b)).trans
+      (add_le_add_left (abs_add_le (S-T) (T-M)) _)) _)
   have hFinal : |S-(8/3:ℝ)*c|<c/4 := by
     rw [show (S-T)+(T-M)+(M-(8/3:ℝ)*b)+(8/3:ℝ)*(b-c)=S-(8/3:ℝ)*c by ring] at h
-    norm_num [c4PrefixErr] at hT hS hR
+    unfold c4PrefixErr at hT hS hR
     linarith only [h,hT,hS,hM,hR,hCap,hb2,hX]
   apply decide_eq_true
   change |S/c-8/3|<1/4
-  rw [show S/c-8/3=(S-(8/3:ℝ)*c)/c by field_simp; ring,abs_div,abs_of_pos hc0]
+  rw [show S/c-8/3=(S-(8/3:ℝ)*c)/c by field_simp,abs_div,abs_of_pos hc0]
   exact (div_lt_iff₀ hc0).mpr (by linarith only [hFinal])
 
 theorem actual_static_sameM_TV_one_of_prefix_measurable_suffix_mean
@@ -109,7 +109,8 @@ theorem actual_static_sameM_TV_one_of_prefix_measurable_suffix_mean
     dsimp [L]
     have h1 := (tendsto_rpow_neg_atTop (show (0:ℝ)<1 by norm_num)).comp hCast
     have h2 := ((tendsto_rpow_neg_atTop (show (0:ℝ)<1/100 by norm_num)).comp hCast).div_const ((c4PrefixErr/2560)^2)
-    simpa only [zero_div,add_zero,mul_zero,show -(1/100:ℝ)=-1/100 by ring] using (h1.add h2).const_mul (5:ℝ)
+    simpa only [zero_div,add_zero,mul_zero,Function.comp_def,show -(1/100:ℝ)=-1/100 by ring]
+      using (h1.add h2).const_mul (5:ℝ)
   let d (n : ℕ) (r : ActualRank (physicalCompleteOffers n)) :=
     c4PrefixErr/(n:ℝ)≤|observedDensity (nativeC4ObservedRoot n r)-nativeC4PrefixPredictedDensity n r|
   let m (n : ℕ) (r : ActualRank (physicalCompleteOffers n)) :=
@@ -151,7 +152,7 @@ theorem actual_static_sameM_TV_one_of_prefix_measurable_suffix_mean
       simp [hBad] at hGood
     change prob (t4RankN n) (fun r=> !nativeRankC4Window n r)≤e i
     have hComp : prob (t4RankN n) (fun r=> !nativeRankC4Window n r)≤
-        prob (t4RankN n) (fun r=>decide (∃ j,f j r)) := by
+        prob (t4RankN n) (fun r=>@decide (∃ j,f j r) Fintype.decidableExistsFintype) := by
       unfold prob
       apply sum_le_sum
       intro r hr

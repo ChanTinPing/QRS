@@ -42,7 +42,6 @@ theorem off_long_root_endpoint_count_mass
   rw [hU,Finset.sum_const,nsmul_eq_mul]
   rw [pow_succ,inv_pow]
   field_simp [hh.ne']
-  ring
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

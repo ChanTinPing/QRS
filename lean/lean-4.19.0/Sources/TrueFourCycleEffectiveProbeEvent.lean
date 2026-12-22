@@ -21,15 +21,15 @@ theorem effective_left_lifetime_event_measurable {L : ℕ} (k : ℕ) (t : ℝ)
   cases i with
   | inl i =>
     by_cases h0 : i.val=0
-    · simp only [effectiveLeftDeadline,dif_pos h0,effectiveDeadlineSet,Set.mem_Ioi]
+    · simp only [effectiveLeftDeadline,dite_eq_left h0,effectiveDeadlineSet,Set.mem_Ioi]
       exact measurableSet_lt measurable_const (hLife (.inl i))
     · by_cases hi : i.val≤k
-      · simp only [effectiveLeftDeadline,dif_neg h0,if_pos hi,effectiveDeadlineSet,Set.mem_Ioi]
+      · simp only [effectiveLeftDeadline,dite_eq_right h0,ite_eq_left hi,effectiveDeadlineSet,Set.mem_Ioi]
         exact measurableSet_lt (hMark _) (hLife (.inl i))
       · simp [effectiveLeftDeadline,h0,hi,effectiveDeadlineSet]
   | inr i =>
     by_cases hi : i.val<k
-    · simp only [effectiveLeftDeadline,if_pos hi,effectiveDeadlineSet,Set.mem_Ioi]
+    · simp only [effectiveLeftDeadline,ite_eq_left hi,effectiveDeadlineSet,Set.mem_Ioi]
       exact measurableSet_lt (hMark i) (hLife (.inr i))
     · simp [effectiveLeftDeadline,hi,effectiveDeadlineSet]
 
@@ -39,10 +39,10 @@ theorem effective_right_lifetime_event_measurable {L : ℕ} (k : ℕ) (t : ℝ)
   let f (z : EffectiveProbeTape L) : EffectiveProbeTape L :=
     (fun j=>z.1 j.rev, fun j=>z.2 (effectivePathLifeRev j))
   have hf : Measurable f :=
-    (measurable_pi_lambda _ fun j=>(measurable_pi_apply j.rev).comp measurable_fst).prodMk
-      (measurable_pi_lambda _ fun j=>(measurable_pi_apply (effectivePathLifeRev j)).comp measurable_snd)
+    (Measurable.of_eval fun j=>(measurable_pi_apply j.rev).comp measurable_fst).prodMk
+      (Measurable.of_eval fun j=>(measurable_pi_apply (effectivePathLifeRev j)).comp measurable_snd)
   have hZ := (effective_left_lifetime_event_measurable k t (effectivePathLifeRev i)).preimage hf
-  simpa only [preimage_setOf_eq,f,effectiveRightDeadline,effective_path_life_rev_rev] using hZ
+  simpa only [preimage_ofPred_eq,f,effectiveRightDeadline,effective_path_life_rev_rev] using hZ
 
 def EffectiveJointProbeEvent {L : ℕ} (k l : ℕ) (t s : ℝ) : Set (EffectiveProbeTape L) :=
   {z | (EffectiveOrderedMarkPrefix z.1 k t ∧ EffectiveOrderedMarkPrefix (fun i=>z.1 i.rev) l s) ∧
@@ -52,7 +52,7 @@ def EffectiveJointProbeEvent {L : ℕ} (k l : ℕ) (t s : ℝ) : Set (EffectiveP
 theorem effective_joint_probe_event_measurable {L : ℕ} (k l : ℕ) (t s : ℝ) :
     MeasurableSet (EffectiveJointProbeEvent (L:=L) k l t s) := by
   unfold EffectiveJointProbeEvent
-  simp only [setOf_and,setOf_forall]
+  simp only [ofPred_and,ofPred_forall]
   refine ((effective_ordered_prefix_measurable k t).preimage measurable_fst).inter
     ((effective_ordered_reflected_prefix_measurable l s).preimage measurable_fst) |>.inter ?_
   exact MeasurableSet.iInter (fun i=>(effective_left_lifetime_event_measurable k t i).inter

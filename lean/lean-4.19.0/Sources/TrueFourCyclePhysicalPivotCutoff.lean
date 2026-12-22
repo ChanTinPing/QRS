@@ -72,7 +72,7 @@ theorem actualRoot_difference_has_physicalPivotAt {d : ℕ} {S : Finset Offer}
     · simp
     · intro U hU
       have hU' := Finset.mem_toList.mp hU
-      simpa only [queryClock,rosterClock,dif_pos hU'] using hn (label.symm ⟨U,hU'⟩)
+      simpa only [queryClock,rosterClock,dite_eq_left hU'] using hn (label.symm ⟨U,hU'⟩)
   have hOcc (a b : Fin d → ℝ) (ha : Function.Injective a) (hb : Function.Injective b)
       (ha1 : ∀ j, a j ≤ 1) (hb1 : ∀ j, b j ≤ 1)
       (hat : ∀ j, a j ≠ t) (hbt : ∀ j, b j ≠ t)
@@ -102,10 +102,10 @@ theorem actualRoot_difference_has_physicalPivotAt {d : ℕ} {S : Finset Offer}
   change (∃ _, _) ∨ (∃ _, _)
   by_cases ha : e.val ∈ (scan g (openedOrder S.toList (queryClock label x) t)).1 <;>
     by_cases hb : e.val ∈ (scan g (openedOrder S.toList (queryClock label y) t)).1
-  · exact (hDiff (by simp only [pind,ha,hb,if_true])).elim
+  · exact (hDiff (by simp only [pind,ha,hb,ite_true])).elim
   · exact Or.inl (hOcc x y hx hy hx1 hy1 hxt hyt hAgree hCapX hCapY ha hb)
   · exact Or.inr (hOcc y x hy hx hy1 hx1 hyt hxt (fun j h => (hAgree j h).symm) hCapY hCapX hb ha)
-  · exact (hDiff (by simp only [pind,ha,hb,if_false])).elim
+  · exact (hDiff (by simp only [pind,ha,hb,ite_false])).elim
 
 end
 end JSP960.TrueFourCycle

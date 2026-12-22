@@ -49,15 +49,16 @@ theorem actual_all_left_native_word_is_recorded
     have h := forwardDecodedCaller_eligible B hinit z W.inPool W.noRepeated j
     exact (visit_spec P h).1
   have hFaces : V.map PivotVisit.face=A := by
-    apply List.ext_getElem (by simp [V,nativeNonincidentVisits,w])
+    apply List.ext_getElem (by simp [V,nativeNonincidentVisits])
     intro j hj ha
-    simp only [List.getElem_map,List.getElem_ofFn]
+    simp only [List.getElem_map]
     have hh := hV ⟨j,by simpa [w] using ha⟩
     simpa [V,nativeNonincidentVisits,w,List.getElem_map] using hh
   refine ⟨hFaces,nonincident_recorded_word_of_pointwise_predecessors z V ?_⟩
   intro j
   let j' : Fin w.length := ⟨j.val,by simpa [V,nativeNonincidentVisits,w] using j.isLt⟩
   have hJP : V.get j=visit P (W.caller B hinit j') (W.caller B hinit j',W.key j') := by
+    rw [List.get_eq_getElem]
     simp [V,nativeNonincidentVisits,j',P]
   have hCat := forwardDecodedCaller_eligible B hinit z W.inPool W.noRepeated j'
   have hSpec := (visit_spec P hCat).2

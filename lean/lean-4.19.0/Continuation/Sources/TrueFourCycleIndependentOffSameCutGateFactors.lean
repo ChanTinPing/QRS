@@ -59,7 +59,7 @@ theorem off_portable_same_cut_gate_factors {η γ a v : ℝ} (M j : ℕ)
   have hP : 0≤P := by dsimp [P]; positivity
   have hRows := off_portable_catalogue_normalized_row G hN hM hη hη1 hMcut hG
   have hSem : ∀ t∈Icc 0 (degreeGateNormHorizon h),
-      ‖exp ℝ ((-t) • physicalTransition G T hw h)‖≤P := by
+      ‖exp ((-t) • physicalTransition G T hw h)‖≤P := by
     intro t ht
     obtain ⟨e,he⟩ := (portableBFL_state_live hN hM hη hη1 hMcut hG).2.2.1
     let w : CutEdge G := ⟨e,he⟩

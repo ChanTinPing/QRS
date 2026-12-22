@@ -95,7 +95,8 @@ theorem two_distinct_face_edges_cover_vertices {T : Offer} {e f : Edge}
   simp only [List.mem_cons,List.not_mem_nil,or_false] at he hf
   rcases he with rfl|rfl|rfl <;> rcases hf with rfl|rfl|rfl <;>
     try exact (hNe rfl).elim
-  all_goals (ext v; simp [faceVerts] <;> tauto)
+  all_goals (ext v; simp [faceVerts])
+  all_goals tauto
 
 theorem tetraNamedSeed_kinds {V : Finset ℕ} (T : Offer) :
     enabled (tetraNamedSeed V) T=true∨faceEdges T⊆tetraNamedSeed V := by

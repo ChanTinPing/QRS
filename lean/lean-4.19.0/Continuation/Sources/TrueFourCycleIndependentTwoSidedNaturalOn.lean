@@ -33,16 +33,16 @@ theorem native_independent_on_matrix_apply (n : ℕ) (h : PrefixTrace (lowerComm
   let e := edge u.val v.val
   have hEdge : canonicalEdge u.val v.val=e := rfl
   unfold nativeIndependentOnMatrix signedCenter
-  simp only [if_neg huv,sub_zero]
+  simp only [ite_eq_right huv,sub_zero]
   by_cases he : e∈g.toFinset
   · have hh : u≠v ∧ canonicalEdge u.val v.val∈g.toFinset := ⟨huv,by rw [hEdge]; exact he⟩
     unfold twoSidePhysicalMatrix
-    rw [dif_pos hh]
+    rw [dite_eq_left hh]
     change nativeRawProxyFull n h (canonicalEdge u.val v.val) 1-p=_
     rw [hEdge,native_raw_proxy_full_at_one_is_conditional]
   · have hh : ¬(u≠v ∧ canonicalEdge u.val v.val∈g.toFinset) := fun hc=>he (hEdge ▸ hc.2)
     unfold twoSidePhysicalMatrix
-    rw [dif_neg hh]
+    rw [dite_eq_right hh]
     have hNo (w : SuffixRanks T g) : e∉suffixTerminal T g w := by
       intro hv
       apply he
@@ -62,9 +62,20 @@ theorem native_independent_on_cycle_literal (n : ℕ) (h : PrefixTrace (lowerCom
   unfold cycleWeight nativeIndependentOnRimFromSuffix
   rw [native_independent_on_matrix_apply n h p a b hab,native_independent_on_matrix_apply n h p b c hbc,
     native_independent_on_matrix_apply n h p c d hcd,native_independent_on_matrix_apply n h p d a had.symm]
+  let T := physicalCompleteOffers n
+  let g := rawProxyHost n h
+  let rim := nativeRimEdges a b c d
+  have hRim (j : Fin 4) :
+      suffixMarginal (suffixLaw T g) (terminalRimReadout T g rim) j =
+        mean (suffixLaw T g) (fun w => pind (rim j ∈ suffixTerminal T g w)) := by
+    unfold suffixMarginal
+    congr 1
+    funext w
+    exact native_rim_on_bit_eq_pind
+  change _ = ∏ j, (suffixMarginal (suffixLaw T g) (terminalRimReadout T g rim) j - p)
+  simp_rw [hRim]
   rw [Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_zero]
-  simp only [suffixMarginal,terminalRimReadout,nativeRimEdges,Matrix.cons_val_zero,Matrix.cons_val_succ,
-    native_rim_on_bit_eq_pind,mul_one]
+  simp only [rim,nativeRimEdges,Matrix.cons_val_zero,Matrix.cons_val_succ,mul_one]
   ring
 
 theorem native_independent_on_matches_natural_cyclefold (n : ℕ) (h : PrefixTrace (lowerCommonSteps n))
@@ -76,8 +87,8 @@ theorem native_independent_on_matches_natural_cyclefold (n : ℕ) (h : PrefixTra
   refine Finset.sum_congr rfl (fun a _=>Finset.sum_congr rfl (fun b _=>
     Finset.sum_congr rfl (fun c _=>Finset.sum_congr rfl (fun d _=>?_))))
   by_cases hD : distinctCycle a b c d
-  · simpa only [if_pos hD] using native_independent_on_cycle_literal n h p a b c d hD
-  · simp only [if_neg hD]
+  · simpa only [ite_eq_left hD] using native_independent_on_cycle_literal n h p a b c d hD
+  · simp only [ite_eq_right hD]
 
 #print axioms native_independent_on_matches_natural_cyclefold
 end

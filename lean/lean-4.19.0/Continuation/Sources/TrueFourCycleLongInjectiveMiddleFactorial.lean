@@ -19,7 +19,7 @@ theorem longInjective_positive_coefficient_growth (m : ℕ) (δ ρ : ℝ)
   have h1 := Real.one_le_exp (show 0≤1+(m:ℝ)*2 by positivity)
   calc
     _ ≤ 2*Real.exp (1+(m:ℝ)*2) := by linarith only [h1,hρ,Real.exp_le_exp.mpr hh]
-    _ = _ := by rw [Real.exp_add,Real.exp_nat_mul]; ring
+    _ = _ := by rw [Real.exp_add,Real.exp_natCast_mul]; ring
 
 /-- One nonempty common prefix is paid exactly once in the positive
 middle-length fallback. The remaining real factor in h is only h². -/

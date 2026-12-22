@@ -75,7 +75,7 @@ theorem off_native_actual_clean_link_arm_graft
     · intro z hz
       have hZ : (y::L).getLast?=some z := by simpa using hz
       have hStep : degreeGateWordEnd (edge x s) ((q,edge x y)::W)=degreeGateWordEnd (edge x y) W := by
-        simpa using degree_gate_word_end_append (edge x s) [(q,edge x y)] W
+        exact degree_gate_word_end_append (edge x s) [(q,edge x y)] W
       exact hStep.trans (hEnd z hZ)
     · intro w hw
       rcases List.mem_cons.mp hw with rfl|hw

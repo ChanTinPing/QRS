@@ -14,13 +14,16 @@ theorem effective_tetra_native_passive_zero_read_ae
     (i : Fin 3) (hLife : μ (.inl i) (Ioi (0:ℝ))=1) :
     ∀ᵐ z : EffectiveProxyPackedTetra ∂effectiveTetraPackedLaw μ,
       packedTetraRead z.1 z.2 i 0=1 := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hmOne : ∀ᵐ m : Fin 3→ℝ ∂(Measure.pi (fun _ : Fin 3=>clockMeasure)),0 ≤ m i := by
     filter_upwards [iid_clock_coordinates_unit (I:=Fin 3)] with m hm
     exact (hm i).1.le
   have hdOne : ∀ᵐ d : TetraPortKey→ℝ ∂Measure.pi μ,0<d (.inl i) :=
     Measure.tendsto_eval_ae_ae (μ:=μ) (i:=.inl i)
-      ((ae_iff_measure_eq (measurableSet_Ioi.nullMeasurableSet)).mpr (by simpa only [measure_univ] using hLife))
+      ((ae_iff_measure_eq (measurableSet_Ioi.nullMeasurableSet)).mpr (by
+        rw [measure_univ]
+        change μ (.inl i) (Set.Ioi 0) = 1
+        exact hLife))
   have hMark : ∀ᵐ z : EffectiveProxyPackedTetra ∂effectiveTetraPackedLaw μ,0 ≤ z.1 i := by
     have hM : MeasurableSet {z : EffectiveProxyPackedTetra|0 ≤ z.1 i} :=
       measurableSet_le measurable_const ((measurable_pi_apply i).comp measurable_fst)

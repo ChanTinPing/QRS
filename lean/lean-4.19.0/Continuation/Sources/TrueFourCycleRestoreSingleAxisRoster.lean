@@ -73,9 +73,8 @@ theorem restore_packed_axis_expected_debt (n : ℕ) (hn : 1≤n) (refs : Restore
     (fun w=>cycleFold (restoreOneDiagonalAC n (host (physicalCompleteGraph n) w))-restorePackedAxisTotal refs w)
     (fun (_ : HigherOffTuple n) (_ : Finset (Fin 6))=>8*(n:ℝ)^(-291/100:ℝ))
     (fun w _ _=>by
-      dsimp only
       rw [restore_actual_axis_eq_mask_sum,restorePackedAxisTotal,←Finset.sum_sub_distrib]
-      exact sum_congr rfl (fun _ _=>Finset.sum_sub_distrib.symm)) hb).trans_eq ?_
+      exact sum_congr rfl (fun _ _=>(Finset.sum_sub_distrib _ _).symm)) hb).trans_eq ?_
   simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ,Fintype.card_prod,
     Fintype.card_fin,Fintype.card_finset,Nat.cast_mul,Nat.cast_pow]
   rw [show (n:ℝ)*(n*(n*n))=(n:ℝ)^4 by ring,←Real.rpow_natCast (n:ℝ) 4]

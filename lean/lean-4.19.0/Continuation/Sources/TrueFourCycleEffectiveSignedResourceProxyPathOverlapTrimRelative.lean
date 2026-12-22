@@ -50,7 +50,7 @@ theorem effective_proxy_indep_overlap_trim_relative {L : ℕ}
   rw [←sum_sub_distrib,mul_sum]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun j _=>?_ )
   by_cases h : (L + 1 : ℕ) ≤ i.val + j.val
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     rw [show ∀ w A B a b : ℝ,w*A*B-w*a*b=w*(A*B-a*b) from by intros; ring]
     simp only [abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul]
     exact effective_proxy_trim_two_probability_product ENNReal.toReal_nonneg

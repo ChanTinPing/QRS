@@ -36,11 +36,11 @@ theorem off_fresh_actual_adj_double_count
       · have h₂ : ¬(x.val=f.2 ∧ y.val=f.1) := by
           rintro ⟨h,_⟩
           exact hs.ne (h₁.1.symm.trans h)
-        simp only [if_pos h₁,if_neg h₂,if_pos (hEq.mpr (Or.inl h₁)),add_zero]
+        simp only [ite_eq_left h₁,ite_eq_right h₂,ite_eq_left (hEq.mpr (Or.inl h₁)),add_zero]
       · by_cases h₂ : x.val=f.2 ∧ y.val=f.1
-        · simp only [if_neg h₁,if_pos h₂,if_pos (hEq.mpr (Or.inr h₂)),zero_add]
+        · simp only [ite_eq_right h₁,ite_eq_left h₂,ite_eq_left (hEq.mpr (Or.inr h₂)),zero_add]
         · have h₃ : f≠e := fun h=>(hEq.mp h).elim h₁ h₂
-          simp only [if_neg h₁,if_neg h₂,if_neg h₃,add_zero]
+          simp only [ite_eq_right h₁,ite_eq_right h₂,ite_eq_right h₃,add_zero]
     rw [Finset.sum_congr rfl hPt]
     by_cases hE : e∈G.toFinset
     · have hNe : x≠y := by
@@ -95,7 +95,6 @@ theorem off_fresh_actual_average_degree_mass
   unfold sharedBFLp bflNoiseDensity
   rw [Nat.cast_choose_two]
   field_simp [hn.ne',show (N:ℝ)-1≠0 by linarith]
-  ring
 
 end
 end JSP960.TrueFourCycle

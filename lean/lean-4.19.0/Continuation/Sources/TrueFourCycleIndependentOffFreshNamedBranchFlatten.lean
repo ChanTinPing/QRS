@@ -31,11 +31,11 @@ theorem off_fresh_named_branch_flatten_measure
         | none => clockMeasure
         | some (.inl l) => μ (C.gatedTapeTag d (C.left e a) (some a) l)
         | some (.inr r) => μ (C.gatedTapeTag d (C.right e a) (some a) r))) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hL := gated_tape_flatten_measure C μ d (C.left e a) (some a)
   have hR := gated_tape_flatten_measure C μ d (C.right e a) (some a)
   have hF : Measurable (offFreshNamedBranchFlatten C d e a) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     rintro (_|j)
     · exact measurable_fst
     · rcases j with i|i
@@ -48,7 +48,7 @@ theorem off_fresh_named_branch_flatten_measure
     | none => clockMeasure
     | some (.inl l) => μ (C.gatedTapeTag d (C.left e a) (some a) l)
     | some (.inr r) => μ (C.gatedTapeTag d (C.right e a) (some a) r)
-  haveI : ∀ i, SigmaFinite (ν i) := by
+  have : ∀ i, SigmaFinite (ν i) := by
     rintro (_|i)
     · change SigmaFinite clockMeasure
       infer_instance

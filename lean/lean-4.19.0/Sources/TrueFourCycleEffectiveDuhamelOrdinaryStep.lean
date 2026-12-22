@@ -43,7 +43,8 @@ theorem effective_tm_triple_integral (A R F : ℝ→EffectiveEucEnd I)
   have hConst (c : ℝ) : (∫ _ : ℝ,c ∂μ)=(b-a)*c := by
     change (∫ _ : ℝ,c ∂volume.restrict (Ioc a b))=_
     rw [←intervalIntegral.integral_of_le hab,intervalIntegral.integral_const,smul_eq_mul]
-  rw [effectiveTwoMarginals,effective_operator_matrix_entry_integral _ ((hA.mul hR).mul hF) hab]
+  rw [effectiveTwoMarginals,effective_operator_matrix_entry_integral
+    (fun s => A s * R s * F s) ((hA.mul hR).mul hF) hab]
   simp_rw [hProd]
   refine ⟨?_,?_⟩
   · intro i
@@ -79,14 +80,14 @@ theorem effective_duhamel_ordinary_step
   unfold effectiveDuhamelKernel
   rw [effective_tm_neg]
   cases right
-  · have h := effective_tm_triple_integral K R f hK hR hf hab
+  · change effectiveTwoMarginals (∫ s in a..b, K s * R s * f s) (2 * (b-a) * r * B)
+    rw [show 2 * (b-a) * r * B = (b-a) * 2 * r * B by ring]
+    exact effective_tm_triple_integral K R f hK hR hf hab
       (by norm_num) hr hB hK' hR' hf'
-    convert h using 1
-    ring
-  · have h := effective_tm_triple_integral f R K hf hR hK hab
+  · change effectiveTwoMarginals (∫ s in a..b, f s * R s * K s) (2 * (b-a) * r * B)
+    rw [show 2 * (b-a) * r * B = (b-a) * B * r * 2 by ring]
+    exact effective_tm_triple_integral f R K hf hR hK hab
       hB hr (by norm_num) hf' hR' hK'
-    convert h using 1
-    ring
 
 #print axioms effective_duhamel_ordinary_step
 end

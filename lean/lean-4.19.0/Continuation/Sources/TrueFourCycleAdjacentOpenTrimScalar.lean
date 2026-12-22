@@ -17,7 +17,7 @@ theorem adjacent_port_power_sub_one (m : ℕ) {ε : ℝ} (hε : 0≤ε) :
     have hB : 1≤1+ε := by linarith
     calc
       _=((1+ε)^m-1)+ε*(1+ε)^m := by rw [pow_succ]; ring
-      _≤(m:ℝ)*ε*(1+ε)^m+ε*(1+ε)^m := add_le_add_right ih _
+      _≤(m:ℝ)*ε*(1+ε)^m+ε*(1+ε)^m := add_le_add_left ih _
       _=((m:ℝ)+1)*ε*(1+ε)^m := by ring
       _≤((m:ℝ)+1)*ε*(1+ε)^(m+1) :=
         mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hB (by omega)) (by positivity)
@@ -80,14 +80,14 @@ theorem adjacent_open_short_trim_bill_linear {L : ℕ}
   apply add_le_add
   · by_cases h₁ : k.val+l.val=L
     · have h₂ : k.val+l.val≠L+1 := by omega
-      simp only [if_pos h₁,if_neg h₂,if_pos (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inl h₁),add_zero]
+      simp only [ite_eq_left h₁,ite_eq_right h₂,ite_eq_left (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inl h₁),add_zero]
       exact mul_le_mul_of_nonneg_right hS ENNReal.toReal_nonneg
     · by_cases h₂ : k.val+l.val=L+1
-      · simp only [if_neg h₁,if_pos h₂,if_pos (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inr h₂),zero_add]
+      · simp only [ite_eq_right h₁,ite_eq_left h₂,ite_eq_left (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inr h₂),zero_add]
         exact mul_le_mul_of_nonneg_right hJ ENNReal.toReal_nonneg
       · simp [h₁,h₂]
   · by_cases h : L+1≤k.val+l.val
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       exact mul_le_mul_of_nonneg_right hR (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
     · simp [h]
 

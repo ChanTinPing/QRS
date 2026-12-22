@@ -53,7 +53,7 @@ theorem genuine_clean_old_core_section_mass
     PriorityClockLaw.clockMeasure clockMeasure L ≤
       ∏ j, callMass (trimPhysicalReset ban B' (c j)) (k j+1) (t j) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let W := Address Unit g (trimOffers os ban) B'
   let d := fun j=>trimPhysicalReset ban B' (c j)
   let P (j : J) := scanner (catalog∘nextCall) (k j+1) (t j) (catalog (d j))

@@ -53,13 +53,13 @@ theorem three_gate_stopped_capped_code
   have hPrio : ∀ J∈Js, J.get=fun o=>p o.2.val := by
     intro J hJ
     have he (o : OfferType os) : p o.val=τ o := by
-      simp [p,τ,rawReplicaPriority,List.mem_toFinset.mp o.property]
+      simp [p,τ]
     simp only [Js,threePhysicalGateJobs,List.mem_cons,List.not_mem_nil,or_false] at hJ
     rcases hJ with rfl|rfl|rfl <;> exact funext (fun o=>(he o.2).symm)
   have hInj : Function.Injective (fun o : OfferType os=>p o.val) := by
     intro u v h
     have he (o : OfferType os) : p o.val=x (o,0) := by
-      simp [p,rawReplicaPriority,List.mem_toFinset.mp o.property]
+      simp [p]
     change p u.val=p v.val at h
     rw [he u,he v] at h
     exact congrArg Prod.fst (hx h)
@@ -82,7 +82,7 @@ theorem three_gate_stopped_capped_code
     rcases hJ with rfl|rfl|rfl <;>
       simpa [physicalCall,physicalFocus,rootCall] using hCover _ (by simp)
   have hZero : (extraSnapshot P seed seen []).card<1 := by
-    simp [extraSnapshot,hStart,timelineVisits,firstIntroductions,listedBirthEdges]
+    simp [extraSnapshot,hStart,timelineVisits,listedBirthEdges]
   have Hc := true_preplanted_mixed_cap_witness_for_named_pivot
     hinit D Js ⟨0,show 0<3 by decide⟩ roots hRS hRoot hDepth (fun _=>p) hPrio (fun _ _=>hInj)
     seed seen (fun T hT=>Or.inl (hEnable T hT)) hRootSeed

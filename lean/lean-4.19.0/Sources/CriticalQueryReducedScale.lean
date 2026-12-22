@@ -50,7 +50,6 @@ theorem critical_reduced_bill_vanishes_at_signed_bin_scale
   have hpow : (z^20)^(1/2:ℝ)=z^10 := by
     rw [←Real.rpow_natCast_mul hz0.le]
     norm_num
-    exact Real.rpow_natCast z 10
   unfold criticalReducedBill
   rw [hpow]
   have h1 : 1/z^20≤1/z^3 := by

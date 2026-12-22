@@ -37,7 +37,7 @@ def effectivePhysicalRimOf (N : ℕ) (g : Graph) (u : GraphVertex g)
 
 theorem effective_physical_graph_vertex_bound (N : ℕ) (g : Graph) (u : GraphVertex g)
     (hSort : ∀ e∈g.toFinset,e.1<e.2) (hBound : ∀ e∈g.toFinset,e.2<N) : u.1<N := by
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   let e : effectivePhysicalSpoke g u := Classical.choice inferInstance
   have hb := hBound e.1.1 e.1.2
   have hs := hSort e.1.1 e.1.2

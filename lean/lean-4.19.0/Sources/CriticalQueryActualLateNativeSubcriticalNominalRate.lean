@@ -83,7 +83,7 @@ theorem native_actual_mean_bias_polynomial (n : ℕ) (hn : 0<n) (z : OriginalRan
     simpa only [BookPrivateCavity.SameM.DegreeEnergy.nativeActualEdgePolynomialBad,
       decide_eq_false_iff_not,not_lt,M,N,S] using hZ
   change |D-S|≤6*N^(1/4+1/81920:ℝ)
-  apply (mul_le_mul_left hN).mp
+  apply (mul_le_mul_iff_right₀ hN).mp
   rw [hAbs,show N*(6*N^(1/4+1/81920:ℝ))=6*N^(5/4+1/81920:ℝ) by
     calc
       _=6*(N^(1:ℝ)*N^(1/4+1/81920:ℝ)) := by rw [Real.rpow_one]; ring

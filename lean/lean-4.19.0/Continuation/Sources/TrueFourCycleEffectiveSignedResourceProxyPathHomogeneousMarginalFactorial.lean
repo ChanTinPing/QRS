@@ -22,8 +22,8 @@ theorem effective_proxy_homogeneous_marginal_factorial_integral
       (paidWindowMass D 1)^k/(k.factorial:ℝ) := by
   classical
   intro μ ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ i,IsProbabilityMeasure (ν i) := fun _=>by unfold ν;infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ i,IsProbabilityMeasure (ν i) := fun _=>by unfold ν;infer_instance
   let e : Fin k↪Fin L := ⟨fun j=>⟨j.val,j.isLt.trans_le hk⟩,
     fun _ _ h=>Fin.ext (congrArg (@Fin.val L) h)⟩
   let f (x : Fin L→ℝ) (j : Fin k) : ℝ := x (r (e j))
@@ -75,16 +75,16 @@ theorem effective_proxy_homogeneous_marginal_factorial_integral
     by_cases ho : EffectiveOrderedMarkPrefix (fun j=>m (r j)) k t
     · rw [indicator_of_mem ((hOrder m).1 ho),←hProd]
       refine H.trans_eq ?_
-      rw [if_pos ho,ENNReal.ofReal_prod_of_nonneg (fun _ _=>sq_nonneg _)]
+      rw [ite_eq_left ho,ENNReal.ofReal_prod_of_nonneg (fun _ _=>sq_nonneg _)]
       apply prod_congr rfl
       intro j _
       rw [effective_proxy_homogeneous_life_tail_sq_weight hD (hm (r j))]
       rfl
-    · rw [indicator_of_not_mem (fun H=>(ho ((hOrder m).2 H)))]
-      simpa only [if_neg ho,ENNReal.ofReal_zero] using H
+    · rw [indicator_of_notMem (fun H=>(ho ((hOrder m).2 H)))]
+      simpa only [ite_eq_right ho,ENNReal.ofReal_zero] using H
   have hW : Measurable W :=
     (effective_left_mark_weight_measurable ν k t).comp
-      (measurable_pi_lambda _ (fun i=>measurable_pi_apply (r i)))
+      (Measurable.of_eval (fun i=>measurable_pi_apply (r i)))
   have hInt : Integrable W μ := by
     apply (integrable_const (μ:=μ) (1:ℝ)).mono' hW.aestronglyMeasurable
     filter_upwards [] with m

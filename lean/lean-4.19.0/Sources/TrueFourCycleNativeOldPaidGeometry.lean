@@ -55,7 +55,7 @@ theorem old_registered_retained_row_parent
       exact hNon (by simp [ordinaryPrivateTail,hHistory,h])
     have hWord : ordinaryPrivateTail ban c.history.back=
         trimmedPresentType ban p hOut :: ordinaryPrivateTail ban ps := by
-      rw [hHistory,ordinaryPrivateTail,dif_neg hOut]
+      rw [hHistory,ordinaryPrivateTail,dite_eq_right hOut]
     obtain ⟨j,hJ⟩ := hPair
     have hE : L.bornEdge j false∈(physicalCall c).focus := by simp [hJ]
     have hF : L.bornEdge j true∈(physicalCall c).focus := by simp [hJ]

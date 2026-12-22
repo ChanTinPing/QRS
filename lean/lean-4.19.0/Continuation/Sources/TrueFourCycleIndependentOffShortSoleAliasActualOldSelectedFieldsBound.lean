@@ -17,9 +17,9 @@ theorem off_short_old_actual_raw_exit_bit
       decide (P.leftStart=P.rightStart) := by
   subst k
   have hL : P.leftWord[P.earlier.length]?=some (P.terminal,P.leftStart) := by
-    simp [OffShortRawParts.leftWord,List.append_assoc,List.getElem?_append_right]
+    simp [OffShortRawParts.leftWord,List.append_assoc]
   have hR : P.rightWord[P.earlier.length]?=some (P.terminal,P.rightStart) := by
-    simp [OffShortRawParts.rightWord,List.append_assoc,List.getElem?_append_right]
+    simp [OffShortRawParts.rightWord,List.append_assoc]
   rw [hL,hR]
   simp
 

@@ -73,11 +73,11 @@ theorem adjacent_open_coarse_last_word_row {I J : Type*}
   have hLetters (x : J) (j : Fin L) : A (p x j.castSucc) (p x j.succ)=D⁻¹ := by
     have h₁ : j.castSucc.rev=j.rev.succ := by
       apply Fin.ext
-      simp only [Fin.val_rev,Fin.coe_castSucc,Fin.val_succ]
+      simp only [Fin.val_rev,Fin.val_castSucc,Fin.val_succ]
       omega
     have h₂ : j.succ.rev=j.rev.castSucc := by
       apply Fin.ext
-      simp only [Fin.val_rev,Fin.coe_castSucc,Fin.val_succ]
+      simp only [Fin.val_rev,Fin.val_castSucc,Fin.val_succ]
       omega
     unfold p
     rw [h₁,h₂,hS]

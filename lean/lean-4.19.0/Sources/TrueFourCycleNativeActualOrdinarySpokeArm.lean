@@ -82,19 +82,19 @@ theorem actual_ordinary_spoke_has_descending_arm
     {m v : ℕ} (L : BirthLog m) (hP : ∀ i,pivotResource L i∈L.ordinary) (hv : L.rank v=0)
     (x : ℕ) (hx : edge v x∈L.ordinary) :
     ∃ (z : ℕ) (l : List ℕ), L.rank z=0 ∧ (x::l).getLast?=some z ∧
-      (x::l).Nodup ∧ (x::l).Chain' (fun a b=>ordinaryAnchorLink L.asEnrollment v b a ∧
+      (x::l).Nodup ∧ (x::l).IsChain (fun a b=>ordinaryAnchorLink L.asEnrollment v b a ∧
         L.resourceParent (edge v a)=some (edge v b)) ∧
       (∀ a∈x::l,edge v a∈L.ordinary) ∧ (∀ a∈x::l,L.rank a≤L.rank x) ∧
       l.length≤L.rank x := by
   classical
   induction hn : L.rank x using Nat.strong_induction_on generalizing x with
-  | h e ih =>
+  | ind e ih =>
     by_cases hz : L.rank x=0
     · exact ⟨x,[],hz,by simp,by simp,by simp,by simpa using hx,by simp [hn],by simp⟩
     · obtain ⟨y,hy,hY,hLink,hPar⟩ := actual_born_spoke_parent_step L hP hv (by omega) hx
       obtain ⟨z,p,hz,hLast,hN,hC,hP',hr,hLon⟩ := ih (L.rank y) (by omega) y hY rfl
       refine ⟨z,y::p,hz,by simpa only [List.getLast?_cons_cons] using hLast,?_,
-        List.chain'_cons.mpr ⟨⟨hLink,hPar⟩,hC⟩,?_,?_,by simp only [List.length_cons]; omega⟩
+        List.isChain_cons_cons.mpr ⟨⟨hLink,hPar⟩,hC⟩,?_,?_,by simp only [List.length_cons]; omega⟩
       · refine List.nodup_cons.mpr ⟨?_,hN⟩
         intro hh
         have := hr x hh
@@ -119,7 +119,7 @@ theorem actual_ordinary_spoke_has_unique_seed_arm
   have hHead : (x::l).reverse.head?=some z := by rw [List.head?_reverse,hLast]
   obtain ⟨p,hp⟩ := List.head?_eq_some_iff.mp hHead
   let A : SeedAnchoredRimArm L.asEnrollment v z x :=
-    ⟨p,hp ▸ List.nodup_reverse.mpr hN,hp ▸ List.chain'_reverse.mpr (hC.imp (fun _ _ h=>h.1)),by
+    ⟨p,hp ▸ List.nodup_reverse.mpr hN,hp ▸ List.isChain_reverse.mpr (hC.imp (fun _ _ h=>h.1)),by
       rw [←hp,List.getLast?_reverse,List.head?_cons]⟩
   have hZ : z∈x::l := by
     rw [←List.mem_reverse]
@@ -155,22 +155,22 @@ theorem actual_ordinary_spoke_arm_uses_only_tip_ancestors
     unfold K ResourceForest.retain
     exact Finset.mem_filter.mpr ⟨L.ordinaryWithin hx,edge v x,Finset.mem_singleton_self _,Relation.ReflTransGen.refl⟩
   have propagate (a : ℕ) (p : List ℕ) (ha : edge v a∈K)
-      (h : (a::p).Chain' (fun a b=>ordinaryAnchorLink L.asEnrollment v b a ∧
+      (h : (a::p).IsChain (fun a b=>ordinaryAnchorLink L.asEnrollment v b a ∧
         L.resourceParent (edge v a)=some (edge v b))) : ∀ b∈a::p,edge v b∈K := by
     induction p generalizing a with
     | nil => simpa using ha
     | cons b p ih =>
-      have hBase := (List.chain'_cons.mp h).1
+      have hBase := (List.isChain_cons_cons.mp h).1
       have hNext : edge v b∈K := L.asResourceForest.retain_closed _ _ ha _ hBase.2
       intro c hc
       rcases List.mem_cons.mp hc with rfl|hc
       · exact ha
-      · exact ih b hNext (List.chain'_cons.mp h).2 c hc
+      · exact ih b hNext (List.isChain_cons_cons.mp h).2 c hc
   have hAll := propagate x l hTip hChain
   have hHead : (x::l).reverse.head?=some z := by rw [List.head?_reverse,hLast]
   obtain ⟨p,hp⟩ := List.head?_eq_some_iff.mp hHead
   let A : SeedAnchoredRimArm L.asEnrollment v z x :=
-    ⟨p,hp ▸ List.nodup_reverse.mpr hN,hp ▸ List.chain'_reverse.mpr (hChain.imp (fun _ _ h=>h.1)),by
+    ⟨p,hp ▸ List.nodup_reverse.mpr hN,hp ▸ List.isChain_reverse.mpr (hChain.imp (fun _ _ h=>h.1)),by
       rw [←hp,List.getLast?_reverse,List.head?_cons]⟩
   have hZ : z∈x::l := by
     rw [←List.mem_reverse,hp]

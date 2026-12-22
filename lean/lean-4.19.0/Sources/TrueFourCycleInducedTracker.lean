@@ -102,7 +102,14 @@ theorem eventually_c4_induced_gate_cost {u : ℝ} (hu : 0 < u) (A : ℝ)
       actualRankGate (T n) (lowerCommonSteps n) (g n) (base n) rank &&
         !actualRankGate (T n) (lowerCommonSteps n) (g n) (sharedEnhancedGuard n (base n)) rank) ≤
       ((lowerCommonSteps n:ℝ)+1)*n*Real.exp (-4*(Real.log (n:ℝ))^2) := by
-    simpa only [Finset.card_range,sharedEnhancedGuard,sharedInducedBad] using h
+    have hguard : sharedEnhancedGuard n (base n) =
+        (fun i G => base n i G ∧
+          ¬badInducedSetWithSlack (Finset.range n) (lowerCommonSteps n) (lowerCommonM₀ n)
+            ((Real.log (n : ℝ)) ^ 2) i G) := by
+      funext i G
+      rfl
+    rw [hguard]
+    simpa only [Finset.card_range] using h
   refine hLoss.trans ((mul_le_mul_of_nonneg_right hStep (Real.exp_nonneg _)).trans ?_)
   let q := Real.log (n:ℝ)
   have hq : 0 ≤ q := hlog0

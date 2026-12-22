@@ -37,15 +37,15 @@ theorem effective_proxy_dup_assemble_left {I : Type*} {p k q : ℕ}
     effectiveProxyDuplicateAssemble u v x y w (effectiveProxyDuplicateLeftSlot p k q i) =
       effectiveConsVertex u x i := by
   unfold effectiveProxyDuplicateAssemble
-  rw [dif_pos (by have := i.isLt; dsimp [effectiveProxyDuplicateLeftSlot]; omega)]
+  rw [dite_eq_left (by have := i.isLt; dsimp [effectiveProxyDuplicateLeftSlot]; omega)]
   rfl
 
 theorem effective_proxy_dup_assemble_mid {I : Type*} {p k q : ℕ}
     (u v : I) (x : Fin p→I) (y : Fin q→I) (w : Fin k→I) (i : Fin k) :
     effectiveProxyDuplicateAssemble u v x y w (effectiveProxyDuplicateMiddleSlot p k q i) = w i := by
   unfold effectiveProxyDuplicateAssemble
-  rw [dif_neg (by dsimp [effectiveProxyDuplicateMiddleSlot]; omega),
-    dif_pos (by have := i.isLt; dsimp [effectiveProxyDuplicateMiddleSlot]; omega)]
+  rw [dite_eq_right (by dsimp [effectiveProxyDuplicateMiddleSlot]; omega),
+    dite_eq_left (by have := i.isLt; dsimp [effectiveProxyDuplicateMiddleSlot]; omega)]
   apply congrArg w
   apply Fin.ext
   dsimp [effectiveProxyDuplicateMiddleSlot]
@@ -63,7 +63,7 @@ theorem effective_proxy_dup_assemble_right {I : Type*} {p k q : ℕ}
     dsimp [EffectiveProxyDuplicateLength]
     omega
   change effectiveProxyDuplicateAssemble u v x y w j=_
-  rw [effectiveProxyDuplicateAssemble,dif_neg (by omega),dif_neg (by omega)]
+  rw [effectiveProxyDuplicateAssemble,dite_eq_right (by omega),dite_eq_right (by omega)]
   unfold j effectiveProxyDuplicateRightSlot
   simp only [Fin.rev_rev]
 
@@ -73,7 +73,7 @@ theorem effective_proxy_dup_assemble_right {I : Type*} {p k q : ℕ}
 @[simp] theorem effective_proxy_duplicate_right_slot_zero (p k q : ℕ) :
     effectiveProxyDuplicateRightSlot p k q 0=Fin.last (EffectiveProxyDuplicateLength p k q) := by
   apply Fin.ext
-  simp [effectiveProxyDuplicateRightSlot,Fin.val_rev]
+  simp [effectiveProxyDuplicateRightSlot]
 
 #print axioms effective_proxy_dup_assemble_left
 #print axioms effective_proxy_dup_assemble_mid

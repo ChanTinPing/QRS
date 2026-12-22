@@ -21,6 +21,7 @@ theorem adjacent_local_neighbor_indicator {n : ℕ} (g : Graph) (i j : Fin n) :
     prefixAdjacency g i j=(if j∈adjacentLocalLiveNbr g i then 1 else 0) := by
   simp only [prefixAdjacency,adjacentLocalLiveNbr,Finset.mem_filter,Finset.mem_univ,true_and,
     List.mem_toFinset,canonicalEdge,edge]
+  exact ite_congr rfl (fun _ => rfl) (fun _ => rfl)
 
 theorem adjacent_local_neighbor_card_real {n : ℕ} (g : Graph) (i : Fin n) :
     ((adjacentLocalLiveNbr g i).card:ℝ)=∑ j,prefixAdjacency g i j := by

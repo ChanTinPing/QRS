@@ -28,10 +28,10 @@ private theorem off_thin_positive_fresh_root_keys
   have hRight : n.1 = u.val.2.1.2 := congrArg (fun z : DegreeGateHostMarkedObject=>z.2.1.2) hU
   have hType : m.2 = u.val.2.2 := congrArg (fun z : DegreeGateHostMarkedObject=>z.2.2) hU
   refine ⟨hRoot,?_,?_,?_,?_⟩
-  · simpa only [hType] using hTip
-  · simpa only [hLeft] using hl
-  · simpa only [hRight] using hr
-  · simpa only [hLeft,hRight] using hK
+  · simpa only [hType] using! hTip
+  · simpa only [hLeft] using! hl
+  · simpa only [hRight] using! hr
+  · simpa only [hLeft,hRight] using! hK
 
 /-- The native cells are disjoint even when arm lengths differ at
 equal total length. The original common cut and both word lengths
@@ -107,7 +107,7 @@ theorem off_thin_positive_fresh_native_score_roster
       (off_thin_positive_fresh_original_type_exact N d J L G base e τ b).symm
   have hCont (τ : Offer) : Continuous (H τ) :=
     (continuous_const.sub continuous_id).mul
-      (continuous_finset_sum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z))
+      (continuous_finsetSum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z))
   trans ∑ τ∈T,∫ b in (0:ℝ)..1,H τ b
   · refine Finset.sum_congr rfl ?_
     intro τ _
@@ -118,7 +118,7 @@ theorem off_thin_positive_fresh_native_score_roster
     refine Finset.sum_congr ?_ (fun _ _=>rfl)
     ext z
     simp only [Finset.mem_filter]
-  rw [←intervalIntegral.integral_finset_sum (f:=H) (fun τ _=>(hCont τ).intervalIntegrable _ _)]
+  rw [←intervalIntegral.integral_finsetSum (f:=H) (fun τ _=>(hCont τ).intervalIntegrable _ _)]
   apply intervalIntegral.integral_congr
   intro b _
   have hPairs : ∑ z∈A,degreeGateNativeMarkedCoefficient N d G 1 b z=F e b := by

@@ -17,8 +17,8 @@ theorem off_fresh_short_physical_basis_symmetric
     physicalTransition g os hw D (Pi.single f 1) e =
     physicalTransition g os hw D (Pi.single e 1) f := by
   rw [physicalTransition_by_triangles]
-  simp only [ContinuousLinearMap.smul_apply,Pi.smul_apply,smul_eq_mul,
-    ContinuousLinearMap.sum_apply,Finset.sum_apply,triangleBlock_coeff]
+  simp only [smul_apply,Pi.smul_apply,smul_eq_mul,
+    sum_apply,Finset.sum_apply,triangleBlock_coeff]
   congr 1
   apply Finset.sum_congr rfl
   intro a _
@@ -27,9 +27,9 @@ theorem off_fresh_short_physical_basis_symmetric
           i∈physicalFace g os hw a ∧ i≠u then (Pi.single v 1 : CutEdge g→ℝ) i else 0) =
       (if u∈physicalFace g os hw a ∧ v∈physicalFace g os hw a ∧ v≠u then (1:ℝ) else 0) := by
     rw [Finset.sum_eq_single v]
-    · simp [Pi.single_apply]
+    · simp
     · intro j _ hj
-      simp [Pi.single_apply,hj]
+      simp [hj]
     · simp
   rw [one,one]
   simp only [and_comm, and_left_comm, and_assoc, ne_comm]

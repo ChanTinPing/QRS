@@ -74,7 +74,7 @@ theorem restore_one_bank_physical_exterior {os : List Offer}
   intro y
   change _ = physicalTapeExtend os x (restoreExternalOfferEmb off U).val
   rw [physicalTapeExtend_apply]
-  simp only [rawReplicaPriority,dif_pos U.property,y]
+  simp only [rawReplicaPriority,dite_eq_left U.property,y]
 
 end
 end JSP960.TrueFourCycle

@@ -69,7 +69,7 @@ theorem effective_proxy_two_step_on_simple_roster (A : Matrix V V ℝ) (k : ℕ)
       intro x _
       by_cases h : effectiveWalkTarget u x=v
       · simp [h]
-      · simp only [if_pos h,Matrix.mul_apply,mul_sum,mul_assoc]
+      · simp only [ite_eq_left h,Matrix.mul_apply,mul_sum,mul_assoc]
     _ = ∑ i,if i≠v then (A^k) u i*(A*A) i v else 0 := by
       have H (i : V) :
           (if i≠v then (A^k) u i*(A*A) i v else 0) =
@@ -77,7 +77,7 @@ theorem effective_proxy_two_step_on_simple_roster (A : Matrix V V ℝ) (k : ℕ)
               (if i≠v then W x*(A*A) i v else 0) else 0 := by
         by_cases h : i=v
         · simp [h]
-        · simp only [if_pos h,←effective_proxy_prefix_word_power A k u i,sum_mul,ite_mul,zero_mul,W]
+        · simp only [ite_eq_left h,←effective_proxy_prefix_word_power A k u i,sum_mul,ite_mul,zero_mul,W]
       simp_rw [H]
       rw [sum_comm]
       symm

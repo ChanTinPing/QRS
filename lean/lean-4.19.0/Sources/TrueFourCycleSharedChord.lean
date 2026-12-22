@@ -23,7 +23,7 @@ private theorem beforeClock_isPrefix (clock : Offer → ℝ)
     by_cases ht : clock U < a
     · obtain ⟨r,hr⟩ := ih hS.2
       refine ⟨r,?_⟩
-      simp only [beforeClock,List.filter_cons,ht,decide_true,if_true,List.cons_append]
+      simp only [beforeClock,List.filter_cons,ht,decide_true,ite_true,List.cons_append]
       have hr' : List.filter (fun u => decide (clock u < a)) L ++ r = L := hr
       rw [hr']
     · have hF : beforeClock clock L a = [] := by
@@ -60,7 +60,7 @@ theorem safe_clock_eq_chord_complement (g : Graph) (clock : Offer → ℝ)
     by_cases hne : e = chord
     · exact hne ▸ h
     · exact hInit e (hRest e he hne)
-  simp only [safeClockSet,mem_setOf_eq,mem_compl_iff,hEq,not_and_or,not_le]
+  simp only [safeClockSet,mem_ofPred_eq,mem_compl_iff,hEq,not_and_or,not_le]
 
 theorem safeClockSet_mass_shared_chord (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (g : Graph) (clock : Offer → ℝ) (ordinary : List Offer)
@@ -110,14 +110,14 @@ theorem actual_rim_restore_shared_chord {J : Type*} [Fintype J]
       pind (∀ e ∈ target, e ∈ (scan g ordinary).1) *
         (1 - rawChordLifetime μ g c₀ ordinary chord t) ^ Fintype.card J
   by_cases h : ∀ e ∈ target, e ∈ (scan g ordinary).1
-  · rw [if_pos h,show pind (∀ e ∈ target, e ∈ (scan g ordinary).1) = 1 by
-      unfold pind; exact if_pos h,one_mul,ENNReal.toReal_prod]
+  · rw [ite_eq_left h,show pind (∀ e ∈ target, e ∈ (scan g ordinary).1) = 1 by
+      unfold pind; exact ite_eq_left h,one_mul,ENNReal.toReal_prod]
     have hs := openedOrder_sorted (hR.filter (fun u => !off u)) c₀ hFixed t
     have hm (j : J) := safeClockSet_mass_shared_chord μ g c₀ ordinary hs target h
       (label j) chord (hChord j) (hRest j) t
     simp_rw [hm,Finset.prod_const,Finset.card_univ]
-  · rw [if_neg h, show pind (∀ e ∈ target, e ∈ (scan g ordinary).1) = 0 by
-      unfold pind; exact if_neg h,zero_mul,ENNReal.toReal_zero]
+  · rw [ite_eq_right h, show pind (∀ e ∈ target, e ∈ (scan g ordinary).1) = 0 by
+      unfold pind; exact ite_eq_right h,zero_mul,ENNReal.toReal_zero]
 
 /-- The finite-difference identity for the genuine shared-lifetime
 intervention, after applying the protection law to a common off history. -/

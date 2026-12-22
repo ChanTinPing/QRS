@@ -26,7 +26,7 @@ theorem effective_signed_entry_product_continuous (F G : ℝ→Matrix I I ℝ)
     ∀ i j,Continuous (fun t=>(F t*G t) i j) := by
   intro i j
   simp only [Matrix.mul_apply]
-  exact continuous_finset_sum _ (fun k _=>(hF i k).mul (hG k j))
+  exact continuous_finsetSum _ (fun k _=>(hF i k).mul (hG k j))
 
 set_option maxHeartbeats 2300000 in
 theorem effective_nonauto_signed_column (F R U : ℝ→Matrix I I ℝ) {a b P δ : ℝ}
@@ -43,7 +43,7 @@ theorem effective_nonauto_signed_column (F R U : ℝ→Matrix I I ℝ) {a b P δ
   let g := fun s=>columnAbs (U s) j
   have hg : Continuous g := by
     unfold g columnAbs
-    exact continuous_finset_sum _ (fun i _=>(hU i j).abs)
+    exact continuous_finsetSum _ (fun i _=>(hU i j).abs)
   apply effective_signed_volterra_scalar g hg hab (mul_nonneg hP hδ) _ t ht
   intro v hv
   let H := fun s=>F (v-s)*R s*U s
@@ -62,15 +62,15 @@ theorem effective_nonauto_signed_column (F R U : ℝ→Matrix I I ℝ) {a b P δ
     _ ≤ ∑ i,(|F (v-a) i j|+∫ s in a..v,|H s i j|) := by
       refine Finset.sum_le_sum (fun i _=>?_ )
       rw [hDuh v hv i j]
-      exact (abs_sub _ _).trans (add_le_add_left (intervalIntegral.abs_integral_le_integral_abs hv.1) _)
+      exact (abs_sub _ _).trans (add_le_add_right (intervalIntegral.abs_integral_le_integral_abs hv.1) _)
     _ = columnAbs (F (v-a)) j+(∫ s in a..v,columnAbs (H s) j) := by
       unfold columnAbs
-      rw [Finset.sum_add_distrib,intervalIntegral.integral_finset_sum
+      rw [Finset.sum_add_distrib,intervalIntegral.integral_finsetSum
         (fun i _=>(hH i).abs.intervalIntegrable _ _)]
     _ ≤ P+(∫ s in a..v,(P*δ)*g s) := add_le_add
       (hBase (v-a) ⟨sub_nonneg.mpr hv.1,sub_le_sub_right hv.2 _⟩ j)
       (intervalIntegral.integral_mono_on hv.1
-        ((continuous_finset_sum _ (fun i _=>(hH i).abs)).intervalIntegrable _ _)
+        ((continuous_finsetSum _ (fun i _=>(hH i).abs)).intervalIntegrable _ _)
         ((continuous_const.mul hg).intervalIntegrable _ _) hJ)
     _ = _ := by rw [intervalIntegral.integral_const_mul]
 

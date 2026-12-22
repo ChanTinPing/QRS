@@ -70,7 +70,7 @@ theorem off_thin_empty_short_original_membership
         longInjectiveCommonCount z=0 ∧ z.2.1.1.length+z.2.1.2.length≤J ∧ longInjectiveRawRect L z := by
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos hNative]
+  rw [dite_eq_left hNative]
   constructor
   · intro hz
     obtain ⟨⟨a,b⟩,hp,hz'⟩ := Finset.mem_biUnion.mp hz
@@ -91,7 +91,7 @@ theorem off_thin_empty_short_original_membership
     have hZ : z∈degreeGateNativeMarkedSector N d a b 0 G := by simpa only [hK,a,b] using hNative
     have hCut : offThinRectangleCutoff L z=a+b+1 := by
       simp only [offThinRectangleCutoff,hK,Nat.sub_zero]
-      exact if_pos hAB
+      exact ite_eq_left hAB
     have hT := hTag
     rw [hCut,←off_thin_native_selected_sector_at_coordinates N d a b 0 (a+b+1) G base z hZ hNative] at hT
     refine Finset.mem_biUnion.mpr ⟨(⟨a,by omega⟩,⟨b,by omega⟩),

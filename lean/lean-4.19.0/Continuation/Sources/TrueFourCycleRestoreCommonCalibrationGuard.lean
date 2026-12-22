@@ -34,7 +34,8 @@ theorem restore_deep_forecast_tail :
         (4*nativePrefixCenterRadius n*restoreNominalCenter n≤
           |nativePrefixMeanDensity n (host (physicalCompleteGraph n) w)-restoreNominalCenter n|) := by
       funext w
-      simp [restoreDeepForecastGood,restoreSignedForecastRadius,←decide_not,not_lt]
+      simp [restoreDeepForecastGood,restoreSignedForecastRadius,←decide_not]
+      exact Bool.decide_congr Iff.rfl
     rw [hEq]
     exact h
 
@@ -59,7 +60,9 @@ theorem eventually_restore_nominal_center_local_calibration :
       0≤b ∧ b≤2*p*Q := by
   let r := restoreSignedForecastRadius
   have hr0 : Tendsto r atTop (𝓝 0) := by
-    simpa only [r,restoreSignedForecastRadius,mul_zero] using restore_center_radius_tends_zero.const_mul 4
+    have h := restore_center_radius_tends_zero.const_mul (4:ℝ)
+    simp only [mul_zero] at h
+    exact h
   have hi : Tendsto (fun n=>(lowerCommonD n)⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp restore_cut_density_tends_top
   have hi' : Tendsto (fun n=>(2*lowerCommonD n)⁻¹) atTop (𝓝 0) := by

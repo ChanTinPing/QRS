@@ -56,16 +56,16 @@ theorem off_thin_signed_fork_cube_integral (S : ℝ) (hS : 0≤S) (K L : ℕ) :
     refine Finset.sum_congr rfl (fun k _=>?_)
     simp only [Finset.mul_sum,f,c]
   simp_rw [←hEq]
-  rw [intervalIntegral.integral_finset_sum (fun k _=>
-    (continuous_finset_sum _ (fun a _=>continuous_finset_sum _ (fun b _=>hF k a b))).intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_finsetSum (fun k _=>
+    (continuous_finsetSum _ (fun a _=>continuous_finsetSum _ (fun b _=>hF k a b))).intervalIntegrable _ _)]
   unfold offThinSignedForkCube
   apply Finset.sum_congr rfl
   intro k _
-  rw [intervalIntegral.integral_finset_sum (fun a _=>
-    (continuous_finset_sum _ (fun b _=>hF k a b)).intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_finsetSum (fun a _=>
+    (continuous_finsetSum _ (fun b _=>hF k a b)).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl
   intro a _
-  rw [intervalIntegral.integral_finset_sum (fun b _=>(hF k a b).intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_finsetSum (fun b _=>(hF k a b).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl
   intro b _
   have hTerm (u : ℝ) : f k a b u =
@@ -92,15 +92,19 @@ theorem off_thin_signed_fork_cube_diff_bound (S : ℝ) (hS : 0≤S) (K J L : ℕ
     ((offNativeSignedShortArmPoly J u)^2-(offNativeSignedShortArmPoly L u)^2)
   have hTaylor (j : ℕ) : Continuous (offNativeSignedShortArmPoly j) := by
     unfold offNativeSignedShortArmPoly offNativeSignedArm
-    exact continuous_finset_sum _ (fun a _=>by fun_prop)
+    exact continuous_finsetSum _ (fun a _=>by fun_prop)
   have hA : Continuous (fun u : ℝ=> -offFreshArmTaylor K (S-u)) :=
     ((off_fresh_arm_taylor_continuous K).comp (continuous_const.sub continuous_id)).neg
   have hF : Continuous F := hA.mul (((hTaylor J).pow 2).sub ((hTaylor L).pow 2))
+  have hInt (j : ℕ) : IntervalIntegrable
+      (fun u => -offFreshArmTaylor K (S-u) * (offNativeSignedShortArmPoly j u)^2) volume 0 S :=
+    (hA.mul ((hTaylor j).pow 2)).intervalIntegrable _ _
   rw [off_thin_signed_fork_cube_integral S hS K J,
     off_thin_signed_fork_cube_integral S hS K L,
-    ←intervalIntegral.integral_sub
-      ((hA.mul ((hTaylor J).pow 2)).intervalIntegrable _ _)
-      ((hA.mul ((hTaylor L).pow 2)).intervalIntegrable _ _)]
+    ←intervalIntegral.integral_sub (hInt J) (hInt L)]
+  change |∫ u in (0:ℝ)..S,
+    -offFreshArmTaylor K (S-u) * (offNativeSignedShortArmPoly J u)^2 -
+      -offFreshArmTaylor K (S-u) * (offNativeSignedShortArmPoly L u)^2| ≤ _
   simp_rw [←mul_sub]
   apply (intervalIntegral.abs_integral_le_integral_abs hS).trans
   have hPoint (u : ℝ) (hu : u∈Icc 0 S) : |F u|≤
@@ -148,7 +152,7 @@ theorem off_thin_signed_fork_cube_diff_bound (S : ℝ) (hS : 0≤S) (K J L : ℕ
           have hu₀ : 0≤u := hu.1
           exact pow_le_pow_left₀ (by positivity)
             (mul_le_mul_of_nonneg_left
-              (pow_le_pow_left₀ (by positivity) (add_le_add_left hu.2 1) L) (by positivity)) 2
+              (pow_le_pow_left₀ (by positivity) (add_le_add_right hu.2 1) L) (by positivity)) 2
         _ = _ := by rw [mul_pow,←pow_mul]; congr 2; omega
     have hArms := (abs_sub _ _).trans (add_le_add hSquareJ hSquareL)
     unfold F

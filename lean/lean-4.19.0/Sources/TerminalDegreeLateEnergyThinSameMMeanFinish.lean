@@ -67,7 +67,8 @@ theorem actual_static_sameM_TV_one_of_empirical_suffix_mean
     dsimp [L]
     have h1 := (tendsto_rpow_neg_atTop (show (0:ℝ)<1 by norm_num)).comp hCast
     have h2 := ((tendsto_rpow_neg_atTop (show (0:ℝ)<1/100 by norm_num)).comp hCast).div_const ((ε/2560)^2)
-    simpa only [zero_div,add_zero,mul_zero,show -(1/100:ℝ)=-1/100 by ring] using (h1.add h2).const_mul (5:ℝ)
+    simpa only [zero_div,add_zero,mul_zero,Function.comp_def,show -(1/100:ℝ)=-1/100 by ring]
+      using (h1.add h2).const_mul (5:ℝ)
   let err (i : ℕ) := 2*(N i:ℝ)^(-1:ℝ)+L (N i)+prob (t4RankN (N i))
     (fun r=>decide ((1/8:ℝ)≤|nativeC4EmpiricalSuffixMeanRatio (N i) r-8/3|))
   have hErr : Tendsto err atTop (𝓝 0) := by
@@ -96,9 +97,9 @@ theorem actual_static_sameM_TV_one_of_empirical_suffix_mean
       apply mul_le_mul_of_nonneg_left _ (D.weight_nonneg r hr)
       cases hd : degreeEnergyNativeWindowBad n r
       · by_cases hb : B r
-        · cases hG : nativeRankC4Window n r <;> by_cases hm : M r <;> simp [bit,hd,hb,hG,hm]
+        · cases hG : nativeRankC4Window n r <;> by_cases hm : M r <;> simp [bit,hb,hm]
         · by_cases hm : M r
-          · cases hG : nativeRankC4Window n r <;> simp [bit,hd,hb,hG,hm]
+          · cases hG : nativeRankC4Window n r <;> simp [bit,hb,hm]
           · have h := native_C4_carrier_scale_good (W i) hn r hd
             change 0≤p r ∧ p r≤2*(n:ℝ)^(-1/2:ℝ) ∧
               (n:ℝ)^(3/2:ℝ)/4096≤centeredC4Capacity (nativeC4ObservedRoot n r) at h
@@ -125,7 +126,7 @@ theorem actual_static_sameM_TV_one_of_empirical_suffix_mean
               have hm' : |nativeC4EmpiricalSuffixMeanRatio n r-8/3|<1/8 := lt_of_not_ge hm
               linarith only [hh,hFrac,hm']
             have hg : nativeRankC4Window n r=true := decide_eq_true ht
-            simp [bit,hg,hd,hb,hm]
+            simp [bit,hg,hb,hm]
       · cases hG : nativeRankC4Window n r <;> by_cases hb : B r <;> by_cases hm : M r <;> norm_num [bit,hd,hG,hb,hm]
     exact hIncl.trans (by dsimp [err,n,M]; linarith only [hD,hNoise'])
   have hG : Tendsto Good atTop (𝓝 1) := by

@@ -50,12 +50,16 @@ theorem mem_recordedSuffixWords_iff (row : List A→Finset A)
     cases w with
     | nil => simp [recordedSuffixWords,respectsRecordedSuffix,Finset.mem_biUnion]
     | cons a w =>
-      simp only [recordedSuffixWords,respectsRecordedSuffix,Finset.mem_biUnion,Finset.mem_map,
-        Function.Embedding.coeFn_mk,List.cons.injEq,ih]
+      simp only [recordedSuffixWords,respectsRecordedSuffix,Finset.mem_biUnion,Finset.mem_map]
       constructor
-      · rintro ⟨z,hz,w',hw,rfl,rfl⟩
-        exact ⟨hz,hw⟩
-      · exact fun h=>⟨a,h.1,w,h.2,rfl,rfl⟩
+      · rintro ⟨z, hz, w', hw, hEq⟩
+        change z :: w' = a :: w at hEq
+        obtain ⟨hHead, hTail⟩ := List.cons.inj hEq
+        subst z
+        subst w'
+        exact ⟨hz, (ih _ _).mp hw⟩
+      · rintro ⟨ha, hw⟩
+        exact ⟨a, ha, w, (ih _ _).mpr hw, rfl⟩
 
 theorem recorded_suffix_opening_count (row : List A→Finset A) (D : ℕ)
     (hRow : ∀ back,(row back).card≤D) (back : List A) (ss : List (RecordedSuffixSlot A)) :
@@ -75,7 +79,8 @@ theorem recorded_suffix_opening_count (row : List A→Finset A) (D : ℕ)
     cases s with
     | new =>
       have hCount : recordedNewCount (.new::ss)=recordedNewCount ss+1 := by
-        simp [recordedNewCount,RecordedSuffixSlot.isNew]
+        have hNew : RecordedSuffixSlot.isNew (.new : RecordedSuffixSlot A) = true := rfl
+        simp only [recordedNewCount, List.filter_cons_of_pos hNew, List.length_cons]
       rw [hCount,pow_succ]
       exact hExpand.trans ((Nat.mul_le_mul_right M (hRow back)).trans_eq (Nat.mul_comm _ _))
     | fixed a => simpa [recordedSlotChoices,recordedNewCount,RecordedSuffixSlot.isNew,M] using hExpand

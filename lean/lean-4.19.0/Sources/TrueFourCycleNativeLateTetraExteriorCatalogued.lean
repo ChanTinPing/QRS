@@ -58,7 +58,7 @@ theorem tetra_exterior_catalogued_event_admits_fixed_cell
         hCanon hAll e p d.plane d.marks d.seam b := by
   unfold tetraExteriorCataloguedEvent
   rw [hD,hM]
-  exact if_pos hd
+  exact ite_eq_left hd
 
 set_option maxHeartbeats 10000000 in
 theorem tetra_exterior_catalogued_uniform_mass [Fintype Root]
@@ -116,7 +116,7 @@ theorem tetra_exterior_catalogued_uniform_mass [Fintype Root]
         | exact hd.2.2.1
         | exact hd.2.2.2
     next _ => simpa only [measure_empty,ENNReal.toReal_zero] using hNon
-  all_goals simpa only [measure_empty,ENNReal.toReal_zero] using hNon
+  next _ _ _ => simpa only [measure_empty,ENNReal.toReal_zero] using hNon
 
 end
 end JSP960.TrueFourCycle

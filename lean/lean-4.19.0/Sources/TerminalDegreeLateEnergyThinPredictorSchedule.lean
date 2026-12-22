@@ -58,7 +58,7 @@ theorem degree_gate_thin_strong_prefix_actual_energy_budget (N r : ℕ) (hN : 12
       rw [←heq,←pow_two]
       exact hDrift i hlt
     have hW : 0≤W := sum_nonneg (fun i _=>(hb i).le)
-    exact mul_le_mul_of_nonneg_left (add_le_add_left
+    exact mul_le_mul_of_nonneg_left (add_le_add_right
       ((mul_le_mul_of_nonneg_left hD hW).trans_eq (by ring)) _) (by norm_num)
   · have hZero : guardedHostMean T P pay H 0 G=0 := by cases H <;> simp [guardedHostMean,h0]
     rw [hZero]
@@ -131,16 +131,16 @@ theorem degree_gate_thin_actual_schedule_physical :
     have hZ0 : 0≤C*q i*ζ i := by unfold q ζ; positivity
     have hNum := degree_gate_physical_schedule_numbers (N:ℝ) (p i) C L hN0 hp hC hL
     unfold b thinDegreeGridDriftExtended
-    rw [if_pos hi,thinDegreeGridDrift]
+    rw [ite_eq_left hi,thinDegreeGridDrift]
     by_cases he : i<E
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       exact (degree_gate_actual_centered_early_drift N i base A (C*q i) (3*(N:ℝ)*p i)
         ((N:ℝ)^2*p i*h i/18) hQ0 hD hDiv (hSort i) (hFloor i) (hCap i)
-        (fun g hg e he' => by simpa only [if_pos he,mul_one] using hRaw i hi g hg e he')).trans hNum.2.1
-    · rw [if_neg he]
+        (fun g hg e he' => by simpa only [ite_eq_left he,mul_one] using hRaw i hi g hg e he')).trans hNum.2.1
+    · rw [ite_eq_right he]
       exact (degree_gate_actual_centered_late_drift N i base A (C*q i*ζ i) (C*q i*(N:ℝ)^2*(p i)^2*(h i)^2)
         (3*(N:ℝ)*p i) ((N:ℝ)^2*p i*h i/18) hZ0 hD hDiv (hSort i) (hFloor i) (hCap i)
-        (fun g hg e he' => by simpa only [if_neg he] using hRaw i hi g hg e he') (hMean i hi (le_of_not_gt he))).trans hNum.2.2
+        (fun g hg e he' => by simpa only [ite_eq_right he] using hRaw i hi g hg e he') (hMean i hi (le_of_not_gt he))).trans hNum.2.2
   have hLive (i : ℕ) (g : Graph) (hg : A i g) : (liveProposals T g).Nonempty := by
     have hs := hScale r i g hg
     have hlo := hs.2.2.1

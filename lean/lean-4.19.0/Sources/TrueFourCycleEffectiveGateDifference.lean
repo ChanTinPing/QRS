@@ -93,7 +93,7 @@ theorem mixedGateDifference_eq_top_corner (ls : List I) (hN : ls.Nodup)
           (List.mem_cons_of_mem _ (List.mem_toFinset.mp hl)))
     change mixedGateDifference ls f (insert j S) - mixedGateDifference ls f (S.erase j) = _
     rw [ih hNl hLt _ hYes,mixedGateDifference_zero_when_gate_absent _ _ _ hNo hj _
-       (Finset.not_mem_erase j S),sub_zero,List.toFinset_cons]
+       (Finset.notMem_erase j S),sub_zero,List.toFinset_cons]
     congr 1
     ext a
     simp only [Finset.mem_union,Finset.mem_insert]
@@ -144,7 +144,7 @@ theorem effective_multiworld_gate_difference_support {Q : Type*}
   have h := orderedCoreWinner_ignore_bare_dead E (bare q) (order q) i (hDead q)
   by_cases hE : i ∈ E
   · simpa only [Finset.insert_eq_of_mem hE] using h.symm
-  · rw [Finset.erase_eq_of_not_mem hE]
+  · rw [Finset.erase_eq_of_notMem hE]
 
 end
 end JSP960.TrueFourCycle

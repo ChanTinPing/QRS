@@ -49,9 +49,9 @@ theorem off_native_true_root_clean_walk_raw_graft
   let T := liveProposals (physicalCompleteOffers N) G
   have hND' := List.nodup_cons.mp hND
   have hNDA : (s::A).Nodup := List.nodup_cons.mpr
-    ⟨fun h=>hND'.1 (List.mem_append_left _ h),(List.nodup_append.mp hND'.2).1⟩
+    ⟨fun h=>hND'.1 (List.mem_append_left _ h),(List.nodup_append'.mp hND'.2).1⟩
   have hNDB : (s::B).Nodup := List.nodup_cons.mpr
-    ⟨fun h=>hND'.1 (List.mem_append_right _ h),(List.nodup_append.mp hND'.2).2.1⟩
+    ⟨fun h=>hND'.1 (List.mem_append_right _ h),(List.nodup_append'.mp hND'.2).2.1⟩
   have hIncludeA : ∀ r∈s::A,r∈s::A++B := by
     intro r hr
     rcases List.mem_cons.mp hr with rfl|hr
@@ -119,7 +119,7 @@ theorem off_native_true_root_clean_walk_raw_graft
             have ha : a∉({x,s,b}:Finset ℕ) := by
               have haX : a≠x := fun h=>hx (h ▸ List.mem_cons_of_mem _ (List.mem_append_left _ List.mem_cons_self))
               have haS : a≠s := fun h=>hND'.1 (h ▸ List.mem_append_left _ List.mem_cons_self)
-              have haB : a≠b := (List.disjoint_iff_ne.mp (List.nodup_append.mp hND'.2).2.2) _ List.mem_cons_self _ List.mem_cons_self
+              have haB : a≠b := (List.disjoint_iff_ne.mp (List.nodup_append'.mp hND'.2).2.2) _ List.mem_cons_self _ List.mem_cons_self
               simp [haX,haS,haB]
             exact ha (hf ▸ (by simp : a∈({x,s,a}:Finset ℕ)))
   have hCut : ∀ i,DegreeGateSharedIndex V W i↔i<0 := by

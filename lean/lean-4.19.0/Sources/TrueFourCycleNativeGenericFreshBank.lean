@@ -16,13 +16,13 @@ variable {I P J : Type*} {W : J→Type*} [Fintype I] [Fintype P] [Fintype J] [�
 
 def finiteDependentClockCurry (W : J→Type*) : ((Σ j,W j)→ℝ) ≃ᵐ (∀ j,W j→ℝ) where
   toEquiv := Equiv.piCurry (fun _ _=>ℝ)
-  measurable_toFun := measurable_pi_lambda _ (fun j=>measurable_pi_lambda _ (fun w=>measurable_pi_apply (⟨j,w⟩ : Σ j,W j)))
-  measurable_invFun := measurable_pi_lambda _ (fun p=>(measurable_pi_apply p.2).comp (measurable_pi_apply p.1))
+  measurable_toFun := Measurable.of_eval (fun j=>Measurable.of_eval (fun w=>measurable_pi_apply (⟨j,w⟩ : Σ j,W j)))
+  measurable_invFun := Measurable.of_eval (fun p=>(measurable_pi_apply p.2).comp (measurable_pi_apply p.1))
 
 theorem finite_dependent_clock_curry_preserves (μ : Measure ℝ) [IsProbabilityMeasure μ] :
     MeasurePreserving (finiteDependentClockCurry W) (PriorityClockLaw.clockMeasure μ)
       (Measure.pi (fun j : J => (PriorityClockLaw.clockMeasure μ : Measure (W j→ℝ)))) := by
-  letI : ∀ j : J,SigmaFinite (PriorityClockLaw.clockMeasure μ : Measure (W j→ℝ)) :=
+  let : ∀ j : J,SigmaFinite (PriorityClockLaw.clockMeasure μ : Measure (W j→ℝ)) :=
     fun _=>by unfold PriorityClockLaw.clockMeasure; infer_instance
   let e := finiteDependentClockCurry W
   apply MeasurePreserving.symm e.symm
@@ -46,10 +46,10 @@ theorem exact_pinned_and_unequal_side_bank_product
     MeasurePreserving (fun x : I→ℝ=>(fun p=>x (key (.inl p)),fun j w=>x (key (.inr ⟨j,w⟩))))
       (PriorityClockLaw.clockMeasure μ) ((PriorityClockLaw.clockMeasure μ : Measure (P→ℝ)).prod
         (Measure.pi (fun j : J=>(PriorityClockLaw.clockMeasure μ : Measure (W j→ℝ))))) := by
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure (P→ℝ)) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure (P→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure ((Σ j,W j)→ℝ)) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure ((Σ j,W j)→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   have h₀ := clock_marginal_embedding μ key
@@ -70,10 +70,10 @@ theorem actual_unequal_bank_gate_sections
     ∫⁻ t in F,∏ j,(PriorityClockLaw.clockMeasure μ : Measure (W j→ℝ)) (C j t)
       ∂(PriorityClockLaw.clockMeasure μ) := by
   classical
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure (P→ℝ)) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure (P→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
-  letI : ∀ j : J,IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure (W j→ℝ)) :=
+  let : ∀ j : J,IsProbabilityMeasure (PriorityClockLaw.clockMeasure μ : Measure (W j→ℝ)) :=
     fun _=>by unfold PriorityClockLaw.clockMeasure; infer_instance
   let c := fun x : I→ℝ=>(fun p=>x (key (.inl p)),fun j w=>x (key (.inr ⟨j,w⟩)))
   let E := {q : (P→ℝ)×(∀ j,W j→ℝ) | q.1∈F ∧ ∀ j,q.2 j∈C j q.1}
@@ -98,7 +98,7 @@ theorem actual_unequal_bank_gate_sections
   · have hEmpty : Prod.mk t⁻¹'E=∅ := by
       ext z
       simp [E,h]
-    rw [hEmpty,measure_empty,indicator_of_not_mem h]
+    rw [hEmpty,measure_empty,indicator_of_notMem h]
 
 end
 end JSP960.TrueFourCycle

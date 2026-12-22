@@ -91,7 +91,7 @@ theorem adjacent_edge_value_sum_oriented {n : ℕ} {g : Graph}
       apply hz
       rw [show φ=adjacentEdgeOrientation hOrd hLim from rfl,adjacent_edge_orientation_image]
       exact mem_filter.mpr ⟨mem_univ _,h⟩
-    simp only [F,adjacentNativePrivateAdjacency,dif_neg he]
+    simp only [F,adjacentNativePrivateAdjacency,dite_eq_right he]
   have hRead (e : CutEdge g) (b : Bool) : F (φ (e,b))=f e := by
     have H := adjacent_edge_orientation_exact hOrd hLim e b
     let z := φ (e,b)
@@ -99,7 +99,7 @@ theorem adjacent_edge_value_sum_oriented {n : ℕ} {g : Graph}
     have hP : z.1≠z.2 ∧ canonicalEdge z.1.val z.2.val∈g.toFinset :=
       ⟨H.1,he.symm ▸ e.property⟩
     change F z=f e
-    simp only [F,adjacentNativePrivateAdjacency,dif_pos hP]
+    simp only [F,adjacentNativePrivateAdjacency,dite_eq_left hP]
     exact congrArg f (Subtype.ext he)
   calc
     _ = ∑ z : Fin n×Fin n,F z := (Fintype.sum_prod_type F).symm
@@ -129,19 +129,19 @@ theorem native_adjacent_ordered_passive_error_exact {n : ℕ} (g : Graph) (hg : 
     by_cases hxy : x=y
     · subst y
       have H := native_adjacent_raw_passive_supported g hg x x
-      simp only [prefixAdjacency,ne_self_iff_false,false_and,if_false] at H
+      simp only [prefixAdjacency,ne_self_iff_false,false_and,ite_false] at H
       have H0 : rawResourceMarginal (liveProposals (physicalCompleteOffers n) g) g
           (edge x.val x.val) 1=0 := le_antisymm H.2 H.1
       simp [L,B,signedCenter,adjacentNativePrivateAdjacency,H0]
     · by_cases he : canonicalEdge x.val y.val∈g.toFinset
       · have hOcc : x≠y ∧ canonicalEdge x.val y.val∈g.toFinset := ⟨hxy,he⟩
         have hEdge : edge x.val y.val=canonicalEdge x.val y.val := rfl
-        simp only [L,B,signedCenter,if_neg hxy,sub_zero,adjacentNativePrivateAdjacency,dif_pos hOcc,d,hEdge]
+        simp only [L,B,signedCenter,ite_eq_right hxy,sub_zero,adjacentNativePrivateAdjacency,dite_eq_left hOcc,d,hEdge]
         congr 1
         ring
       · have H := native_adjacent_raw_passive_supported g hg x y
         have hE : canonicalEdge x.val y.val∉g := fun h=>he (List.mem_toFinset.mpr h)
-        simp only [prefixAdjacency,hE,and_false,if_false] at H
+        simp only [prefixAdjacency,hE,and_false,ite_false] at H
         have H0 := le_antisymm H.2 H.1
         simp [L,B,signedCenter,hxy,adjacentNativePrivateAdjacency,he,H0]
   simp_rw [hD]

@@ -32,8 +32,8 @@ theorem ordinary_thick_occupied_kernel_caps (A : V→V→ℝ) (U : V→Finset V)
       |signedSquare A i j|≤K+(if i=j then D else 0) := by
     by_cases h : i=j
     · subst j
-      simpa only [if_pos rfl] using (hDiag i).trans (le_add_of_nonneg_left hK)
-    · simpa only [if_neg h,add_zero] using hOff i j h
+      simpa only [eq_self,ite_true] using (hDiag i).trans (le_add_of_nonneg_left hK)
+    · simpa only [ite_eq_right h,add_zero] using hOff i j h
   constructor
   · intro v i
     have hEq : (∑ j∈U v,if i=j then D else 0)≤D := by
@@ -46,13 +46,13 @@ theorem ordinary_thick_occupied_kernel_caps (A : V→V→ℝ) (U : V→Finset V)
       rw [←sq_abs]
       by_cases h : i=v
       · subst v
-        simpa only [if_pos rfl] using
+        simpa only [eq_self,ite_true] using
           (pow_le_pow_left₀ (abs_nonneg _) (hDiag i) 2).trans (le_add_of_nonneg_left (sq_nonneg K))
-      · simpa only [if_neg h,add_zero] using pow_le_pow_left₀ (abs_nonneg _) (hOff i v h) 2
+      · simpa only [ite_eq_right h,add_zero] using pow_le_pow_left₀ (abs_nonneg _) (hOff i v h) 2
     calc
       _ ≤ ∑ v,∑ i, (K^2+(if i=v then D^2 else 0)) :=
         sum_le_sum (fun v _=>sum_le_sum (fun i _=>hPt i v))
-      _ = _ := by simp only [sum_add_distrib,sum_const,nsmul_eq_mul,Finset.sum_ite_eq',mem_univ,if_true,card_univ]; ring
+      _ = _ := by simp only [sum_add_distrib,sum_const,nsmul_eq_mul,Finset.sum_ite_eq',mem_univ,ite_true,card_univ]; ring
 
 theorem ordinary_thick_host_centered_square {n r i : ℕ} {a : ℝ}
     (hn : 12≤n) (G : Graph) (hGood : ordinaryThickGood n r a i G)

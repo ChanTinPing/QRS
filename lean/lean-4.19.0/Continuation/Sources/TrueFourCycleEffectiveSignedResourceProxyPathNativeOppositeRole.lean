@@ -35,7 +35,7 @@ theorem effective_proxy_native_cone_opposite_role
     exact (by decide : (1:Fin 3)≠2) (hVInj (h.trans h₂.symm))
   · have he : swapSecondaryRoot 1=2 := by decide
     have h₂ : (roots 2).val=coneSpoke v xs (Fin.last L) := by
-      simpa only [nativeConeComparisonOrder,if_neg h,he] using hOpp
+      simpa only [nativeConeComparisonOrder,ite_eq_right h,he] using hOpp
     intro hh
     exact h (hh.symm ▸ h₂)
 

@@ -34,7 +34,7 @@ theorem off_short_raw_last_avoids_local_face {G : Graph} {T : Finset Offer}
   | append_singleton P a ih =>
     intro he
     have hLast : degreeGateWordLast none ((P++[a]).map OffNativeTrunkStep.raw) = some a.face.val := by
-      simp [List.map_append,off_native_word_last_append,degreeGateWordLast,OffNativeTrunkStep.raw]
+      simp [List.map_append,degreeGateWordLast,OffNativeTrunkStep.raw]
     rw [hLast] at he
     apply hσ
     simp [he]

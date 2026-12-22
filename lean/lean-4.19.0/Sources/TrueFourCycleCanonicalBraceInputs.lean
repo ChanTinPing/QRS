@@ -24,7 +24,7 @@ theorem canonicalJobPriority_of_raw {Root : Type*} {g : Graph} {os : List Offer}
     canonicalJobPriority J = rawReplicaPriority os x pick := by
   funext T
   by_cases h : T ∈ os.toFinset
-  · simp only [canonicalJobPriority,h,dif_pos,hGet]
+  · simp only [canonicalJobPriority,h,dite_eq_left,hGet]
   · simp [canonicalJobPriority,rawReplicaPriority,h]
 
 def actualSixCanonicalJobs {Root : Type*} {g : Graph} {os : List Offer} {B d : ℕ}

@@ -1,7 +1,10 @@
 module
 
 -- Unverified source: two-sided Gram and quartic budgets for sparse marginal differences.
-public import Mathlib
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-! These finite bounds support a two-sided comparison of independent
@@ -99,18 +102,18 @@ theorem two_side_error_quartic_bound (E : I→I→ℝ) (s : I→I→Bool)
       if v=u then (δ*R)*F u u else 0 := by
     by_cases hEq : v=u
     · subst v
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       rw [sq]
       exact (mul_le_mul_of_nonneg_right (hD u) (two_side_pos_gram_nonneg E u u)).trans
         (le_add_of_nonneg_left (mul_nonneg (mul_nonneg hd₂ (sq_nonneg _))
           (two_side_pos_gram_nonneg E u u)))
-    · rw [if_neg hEq,add_zero,sq]
+    · rw [ite_eq_right hEq,add_zero,sq]
       exact mul_le_mul_of_nonneg_right (two_side_pos_gram_support_bound E s hs hδ₀ hδ hD₂ u v (Ne.symm hEq))
         (two_side_pos_gram_nonneg E u v)
   have hMain : (∑ u,∑ v,(F u v)^2)≤
       (d₂*δ^2)*(∑ u,∑ v,F u v)+(δ*R)*(∑ u,F u u) := by
     refine (Finset.sum_le_sum (fun u _=>Finset.sum_le_sum (fun v _=>hPt u v))).trans_eq ?_
-    simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,Finset.mul_sum]
+    simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true,Finset.mul_sum]
   refine hLow.trans (hMain.trans ((add_le_add (mul_le_mul_of_nonneg_left
     (two_side_pos_gram_total_sum E hSym hR) (mul_nonneg hd₂ (sq_nonneg _)))
     (mul_le_mul_of_nonneg_left hDsum (mul_nonneg hδ₀ hR₀))).trans_eq ?_))
@@ -133,10 +136,10 @@ theorem two_side_mixed_gram_trace_bound (B E : I→I→ℝ)
     rw [abs_mul]
     by_cases he : v=u
     · subst v
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact (mul_le_mul (ha u) (two_side_gram_abs_bound E u u) (abs_nonneg _) ha₀).trans
         (le_add_of_nonneg_left (mul_nonneg hc₀ (two_side_pos_gram_nonneg E u u)))
-    · rw [if_neg he,add_zero]
+    · rw [ite_eq_right he,add_zero]
       exact mul_le_mul (hc u v (Ne.symm he)) (two_side_gram_abs_bound E u v) (abs_nonneg _) hc₀
   have hAbs : |∑ u,∑ v,K u v|≤∑ u,∑ v,|K u v| :=
     (Finset.abs_sum_le_sum_abs (fun u=>∑ v,K u v) Finset.univ).trans
@@ -149,7 +152,7 @@ theorem two_side_mixed_gram_trace_bound (B E : I→I→ℝ)
   have hFold :
       (∑ u,∑ v,(c*F u v+(if v=u then a*F u u else 0))) =
         c*(∑ u,∑ v,F u v)+a*(∑ u,F u u) := by
-    simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,Finset.mul_sum]
+    simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true,Finset.mul_sum]
   rw [hFold]
   exact (add_le_add (mul_le_mul_of_nonneg_left (two_side_pos_gram_total_sum E hSym hR) hc₀)
     (mul_le_mul_of_nonneg_left hD ha₀)).trans_eq (by ring)

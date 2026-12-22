@@ -20,7 +20,7 @@ theorem off_thin_list_sum_const_zero {α : Type*} (L : List α) :
     (L.map (fun _=>(0:ℝ))).sum=0 := by
   induction L with
   | nil => rfl
-  | cons a L ih => simp [ih]
+  | cons a L ih => simp
 
 def offThinCurvatureDialFold (N : ℕ) (G : Graph) (K : Edge→ℝ)
     (F : Edge→Offer→ℝ→ℝ) (b : ℝ) : ℝ :=
@@ -39,8 +39,8 @@ private theorem off_thin_curvature_fold_continuous (N : ℕ) (G : Graph) (K : Ed
     (F : Edge→Offer→ℝ→ℝ) (hF : ∀ e t,Continuous (F e t)) :
     Continuous (offThinCurvatureDialFold N G K F) := by
   unfold offThinCurvatureDialFold
-  exact (continuous_finset_sum _ (fun e _=>continuous_const.mul
-    (continuous_finset_sum _ fun t _=>hF e t))).div_const _
+  exact (continuous_finsetSum _ (fun e _=>continuous_const.mul
+    (continuous_finsetSum _ fun t _=>hF e t))).div_const _
 
 theorem off_thin_curvature_integral_fold (N : ℕ)
     (G : Graph) (K : Edge→ℝ) (C : Edge→Offer→ℝ→ℝ) (hC : ∀ e t,Continuous (C e t))
@@ -65,11 +65,11 @@ theorem off_thin_curvature_integral_fold (N : ℕ)
   rw [←hE]
   have hIntegral (e : Edge) :
       (∫ b in (0:ℝ)..1,(∑ t∈T,F e t b))=∑ t∈T,∫ b in (0:ℝ)..1,F e t b :=
-    intervalIntegral.integral_finset_sum (fun t _=>(hCont e t).intervalIntegrable _ _)
+    intervalIntegral.integral_finsetSum (fun t _=>(hCont e t).intervalIntegrable _ _)
   simp_rw [←hIntegral]
   simp_rw [←intervalIntegral.integral_const_mul]
-  rw [←intervalIntegral.integral_finset_sum (fun e _=>
-    (continuous_const.mul (continuous_finset_sum T (fun t _=>hCont e t))).intervalIntegrable _ _),
+  erw [←intervalIntegral.integral_finsetSum (fun e _=>
+    (continuous_const.mul (continuous_finsetSum T (fun t _=>hCont e t))).intervalIntegrable _ _),
     ←intervalIntegral.integral_div]
   apply intervalIntegral.integral_congr
   intro b _
@@ -107,7 +107,7 @@ private theorem off_thin_native_retained_dial_continuous (N d J : ℕ) (G : Grap
   apply off_thin_curvature_fold_continuous
   intro e t
   unfold degreeGateNativeCurvShort
-  exact continuous_const.mul (continuous_finset_sum _ (fun z _=>
+  exact continuous_const.mul (continuous_finsetSum _ (fun z _=>
     longInjective_native_mark_dial_continuous N d G 1 z))
 
 theorem off_thin_native_retained_host_eq_signed_bank (N d J : ℕ)
@@ -120,7 +120,7 @@ theorem off_thin_native_retained_host_eq_signed_bank (N d J : ℕ)
   simp only [decide_eq_true_eq,←off_thin_native_retained_root_curv_readout N d J G]
   refine off_thin_curvature_integral_fold N G _ _ (fun e t=>?_) hG
   unfold degreeGateNativeCurvShort
-  exact continuous_const.mul (continuous_finset_sum _ (fun z _=>
+  exact continuous_const.mul (continuous_finsetSum _ (fun z _=>
     longInjective_native_mark_dial_continuous N d G 1 z))
 
 private theorem off_thin_native_curvature_dial_three (N d q J : ℕ) (G : Graph) (K : Edge→ℝ)
@@ -229,8 +229,8 @@ theorem off_thin_native_deep_path_eq_masked_archive (N : ℕ) (q d : ℕ→ℕ) 
           (fun _=>ordinaryQuarterJoin N≤ i) (offShortReleaseActualGradient N base (g i)) b)=
         if ordinaryQuarterJoin N≤ i then I i else 0 := by
     by_cases hi : ordinaryQuarterJoin N≤ i
-    · simp only [hi,if_true,I]
-    · simp [hi,longInjectiveActualDeepScore,longInjectivePhysicalSelectedDeep,off_thin_list_sum_const_zero]
+    · simp only [hi,ite_true,I]
+    · simp [hi,longInjectiveActualDeepScore,longInjectivePhysicalSelectedDeep]
   unfold offThinNativeDeepPath longInjectiveAcceptedDeepIntegral
   simp only [←off_thin_native_middle_prefix_host_eq (lowerCommonSteps N)]
   change (∑ i∈ordinaryThinBand N,I i)=
@@ -310,7 +310,7 @@ theorem off_thin_common_depth_native_reduction (r L : ℕ) (base : Offer)
   have hMid : |M|≤96*X^(-4:ℝ) := by
     refine (Classical.choose_spec hMidReady) (q N) ?_ (d N) (fun _ _ _=>True) w hw
     intro i
-    simpa only [q,dif_pos hMidReady] using (le_refl (Classical.choose hMidReady i))
+    simpa only [q,dite_eq_left hMidReady] using (le_refl (Classical.choose hMidReady i))
   have hw' : traceGood (fun i G=>G.Sublist (physicalCompleteGraph N) ∧
       (liveProposals (physicalCompleteOffers N) G).Nonempty ∧ ∀ e∈G,|grad i G e|≤X)
       0 (physicalCompleteGraph N) w :=
@@ -322,7 +322,7 @@ theorem off_thin_common_depth_native_reduction (r L : ℕ) (base : Offer)
       (fun i _ _=>ordinaryQuarterJoin N≤ i)
     have H : Ddeep N i≤d N i :=
       (le_max_right _ _).trans ((le_max_right _ _).trans (hDepth N i))
-    simpa only [Ddeep,dif_pos hN] using H
+    simpa only [Ddeep,dite_eq_left hN] using H
   have hClose : |F-A|≤X^(-1:ℝ) := by
     unfold F A offThinNativeFinitePath ordinaryNativeThinSignedPrefixSum
     rw [←Finset.sum_sub_distrib]
@@ -378,7 +378,7 @@ theorem off_thin_common_depth_native_approximation (r L : ℕ) (base : Offer)
   have h₁ := (tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1)).comp hCast
   have h₄ := ((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<4)).comp hCast).const_mul (97:ℝ)
   have hLim : Tendsto (fun N : ℕ=>(N:ℝ)^(-1:ℝ)+97*(N:ℝ)^(-4:ℝ)) atTop (𝓝 0) := by
-    simpa only [mul_zero,add_zero] using h₁.add h₄
+    simpa only [mul_zero,add_zero] using! h₁.add h₄
   filter_upwards [hPay,hLim.eventually (eventually_le_nhds hε),eventually_ge_atTop (1:ℕ)]
     with N hPay hSmall hN
   intro w hw

@@ -140,13 +140,12 @@ theorem eventually_native_open_wedge_named_actual_prefix_sum_scaled :
     simp only [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro b _
-    dsimp only
     rw [hCard]
     have hExp : 2*k.val+4+1+2*(b+1)=7+2*(k.val+b) := by omega
     have hOld : p^(7+2*(k.val+b))=p^(7+2*(k.val+b)-1)*p := by
       conv_lhs => rw [show 7+2*(k.val+b)=(7+2*(k.val+b)-1)+1 by omega,pow_succ]
     rw [hExp]
-    simp only [actualLongNamedLengthPrice,L,Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,Nat.cast_pow,hOld]
+    simp only [actualLongNamedLengthPrice,L,Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,hOld]
     have hMul (u v w : ℝ) : p*(u*(v*w))=u*((v*p)*w) := by ring
     exact hMul _ _ _
   have hAll (k : Fin A) : p*F k≤(n:ℝ)^k.val*R k.val := by

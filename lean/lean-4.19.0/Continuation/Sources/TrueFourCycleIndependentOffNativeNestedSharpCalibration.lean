@@ -52,7 +52,7 @@ theorem off_native_nested_actual_sharp_all_dial (_L : ℕ) :
   calc
     _ ≤ ∏ q∈(K.offers e.val)\Z,
       (1-(K.gatedRegularHit (degreeGateFixedTypeClock τ dial) j e.val q t).toReal) := by
-      apply Finset.prod_le_prod (fun _ _=>ENNReal.toReal_nonneg)
+      apply Finset.prod_le_prod₀ (fun _ _=>ENNReal.toReal_nonneg)
       intro q _
       let hit := K.gatedRegularHit (degreeGateFixedTypeClock τ dial) j e.val q t
       have hHit : hit≤1 :=
@@ -115,7 +115,7 @@ theorem off_native_nested_actual_sharp_power (L : ℕ) :
   calc
     _ ≤ (Real.exp δ)^(1+2*u) :=
       pow_le_pow_left₀ (by linarith) (by simpa only [add_comm] using Real.add_one_le_exp δ) _
-    _ = Real.exp (((1+2*u:ℕ):ℝ)*δ) := by rw [←Real.exp_nat_mul]
+    _ = Real.exp (((1+2*u:ℕ):ℝ)*δ) := by rw [←Real.exp_natCast_mul]
     _ ≤ _ := (Real.exp_le_exp.mpr (by have := mul_nonneg (Nat.cast_nonneg (α:=ℝ) (1+2*u)) hδ'; nlinarith)).trans hb
 
 end

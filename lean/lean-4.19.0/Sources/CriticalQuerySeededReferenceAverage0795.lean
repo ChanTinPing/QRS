@@ -51,8 +51,8 @@ theorem seeded_reference_0795_average_debt (A ε : ℝ) (hA : 0<A) (hε : 0<ε) 
       unfold pathMean
       exact sum_le_sum (fun u _=>mul_le_mul_of_nonneg_left (hD (nativeCyclicCanonicalSeedList u).sum) (P.nonneg u))
     _ = ε+pathMean P s/(g*(T:ℝ)) := hAvg
-    _ ≤ ε+(1/(2*g))/(g*(T:ℝ)) := add_le_add_left (div_le_div_of_nonneg_right hS hDen.le) _
-    _ ≤ _ := add_le_add_left hCut _
+    _ ≤ ε+(1/(2*g))/(g*(T:ℝ)) := add_le_add_right (div_le_div_of_nonneg_right hS hDen.le) _
+    _ ≤ _ := add_le_add_right hCut _
 
 #print axioms seeded_reference_0795_average_debt
 end

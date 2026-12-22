@@ -48,7 +48,6 @@ theorem actual_nonincident_physical_prefix_eq_canonical
   | none => exact Filter.Eventually.of_forall (fun x=>by simp [hK])
   | some K =>
     filter_upwards [native_nonincident_ambient_physical_scan_ae K s hs] with x hx
-    apply propext
     change (good h ∧ ∃ J,cfg h=some J ∧ J.physicalDiff s x) ↔
       (good h ∧ ∃ J,cfg h=some J ∧ nativeCutoffDiscrepant J.label J.pivot (J.localTape x) s J.e)
     simp [hK]

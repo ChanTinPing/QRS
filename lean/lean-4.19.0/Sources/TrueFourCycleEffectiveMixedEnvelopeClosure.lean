@@ -2,6 +2,7 @@ module
 
 public import TrueFourCycleEffectiveMeetingMatrixRecovered
 public import TrueFourCycleEffectiveOutputLedger
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

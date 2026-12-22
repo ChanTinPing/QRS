@@ -133,7 +133,7 @@ theorem only_declared_path_faces_are_enabled
   have hA := every_preplanted_long_path_face_meets_anchor a xs ha hL T hFace
   have hNotEmpty : ((faceVerts T) \ {a}).Nonempty := by
     apply Finset.card_pos.mp
-    rw [Finset.card_sdiff (Finset.singleton_subset_iff.mpr hA),faceVerts_card,Finset.card_singleton]
+    rw [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr hA),faceVerts_card,Finset.card_singleton]
     decide
   obtain ⟨x,hx⟩ := hNotEmpty
   obtain ⟨hxT,hxa⟩ := Finset.mem_sdiff.mp hx

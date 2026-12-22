@@ -45,7 +45,7 @@ theorem off_short_fresh_actual_exp_tail_stopped (L a b : ℕ) :
     have hG : offShortReleaseGood N i G := by simpa using hg
     refine (off_short_fresh_actual_root_kernel_tail N d L a b J G base shared h ζ hh hζ hSmall
       (off_short_release_actual_trunk_row hN i G hG)).trans_eq ?_
-    simp only [offShortFreshFixedForcing,if_pos rfl]
+    simp only [offShortFreshFixedForcing]
     change q*S*(∑ f : CutEdge G,S^(a+b)*
       |A*((offShortFreshActualPortsAtPivot N d L a b G base shared f).card:ℝ)|)*D=_
     simp only [abs_mul,abs_of_nonneg hA,Nat.abs_cast,←Finset.mul_sum,

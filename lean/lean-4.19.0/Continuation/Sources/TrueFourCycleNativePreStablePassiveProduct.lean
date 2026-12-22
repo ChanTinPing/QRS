@@ -17,9 +17,10 @@ noncomputable section
 variable {Root : Type*} {g : Graph} {os : List Offer} {B L : ℕ}
 
 def nativeClosureBankKeys (ban : Finset Offer) (clos : HostEdge g) :
-    Set (EffectiveScopedBase g os B ban)
-  | .inl _ => False
-  | .inr (f,_) => f=clos
+    Set (EffectiveScopedBase g os B ban) :=
+  {k | match k with
+    | .inl _ => False
+    | .inr (f, _) => f = clos}
 
 theorem native_left_prefix_keys_disjoint_closure
     (hinit : ∀ U∈os,Eligible g U) (ban : Finset Offer) (v : ℕ) (xs : Fin (L+1)↪ℕ)
@@ -94,7 +95,7 @@ theorem bound_native_covariance_with_clipped_passive
       2*((P {x | F x≠F (clippedNativePrefixTape A x)}).toReal+
         (P {x | G x≠G (clippedNativePrefixTape C x)}).toReal) := by
   intro P
-  letI : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
   let F' (x : K→ℝ) := F (clippedNativePrefixTape A x)
   let G' (x : K→ℝ) := G (clippedNativePrefixTape C x)
   let W (x : K→ℝ) := G' x*H x
@@ -104,7 +105,7 @@ theorem bound_native_covariance_with_clipped_passive
         (fun x : K→ℝ=>nativePrefixFill S (fun i : S=>x i.val)) :=
       funext (native_clipped_prefix_is_restrict_then_fill S)
     rw [hEq]
-    exact (native_prefix_fill_measurable S).comp (measurable_pi_lambda _ fun j=>measurable_pi_apply j.val)
+    exact (native_prefix_fill_measurable S).comp (Measurable.of_eval fun j=>measurable_pi_apply j.val)
   have hF' : Measurable F' := hF.comp (hClip A)
   have hG' : Measurable G' := hG.comp (hClip C)
   have hW : Measurable W := hG'.mul hH
@@ -116,10 +117,11 @@ theorem bound_native_covariance_with_clipped_passive
   simp_rw [hKeep] at hCov
   change (∫ x,F' x*W x ∂P)=(∫ x,F' x ∂P)*(∫ x,W x ∂P) at hCov
   have hBound := effective_bounded_covariance_mismatch P F V F' W hF hV hF' hW bF
-    (fun x=>⟨mul_nonneg (bG x).1 (bH x).1,mul_le_one₀ (bG x).2 (bH x).1 (bH x).2⟩)
+    (fun x => ⟨mul_nonneg (bG x).1 (bH x).1,
+      (mul_le_of_le_one_left (bH x).1 (bG x).2).trans (bH x).2⟩)
     (fun x=>bF (clippedNativePrefixTape A x))
     (fun x=>⟨mul_nonneg (bG (clippedNativePrefixTape C x)).1 (bH x).1,
-      mul_le_one₀ (bG (clippedNativePrefixTape C x)).2 (bH x).1 (bH x).2⟩)
+      (mul_le_of_le_one_left (bH x).1 (bG (clippedNativePrefixTape C x)).2).trans (bH x).2⟩)
   rw [hCov,sub_self,sub_zero] at hBound
   have hM : P {x | V x≠W x}≤P {x | G x≠G' x} := by
     apply measure_mono
@@ -127,7 +129,7 @@ theorem bound_native_covariance_with_clipped_passive
     apply hx
     change G x*H x=G' x*H x
     rw [he]
-  exact hBound.trans (mul_le_mul_of_nonneg_left (add_le_add_left
+  exact hBound.trans (mul_le_mul_of_nonneg_left (add_le_add_right
     (ENNReal.toReal_mono (measure_ne_top P _) hM) _) (by norm_num))
 
 end

@@ -60,7 +60,7 @@ theorem off_fresh_clean_shared_fork_value
         ¬DegreeGateClockCone ([],q) (degreeGatePrependCandidate [(t,v)] x) := by
       rintro (he|⟨u,Z,hZ⟩)
       · have h := congrArg Prod.fst he
-        simp [degreeGatePrependCandidate] at h
+        simp at h
       · change (q,u)::Z=(t,v)::x.1 at hZ
         exact hne (congrArg Prod.fst (List.cons.inj hZ).1)
     have hF := off_fresh_full_witness_visited_factor T (d+1) e p C s M N []

@@ -26,11 +26,11 @@ theorem decoded_old_cone_parent_is_the_actual_caller
   cases dir
   · have hj : j.val+1=i.val := by simp [coneIncomingMarkIndex] at h; omega
     have hh : j.val+1<L := hj ▸ i.isLt
-    simp only [decodedOldConeParent,Bool.false_eq_true,if_false,dif_pos hh]
+    simp only [decodedOldConeParent,Bool.false_eq_true,ite_false,dite_eq_left hh]
     exact congrArg some (Fin.ext hj)
   · have hj : i.val+1=j.val := by simp [coneIncomingMarkIndex] at h; omega
     have hh : 0<j.val := by omega
-    simp only [decodedOldConeParent,if_true,dif_pos hh]
+    simp only [decodedOldConeParent,ite_true,dite_eq_left hh]
     exact congrArg some (Fin.ext (by change j.val-1=i.val; omega))
 
 theorem actual_old_named_paid_pin_has_exact_decoded_parent_and_clock
@@ -53,7 +53,7 @@ theorem actual_old_named_paid_pin_has_exact_decoded_parent_and_clock
   refine ⟨decoded_old_cone_parent_is_the_actual_caller dir i j h,?_⟩
   unfold scopedStageClock predictableScopedReplayClock
   have hA : o.2.val∈ban := hO.symm ▸ hGone
-  rw [dif_pos hA,hO]
+  rw [dite_eq_left hA,hO]
 
 end
 end JSP960.TrueFourCycle

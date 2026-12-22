@@ -71,13 +71,13 @@ theorem refresh_measurable (P : Program O ℝ A) (pins : Finset O)
   have hEq : refreshUnread P pins ⁻¹' S = ⋃ r : Finset O, {x | readsAt P x = r} ∩
       (fun x : O × Bool → ℝ => x ∘ swapUnreadCoordinates (pins ∪ r)) ⁻¹' S := by
     ext x
-    simp only [Set.mem_preimage,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_setOf_eq]
+    simp only [Set.mem_preimage,Set.mem_iUnion,Set.mem_inter_iff,Set.mem_ofPred_eq]
     refine ⟨fun h => ⟨readsAt P x,rfl,h⟩,?_⟩
     rintro ⟨r,hr,h⟩
     simpa only [refreshUnread,hr] using h
   rw [hEq]
   exact MeasurableSet.iUnion (fun r => (hRead r).inter
-    (hS.preimage (measurable_pi_lambda _ (fun i => measurable_pi_apply _))))
+    (hS.preimage (Measurable.of_eval (fun i => measurable_pi_apply _))))
 
 theorem stopped_unread_refresh_preserves_iid (P : Program O ℝ A) (pins : Finset O)
     (hRead : MeasurableFibers (readsAt P))

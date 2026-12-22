@@ -12,7 +12,7 @@ open JSP960.TerminalDegreeAdaptive
 open scoped Classical BigOperators Topology Interval
 noncomputable section
 
-private def offNativeMinimalTwoExtraDepthReady (equal : Bool) (L N i D : ℕ) (base : Offer) : Prop :=
+def offNativeMinimalTwoExtraDepthReady (equal : Bool) (L N i D : ℕ) (base : Offer) : Prop :=
     ∀ d≥D+offShortReleaseCutoff L N+1,∀ dial∈Icc (0:ℝ) 1,
     guardedHostMean (physicalCompleteOffers N) (offShortReleaseGood N)
       (fun G=>offNativeMinimalTwoExtraStoppedScore equal N d L base G dial)
@@ -55,20 +55,20 @@ theorem off_native_minimal_two_extra_actual_absolute_tail
   · intro N i G
     unfold F offNativeMinimalTwoExtraActualScore
     by_cases hBand : actualCut (3/20:ℝ) N≤ i
-    · simp only [if_pos hBand]
-      apply continuous_finset_sum
+    · simp only [ite_eq_left hBand]
+      apply continuous_finsetSum
       intro u _
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro k _
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro a _
       let d := offNativeMinimalTwoExtraDepth equal L N i base
       let A := offNativeMinimalTwoExtraActualRoster equal N d (k+a) (k+(u-k-a)) k G base
       change Continuous (fun dial => offNativeRetainedDialScore N d G A (offShortReleaseActualGradient N base G) dial)
-      simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-        ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-          (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1))
-    · simp only [if_neg hBand]
+      simp only [offNativeRetainedDialScore,mul_div_assoc]
+      exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+        (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1)
+    · simp only [ite_eq_right hBand]
       exact continuous_const
   · filter_upwards [off_native_minimal_two_extra_actual_stopped_all equal L base,
       off_short_release_actual_gradient_bound,off_short_release_deep_guard_live_lower,
@@ -80,7 +80,7 @@ theorem off_native_minimal_two_extra_actual_absolute_tail
       have hReady : ∃ D,offNativeMinimalTwoExtraDepthReady equal L N i D base := hMom i hi.le
       have hd : Classical.choose hReady+offShortReleaseCutoff L N+1≤d := by
         unfold d offNativeMinimalTwoExtraDepth
-        rw [dif_pos hReady]
+        rw [dite_eq_left hReady]
       have hWidth := Classical.choose_spec hReady d hd dial hDial
       have hc : 0≤C N i := by unfold C offShortReleaseGradientBound bflSignedWeight; positivity
       let h := wheelCutDensity N (lowerCommonM₀ N) i
@@ -105,7 +105,7 @@ theorem off_native_minimal_two_extra_actual_absolute_tail
         have hG : offShortReleaseGood N i G := by simpa using hg
         change _ ≤ (2*C N i/M N i)*U G
         unfold F offNativeMinimalTwoExtraActualScore U offNativeMinimalTwoExtraStoppedScore
-        rw [if_pos hBand]
+        rw [ite_eq_left hBand]
         rw [Finset.mul_sum]
         refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun u _=>?_ )
         rw [Finset.mul_sum]
@@ -130,7 +130,7 @@ theorem off_native_minimal_two_extra_actual_absolute_tail
           _ = _ := Finset.sum_fiberwise_of_maps_to he _
       · rw [guardedHostMean_mul]
         exact mul_le_mul_of_nonneg_left (by
-          simpa only [W,offNativeTwoExtraBandWidth,if_pos hBand] using hWidth) (by positivity)
+          simpa only [W,offNativeTwoExtraBandWidth,ite_eq_left hBand] using hWidth) (by positivity)
 
     · simp [F,W,offNativeMinimalTwoExtraActualScore,offNativeTwoExtraBandWidth,hBand]
       exact le_of_eq (by

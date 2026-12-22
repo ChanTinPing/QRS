@@ -50,7 +50,7 @@ theorem off_native_disjoint_decoded_mark_mem {N s : ℕ}
   · change t∈offNativeUnequalDecodedMarks A A l r k D b Z I O
     change t∈(if canonicalEdge E.1.1 E.1.2≠canonicalEdge E.2.1 E.2.2 then
       A.filter (fun τ=>canonicalEdge E.1.1 E.1.2∈τ.edges ∧ canonicalEdge E.2.1 E.2.2∈τ.edges) else ∅)
-    rw [if_pos (hDif rfl)]
+    rw [ite_eq_left (hDif rfl)]
     exact mem_filter.mpr ⟨(mem_filter.mp ht).1,h₁,h₂⟩
   · exact mem_filter.mpr ⟨ht,h₁,h₂⟩
 

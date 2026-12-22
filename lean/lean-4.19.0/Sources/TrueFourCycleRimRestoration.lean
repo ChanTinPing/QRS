@@ -85,8 +85,8 @@ theorem rim_survival_restore_iff (off : Offer → Bool) (target : List Edge)
         have hImpossible : ¬ (∀ e ∈ target, e ∈ (scan (removeOffer g T) L).1) := by
           intro h
           exact not_mem_remove_of_touched hg hdel (mem_of_mem_scan L _ (h e he))
-        simp only [scan,if_pos hE,gatesSafe,if_pos hOff,not_true_eq_false,false_and,and_false,
-          iff_false,hImpossible]
+        simp only [scan,ite_eq_left hE,gatesSafe,ite_eq_left hOff,
+          hImpossible]
         simp [hE]
       · simpa [scan,offPrefix,gatesSafe,hOff,hE] using ih g hg ht
 

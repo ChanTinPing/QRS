@@ -20,7 +20,7 @@ theorem forward_extra_no_resource_parent {m : ℕ} (L : BirthLog m)
     {e : Edge} (he : e∈L.extra) : L.resourceParent e=none := by
   classical
   unfold BirthLog.resourceParent
-  apply dif_neg
+  apply dite_eq_right
   rintro ⟨⟨j,b⟩,h⟩
   change L.bornEdge j b=e at h
   exact Finset.disjoint_left.mp L.asEnrollment.disjoint (h ▸ L.bornEdge_ordinary j b) he

@@ -12,7 +12,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 theorem effective_flat_backward_operator_bound
     (P : EffectiveEnd F) (hP : P*P=P)
-    (hPos : ∀ y : F,(0:ℝ) ≤ inner y (P y)) {s b : ℝ} (hs : s≤b) :
+    (hPos : ∀ y : F,(0:ℝ) ≤ inner ℝ y (P y)) {s b : ℝ} (hs : s≤b) :
     ‖effectiveFlatBackward P b s‖≤1 := by
   let E := fun u=>effectiveFlatBackward P b (b-u)
   have hI : E 0=1 := by simp [E,effectiveFlatBackward]
@@ -28,7 +28,7 @@ theorem effective_flat_backward_operator_bound
 
 theorem effective_duhamel_spectral_step
     (right : Bool) (P : EffectiveEnd F) (hP : P*P=P)
-    (hPos : ∀ y : F,(0:ℝ) ≤ inner y (P y))
+    (hPos : ∀ y : F,(0:ℝ) ≤ inner ℝ y (P y))
     (R f : ℝ→EffectiveEnd F) (hR : Continuous R) (hf : Continuous f)
     {a b r B : ℝ} (hab : a≤b) (hr : 0≤r) (hB : 0≤B)
     (hRb : ∀ t∈Icc a b, ‖R t‖≤r) (hFb : ∀ t∈Icc a b, ‖f t‖≤B) :

@@ -80,7 +80,7 @@ theorem off_short_old_original_accepted_absolute
         (Finset.range (lowerCommonSteps n))
       have hB : b n<B n z := by
         unfold B
-        simp only [if_pos hG]
+        simp only [ite_eq_left hG]
         exact hNeg.trans_le hAbs
       simp [hG,hB]
     · have h0 : good n z=false := Bool.eq_false_iff.mpr hG

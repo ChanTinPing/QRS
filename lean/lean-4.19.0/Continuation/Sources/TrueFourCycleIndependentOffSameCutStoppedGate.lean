@@ -52,7 +52,7 @@ theorem off_deep_signed_gate_prefix_tail (q : ℝ) (hq : 0≤q) :
   have hEq : trackingHit T ∅ P (fun z=>¬S z.index z.graph) H s =
       trackingHit T ∅ P (fun z=>¬sharedBFLStripe n offDeepM offDeepGamma z) H s := by
     apply trackingHit_congr_on_reached_prefix _ ∅ _ _ _ (physicalCompleteStateOK n)
-      H H _ (physicalCompleteStateOK_start n) (by simp [s,physicalCompleteTrackingState])
+      H H _ (physicalCompleteStateOK_start n) (by simp [physicalCompleteTrackingState])
     · intro z v hz hv
       exact physicalCompleteStateOK_next hz (Finset.mem_filter.mp hv).2.1
     · intro z hz hi

@@ -22,7 +22,7 @@ theorem off_short_old_actual_cell_envelope
     |degreeGateNativeMarkedCoefficient N d G 1 dial z|≤
       (4*degreeGateModelQ h 1)*degreeGateForkMass h a b (k+1) 1 := by
   let r := ENNReal.ofReal dial
-  letI : Fact (r≤1) := ⟨by unfold r; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
+  let : Fact (r≤1) := ⟨by unfold r; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
   have hr : r.toReal=dial := ENNReal.toReal_ofReal hDial.1
   have hA : D+(k+1+a)+1≤d := by omega
   have hB : D+(k+1+b)+1≤d := by omega

@@ -34,7 +34,10 @@ theorem native_open_covariance_swap_absolute {n : ℕ}
   have hF (w : AdjacentWedgeKey n) : |F w|≤C := by
     refine (Finset.abs_sum_le_sum_abs ..).trans ?_
     refine (Finset.sum_le_sum (g:=fun d=>|B w.c d*B d w.a|) (fun d _=>?_)).trans ?_
-    · split <;> simp [abs_nonneg]
+    · split
+      · exact le_rfl
+      · rw [abs_zero]
+        exact abs_nonneg _
     · exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         (fun d _ _=>abs_nonneg _)).trans (hB w)
   change |(∑ w,J w*F w)-(∑ w,K w*F w)|≤_
@@ -92,8 +95,19 @@ theorem native_adjacent_open_four_charge
     dsimp only at hC4
     rw [hC4]
     unfold nativeAdjacentSignedContraction
-    simp only [J,L,nativeAdjacentOpenMask,Finset.mul_sum,mul_ite,mul_zero]
-    rfl
+    congr 1
+    apply Finset.sum_congr rfl
+    intro w _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro d _
+    by_cases hm : nativeAdjacentOpenMask G w d
+    · rw [ite_eq_left hm]
+      unfold nativeAdjacentOpenMask G at hm
+      rw [ite_eq_left hm]
+    · rw [ite_eq_right hm, mul_zero]
+      unfold nativeAdjacentOpenMask G at hm
+      rw [ite_eq_right hm]
   have hT := native_open_covariance_swap_absolute G J K L C hTrue
   have hP := (native_open_passive_swap_absolute G K L B).trans hPass
   have hR := native_open_covariance_swap_absolute G K K' B C' hPriv
@@ -106,14 +120,14 @@ theorem native_adjacent_open_four_charge
       ρ τ η hZero hGram hAnchor ?_)
     · refine congrArg abs (Finset.sum_congr rfl fun w _=>congrArg (fun x : ℝ=>K' w*x) (Finset.sum_congr rfl fun d _=>?_))
       by_cases hm : edge w.a.val w.c.val∉G ∧ edge w.v.val d.val∉G
-      · rw [if_pos hm,if_pos hm]
-      · rw [if_neg hm,if_neg hm]
+      · rw [ite_eq_left hm,ite_eq_left hm]
+      · rw [ite_eq_right hm,ite_eq_right hm]
     intro w
     refine le_of_eq_of_le ?_ (hOcc w)
     refine Finset.sum_congr rfl fun d _=>?_
     by_cases h : edge w.v.val d.val∈G
-    · rw [if_pos h,if_pos h]
-    · rw [if_neg h,if_neg h]
+    · rw [ite_eq_left h,ite_eq_left h]
+    · rw [ite_eq_right h,ite_eq_right h]
   have hh : |nativeAdjacentSignedContraction G J L|≤
       C*(∑ w,|J w-K w|)+P+C'*(∑ w,|K w-K' w|)+(ρ+τ+η)*(∑ w,|K' w|) := by
     have h12 := abs_sub_le (nativeAdjacentSignedContraction G J L)

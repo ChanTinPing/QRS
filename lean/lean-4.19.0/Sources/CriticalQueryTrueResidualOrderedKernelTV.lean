@@ -46,7 +46,7 @@ theorem ordered_sample_empty_residual_kernel_tv
   let K := fun w=>mapLaw (U w) (literalInducedPairs G)
   let L' := fun w=>if E w then L w else K w
   let A := Path (IntegerAction W×OrderedArrival W V) n
-  letI : DecidableEq (Option (A×Finset (V×V))) := Classical.decEq _
+  let : DecidableEq (Option (A×Finset (V×V))) := Classical.decEq _
   let f : A×Finset (V×V)→Option (A×Finset (V×V)) := fun z=>
     if E z.1 then some (z.1,exactTapeEdges (orderedExactRecording G W n T z.1)∪z.2) else none
   have hJ : mapLaw (join p U) (fun z : A×Finset V=>f (z.1,literalInducedPairs G z.2))=
@@ -109,7 +109,7 @@ theorem ordered_sample_empty_residual_kernel_tv
     (mapLaw (join p U) (fun z : A×Finset V=>f (z.1,literalInducedPairs G z.2))).mass
     (mapLaw (join p L) f).mass (mean p (fun w=>if E w then δ w else 0))
   rw [hJ,←hFL]
-  simpa only [zero_add] using hF
+  simpa only [zero_add] using! hF
 
 end
 end JSP960.CriticalQuery.FixedSample

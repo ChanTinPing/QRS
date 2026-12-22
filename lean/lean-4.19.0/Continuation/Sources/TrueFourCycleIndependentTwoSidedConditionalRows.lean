@@ -65,6 +65,7 @@ theorem native_independent_on_physical_row (n : ℕ) (h : PrefixTrace (lowerComm
       apply Finset.sum_congr rfl
       intro w _
       simp [prefixAdjacency,pind,hv,canonicalEdge,edge,K,Q,g,T]
+      split <;> rename_i hEdge <;> simp [hEdge]
   have hK (w : SuffixRanks T g) : ∀ e∈K w,e∈G := by
     intro e he
     exact host_subset G h e (mem_of_mem_scan _ _ he)
@@ -104,7 +105,7 @@ theorem native_independent_on_conditional_row_cap (n : ℕ) (h : PrefixTrace (lo
   have hPt (w : SuffixRanks T g) : (degree (K w) u.val:ℝ)≤c+(n:ℝ)*bit (S w) := by
     by_cases hBad : S w=true
     · rw [hBad]
-      simpa only [bit,if_true,mul_one] using (hAll w).trans (le_add_of_nonneg_left hC)
+      simpa only [bit,ite_true,mul_one] using (hAll w).trans (le_add_of_nonneg_left hC)
     · have hNot : ¬(∃ v : Fin n,(degree (K w) v.val:ℝ)≤(0.70:ℝ)*Real.sqrt n ∨
           c≤(degree (K w) v.val:ℝ)) := by
         intro hh

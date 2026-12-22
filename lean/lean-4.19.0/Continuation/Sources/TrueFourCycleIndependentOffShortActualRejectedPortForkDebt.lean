@@ -40,7 +40,6 @@ theorem off_short_actual_rejected_port_fork_debt
       have hEq : ((A k).card:ℝ)*degreeGateForkMass h a b (k+1) 1 =
           (h^k*degreeGateForkMass h a b (k+1) 1)*((A k).card/h^k) := by
         field_simp [hp.ne']
-        ring
       rw [hEq]
       exact mul_le_mul_of_nonneg_right (off_short_one_port_fork_majorant h hp a b k) (by positivity)
     _ = C*(∑ k∈range (J+1),(S^k/(k.factorial:ℝ))*((A k).card/h^k)) :=

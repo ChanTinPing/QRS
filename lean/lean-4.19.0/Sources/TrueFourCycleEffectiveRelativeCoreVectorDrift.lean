@@ -34,7 +34,7 @@ def effectiveCoreVectorDrift (C D : Catalog (E:=E) (T:=T)) (J J' : E→T→ℝ�
   (∑ a∈C.offers e\D.offers e,w a*(1+z e))-
     ∑ a∈D.offers e,w a*((1+Y (e,a))*(1+Y (C.left e a,a))*(1+Y (C.right e a,a))-(1+z e))
 
-omit [Fintype T] in
+omit [Fintype E] [Fintype T] in
 set_option maxHeartbeats 1200000 in
 theorem effective_core_vector_drift_actual (C D : Catalog (E:=E) (T:=T)) (J J' : E→T→ℝ→ℝ)
     (hJ : ∀ e a,Continuous (J e a)) (hJ' : ∀ e a,Continuous (J' e a))

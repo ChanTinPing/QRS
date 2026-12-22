@@ -3,6 +3,7 @@ module
 -- Unverified source: exact true-minus-reference derivative on the actual accepted host.
 public import TrueFourCycleRawProxyCatalogSlots
 public import TrueFourCycleRawProxyNativeHistoryExact
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 @[expose] public section
 
 /-! The proxy fields select precisely the true output resource's
@@ -159,7 +160,8 @@ theorem native_raw_proxy_true_minus_ref_root (n : ℕ) (h : PrefixTrace (lowerCo
       L j 0*L j 1*L j 2+rawProxyNativeΨ n j.val i h t t+L j i*rawProxyNativeC n j.val i h t+E j i at hEq
     rw [hEq]
     ring
-  simpa only [hF] using hDiff
+  simp only [hF] at hDiff
+  exact hDiff
 
 #print axioms native_raw_proxy_true_minus_ref_root
 end

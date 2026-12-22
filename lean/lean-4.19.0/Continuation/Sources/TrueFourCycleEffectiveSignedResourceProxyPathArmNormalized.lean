@@ -21,7 +21,8 @@ theorem effective_proxy_arm_normalized_weight_exact
     effectiveArmOrderedConvolution (fun j x=>D⁻¹*
       (Real.exp x*M j (effectiveLinkPhysicalTime D x))*
       (Real.exp x*R j (effectiveLinkPhysicalTime D x))) a b := by
-  rw [effective_proxy_arm_convolution_phase_exact hD _ (fun i=>(hM i).mul (hR i))]
+  rw [effective_proxy_arm_convolution_phase_exact hD
+    (fun j t => M j t * R j t) (fun i => (hM i).mul (hR i))]
   congr 1
   funext j x
   rw [show 2*x=x+x by ring,Real.exp_add]

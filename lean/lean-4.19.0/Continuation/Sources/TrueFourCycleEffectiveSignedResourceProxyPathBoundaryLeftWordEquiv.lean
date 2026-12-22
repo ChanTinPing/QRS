@@ -27,11 +27,11 @@ theorem effective_proxy_boundary_reversed_last_rim {I : Type*} {p : ℕ}
   intro P
   have h : ((0:Fin (p+1)).succ).rev=(Fin.last p).castSucc := by
     apply Fin.ext
-    simp only [Fin.val_rev,Fin.val_succ,Fin.val_zero,Fin.coe_castSucc,Fin.val_last]
+    simp only [Fin.val_rev,Fin.val_succ,Fin.val_zero,Fin.val_castSucc,Fin.val_last]
     omega
   have h1 : ((0:Fin (p+1)).castSucc).rev=(Fin.last p).succ := by
     apply Fin.ext
-    simp only [Fin.val_rev,Fin.val_succ,Fin.val_zero,Fin.coe_castSucc,Fin.val_last]
+    simp only [Fin.val_rev,Fin.val_succ,Fin.val_zero,Fin.val_castSucc,Fin.val_last]
     omega
   change effectiveProxyRightEmptyAssemble v u x ((0:Fin (p+1)).succ).rev=effectiveWalkTarget v x ∧
     effectiveProxyRightEmptyAssemble v u x ((0:Fin (p+1)).castSucc).rev=u

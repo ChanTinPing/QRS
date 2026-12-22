@@ -44,7 +44,7 @@ theorem higher_off_projected_palette_least_root {K : Type*} [DecidableEq K]
   let r := (higherOffIsolated active pool).min' hN
   have hR : higherOffLeastIsolated active pool=some r := by
     unfold higherOffLeastIsolated
-    rw [dif_pos hN]
+    rw [dite_eq_left hN]
   exact ⟨r,hR,higher_off_least_isolated_spec active pool hR⟩
 
 theorem higher_off_actual_pooled_least_root {O C : Type*}
@@ -81,7 +81,7 @@ theorem higher_off_actual_pooled_least_root {O C : Type*}
         ∃ b c o, Action.read c o∈mixedJobTrace P k (jobs (i,b)) ∧ P.kind o=U := by
       change U∈(if i∈active then higherOffReadTable P.kind trace i false ∪
         higherOffReadTable P.kind trace i true else ∅) at h
-      rw [if_pos hi,Finset.mem_union] at h
+      rw [ite_eq_left hi,Finset.mem_union] at h
       obtain ⟨b,hb⟩ : ∃ b,U∈higherOffReadTable P.kind trace i b :=
         h.elim (fun hh=>⟨false,hh⟩) (fun hh=>⟨true,hh⟩)
       obtain ⟨o,ho,hr⟩ := List.mem_map.mp (List.mem_toFinset.mp hb)

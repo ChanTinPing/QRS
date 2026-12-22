@@ -89,7 +89,8 @@ theorem off_short_release_relaxation_scalar (B L : ℕ) :
       (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hExtra (show 0≤9*Real.exp 4 by positivity))
     have hOld' := mul_le_mul_of_nonneg_left hOld (show 0≤12*Real.exp 1 by positivity)
     nlinarith only [hHead,hUpper',hOld']
-  · field_simp [hS.ne',Real.exp_ne_zero]; ring
+  · have hPositive : 0 < 12*Real.exp 1*degreeGateNormHorizon h := mul_pos (by positivity) hS
+    rw [mul_comm (12*Real.exp 1),mul_assoc,div_mul_cancel₀ _ hPositive.ne']
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

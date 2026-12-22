@@ -23,8 +23,8 @@ theorem off_short_true_back_to_root_card_eq_numerator
   | zero =>
     intro s
     by_cases hs : s.1=e
-    · simp [offShortTrueBackToRoot,offShortDecoratedTrunkNumerator,Pi.single_apply,hs]
-    · simp [offShortTrueBackToRoot,offShortDecoratedTrunkNumerator,Pi.single_apply,hs]
+    · simp [offShortTrueBackToRoot,offShortDecoratedTrunkNumerator,hs]
+    · simp [offShortTrueBackToRoot,offShortDecoratedTrunkNumerator,hs]
   | succ k ih =>
     intro s
     rw [off_short_true_back_to_root_card_succ,Nat.cast_sum]
@@ -48,7 +48,7 @@ theorem off_short_true_back_to_root_card_eq_numerator
           Finset.univ.filter (fun j : CutEdge G=>j∈physicalFace G T hw τ ∧ j≠s.1) := by
         ext j
         simp [and_comm]
-      rw [if_pos h,hIn,Finset.sum_filter]
+      rw [ite_eq_left h,hIn,Finset.sum_filter]
       simp only [h,true_and]
     · simp [h]
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
 @[expose] public section
 
@@ -69,7 +69,7 @@ theorem eventMass_keep (w : ∀ i, Ω i → ℝ) (K : ∀ i, Ω i → Prop)
 theorem eventMass_total (w : ∀ i, Ω i → ℝ) :
     eventMass w (fun _ => True) = ∏ i, ∑ x, w i x := by
   classical
-  simp only [eventMass, if_true]
+  simp only [eventMass, ite_true]
   exact (Fintype.prod_sum w).symm
 
 /-- When all block retention probabilities are positive, the product law
@@ -129,7 +129,7 @@ theorem eventMass_selected (s : Finset I) (w : ∀ i, Ω i → ℝ)
       (if B (selected s x) then ∏ i : {i // i ∈ s}, w i (x i) else 0) *
         ∏ i : {i // i ∉ s}, w i (x i)
     by_cases hb : B (selected s x)
-    · simp only [hb, if_true]
+    · simp only [hb, ite_true]
       have hleft : (∏ i : {i // i ∈ s}, w i (x i)) = ∏ i ∈ s, w i (x i) :=
         (Finset.prod_subtype s (fun _ => Iff.rfl) (fun i => w i (x i))).symm
       have hright : (∏ i : {i // i ∉ s}, w i (x i)) = ∏ i ∈ sᶜ, w i (x i) :=
@@ -168,8 +168,8 @@ theorem eventMass_mono_weight (w₁ w₂ : ∀ i, Ω i → ℝ)
   apply Finset.sum_le_sum
   intro x _
   by_cases hx : E x
-  · simp only [hx, if_true]
-    exact Finset.prod_le_prod (fun i _ => h₁ i (x i)) (fun i _ => h₁₂ i (x i))
+  · simp only [hx, ite_true]
+    exact Finset.prod_le_prod₀ (fun i _ => h₁ i (x i)) (fun i _ => h₁₂ i (x i))
   · simp [hx]
 
 /-- Conditioning on positivity of *all* roots can cost only the retention
@@ -194,7 +194,7 @@ theorem givenAll_selected_le
     apply Finset.sum_congr rfl
     intro x _
     by_cases hx : B x
-    · simp only [hx, if_true, Finset.prod_div_distrib]
+    · simp only [hx, ite_true, Finset.prod_div_distrib]
       congr 1
       exact (Finset.prod_subtype s (fun _ => Iff.rfl) (retention w K)).symm
     · simp [hx]
@@ -219,7 +219,7 @@ theorem givenAll_two_blocks_le
   apply (givenAll_selected_le w K hn hw hp s B).trans
   have hprod : b ^ s.card ≤ ∏ i ∈ s, retention w K i := by
     rw [← Finset.prod_const]
-    exact Finset.prod_le_prod (fun _ _ => hb.le) hkeep
+    exact Finset.prod_le_prod₀ (fun _ _ => hb.le) hkeep
   have hpow : b ^ 2 ≤ b ^ s.card := by
     have hbb : b ^ 2 ≤ b := by
       rw [pow_two]
@@ -276,8 +276,8 @@ private theorem eventMass_cover {T : Type t} (ts : Finset T)
     split <;> simp [hxmass]
   by_cases he : E x
   · obtain ⟨j, hj, hV⟩ := hcover x he
-    simpa only [he, hV, if_true] using Finset.single_le_sum (fun j _ => h₀ j) hj
-  · simp only [he, if_false]
+    simpa only [he, hV, ite_true] using Finset.single_le_sum (fun j _ => h₀ j) hj
+  · simp only [he, ite_false]
     exact Finset.sum_nonneg (fun j _ => h₀ j)
 
 /-- Conditional union bound for an enumerated family of repeat witnesses.

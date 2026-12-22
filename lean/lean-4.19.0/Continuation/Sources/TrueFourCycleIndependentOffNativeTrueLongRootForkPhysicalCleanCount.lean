@@ -24,7 +24,7 @@ theorem off_long_root_physical_clean_count
     |((offLongRootOrientedFibre N l r G x.val (offLongRootSpokeName s)).card:ℝ)/h^(l+r)-h/d|≤
       h/d*(e+((l+r+1:ℕ):ℝ)^2*C^2/h) := by
   intro P d hEntry hMixed hRel
-  letI := effective_physical_spoke_nonempty G x
+  let := effective_physical_spoke_nonempty G x
   have hd : 0<d := by
     change (0:ℝ)<(Fintype.card (effectivePhysicalSpoke G x):ℝ)
     exact_mod_cast Fintype.card_pos (α:=effectivePhysicalSpoke G x)
@@ -40,8 +40,8 @@ theorem off_long_root_physical_clean_count
       P u v=@ite ℝ (A u v) (Classical.propDecidable (A u v)) h⁻¹ 0 := by
     rw [hP]
     by_cases hm : A u v
-    · simp only [if_pos hm]
-    · simp only [if_neg hm]
+    · simp only [ite_eq_left hm]
+    · simp only [ite_eq_right hm]
   exact off_long_root_native_clean_count_from_link A P h d C e hh hd hC hModel (l+r) K s hLong
     (off_long_root_link_pow_nonneg P hNon) hEntry hMixed hRel
 

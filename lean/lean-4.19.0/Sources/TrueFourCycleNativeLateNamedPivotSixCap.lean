@@ -101,7 +101,7 @@ theorem actual_raw_six_named_cap_has_decoded_witness
     have hE : e∈within seen g.toFinset := hAll.symm ▸ hRoot i he
     exact (Finset.mem_filter.mp hE).2
   have hZero : (extraSnapshot P seed seen []).card<1 := by
-    simp [extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hLocal' :
       BannedPrivateUpper g os B D κ eta (2+2*((2*a+15)*1)) := by simpa only [mul_one] using hLocal
   have hM := true_preplanted_mixed_cap_witness_for_named_pivot hinit D jobs fallback roots hRT hParent hDepth

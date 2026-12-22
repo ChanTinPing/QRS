@@ -30,9 +30,9 @@ theorem mixed_codegree_hit_eq_threshold (T : Finset Offer) (steps : ℕ)
   unfold codegreeHit
   split
   · rename_i h
-    simp only [h,decide_true,bit,if_true,mul_one]
+    simp only [h,decide_true,bit,ite_true,mul_one]
   · rename_i h
-    simp only [h,decide_false,bit,Bool.false_eq_true,if_false,mul_zero]
+    simp only [h,decide_false,bit,Bool.false_eq_true,ite_false,mul_zero]
 
 /-- This is the probability for the original single global rank on
 the entire proposal roster. The common prefix gate was used only

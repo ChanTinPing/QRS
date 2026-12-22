@@ -31,7 +31,7 @@ theorem off_short_actual_signed_field_join {v : ℝ} (hv : 0<v) :
       let T := liveProposals (physicalCompleteOffers N) G
       let hw : ∀ τ∈T,Eligible G τ := fun _ h=> (Finset.mem_filter.mp h).2
       let K (u : ℝ) : Matrix (CutEdge G) (CutEdge G) ℝ := fun e f =>
-        (exp ℝ ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e
+        (exp ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e
       ∀ M (root localField : ℕ→CutEdge G→ℝ) (ρ σ : CutEdge G→ℝ) (q B : ℝ),
       0≤S → 0≤q → (∑ e,|ρ e|)≤B →
       (∀ e,σ e=q*((∑ m∈range M,(-S)^m*root m e) -
@@ -52,7 +52,7 @@ theorem off_short_actual_signed_field_join {v : ℝ} (hv : 0<v) :
       intro e _
       rw [hDecomp]
       change |q*(R e-F e)+ρ e|≤_
-      refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
+      refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
       rw [abs_mul,abs_of_nonneg hq]
       exact mul_le_mul_of_nonneg_left (abs_sub _ _) hq
     _ = q*((∑ e,|R e|)+(∑ e,|F e|))+(∑ e,|ρ e|) := by

@@ -21,7 +21,7 @@ theorem off_fresh_formal_path_exhausts_reverse_arm
       OffFreshFormalFocus S a x e → offFreshFormalBirthPath e L →
       (∀ q∈L,q.1∈S.roster) → (∀ q∈L,offFreshIncidentFormal a q.2) →
       let Y := L.map (fun q => S.φ q.1.c)
-      (x::Y).Chain' (offFreshPhysicalLink G (S.φ a)) ∧
+      (x::Y).IsChain (offFreshPhysicalLink G (S.φ a)) ∧
       offFreshPaintedFormalSteps S L=
         offFreshReverseWord (S.φ a) (offFreshTotalFace (S.φ a) base) x Y := by
   induction L with
@@ -82,7 +82,7 @@ theorem off_fresh_formal_path_exhausts_reverse_arm
     have hτ : S.physical t=Rt :=
       degree_gate_offer_third_injective _ _ _ htRim hRt (hThird.trans hRtThird.symm)
     constructor
-    · exact List.chain'_cons.mpr ⟨hLink,hChain⟩
+    · exact List.isChain_cons_cons.mpr ⟨hLink,hChain⟩
     · change (S.physical t,degreeGatePaintEdge S.φ g)::offFreshPaintedFormalSteps S L =
         (Rt,canonicalEdge (S.φ a) (S.φ t.c))::
           offFreshReverseWord (S.φ a) (offFreshTotalFace (S.φ a) base) (S.φ t.c)

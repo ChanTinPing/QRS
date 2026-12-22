@@ -56,7 +56,7 @@ theorem induced_two_parent_excess_monotone {m : ℕ} (L : BirthLog m) (U : Finse
   have hBig : R⊆within L.enrolled L.host := (L.selectedBirthResources_ordinary S).trans L.ordinaryWithin
   have hCard := Finset.card_le_card (Finset.union_subset hSmall hBig)
   rw [Finset.card_union_of_disjoint hDis,L.selectedBirthResources_card,
-    enrolled_outside_card L U hInit,Finset.card_sdiff hU] at hCard
+    enrolled_outside_card L U hInit,Finset.card_sdiff_of_subset hU] at hCard
   have hLe := Finset.card_le_card hU
   omega
 

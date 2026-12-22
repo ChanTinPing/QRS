@@ -36,16 +36,16 @@ theorem timed_word_every_action_has_catalogue_owner
         obtain ⟨o,v⟩ := z
         by_cases hT : v<t
         · cases hB : (child o v).2
-          · simp only [timedBatch,hT,if_true,hB,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append]
+          · simp only [timedBatch,hT,ite_true,hB,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append]
             rintro a (rfl|ha|ha)
             · exact hM _ List.mem_cons_self
             · exact ih (next o) v a ha
             · exact hZ (fun z hz=>hM z (List.mem_cons_of_mem _ hz)) a ha
-          · simp only [timedBatch,hT,if_true,hB,List.mem_cons]
+          · simp only [timedBatch,hT,ite_true,hB,List.mem_cons]
             rintro a (rfl|ha)
             · exact hM _ List.mem_cons_self
             · exact ih (next o) v a ha
-        · simp only [timedBatch,hT,if_false]
+        · simp only [timedBatch,hT,ite_false]
           exact hZ (fun z hz=>hM z (List.mem_cons_of_mem _ hz))
     simp only [timed,List.mem_append]
     intro a ha

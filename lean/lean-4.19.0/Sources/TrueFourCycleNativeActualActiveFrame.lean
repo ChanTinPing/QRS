@@ -125,7 +125,7 @@ theorem ActualTwoSeedPivot.one_born_frame
     let F' : SeedAnchoredOneExtraPath A.asEnrollment v r y (edge x y) := ⟨x,y,rfl,F,Y⟩
     have hN : F'.labels.Nodup := by
       unfold F' SeedAnchoredOneExtraPath.labels
-      refine List.nodup_append.mpr ⟨F.simple,by simp [Y],?_⟩
+      refine List.nodup_append'.mpr ⟨F.simple,by simp [Y],?_⟩
       intro w hw hw'
       have he : w=y := by simpa [Y] using hw'
       exact hY (he ▸ hw)

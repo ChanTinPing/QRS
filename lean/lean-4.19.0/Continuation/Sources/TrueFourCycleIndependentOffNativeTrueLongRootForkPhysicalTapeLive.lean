@@ -9,7 +9,7 @@ open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open scoped Classical BigOperators
 noncomputable section
 
-private def offLongRootListLive {I : Type*} (A : I→I→Prop) :
+def offLongRootListLive {I : Type*} (A : I→I→Prop) :
     List I → I → I → Prop
   | [],x,y=>A x y
   | v::L,x,y=>A x v ∧ offLongRootListLive A L v y

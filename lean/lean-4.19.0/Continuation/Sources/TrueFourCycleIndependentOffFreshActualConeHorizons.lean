@@ -57,7 +57,7 @@ theorem off_fresh_full_positive_suffices_for_timings
     unfold L degreeGateRestrictedTapeExtend
     rw [Subtype.val_injective.extend_apply]
     unfold C degreeGateDirectTapeExtend
-    rw [dif_pos hG]
+    rw [dite_eq_left hG]
   have hM (q : DegreeGateWordOffer) (hq : DegreeGateStrictCone q m.1) : C q=L q :=
     hL q (mem_filter.mpr ⟨degree_gate_roster_ancestral T d e p m q hm hq,Or.inl hq⟩)
   have hN (q : DegreeGateWordOffer) (hq : DegreeGateStrictCone q n.1) : C q=L q :=

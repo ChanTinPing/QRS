@@ -69,7 +69,7 @@ theorem actual_fresh_paired_row_uniform_envelope
     rw [ENNReal.toReal_sub_of_le (by simpa using (ENNReal.ofReal_le_ofReal (hVmax.trans (by norm_num : (1/2:ℝ)≤1))))
       ENNReal.one_ne_top,ENNReal.toReal_one,ENNReal.toReal_ofReal hV0]
     linarith
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hM : M≠⊤ := by
     unfold M firstRowPassMass JSP960.PriorityClockLaw.clockMeasure
     exact measure_ne_top _ _

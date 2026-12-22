@@ -19,7 +19,7 @@ theorem off_short_actual_atlas_child_address (C : DegreeGateCoverChart) (hs : De
   have hTop := degree_gate_child_top t f hF
   have hf0 : f≠(0,1) := by
     intro h
-    simp only [h,Prod.snd] at hTop
+    simp only [h] at hTop
     have h1 := t.ab
     have h2 := t.bc
     omega

@@ -96,7 +96,7 @@ theorem effective_proxy_actual_private_rank_bad_small {v : ℝ} {W r : ℕ}
     have HH := (finite_prob_or_bound P
       (fun ξ=>decide (effectiveProxySignedRankBad n W nativeC4CutA v ξ))
       (fun ξ=>decide ((n:ℝ)^(7/8:ℝ) < nativeRawProxyErrorAmount n (t4ActualPrefixTrace n ξ)))).trans
-      (add_le_add_left hH _)
+      (add_le_add_right hH _)
     have HC := (finite_prob_or_bound P (fun ξ=>!e₂ ξ) _).trans (add_le_add hC HH)
     have HS := (finite_prob_or_bound P (fun ξ=>e₀ ξ && !e₁ ξ) _).trans (add_le_add hS HC)
     exact (add_le_add hT HS).trans_eq (by unfold f; ring)

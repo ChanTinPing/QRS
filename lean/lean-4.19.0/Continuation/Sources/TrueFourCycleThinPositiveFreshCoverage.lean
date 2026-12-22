@@ -44,7 +44,7 @@ private theorem off_thin_retained_fresh_compare
   have hRoom : l-k+(r-k)≤J := by omega
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   change M.sector M.third k (offThinRectangleCutoff L z)=.returnLong ↔
     (M.sector M.third k (J+1)=.returnShort ∧ (L<l-k ∨ L<r-k))
   rw [off_thin_native_mark_sector_readout M hRoot L,off_thin_native_mark_sector_readout_at M hRoot (J+1)]

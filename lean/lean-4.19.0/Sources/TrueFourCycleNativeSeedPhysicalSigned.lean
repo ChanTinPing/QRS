@@ -57,7 +57,7 @@ theorem native_seed_capped_scan_eq_physical {g : Graph} {os : List Offer} {d B k
     apply openedOrder_strict_prefix_actual R clock hN hI t ht
     intro U hR
     have he : U∈os.toFinset := Finset.mem_toList.mp hR
-    simpa only [clock,queryClock,rosterClock,dif_pos he] using hNo (label.symm ⟨U,he⟩)
+    simpa only [clock,queryClock,rosterClock,dite_eq_left he] using hNo (label.symm ⟨U,he⟩)
   have hBool := scannerVisits_eq_physical_focus P hg clock (actualQueryOrder label y)
     hOrd (openedOrder_sorted hN clock hI 1) k r t
     (genuine_rawReach_excluded_by_offer_cap P clock k r t hRaw)
@@ -73,9 +73,9 @@ theorem native_seed_capped_scan_eq_physical {g : Graph} {os : List Offer} {d B k
   change pathBoolWeight (scannerVisits (P.catalog ∘ P.next) (clock ∘ P.kind) k t (P.catalog r)).2 =
     pind (e.val∈(scan g (openedOrder R clock t)).1)
   by_cases h : e.val∈(scan g (openedOrder R clock t)).1
-  · simp only [hEquiv.mpr h,pathBoolWeight,h,pind,if_true]
+  · simp only [hEquiv.mpr h,pathBoolWeight,h,pind,ite_true]
   · have he := Bool.eq_false_iff.mpr (hEquiv.not.mpr h)
-    simp only [he,pathBoolWeight,h,pind,if_false,Bool.false_eq_true]
+    simp only [he,pathBoolWeight,h,pind,ite_false,Bool.false_eq_true]
 
 theorem seed_disabled_catalog_nodup (all : Finset Offer) (g : Graph) (T : Offer) :
     (seedDisabledCatalog all g T).Nodup :=

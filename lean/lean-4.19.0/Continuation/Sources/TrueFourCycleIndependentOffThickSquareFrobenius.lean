@@ -18,16 +18,16 @@ theorem off_thick_matrix_square_frobenius
       ((W^2) i u)^2≤E^2+(if i=u then D^2 else 0) := by
     by_cases h : i=u
     · subst i
-      rw [if_pos rfl,←sq_abs ((W^2) u u)]
+      rw [ite_eq_left rfl,←sq_abs ((W^2) u u)]
       exact (pow_le_pow_left₀ (abs_nonneg _) (hDiag u) 2).trans
         (le_add_of_nonneg_left (sq_nonneg _))
-    · rw [if_neg h,add_zero,←sq_abs ((W^2) i u)]
+    · rw [ite_eq_right h,add_zero,←sq_abs ((W^2) i u)]
       exact pow_le_pow_left₀ (abs_nonneg _) (hOff i u h) 2
   calc
     _ ≤ ∑ u,∑ i,(E^2+(if i=u then D^2 else 0)) :=
       Finset.sum_le_sum fun u _=>Finset.sum_le_sum (fun i _=>hCell u i)
     _ = _ := by
-      simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,
+      simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true,
         Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
       ring
 

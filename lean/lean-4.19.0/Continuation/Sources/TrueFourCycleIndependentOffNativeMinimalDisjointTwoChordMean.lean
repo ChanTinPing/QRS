@@ -44,7 +44,7 @@ theorem off_native_actual_two_chord_prefix_mean {a c : ℝ}
     simp [hNe.symm,hY,H]
   have hCard : E.card=3+2*s := by
     rw [show E=insert y (insert x (degreeGateSlotTemplate H)) by rfl,
-      card_insert_of_not_mem hyNot,degree_gate_slot_template_with_chord H hP x hX]
+      card_insert_of_notMem hyNot,degree_gate_slot_template_with_chord H hP x hX]
     omega
   have hOrd (e) (he : e∈E) : e.1<e.2 ∧ e.2<s+1+1 := by
     rcases mem_insert.mp he with rfl|he
@@ -65,7 +65,7 @@ theorem off_native_actual_two_chord_prefix_mean {a c : ℝ}
     have hPay (f : DegreeGatePlanLabels N s) (hf : f∈R) :
         degreeAuxSeedPay (F f) G=1 := by
       obtain ⟨_,_,hRoot,hChord,hLive⟩ := mem_filter.mp (hr f hf).1
-      apply if_pos
+      apply ite_eq_left
       intro e he
       obtain ⟨b,hb,rfl⟩ := mem_image.mp he
       rcases mem_insert.mp hb with rfl|hb

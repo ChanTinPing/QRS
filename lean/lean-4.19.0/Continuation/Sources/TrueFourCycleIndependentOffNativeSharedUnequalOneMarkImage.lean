@@ -87,7 +87,7 @@ theorem off_native_unequal_repeated_sector_image_mem
     have hMark' : τ∈mark I O := by
       unfold mark offNativeUnequalDecodedMarks
       dsimp only
-      rw [if_pos hDifferent]
+      rw [ite_eq_left hDifferent]
       obtain ⟨hLive,hEnds⟩ := Finset.mem_filter.mp hMark
       exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hLive).1,hEnds⟩
     unfold offNativeNestedPaidInventory degreeGatePaidMarkerCompletions

@@ -58,7 +58,7 @@ theorem off_thick_signed_gradient_err_of_cubic
   rw [signedGradient_formula W u v h0,h3,h2,h2]
   have h := abs_add_le ((W^3) u v) (-(W u v * ((W^2) u u+(W^2) v v-W v u*W u v)))
   rw [←sub_eq_add_neg,abs_neg] at h
-  refine h.trans (add_le_add_left ?_ _)
+  refine h.trans (add_le_add_right ?_ _)
   rw [abs_mul]
   exact mul_le_mul (hEntry u v) hInside (abs_nonneg _) hB
 

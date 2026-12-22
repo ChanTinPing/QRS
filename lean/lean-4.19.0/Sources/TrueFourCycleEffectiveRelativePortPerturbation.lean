@@ -29,7 +29,7 @@ theorem effective_positive_word_relative_perturbation {I : Type*}
     have hP : 0≤∏ i∈s,b i := Finset.prod_nonneg hb'
     have hK : 0≤(1+δ)^s.card-1 := sub_nonneg.mpr (one_le_pow₀ (by linarith))
     have hu : a j≤(1+δ)*b j := by linarith [(abs_le.mp (h j hj)).2]
-    rw [Finset.prod_insert hjs,Finset.prod_insert hjs,Finset.card_insert_of_not_mem hjs]
+    rw [Finset.prod_insert hjs,Finset.prod_insert hjs,Finset.card_insert_of_notMem hjs]
     calc
       _ = |a j*((∏ i∈s,a i)-(∏ i∈s,b i))+(a j-b j)*(∏ i∈s,b i)| := by congr 1; ring
       _ ≤ a j* |(∏ i∈s,a i)-(∏ i∈s,b i)|+|a j-b j| *(∏ i∈s,b i) := by

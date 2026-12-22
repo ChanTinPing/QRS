@@ -61,7 +61,7 @@ theorem native_actual_original_density_energy_at_late_stop
   have hE := hSc (B:ℝ) (K:ℝ) U (Nat.cast_nonneg _) hB' (Nat.cast_nonneg _) hKU hU0 hEU
   have hMean : ∑ x : Fin n,∑ y : Fin n,forestAdjMatrix G x y=(n:ℝ)*D := by
     have hm := forest_actual_mean_degree_eq (univ : Finset (Fin n)) G (by simp; exact hn0)
-    simpa only [forestHostDegree,card_univ,Fintype.card_fin] using hm
+    simpa only [forestHostDegree,card_univ,Fintype.card_fin] using! hm
   have hUV : ∑ x : Fin n,((∑ y : Fin n,forestAdjMatrix G x y)-D)^2≤U := by
     simp_rw [forest_adj_degree_card]
     change (∑ x : Fin n,(degreeReal G x-D)^2)≤(euclid (fun x=>degreeReal G x-D))^2
@@ -101,10 +101,10 @@ theorem native_actual_original_density_energy_at_late_stop
     refine (sliceMean_mono _ _ _ _ ?_).trans hRows
     intro S
     by_cases hG : forestHoleRowsBad G univ S K p E
-    · rw [if_pos hG,if_pos (show ∃ J⊆S,J.card≤K ∧ ∃ v∈residualClosedHole G univ (S\J),
+    · rw [ite_eq_left hG,ite_eq_left (show ∃ J⊆S,J.card≤K ∧ ∃ v∈residualClosedHole G univ (S\J),
         E≤|(∑ y∈residualClosedHole G univ (S\J),forestAdjMatrix G v y)-
           p*((residualClosedHole G univ (S\J)).card:ℝ)| from hG)]
-    · rw [if_neg hG]
+    · rw [ite_eq_right hG]
       split <;> norm_num
   have hRows1 : sliceMean univ r (fun S=>if ForestGoodHoleRows G univ S p E then (0:ℝ) else 1)≤β := by
     apply forest_actual_single_omission_bad_mass G univ r p E β
@@ -114,7 +114,7 @@ theorem native_actual_original_density_energy_at_late_stop
     · rename_i hx
       obtain ⟨J,hJ,hJk,x,hx,he⟩ := hx
       have hh : forestHoleRowsBad G univ S K p E := ⟨J,hJ,hJk.trans hK,x,hx,he⟩
-      rw [if_pos hh]
+      rw [ite_eq_left hh]
     · split <;> norm_num
   refine ⟨Δ,B,E,β,hE.1,hE.2.1,hβ,hTail,hB',hΔ,hRows',?_⟩
   intro guard

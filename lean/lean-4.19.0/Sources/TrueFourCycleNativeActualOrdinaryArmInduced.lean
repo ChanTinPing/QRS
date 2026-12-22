@@ -53,14 +53,14 @@ without any additional degree or codegree hypothesis. -/
 theorem actual_ordinary_anchor_arm_older_neighbor
     {E : Enrollment} {v : ℕ} (hv : E.rank v=0)
     (root : ℕ) (l : List ℕ)
-    (h : (root::l).Chain' (ascendingAnchorLink E v))
+    (h : (root::l).IsChain (ascendingAnchorLink E v))
     {x w : ℕ} (hx : x∈l) (hw : E.rank w<E.rank x) (hwx : edge w x∈E.ordinary) :
     w=v ∨ [w,x]<:+:(root::l) := by
   classical
   induction l generalizing root with
   | nil => simp at hx
   | cons a rest ih =>
-    obtain ⟨hh,hR⟩ := List.chain'_cons.mp h
+    obtain ⟨hh,hR⟩ := List.isChain_cons_cons.mp h
     rcases List.mem_cons.mp hx with rfl|hx
     · have hParent := ordinary_older_neighbor_slot hwx hw
       rw [ordinary_anchor_link_is_two_actual_backslots hv hh,Finset.mem_insert,Finset.mem_singleton] at hParent

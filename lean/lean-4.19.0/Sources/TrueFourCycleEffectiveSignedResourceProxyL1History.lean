@@ -43,9 +43,7 @@ theorem effective_proxy_global_mixed_scale {D u A Z : ℝ}
     rw [show Real.exp (2*u)=Real.exp u*Real.exp u by rw [←Real.exp_add]; congr 1; ring]; ring
   have h2 : (A/D)*Real.exp u*(2*Real.sqrt D)=(2*A/Real.sqrt D)*Real.exp u := by
     field_simp [hD'.ne',hSQ.ne']
-    calc
-      _ = 2*A*Real.exp u*(Real.sqrt D)^2 := by ring
-      _ = _ := by rw [Real.sq_sqrt hD'.le]
+    linear_combination A * (Real.sq_sqrt hD'.le)
   rwa [←h1,h2] at hEF
 
 #print axioms effective_proxy_integrate_history

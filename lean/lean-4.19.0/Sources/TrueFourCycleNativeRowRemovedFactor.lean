@@ -25,7 +25,7 @@ theorem candidate_proper_child_section_eq_callMass
     (Measure.pi (fun _ : {q : Address R g os B // q≠a}=>clockMeasure))
         {rest | childPass a fuel t rest}=callMass (nextCall a) fuel t := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let ρ := Measure.pi (fun _ : {q : Address R g os B // q≠a}=>clockMeasure)
   let E : Set (Address R g os B→ℝ) := {get | ((callScan (nextCall a) fuel t).run get).2=true}
   have hE : MeasurableSet E := by
@@ -33,7 +33,7 @@ theorem candidate_proper_child_section_eq_callMass
       _ fuel (fun _=>t) measurable_const _).event (fun p=>p.2=true)
   have hPre : withClock a ⁻¹' E=(univ : Set ℝ)×ˢ{rest | childPass a fuel t rest} := by
     ext z
-    simp only [mem_preimage,E,mem_setOf_eq,mem_prod,mem_univ,true_and,childPass]
+    simp only [mem_preimage,E,mem_ofPred_eq,mem_prod,mem_univ,true_and,childPass]
     rw [child_ignores_parent_clock a fuel hCap t z.1 0 z.2]
   change ρ _ = (Measure.pi (fun _ : Address R g os B=>clockMeasure)) E
   rw [←(withClock_preserves clockMeasure a).measure_preimage hE.nullMeasurableSet,
@@ -43,7 +43,7 @@ theorem occurrence_failure_exact_callMass_integral
     (a : Address R g os B) (fuel : ℕ) (hCap : a.1.history.back.length+fuel≤B) (s : ℝ) :
     failMass a fuel s=1-∫⁻ t in Iio s,callMass (nextCall a) fuel t ∂clockMeasure := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   unfold failMass
   rw [raw_failure_complement clockMeasure a fuel hCap s]
   simp only [candidate_proper_child_section_eq_callMass a fuel hCap]

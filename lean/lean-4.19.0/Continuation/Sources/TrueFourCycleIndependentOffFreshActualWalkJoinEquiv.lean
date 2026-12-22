@@ -26,7 +26,8 @@ theorem off_fresh_take_join_walk {I : Type*} (s t : ℕ) :
   | succ t ih =>
     intro p q
     change (p.1,offFreshTakeWalkCode t s (offFreshJoinWalkCodes t s p.2 q))=p
-    simp only [ih,Prod.eta]
+    simp only [ih]
+    rfl
 
 theorem off_fresh_drop_join_walk {I : Type*} (s t : ℕ) :
     ∀ (p : OffFreshWalkCode I t) (q : OffFreshWalkCode I s),
@@ -44,7 +45,8 @@ theorem off_fresh_join_take_drop_walk {I : Type*} (s t : ℕ) :
     intro q
     change (q.1,offFreshJoinWalkCodes t s (offFreshTakeWalkCode t s q.2)
       (offFreshDropWalkCode t s q.2))=q
-    simp only [ih,Prod.eta]
+    simp only [ih]
+    rfl
 
 /-- The finite product of partial tapes reindexes the precise
 original endpoint tape. Thus the subsequent mask identities

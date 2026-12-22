@@ -63,7 +63,7 @@ theorem suffix_centered_drops_singletons (D : OutcomeLaw W) (x : W → I → ℝ
     have hC : ¬ 2 ≤ S.card := fun h => hS (Finset.mem_insert_of_mem
       (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩))
     have hN : S ≠ ∅ := fun h => hS (h.symm ▸ Finset.mem_insert_self _ _)
-    have hP := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hN)
+    have hP := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hN)
     obtain ⟨i,rfl⟩ := Finset.card_eq_one.mp (show S.card = 1 by omega)
     simp [suffixPartitionContribution,suffix_centered_singleton]
   rw [suffix_centered_partition_exact D x center,← Finset.sum_subset hsub hIgnore]

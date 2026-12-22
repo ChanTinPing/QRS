@@ -17,7 +17,7 @@ theorem effective_proxy_positive_spoke_boundary (s : Finset ℕ) {U V α : ℝ}
   have hf : Continuous f := by
     unfold f
     refine (Real.continuous_exp.comp (continuous_const.min continuous_id)).mul
-      (continuous_finset_sum _ fun j _=>?_ )
+      (continuous_finsetSum _ fun j _=>?_ )
     fun_prop
   have hg : Continuous g := continuous_const.mul (Real.continuous_exp.comp continuous_neg)
   have h (y : ℝ) (hy : y∈Icc 0 V) : f y≤g y := by
@@ -33,7 +33,8 @@ theorem effective_proxy_positive_spoke_boundary (s : Finset ℕ) {U V α : ℝ}
   refine (intervalIntegral.integral_mono_on hV (hf.intervalIntegrable _ _) (hg.intervalIntegrable _ _) h).trans ?_
   have hI : (∫ x in (0:ℝ)..V,Real.exp (-x))=1-Real.exp (-V) := by
     have hE (t : ℝ) : HasDerivAt (fun x:ℝ=>-Real.exp (-x)) (Real.exp (-t)) t := by
-      simpa using (((hasDerivAt_id t).neg).exp.neg)
+      change HasDerivAt (-(fun x : ℝ => Real.exp (-x))) _ t
+      simpa using ((hasDerivAt_id t).neg.exp.neg)
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
       (fun t _=>hE t) ((Real.continuous_exp.comp continuous_neg).intervalIntegrable _ _)]
     simp [sub_eq_add_neg,add_comm]

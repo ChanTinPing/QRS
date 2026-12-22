@@ -21,7 +21,7 @@ theorem effective_prob_event_real_bounds {X : Type*} [MeasurableSpace X]
 named marks on one side whenever 2d <= L. The factorial charge
 applies to that actual prefix; each term keeps at most one such cost. -/
 theorem effective_probe_covariance_long_factorial {L d k l : ℕ} (h : 2*d≤L)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (ν : EffectivePathLifeKey L→Measure ℝ) [∀ i,IsProbabilityMeasure (ν i)] (t s : ℝ) :
     let P := (PriorityClockLaw.clockMeasure μ).prod (Measure.pi ν)
     |(P (EffectiveJointProbeEvent k l t s)).toReal -
@@ -35,7 +35,7 @@ theorem effective_probe_covariance_long_factorial {L d k l : ℕ} (h : 2*d≤L)
   let ε := ((d.factorial:ℝ≥0∞)⁻¹).toReal
   change |Jf-Lf*Rf|≤ε
   have hP : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
-  letI : IsProbabilityMeasure P := hP
+  let : IsProbabilityMeasure P := hP
   have hL := effective_prob_event_real_bounds P (EffectiveLeftProbeEvent k t)
   have hR := effective_prob_event_real_bounds P (EffectiveRightProbeEvent l s)
   have hJ := effective_prob_event_real_bounds P (EffectiveJointProbeEvent k l t s)
@@ -54,7 +54,7 @@ theorem effective_probe_covariance_long_factorial {L d k l : ℕ} (h : 2*d≤L)
     exact ENNReal.toReal_nonneg
   · have hd : d≤L := by omega
     have htop : (d.factorial:ℝ≥0∞)⁻¹≠∞ := by
-      simp [ENNReal.inv_ne_top, Nat.factorial_ne_zero]
+      simp [Nat.factorial_ne_zero]
     have hOne : d≤k ∨ d≤l := by omega
     change (0≤Lf ∧ Lf≤1) at hL
     change (0≤Rf ∧ Rf≤1) at hR
@@ -73,7 +73,7 @@ theorem effective_probe_covariance_long_factorial {L d k l : ℕ} (h : 2*d≤L)
 covariance at long length, even with arbitrary independent outside
 lifetimes and arbitrary unequal horizons. -/
 theorem effective_long_path_covariance_factorial {L d : ℕ} (h : 2*d≤L)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (ν : EffectivePathLifeKey L→Measure ℝ) [∀ i,IsProbabilityMeasure (ν i)] (t s : ℝ) :
     let P := (PriorityClockLaw.clockMeasure μ).prod (Measure.pi ν)
     |(∫ x,effectivePathLeftRead t x*effectivePathRightRead s x ∂P) -

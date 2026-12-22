@@ -111,13 +111,13 @@ theorem eventually_native_original_to_owned_total_error :
         mul_le_mul hCard hTail ENNReal.toReal_nonneg (by positivity)
       unfold nativeOwnedTransferCellError
       dsimp only
-      rw [dif_pos hGood]
+      rw [dite_eq_left hGood]
       have hGT : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h := hGood.1
-      simp only [if_pos hGT]
+      simp only [ite_eq_left hGT]
       exact hC.trans (add_le_add hS hR')
     · unfold nativeOwnedTransferCellError
       dsimp only
-      rw [dif_neg hGood]
+      rw [dite_eq_right hGood]
       refine add_nonneg (Finset.sum_nonneg (fun p _=>?_)) hR
       split
       · exact native_seed_cut_loss_nonnegative n all G T p.val (roots T) (t T)

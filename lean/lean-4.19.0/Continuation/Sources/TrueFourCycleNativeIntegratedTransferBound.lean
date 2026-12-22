@@ -24,9 +24,9 @@ theorem finite_record_weighted_integral_error
     (hKn : 0≤K) (hRn : 0≤R) (hμ : μ.real Set.univ≤1) :
     (∑ a∈S,∑ b∈Q,w a b*|∫ x,k a b x*e a b x ∂μ|)≤K*R := by
   have hSumI : Integrable (fun x=>∑ a∈S,∑ b∈Q,w a b*|k a b x*e a b x|) μ := by
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro a ha
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro b hb
     exact ((hI a ha b hb).abs).const_mul (w a b)
   have hCompare : ∀ᵐ x ∂μ,(∑ a∈S,∑ b∈Q,w a b*|k a b x*e a b x|)≤K*R := by
@@ -46,11 +46,11 @@ theorem finite_record_weighted_integral_error
           simpa only [Real.norm_eq_abs] using
             (norm_integral_le_integral_norm (fun x=>k a b x*e a b x) (μ:=μ))) (hw a ha b hb)))
     _=∫ x,∑ a∈S,∑ b∈Q,w a b*|k a b x*e a b x| ∂μ := by
-      rw [integral_finset_sum S (fun a ha=>integrable_finset_sum Q
+      rw [integral_finsetSum S (fun a ha=>integrable_finsetSum Q
         (fun b hb=>((hI a ha b hb).abs).const_mul (w a b)))]
       apply Finset.sum_congr rfl
       intro a ha
-      rw [integral_finset_sum Q (fun b hb=>((hI a ha b hb).abs).const_mul (w a b))]
+      rw [integral_finsetSum Q (fun b hb=>((hI a ha b hb).abs).const_mul (w a b))]
       apply Finset.sum_congr rfl
       intro b _
       rw [integral_const_mul]

@@ -6,23 +6,23 @@ public import TrueFourCycleEffectiveSharedSpokeLabelPath
 namespace JSP960.TrueFourCycle
 noncomputable section
 
-private def spokeLeftSlot (p q : ℕ) (i : Fin (p+1)) :
+def spokeLeftSlot (p q : ℕ) (i : Fin (p+1)) :
     Fin (EffectiveSpokePathLength p q+1) :=
   ⟨i.val,by have := i.isLt; dsimp [EffectiveSpokePathLength]; omega⟩
 
-private def spokeRightSlot (p q : ℕ) (i : Fin (q+1)) :
+def spokeRightSlot (p q : ℕ) (i : Fin (q+1)) :
     Fin (EffectiveSpokePathLength p q+1) :=
   (⟨i.val,by have := i.isLt; dsimp [EffectiveSpokePathLength]; omega⟩ :
     Fin (EffectiveSpokePathLength p q+1)).rev
 
-private def spokeMiddleSlot (p q : ℕ) : Fin (EffectiveSpokePathLength p q+1) :=
+def spokeMiddleSlot (p q : ℕ) : Fin (EffectiveSpokePathLength p q+1) :=
   ⟨p+1,by dsimp [EffectiveSpokePathLength]; omega⟩
 
 private theorem spokeLeftSlot_zero (p q : ℕ) : spokeLeftSlot p q 0=0 := rfl
 private theorem spokeRightSlot_zero (p q : ℕ) :
     spokeRightSlot p q 0=Fin.last (EffectiveSpokePathLength p q) := by
   apply Fin.ext
-  simp [spokeRightSlot,Fin.val_rev]
+  simp [spokeRightSlot]
 
 /-- Exact reverse-arm word census. Fixing the two endpoints leaves
 the two ordinary arm lists and one middle vertex, each with a

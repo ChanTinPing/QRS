@@ -56,7 +56,7 @@ def reverseConeLabels {L : ℕ} (xs : Fin (L+1)↪ℕ) : Fin (L+1)↪ℕ :=
 @[simp] theorem reverse_cone_seed {L : ℕ} (v : ℕ) (xs : Fin (L+1)↪ℕ) :
     conePathSeed v (reverseConeLabels xs)=conePathSeed v xs := by
   ext z
-  simp [conePathSeed,or_comm,or_left_comm]
+  simp [conePathSeed,or_comm]
 
 theorem named_abstract_faces_from_indexed_cone {L : ℕ} (v : ℕ) (xs : Fin (L+1)↪ℕ)
     (hV : ∀ i,v≠xs i) : ∃ τ : Fin L→Offer, ∀ j,faceVerts (τ j)={v,xs j.castSucc,xs j.succ} := by
@@ -90,7 +90,7 @@ theorem known_open_cell_orient_at_first_spoke
     have hT' : faceVerts T={v,ys 0,ys (Fin.last L)} := by
       rw [hT]
       ext z
-      simp [ys,or_comm,or_left_comm]
+      simp [ys,or_comm]
     have hF' : first=coneSpoke v ys 0 := by simpa [ys,coneSpoke] using hF
     have hS : conePathVertices v ys=conePathVertices v xs := reverse_cone_vertices v xs
     have hC : within (conePathVertices v ys) g.toFinset=conePathCore v ys := by simpa [ys] using hCore

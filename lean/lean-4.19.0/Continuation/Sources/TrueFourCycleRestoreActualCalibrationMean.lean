@@ -106,9 +106,9 @@ theorem eventually_restore_actual_cell_calibration :
       by_cases hJ : T∈os ∧ U∈os
       · have hFive := restore_full_diamond_cell_pays_five v G hd T U hT hU hEnd.bounded hJ
         rw [hSeedExact] at hFive
-        rw [if_pos hJ,if_pos hFive]
+        rw [ite_eq_left hJ,ite_eq_left hFive]
         linarith only [hqB]
-      · rw [if_neg hJ]
+      · rw [ite_eq_right hJ]
         split <;> positivity
     let r := (higherOffCellLive v F).card
     have hMul : 12000*ε*b^(4-r)*Q^r*(Real.sqrt D)⁻¹≤
@@ -117,15 +117,15 @@ theorem eventually_restore_actual_cell_calibration :
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hb.1 hbQ _) (by positivity)) (pow_nonneg hQ.le _))
         (by positivity)
-    rw [restoreHomogeneousTrimCell,if_pos hm,hInt]
+    rw [restoreHomogeneousTrimCell,ite_eq_left hm,hInt]
     change _≤restoreCellCalBill n v M*bit (seed w)
     rw [hSe]
-    simp only [bit,if_true,mul_one]
+    simp only [bit,ite_true,mul_one]
     change _≤12000*ε*(2*p*Q)^(4-r)*Q^r*(Real.sqrt D)⁻¹+(if 5≤F.card then 4*q else 0)
     rw [hLive] at h
     exact h.trans (add_le_add hMul hJoint)
   · have hm₀ : restoreActualOneDiagMask n v M w=false := Bool.eq_false_iff.mpr hm
-    rw [hRef.1 w hm₀,restoreHomogeneousTrimCell,if_neg hm,sub_zero,abs_zero]
+    rw [hRef.1 w hm₀,restoreHomogeneousTrimCell,ite_eq_right hm,sub_zero,abs_zero]
     unfold bit
     split <;> positivity
 
@@ -185,7 +185,7 @@ theorem eventually_restore_calibration_mask_mean :
     obtain ⟨hd,hOcc,_,_⟩ := restore_actual_mask_valid n v M w hm
     have hFive := restore_one_diagonal_extra_six v F hd hOcc
     have hM : (Finset.univ\higherOffCellLive v F).card=4-r := by
-      rw [Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
+      rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
     have he : 5≤s+4-r := by
       rw [hM] at hFive
       have hs : s=F.card := rfl
@@ -202,23 +202,23 @@ theorem eventually_restore_calibration_mask_mean :
       apply mul_le_mul_of_nonneg_left _ (Λ.weight_nonneg w hw)
       dsimp only
       by_cases hf : restoreCommonGuard n w=true
-      · rw [if_pos hf]
+      · rw [ite_eq_left hf]
         exact hPoint v M ref hRef w hf
-      · rw [if_neg hf]
+      · rw [ite_eq_right hf]
         unfold bit
         split <;> positivity
     have hMain := restore_calibration_five_powers p pp Q (2*p*Q) r s hR hF he ⟨hp.le,hp₁⟩ hPad hQ.le
       ⟨by positivity,le_rfl⟩
     have hFix : (if 5≤s then 4*q else 0)*pp^s≤4*q^6 := by
       by_cases h : 5≤s
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         have hpow := pow_le_pow_left₀ hPadN.1 hPadN.2 s
         have hqpow := pow_le_pow_of_le_one hq hq₁ h
         calc
           _ ≤ (4*q)*q^s := mul_le_mul_of_nonneg_left hpow (by positivity)
           _ ≤ (4*q)*q^5 := mul_le_mul_of_nonneg_left hqpow (by positivity)
           _ = _ := by ring
-      · simp only [if_neg h,zero_mul]
+      · simp only [ite_eq_right h,zero_mul]
         positivity
     have hA := mul_le_mul_of_nonneg_left hMain (show 0≤12000*ε*(Real.sqrt D)⁻¹ by positivity)
     have hq6 : q^6=(n:ℝ)^(-294/100:ℝ) := by

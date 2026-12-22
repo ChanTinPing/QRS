@@ -72,7 +72,7 @@ theorem effective_proxy_native_neutral_fibre_rebase {a v c : ℝ}
     intro he
     have hp := hInj (Subtype.ext (hx.symm.trans (he.trans hy)))
     have hq := congrArg Fin.val hp
-    simp only [Fin.val_zero,Fin.val_succ] at hq
+    simp only [Fin.val_zero] at hq
     omega
   have hD₀ : 0<D := by linarith
   obtain ⟨ψ,hψ⟩ := effective_proxy_exact_occupied_pair_equiv hD₀ hSort hBound hk hDepth
@@ -90,7 +90,7 @@ theorem effective_proxy_native_neutral_fibre_rebase {a v c : ℝ}
     rw [←hy,←hψ p]
     exact (ψ p).property.2.1.symm
   have hCal : nativeConeCanonicalHorizons roots ![s,s,0] u.val xs=![s,s,0] := by
-    rw [(effective_proxy_native_cone_horizon_abi roots u.val xs s s).2,if_pos hOpp]
+    rw [(effective_proxy_native_cone_horizon_abi roots u.val xs s s).2,ite_eq_left hOpp]
   have hUnit (i : Fin 3) : (![s,s,0] : Fin 3→ℝ) i∈Icc (0:ℝ) 1 := by
     fin_cases i <;> first | exact hs | exact ⟨le_rfl,zero_le_one⟩
   obtain ⟨cfg,hcfg,htcfg,he⟩ := hField law hLaw T L u.val xs roots ![s,s,0] hT hpV hShort

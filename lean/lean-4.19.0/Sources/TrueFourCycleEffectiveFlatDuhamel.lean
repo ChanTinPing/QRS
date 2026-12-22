@@ -57,11 +57,13 @@ theorem effective_flat_backward_deriv (P : A) (hP : P*P=P) (b t : ℝ) :
     HasDerivAt (effectiveFlatBackward P b) (effectiveFlatBackward P b t * P) t := by
   have hd := ((((hasDerivAt_id t).sub_const b).exp).sub_const 1).smul_const P
   have h := hd.const_add (1:A)
+  unfold effectiveFlatBackward
   convert h using 1
-  simp only [effectiveFlatBackward, add_mul, one_mul, smul_mul_assoc, hP, id_eq, mul_one]
-  calc
-    P + (Real.exp (t-b)-1) • P = (1+(Real.exp (t-b)-1)) • P := by rw [add_smul, one_smul]
-    _ = Real.exp (t-b) • P := by congr 1; ring
+  · simp only [id_eq]
+  · simp only [add_mul, one_mul, smul_mul_assoc, hP, id_eq, mul_one]
+    calc
+      P + (Real.exp (t-b)-1) • P = (1+(Real.exp (t-b)-1)) • P := by rw [add_smul, one_smul]
+      _ = Real.exp (t-b) • P := by congr 1; ring
 
 theorem effective_flat_duhamel_left (P : A) (hP : P*P=P) (R E : ℝ→A) (a b : ℝ)
     (hR : Continuous R) (hE : ∀ t, HasDerivAt E (-((P+R t)*E t)) t) :

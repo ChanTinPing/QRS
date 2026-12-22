@@ -28,9 +28,9 @@ theorem centered_edge_cycleFold_zero (A : V → V → Bool) (hZ : ∀ a,A a a=fa
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
       Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun d _ => ?_
     by_cases hC : distinctCycle a b c d
-    · rw [if_pos hC,if_pos hC]
+    · rw [ite_eq_left hC,ite_eq_left hC]
       simp [markEdge,centeredAdjacency,hC.1,edgeWeight]
-    · rw [if_neg hC,if_neg hC]
+    · rw [ite_eq_right hC,ite_eq_right hC]
   rw [h,cycleFold_edge A hZ hn,cycleFold_const]
   change 2*((Fintype.card V:ℝ)-2)*((Fintype.card V:ℝ)-3)*
     c4GraphMean (Fintype.card V) (((Fintype.card V:ℝ)-1)*p) -
@@ -54,12 +54,12 @@ theorem signed_c4_same_graph_recenter (A : V → V → Bool) (hZ : ∀ a,A a a=f
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
       Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun d _ => ?_
     by_cases h : distinctCycle a b c d
-    · rw [if_pos h,if_pos h]
+    · rw [ite_eq_left h,ite_eq_left h]
       obtain ⟨hab,_,had,hbc,_,hcd⟩ := h
       unfold f cycleWeight B markFull markPath markWedge markOpp markEdge rots4 rotateF
-      simp only [centeredAdjacency,if_neg hab,if_neg hbc,if_neg hcd,if_neg (Ne.symm had),edgeWeight]
+      simp only [centeredAdjacency,ite_eq_right hab,ite_eq_right hbc,ite_eq_right hcd,ite_eq_right (Ne.symm had)]
       ring
-    · rw [if_neg h,if_neg h]
+    · rw [ite_eq_right h,ite_eq_right h]
   have h0 : cycleFold (markEdge B) = 0 := centered_edge_cycleFold_zero A hZ hn
   rw [hs]
   unfold f

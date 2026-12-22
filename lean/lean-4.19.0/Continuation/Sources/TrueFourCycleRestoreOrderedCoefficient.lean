@@ -47,7 +47,6 @@ theorem restore_cut_nominal_cancellation (n : ℕ) (hn : 12≤n) :
   rw [hD,show 2*((n:ℝ)*(t4CutP n)^2)=(2*(n:ℝ))*(t4CutP n)^2 by ring,
     Real.sqrt_mul (by positivity),Real.sqrt_sq_eq_abs,abs_of_pos hp]
   field_simp [hp.ne',(Real.sqrt_pos.mpr (show 0<2*(n:ℝ) by positivity)).ne']
-  exact mul_comm _ _
 
 theorem restore_ordered_nominal_coefficient (n : ℕ) (hn : 12≤n) :
     2*((n:ℝ)*((n:ℝ)-1)*((n:ℝ)-2)*((n:ℝ)-3)*(t4CutP n)^5)*

@@ -57,6 +57,7 @@ theorem signed_column_bound_from_right_mixing [DecidableEq I] [Nonempty I]
   have hR := vectorTwoNorm_le_cardSqrt_entry v
     (show 0 ≤ C/(Fintype.card I : ℝ) by positivity) (fun i => hF i j)
   have he : (E*F)ᵀ j = E *ᵥ v := by
+    change (E*F).col j = E *ᵥ F.col j
     rw [← Matrix.mulVec_single_one (E*F) j,← Matrix.mulVec_mulVec,Matrix.mulVec_single_one]
   have h₀ : (0:ℝ) < (Fintype.card I : ℝ) := by exact_mod_cast Fintype.card_pos (α := I)
   have hB := vectorAbsSum_le_cardSqrt_twoNorm ((E*F)ᵀ j)

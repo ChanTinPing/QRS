@@ -34,8 +34,8 @@ theorem off_fresh_actual_marked_repeat_ends
     (∀ z∈(degreeGateOrientedWords e W).drop j,z.2=true) →
     (offFreshNativeSuffixWalk e i V x).getLast?=some (C.φ b) ∧
     (offFreshNativeSuffixWalk e j W y).getLast?=some (C.φ c) ∧
-    (offFreshNativeSuffixWalk e i V x).Chain' (offFreshPhysicalLink G (C.φ a)) ∧
-    (offFreshNativeSuffixWalk e j W y).Chain' (offFreshPhysicalLink G (C.φ a)) := by
+    (offFreshNativeSuffixWalk e i V x).IsChain (offFreshPhysicalLink G (C.φ a)) ∧
+    (offFreshNativeSuffixWalk e j W y).IsChain (offFreshPhysicalLink G (C.φ a)) := by
   intro e p q V W hStartV hStartW hBitV hBitW
   let T := liveProposals A G
   have hElig (t : Offer) (ht : t∈T) : Eligible G t := (mem_filter.mp ht).2

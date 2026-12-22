@@ -16,7 +16,7 @@ theorem off_native_ancestry_top_le
     (ht : t∈degreeGateAncestralBirths S hs e he) : t.c≤e.2 := by
   generalize hK : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     rw [←hK]
     by_cases h : e=(0,1)
     · subst e
@@ -25,7 +25,7 @@ theorem off_native_ancestry_top_le
       have hw := degree_gate_birth_of_spec hs e he h
       let p := degreeGateBirthParent w
       have hp := degree_gate_tree_parent_decreases S e w hw.1 hw.2
-      rw [degreeGateAncestralBirths,dif_neg h] at ht
+      rw [degreeGateAncestralBirths,dite_eq_right h] at ht
       rcases List.mem_append.mp ht with ht'|ht'
       · exact (ih p.2 (hp.2.trans_le hK.le) p hp.1 ht' rfl).trans hp.2.le
       · have htEq : t=w := by simpa using ht'

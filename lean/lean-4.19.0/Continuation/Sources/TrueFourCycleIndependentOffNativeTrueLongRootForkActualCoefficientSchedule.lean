@@ -61,7 +61,7 @@ theorem off_long_root_actual_coefficient_schedule (r L : ℕ) :
     apply off_long_root_actual_coefficient_at_common_depth N i d q L J G base hG h X δ hh hX hδ hd hCal
       _ dial hdial p hp z hz
     intro τ j hj a hFa
-    letI : Fact (a≤1) := hFa
+    let : Fact (a≤1) := hFa
     obtain ⟨hr,hc⟩ := hq j hj τ a
     exact ⟨fun e Z hZ s hs=>(hr e Z hZ s hs).trans
       (mul_le_mul_of_nonneg_right hReg (by unfold degreeGateModelQ; positivity)),
@@ -75,7 +75,7 @@ theorem off_long_root_actual_coefficient_schedule (r L : ℕ) :
       ∀ d≥D i,offLongRootCoeffReady N i L G d then Classical.choose h else fun _=>0
   refine ⟨D,?_⟩
   filter_upwards [hGlobal] with N h
-  simpa only [D,dif_pos h] using Classical.choose_spec h
+  simpa only [D,dite_eq_left h] using Classical.choose_spec h
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

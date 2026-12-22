@@ -64,7 +64,7 @@ theorem independent_rim_debt_endpoint {X : Type*} (S : Finset X)
   rw [←Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro x hx
-  apply add_le_add_right
+  apply add_le_add_left
   exact (independent_rim_fin_four_telescope (a x) (b x) (L x)
     (fun j=>clean x j+nonincident x j+overflow x j)
     (ha x hx) (hb x hx) (hRoot x hx)).trans (hPay x hx)

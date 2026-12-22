@@ -51,7 +51,8 @@ theorem physical_C4_two_leg_budget {v C ε : ℝ}
     apply div_le_div_of_nonneg_left (by norm_num) (Real.rpow_pos_of_pos hN _)
     apply (sq_le_sq₀ (Real.rpow_nonneg hN.le _) (Real.sqrt_nonneg _)).mp
     rw [Real.sq_sqrt hD.le,←Real.rpow_natCast,←Real.rpow_mul hN.le]
-    simpa only [Nat.cast_ofNat,mul_comm] using hMin
+    rw [Nat.cast_ofNat, mul_comm sharedCutEta]
+    exact hMin
   have hRaw : 60000*D*Real.sqrt N*L₁≤
       (240000*N^(-s₁))*N^(3/2:ℝ) := by
     refine (mul_le_mul_of_nonneg_left hL₁ (by positivity)).trans ?_
@@ -66,7 +67,7 @@ theorem physical_C4_two_leg_budget {v C ε : ℝ}
       (106920000*N^(-s₂)+106920000*C*N^(-s₃))*N^(3/2:ℝ) := by
     refine (mul_le_mul_of_nonneg_left hL₂ (by unfold nativePrefixCenterRadius; positivity)).trans ?_
     refine (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (add_le_add_right hd _) (by positivity)) (by positivity)).trans_eq ?_
+      (mul_le_mul_of_nonneg_left (add_le_add_left hd _) (by positivity)) (by positivity)).trans_eq ?_
     rw [Real.sqrt_eq_rpow]
     change 24000*N^(1/2:ℝ)*(N^(-sharedCutEta)+C*N^(-b))*(4455*N^(1+4*v))=_
     have h₂ : N^(1/2:ℝ)*N^(-sharedCutEta)*N^(1+4*v)=N^(-s₂)*N^(3/2:ℝ) := by

@@ -71,7 +71,7 @@ theorem paired_path_physical_neighbor_chain
     (P : Presentation O C g os) (pivot : Offer) (k : ℕ)
     (l r : O→V) (t : V) (c : C) (path : List O)
     (h : PairedPivotPath (P.catalog ∘ P.next) P.kind pivot k l r t (P.catalog c) path) :
-    (path.map P.kind).Chain' (fun a b => ¬Disjoint (faceEdges a) (faceEdges b)) ∧
+    (path.map P.kind).IsChain (fun a b => ¬Disjoint (faceEdges a) (faceEdges b)) ∧
     (∀ o∈path,P.kind o∈os) := by
   induction k generalizing l r t c path with
   | zero => exact h.elim
@@ -91,7 +91,7 @@ theorem paired_path_physical_neighbor_chain
             obtain ⟨e,hf,he⟩ := (P.sound (P.next a) b hb).2.2
             rw [P.childFocus c a ha] at hf
             have he' : e∈faceEdges (P.kind a) := (Finset.mem_sdiff.mp hf).1
-            exact List.chain'_cons.mpr ⟨fun h0 => Finset.disjoint_left.mp h0 he' (mem_faceEdges.mpr he),hLink⟩
+            exact List.isChain_cons_cons.mpr ⟨fun h0 => Finset.disjoint_left.mp h0 he' (mem_faceEdges.mpr he),hLink⟩
         · intro o ho
           rcases List.mem_cons.mp ho with he|ho
           · exact he.symm ▸ (P.sound c a ha).1

@@ -135,7 +135,7 @@ theorem off_thin_empty_fresh_long_root_price
   rw [sub_add_cancel,abs_mul,abs_of_nonneg (mul_nonneg hQ hμ),hMain] at hTr
   rw [hMain] at hDelta
   change |∑ p∈R,∑ z∈A p,v z|≤Q*μ*3*(B+(E+η*(1+E))*U)
-  have hUpper := hTr.trans (add_le_add_right hDelta _)
+  have hUpper := hTr.trans (add_le_add_left hDelta _)
   change _≤Q*μ*δ*U+Q*μ*B at hUpper
   refine hUpper.trans ?_
   have hErr := mul_le_mul_of_nonneg_left hD (by unfold U; positivity : 0≤Q*μ*U)

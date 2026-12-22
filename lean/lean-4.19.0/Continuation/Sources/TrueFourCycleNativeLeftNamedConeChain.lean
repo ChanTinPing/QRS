@@ -23,7 +23,7 @@ def leftNamedConeCall (c : Call Root g os B) (τ : Fin L→OfferType os) : ℕ�
 @[simp] theorem left_named_cone_call_succ (c : Call Root g os B) (τ : Fin L→OfferType os)
     (i : Fin L) :
     leftNamedConeCall c τ (i.val+1)=nextCall (leftNamedConeCall c τ i.val,τ i) := by
-  rw [leftNamedConeCall,dif_pos i.isLt]
+  rw [leftNamedConeCall,dite_eq_left i.isLt]
 
 set_option maxHeartbeats 8000000 in
 theorem left_named_cone_call_port_and_admission
@@ -63,7 +63,7 @@ theorem left_named_cone_call_port_and_admission
       have hQ : (physicalCall (c i.val)).focus={coneSpoke v xs j.succ,coneRim xs j} := by
         change (physicalCall (c i.val)).focus=directionalFrontier true v xs i.castSucc at hFocus
         rw [hFocus,←hJ]
-        simp only [directionalFrontier,if_true,coneForwardReach,Fin.val_succ]
+        simp only [directionalFrontier,ite_true,coneForwardReach,Fin.val_succ]
         have hI : (Finset.univ.filter (fun t : Fin L=>t.val+1=j.val+1))={j} := by
           ext z
           simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_singleton,Nat.add_right_cancel_iff]

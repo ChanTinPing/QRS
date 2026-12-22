@@ -46,12 +46,12 @@ theorem actual_stopped_scope_named_fresh_kernel
        ∫⁻ y, (∫⁻ t in Prod.mk y ⁻¹'allowed,∏ i,failMass (a i) (fuel i) (horizon (y,t) i)
           ∂(PriorityClockLaw.clockMeasure clockMeasure)) ∂θ := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro L N split θ pin E
-  have hP : Measurable pin := measurable_pi_lambda _ (fun _=>(measurable_pi_apply _).comp measurable_snd)
+  have hP : Measurable pin := Measurable.of_eval (fun _=>(measurable_pi_apply _).comp measurable_snd)
   have hPair : Measurable (fun z : L×N=>(z.1,pin z)) := measurable_fst.prodMk hP
   have hRow (i : I) : Measurable (fun z : L×N=>fun w : {q // q∈Cone (a i)}=>z.2 (key (.inr ⟨i,w⟩))) :=
-    measurable_pi_lambda _ (fun _=>(measurable_pi_apply _).comp measurable_snd)
+    Measurable.of_eval (fun _=>(measurable_pi_apply _).comp measurable_snd)
   have hE : MeasurableSet E := by
     have hEq : E=(fun z : L×N=>(z.1,pin z))⁻¹'allowed ∩ ⋂ i,
       (fun z : L×N=>((z.1,pin z),fun w : {q // q∈Cone (a i)}=>z.2 (key (.inr ⟨i,w⟩))))⁻¹'

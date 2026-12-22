@@ -28,7 +28,7 @@ theorem encode_stopped_same (kind : O → K) (P : Program O V A)
       exact ih (x (.inl o)) _ _
     | some p =>
       by_cases hp : p = o
-      · simp only [stopBeforeConflict,hs,hp,if_true,encode]
+      · simp only [stopBeforeConflict,hs,hp,ite_true,encode]
         exact ih (x (.inr (kind o))) _ _
       · simp [stopBeforeConflict,hs,hp,encode]
 
@@ -54,7 +54,7 @@ theorem trace_plan_fixes_unread_left (kind : O → K)
       exact Equiv.swap_apply_of_ne_of_ne (by simpa using hne) (by simp)
     | some p =>
       by_cases hp : p = o
-      · simpa only [tracePlan,hs,hp,if_true] using ih s hTail
+      · simpa only [tracePlan,hs,hp,ite_true] using ih s hTail
       · simp [tracePlan,hs,hp]
 
 theorem original_first_read_preserves_unseen_private

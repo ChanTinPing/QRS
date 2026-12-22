@@ -28,7 +28,7 @@ theorem off_long_root_sharp_actual_return {a : ℝ} (ha : 0<a) (haε : a/4≤2*s
           (1+((m-K:ℕ):ℝ)*δ*Real.exp 1)+((m-K:ℕ):ℝ)*δ*Real.exp 1 := by
   filter_upwards [off_long_root_actual_residual_power ha haε,eventually_ge_atTop (12:ℕ)] with N hResidual hN
   intro i hi G h4 hG hSharp x K m hK hKm h δ d C err h1 hSmall u v
-  letI := effective_physical_spoke_nonempty G x
+  let := effective_physical_spoke_nonempty G x
   have hEq : h=wheelCutDensity N (lowerCommonM₀ N) i := by
     change sharedBFLD N i=_
     rw [lowerCommonM₀_matches_completeMass,wheel_completeMass_choose]

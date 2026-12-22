@@ -87,7 +87,7 @@ theorem actual_mixed_capped_priced_packet
   have hOldMem : L.extra ⊆ K := hEx ▸ hBefore
   have hUnion : L.extra ∪ new = K := Finset.union_sdiff_of_subset hOldMem
   have hk : L.extra.card+new.card=q := by
-    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff hOldMem, hK]
+    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff_of_subset hOldMem, hK]
     have hh := Finset.card_le_card hOldMem
     omega
   have hJ : L.extra.card < q := hEx ▸ hPrev
@@ -200,7 +200,9 @@ theorem actual_mixed_capped_priced_packet
   refine ⟨b,L.extra.card,new.card,code,word,G,M,E,hSize,hJ,hk,hMC,?_,?_,hBounds.1,hB,hCert,hMass.trans ?_⟩
   · rw [hUnion] at hCode
     exact hCode
-  · simpa only [hK] using hBounds.2
+  · have hCard := hBounds.2
+    rw [hK] at hCard
+    exact hCard
   · apply div_le_div_of_nonneg_right _ (by positivity)
     have hA : 0 ≤ (1+eta)^2*timeBudget d := by
       unfold timeBudget

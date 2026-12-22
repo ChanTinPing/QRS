@@ -33,7 +33,7 @@ def offFreshPhysicalConeEquiv
       (hd.symm ▸ degree_gate_catalog_address_mem T (j+1) q r ⟨a,i⟩)
   have hCone (i) : DegreeGateClockCone (W,t) (f i) := by
     rcases i with (_|i)
-    · exact Or.inl (by simp [f,degreeGateCatalogAddress,degreeGatePrependCandidate,a])
+    · exact Or.inl (by simp [f, degreeGateCatalogAddress, degreeGatePrependCandidate, a, id])
     · rcases i with i|i
       · exact Or.inr ⟨K.left q t,_,List.append_assoc _ _ _⟩
       · exact Or.inr ⟨K.right q t,_,List.append_assoc _ _ _⟩
@@ -49,7 +49,7 @@ def offFreshPhysicalConeEquiv
   · intro z
     rcases z.2 with he | ⟨v,u,hu⟩
     · refine ⟨none,Subtype.ext (Subtype.ext ?_)⟩
-      simpa [f,degreeGateCatalogAddress,degreeGatePrependCandidate,a] using he
+      simpa [f, degreeGateCatalogAddress, degreeGatePrependCandidate, a, id] using he
     · let z' : DegreeGateWordOffer := (u,z.1.1.2)
       have hZ : degreeGatePrependCandidate W (degreeGateWordPrepend (t,v) z')=z.1.1 :=
         Prod.ext ((List.append_assoc W [(t,v)] u).symm.trans hu) rfl

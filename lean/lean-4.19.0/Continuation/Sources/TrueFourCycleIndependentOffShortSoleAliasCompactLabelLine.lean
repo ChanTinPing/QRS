@@ -20,7 +20,7 @@ theorem off_short_alias_wheel_label_line_length
     (x z s t : ℕ) (L R : List ℕ) :
     (offShortAliasWheelLabelLine x z s t L R).length=L.length+R.length+2 := by
   have hj : (offShortAliasJoinedRim (s::L) (t::R)).length=L.length+R.length+1 := by
-    simp [offShortAliasJoinedRim,List.length_cons,List.length_drop]
+    simp [offShortAliasJoinedRim,List.length_cons]
   unfold offShortAliasWheelLabelLine
   dsimp only
   split
@@ -38,7 +38,7 @@ theorem off_short_alias_compact_shared_exit_decode
       offShortAliasJoinedRim (s::L') (s::R'))
     (h : offShortAliasWheelLabelLine x z s s L R=offShortAliasWheelLabelLine x z' s s L' R') :
     z=z' ∧ offShortAliasJoinedRim (s::L) (s::R)=offShortAliasJoinedRim (s::L') (s::R') := by
-  simp only [offShortAliasWheelLabelLine,if_pos rfl,if_true,List.cons.injEq,true_and] at h
+  simp only [offShortAliasWheelLabelLine,ite_true,List.cons.injEq,true_and] at h
   exact ⟨h.1,hClose.symm.trans ((congrArg (fun q=>q++[s]) h.2).trans hClose')⟩
 
 end

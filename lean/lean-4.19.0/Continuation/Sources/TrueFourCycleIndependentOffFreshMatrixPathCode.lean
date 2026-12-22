@@ -41,7 +41,7 @@ theorem off_fresh_sum_native_walk_weight {I : Type*} [Fintype I] [DecidableEq I]
   | zero =>
     intro x y
     rw [pow_zero]
-    simp [OffFreshWalkCode,offFreshWalkClosedWeight,Matrix.one_apply,eq_comm]
+    simp [OffFreshWalkCode,offFreshWalkClosedWeight,Matrix.one_apply]
   | succ m ih =>
     intro x y
     change (∑ q : I×OffFreshWalkCode I m,K x q.1*offFreshWalkClosedWeight K m q.1 q.2 y)=_

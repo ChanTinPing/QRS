@@ -50,7 +50,7 @@ theorem actual_own_seed_endpoint_extra_keeps_other_seeds_passive
   rcases hf with rfl | rfl | rfl
   · have self : registryAncestor L (edge x y) (edge x y) :=
       ⟨Finset.mem_union_right _ hX,(Finset.mem_sdiff.mp hX).1,
-        Finset.not_mem_empty _,Relation.ReflTransGen.refl⟩
+        Finset.notMem_empty _,Relation.ReflTransGen.refl⟩
     have heq := registryAncestor_unique L hReg self
     exact (Finset.mem_sdiff.mp hX).2 (heq ▸ Finset.mem_union_left _ a.property)
   · exact ha (Subtype.ext (registryAncestor_unique L hReg
@@ -64,7 +64,7 @@ theorem actual_own_seed_endpoint_extra_keeps_other_seeds_passive
       have hSeed : k.val ∈ L.asResourceForest.nodes :=
         L.ordinaryWithin (Finset.mem_union_left _ k.property)
       have hK : registryAncestor L k.val k.val :=
-        ⟨Finset.mem_union_left _ k.property,hSeed,Finset.not_mem_empty _,Relation.ReflTransGen.refl⟩
+        ⟨Finset.mem_union_left _ k.property,hSeed,Finset.notMem_empty _,Relation.ReflTransGen.refl⟩
       exact ha (Subtype.ext (registryAncestor_unique L (hE ▸ hReg) hK))
 
 /-- With exactly one physical exceptional gate from a born colour
@@ -114,7 +114,7 @@ theorem actual_third_endpoint_single_gate_isolates_other
   rcases hf with rfl | rfl | rfl
   · have self : registryAncestor L (edge x y) (edge x y) :=
       ⟨Finset.mem_union_right _ hX,(Finset.mem_sdiff.mp hX).1,
-        Finset.not_mem_empty _,Relation.ReflTransGen.refl⟩
+        Finset.notMem_empty _,Relation.ReflTransGen.refl⟩
     have heq := registryAncestor_unique L hReg self
     exact (Finset.mem_sdiff.mp hX).2 (heq ▸ Finset.mem_union_left _ a.property)
   · exact ha (Subtype.ext (registryAncestor_unique L hReg
@@ -122,7 +122,7 @@ theorem actual_third_endpoint_single_gate_isolates_other
   · have hJf : j.val ∈ L.asResourceForest.nodes :=
       L.ordinaryWithin (Finset.mem_union_left _ j.property)
     have hJ : registryAncestor L j.val j.val :=
-      ⟨Finset.mem_union_left _ j.property,hJf,Finset.not_mem_empty _,Relation.ReflTransGen.refl⟩
+      ⟨Finset.mem_union_left _ j.property,hJf,Finset.notMem_empty _,Relation.ReflTransGen.refl⟩
     exact haJ (Subtype.ext (registryAncestor_unique L hReg hJ))
 
 end

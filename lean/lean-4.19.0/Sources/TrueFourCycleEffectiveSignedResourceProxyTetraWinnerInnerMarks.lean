@@ -47,7 +47,7 @@ theorem effective_proxy_tetra_winner_inner_marks (P R S : ℝ→ℝ)
     have hFourthI : IntervalIntegrable (fun z=>if y<x ∧ z<x then K y z else 0) volume 0 1 := by
       rw [hFourth]
       by_cases h : y<x
-      · simpa only [h,if_true] using effective_proxy_tetra_clip_integrable (K y) (hKz y) x
+      · simpa only [h,ite_true] using effective_proxy_tetra_clip_integrable (K y) (hKz y) x
       · simp [h]
     have hConst : IntervalIntegrable (fun _ : ℝ=>1-L y) volume 0 1 :=
       _root_.intervalIntegrable_const
@@ -56,7 +56,7 @@ theorem effective_proxy_tetra_winner_inner_marks (P R S : ℝ→ℝ)
       effective_proxy_tetra_strict_mark_clip (fun z=>S z*P z) hx]
     rw [hFourth]
     by_cases h : y<x
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       rw [effective_proxy_tetra_strict_mark_clip (K y) hx]
       simp [B,h,effectiveProxyTetraRival1]
     · simp [B,h,effectiveProxyTetraRival1]

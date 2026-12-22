@@ -17,9 +17,9 @@ theorem effective_shared_side_deadline_literal {L k l : ℕ} (hk : k≤L) (hl : 
   have hj : j.val<k := by dsimp [j]; omega
   have hjR : j.rev.val<l := by rw [Fin.val_rev]; dsimp [j]; omega
   constructor
-  · rw [effectiveLeftDeadline,if_pos hj]
+  · rw [effectiveLeftDeadline,ite_eq_left hj]
   · change effectiveLeftDeadline (fun i=>marks i.rev) l s (.inr j.rev)=some (marks j)
-    rw [effectiveLeftDeadline,if_pos hjR,Fin.rev_rev]
+    rw [effectiveLeftDeadline,ite_eq_left hjR,Fin.rev_rev]
 
 /-- The two spoke deadlines arriving along the shared factor also use its
 mark; it is these two constraints (not arbitrary neighboring lifetimes)
@@ -35,7 +35,7 @@ theorem effective_shared_factor_arrivals_literal {L k l : ℕ} (hk : k≤L) (hl 
       effectiveLeftDeadline a z u (.inl i.succ)=some (a i) := by
     have hi : i.succ.val≠0 := by simp
     have hzi : i.succ.val≤z := hz
-    rw [effectiveLeftDeadline,dif_neg hi,if_pos hzi]
+    rw [effectiveLeftDeadline,dite_eq_right hi,ite_eq_left hzi]
     rfl
   have hjk : j.val+1≤k := by change k-1+1≤k; omega
   have hjRev : j.castSucc.rev=j.rev.succ := by

@@ -65,7 +65,7 @@ theorem raw_proxy_physical_l1_right_drift
   choose σ hσ hσd using fun a=>raw_proxy_right_derivative_signed_bit (hEq a).hasDerivWithinAt
   have hS (b : Bool) : rawProxySignedBit b=triadicSide b := rfl
   simp only [hS] at hσ hσd
-  refine ⟨∑ a,triadicSide (σ a)*rawProxySlotRow f F a,HasDerivWithinAt.sum (fun a _=>hσd a),?_⟩
+  refine ⟨∑ a,triadicSide (σ a)*rawProxySlotRow f F a,HasDerivWithinAt.fun_sum (fun a _=>hσd a),?_⟩
   rw [raw_proxy_row_signed_fold]
   let g j i := L j i-r t (f j i)
   let Y j i := z t (f j i)+g j i

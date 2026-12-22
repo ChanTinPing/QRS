@@ -21,7 +21,7 @@ theorem effective_tetra_native_winner_zero_iff
       effectiveTetraForgetOwnSeed life ∈ effectiveTetraLiteralWinner (mark 0) (mark 1) (mark 2) := by
   have hL (i : Fin 3) : liveGate tetraGreedyResources mark life i ↔
       mark i<life (.inl i) ∧ ∀ j : Fin 3,j≠i→mark i<life (.inr j) := by
-    simp [liveGate,tetraGreedyResources,Finset.forall_mem_insert,Finset.forall_mem_map]
+    simp [liveGate,tetraGreedyResources]
   have h0 : liveGate tetraGreedyResources mark life 0 ↔
       mark 0<life (.inr 1) ∧ mark 0<life (.inr 2) := by
     rw [hL]
@@ -47,7 +47,7 @@ theorem effective_tetra_native_winner_zero_iff
       refine ⟨H₀,fun j hj=>?_⟩
       fin_cases j <;> simp_all
   unfold winsGate effectiveTetraLiteralWinner effectiveTetraForgetOwnSeed
-  simp only [mem_setOf_eq]
+  simp only [mem_ofPred_eq]
   constructor
   · rintro ⟨H,HL⟩
     obtain ⟨Ha,Hb⟩ := h0.mp H

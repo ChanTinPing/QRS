@@ -76,7 +76,7 @@ theorem longInjective_native_retained_lower_from_unequal_gains
   rw [show 12*(C₀*(N:ℝ)^(1/2-gradientGain))*((N:ℝ)^(-1/2+rowGain)*Real.sqrt h)=
     (12*C₀)*((N:ℝ)^(1/2-gradientGain)*(N:ℝ)^(-1/2+rowGain))*Real.sqrt h by ring,he]
   field_simp [hh.ne',(Real.sqrt_pos.2 hh).ne']
-  rw [mul_assoc _ (Real.sqrt h) (Real.sqrt h),Real.mul_self_sqrt hh.le]
+  rw [Real.sq_sqrt hh.le]
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

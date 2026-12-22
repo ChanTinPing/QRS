@@ -79,7 +79,7 @@ theorem adjacent_effective_masked_joint_deadline_relative {I X : Type*} [Fintype
   have hD : ∀ᵐ x ∂P,|f x-g x|≤C*g x := by
     filter_upwards [hd,he] with x hx hy
     by_cases hG : guard x
-    · simp only [f,g,if_pos hG]
+    · simp only [f,g,ite_eq_left hG]
       exact adjacent_effective_deadline_prob_relative μ ν hε
         (fun i=>effectiveDeadlineMerge (d x i) (e x i))
         (fun i=>adjacent_effective_deadline_merge_unit (d x i) (e x i) (hx hG i) (hy hG i))

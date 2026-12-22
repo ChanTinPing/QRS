@@ -57,7 +57,8 @@ theorem actual_left_routed_cone_equals_separated_path
   have hLen : path.length=L := by simp [path,SeparatedEffectivePath.leftSteps]
   have hG (i : Fin L) : path.get (Fin.cast hLen.symm i)=
       ⟨C.factorMarks i,C.spokeDeaths i.succ,C.sideDeaths i⟩ := by
-    simp [path,SeparatedEffectivePath.leftSteps,List.get_ofFn]
+    simp [path,SeparatedEffectivePath.leftSteps]
+    exact ⟨rfl,rfl,rfl⟩
   have hPort := (left_named_cone_call_port_and_admission hinit v xs hV τ hτ r hF hP hSup).1
   have hNamed (i : Fin (L+1)) (j : Fin L) := left_named_cone_all_actual_named_entries hinit v xs
     hV τ hτ r hF hP hSup i j
@@ -79,7 +80,7 @@ theorem actual_left_routed_cone_equals_separated_path
           | base => rfl
           | succ j hj ih =>
             change leftNamedConeCall r τ (j+1)=c L
-            rw [leftNamedConeCall,dif_neg (by omega)]
+            rw [leftNamedConeCall,dite_eq_right (by omega)]
             exact ih
         rw [hFreeze i (by omega)] at hp
         by_cases hL : L=0
@@ -104,7 +105,7 @@ theorem actual_left_routed_cone_equals_separated_path
     have hQ : (physicalCall (c (j.val+1))).focus={coneSpoke v xs j.succ,coneRim xs j} := by
       change (physicalCall (c (j.val+1))).focus=directionalFrontier true v xs j.succ at hFront
       rw [hFront]
-      simp only [directionalFrontier,if_true,coneForwardReach,Fin.val_succ]
+      simp only [directionalFrontier,ite_true,coneForwardReach,Fin.val_succ]
       have hI : (Finset.univ.filter (fun k : Fin L=>k.val+1=j.val+1))={j} := by
         ext z
         simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_singleton,Nat.add_right_cancel_iff]
@@ -188,7 +189,7 @@ theorem actual_left_routed_cone_equals_separated_path
     apply Bool.eq_iff_iff.mpr
     have hRec' : f j.val t=true ↔ _ := hRec j.castSucc t ht
     rw [hRec']
-    simp only [Fin.coe_castSucc,Bool.and_eq_true,Bool.not_eq_true',Bool.and_eq_false_iff,decide_eq_false_iff_not]
+    simp only [Fin.val_castSucc,Bool.and_eq_true,Bool.not_eq_true',Bool.and_eq_false_iff,decide_eq_false_iff_not]
     apply and_congr_right
     intro _
     constructor

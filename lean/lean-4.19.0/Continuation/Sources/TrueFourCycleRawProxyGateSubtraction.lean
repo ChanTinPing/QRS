@@ -23,7 +23,7 @@ theorem raw_proxy_ordered_sibling_product_difference
     {a b c d : ℝ} (ha : a∈Icc (0:ℝ) 1) (hd : d∈Icc (0:ℝ) 2) :
     |a*b-c*d|≤2*|a-c|+|b-d| := by
   rw [show a*b-c*d=a*(b-d)+(a-c)*d by ring]
-  refine (abs_add _ _).trans ?_
+  refine (abs_add_le _ _).trans ?_
   rw [abs_mul,abs_mul,abs_of_nonneg ha.1,abs_of_nonneg hd.1]
   have h₀ := mul_le_mul_of_nonneg_right ha.2 (abs_nonneg (b-d))
   have h₁ := mul_le_mul_of_nonneg_left hd.2 (abs_nonneg (a-c))
@@ -66,8 +66,8 @@ theorem raw_proxy_local_gate_history {I T : Type*}
     exact H.trans (by
       rw [hD s (r j i),hD s (l j i)]
       unfold B
-      have h₀ := abs_add (δ s (f j (l j i))) (G s j (l j i))
-      have h₁ := abs_add (δ s (f j (r j i))) (G s j (r j i))
+      have h₀ := abs_add_le (δ s (f j (l j i))) (G s j (l j i))
+      have h₁ := abs_add_le (δ s (f j (r j i))) (G s j (r j i))
       linarith only [h₀,h₁])
   have hint : |∫ s in (0:ℝ)..u,A s|≤∫ s in (0:ℝ)..u,B s :=
     (intervalIntegral.abs_integral_le_integral_abs hu).trans

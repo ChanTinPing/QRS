@@ -43,7 +43,7 @@ theorem off_thin_original_full_zero_tag_iff
   have hTag : offThinOriginalMarkTag N d L G base z=J.sector J.third k (offThinRectangleCutoff L z) := by
     unfold offThinOriginalMarkTag
     dsimp only
-    rw [dif_pos h]; rfl
+    rw [dite_eq_left h]; rfl
   let tag := J.sector J.third k (offThinRectangleCutoff L z)
   have hCases : (tag=.injectiveShort ∨ tag=.injectiveLong) ↔
       (tag=.injectiveShort ∨ tag=.injectiveLong ∨ tag=.injectiveDisjoint) := by
@@ -84,7 +84,7 @@ theorem off_thin_original_full_zero_short_long_iff
     have hTag : Kind=J.sector J.third k (offThinRectangleCutoff L z) := by
       unfold Kind offThinOriginalMarkTag
       dsimp only
-      rw [dif_pos h]; rfl
+      rw [dite_eq_left h]; rfl
     have hNN := hClass.mp hZ
     have hInj : Set.InjOn C.φ ↑U := hNN.2
     have h0 := longInjective_full_zero_card_iff.mpr hInj
@@ -120,8 +120,8 @@ theorem off_thin_original_full_zero_short_long_iff
   · rintro ⟨hK,hR⟩
     rw [hCase (hClass.mpr hK)]
     cases short
-    · exact if_neg (show ¬longInjectiveRawRect L z from hR)
-    · exact if_pos (show longInjectiveRawRect L z from hR)
+    · exact ite_eq_right (show ¬longInjectiveRawRect L z from hR)
+    · exact ite_eq_left (show longInjectiveRawRect L z from hR)
 
 theorem off_thin_full_zero_select_readout (N d L J : ℕ) (G : Graph) (base : Offer)
     (hG : G.Sublist (physicalCompleteGraph N)) (c : LongInjectiveZeroCell) (z : DegreeGateHostMarkedObject)

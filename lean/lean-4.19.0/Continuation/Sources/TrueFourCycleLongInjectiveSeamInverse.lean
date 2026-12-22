@@ -46,11 +46,11 @@ theorem longInjective_fixed_frame_from_seam_word {N k : ℕ} {G : Graph} {e : Cu
     let P := (W.take a,(W.drop a).reverse)
     F.Paths a b P ∧ longInjectiveSeamVertices F.rightStart P=W++[F.rightStart] := by
   intro P
-  have hA : P.1.length=a := by simp [P,hLen,Nat.le_add_right]
+  have hA : P.1.length=a := by simp [P,hLen]
   have hB : P.2.length=b := by simp [P,hLen]
   have hJoin : P.1++P.2.reverse=W := by simp [P,List.take_append_drop]
   have hSafe : longInjectiveProtectedArms F.old P.1 P.2 := by
-    obtain ⟨hL,hR,hDis⟩ := List.nodup_append.mp (hJoin.symm ▸ hN)
+    obtain ⟨hL,hR,hDis⟩ := List.nodup_append'.mp (hJoin.symm ▸ hN)
     refine ⟨hL,by simpa only [List.nodup_reverse] using hR,?_,?_,?_⟩
     · intro v hv
       exact hOld v (hJoin ▸ List.mem_append.mpr (Or.inl hv))

@@ -53,7 +53,7 @@ theorem longInjective_penultimate_ne_end (x : ℕ) (xs : List ℕ) (w : ℕ)
     w≠longInjectiveArmEnd x xs := by
   obtain ⟨P,hP⟩ := longInjective_penultimate_suffix x xs w hw
   rw [hP] at hN
-  have H := (List.nodup_append.mp hN).2.1
+  have H := (List.nodup_append'.mp hN).2.1
   simpa using H
 
 /-- Every terminal seam is admitted, including an empty arm.
@@ -128,7 +128,7 @@ theorem longInjective_actual_two_closing_marks
   have hτ' : faceVerts τ={u,longInjectiveArmEnd y bs,longInjectiveArmEnd x as} := by
     rw [hτ]
     ext z
-    simp [or_comm,or_left_comm,or_assoc]
+    simp [or_comm]
   have hSwap : longInjectiveProtectedArms old bs as :=
     ⟨hOld.2.1,hOld.1,hOld.2.2.2.1,hOld.2.2.1,hOld.2.2.2.2.symm⟩
   have hE := JSP960.BookSingleSurvival.AllPairPool.face_edges_three τ u

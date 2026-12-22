@@ -65,8 +65,8 @@ theorem off_thin_positive_old_long_host_abs_price
     have hT : |offThinForkLayoutTerm S w|=h^(offThinForkTotal w+1)*2^w.1*V := by
       rw [off_thin_positive_fork_term_native_scale h hh w]
       have hp : 0≤h^(offThinForkTotal w+1)*(2:ℝ)^w.1 := by positivity
-      simp only [abs_mul,abs_of_nonneg hp,abs_pow,abs_neg,abs_one,one_pow,mul_one,one_mul,
-        abs_of_nonneg hh.le,abs_of_nonneg (by norm_num : (0:ℝ)≤2),abs_of_nonneg hV,V]
+      simp only [abs_mul,abs_of_nonneg hp,abs_pow,abs_neg,abs_one,one_pow,one_mul,
+        abs_of_nonneg hV,V]
     calc
       _ ≤ ∑ _z∈C₀,(4*Q)*V := Finset.sum_le_sum (fun z hz=>
         hCoef b hb w hw z (Finset.mem_filter.mp hz).1)
@@ -105,7 +105,7 @@ theorem off_thin_positive_old_long_host_abs_price
     exact mul_le_mul_of_nonneg_left (off_thin_fork_subset_abs_sum J S hS R hR) (by positivity)
   have hCont : Continuous F := by
     unfold F
-    exact (continuous_finset_sum _ (fun z _=>continuous_const.mul
+    exact (continuous_finsetSum _ (fun z _=>continuous_const.mul
       (longInjective_native_mark_dial_continuous N d G 1 z))).div_const _
   rw [offThinPositiveOldLongScore,off_thin_positive_old_signed_score_exact N d G base R
     (off_thin_fork_long_retained_swap J L)]
@@ -114,7 +114,9 @@ theorem off_thin_positive_old_long_host_abs_price
   unfold P Kroot M offThinPositiveOldClockCharge
   rw [div_div,mul_comm (T.card:ℝ) (2:ℝ)]
   congr 1
-  field_simp [hh.ne',hd₀.ne']
+  dsimp [S, E]
+  have hne : h ≠ 0 := hh.ne'
+  field_simp [hne,hd₀.ne']
   ring
 
 end

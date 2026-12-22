@@ -20,11 +20,11 @@ theorem privateTimedDeath_eq_sentinel_or_branch
       if v ∈ privateTimedAdvance P e then privateTimedDeath v sentinel (privateTimedAdvance P e) tail
       else e.1 := rfl
     by_cases hV : v ∈ privateTimedAdvance P e
-    · rw [hd,if_pos hV]
+    · rw [hd,ite_eq_left hV]
       rcases ih _ hV with he|⟨F,i,t,he,hD⟩
       · exact Or.inl he
       · exact Or.inr ⟨F,i,t,List.mem_cons_of_mem _ he,hD⟩
-    · rw [hd,if_neg hV]
+    · rw [hd,ite_eq_right hV]
       rcases e with ⟨t,e⟩
       cases e with
       | branch i F => exact Or.inr ⟨F,i,t,List.mem_cons_self,rfl⟩

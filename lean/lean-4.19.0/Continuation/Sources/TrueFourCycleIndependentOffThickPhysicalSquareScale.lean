@@ -55,7 +55,7 @@ theorem off_thick_actual_square_scale {a : ℝ} (ha : 0<a) (haη : a/4≤2*share
   have hpδ : δ*Real.sqrt h=W*(N:ℝ)^σ := by
     rw [show δ=longInjectiveDelta N i by rfl,longInjective_delta_exact hN hi,hRoot]
     change (W*(N:ℝ)^σ/(Real.sqrt (N:ℝ)*p))*(Real.sqrt (N:ℝ)*p)=_
-    field_simp [(Real.sqrt_pos.2 hN0).ne',hp.ne']
+    exact div_mul_cancel₀ _ (mul_ne_zero (Real.sqrt_pos.2 hN0).ne' (show p ≠ 0 from hp.ne'))
   let ξ := longInjectiveLinkWindowError N i 0 (longInjectiveMiddleLogCut N 10)
   have hξ := (hWin i hi).2.2.2.2.2.2
   have hε' : ε*Real.sqrt h≤(N:ℝ)^κ+1 := by

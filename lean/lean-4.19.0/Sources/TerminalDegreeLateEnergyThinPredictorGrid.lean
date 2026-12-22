@@ -32,11 +32,11 @@ private theorem thin_grid_split_sum (E H : ℕ) (f g : ℕ→ℝ)
   have ht (i : ℕ) (hi : i∈range H) : (if i<E then f i else g i)≤
       (if i<E then f i else 0)+g i := by
     by_cases he : i<E
-    · simpa only [if_pos he,le_add_iff_nonneg_right] using hg i (mem_range.mp hi)
-    · simp only [if_neg he,zero_add,le_rfl]
+    · simpa only [ite_eq_left he,le_add_iff_nonneg_right] using hg i (mem_range.mp hi)
+    · simp only [ite_eq_right he,zero_add,le_rfl]
   refine (sum_le_sum ht).trans ?_
   rw [sum_add_distrib,←sum_filter]
-  apply add_le_add_right
+  apply add_le_add_left
   apply sum_le_sum_of_subset_of_nonneg
   · intro x hx
     exact mem_range.mpr (mem_filter.mp hx).2
@@ -80,6 +80,7 @@ theorem thin_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
     convert h using 1
     congr 1
     norm_num
+    rfl
   have hHpow : N^(lateDegreeThinEta-1/2)≤p H :=
     thin_grid_cut_density hn (by norm_num [lateDegreeThinEta]) (by norm_num [lateDegreeThinEta])
   have hEp : 0<p E := (Real.rpow_pos_of_pos hN _).trans_le hEpow
@@ -147,7 +148,7 @@ theorem thin_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
       _ = (c/3)*N^(ν+1-(lateDegreeThinEta-1/2)) := by
         unfold C
         rw [Real.rpow_sub hN (ν+1) (lateDegreeThinEta-1/2),Real.rpow_add hN ν 1,Real.rpow_one]
-        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (lateDegreeThinEta-1/2))] ; ring
+        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (lateDegreeThinEta-1/2))]
       _ ≤ (c/3)*N^((3:ℝ)/2+1/10000000000000000) := mul_le_mul_of_nonneg_left hPow (by positivity)
       _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only [hc]) (by positivity)
   have hCEarly : C/(6*(p E)^2)≤c*N^((3:ℝ)/4+1/10000000000000000) := by
@@ -179,7 +180,7 @@ theorem thin_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
         rw [Real.rpow_add hN (ν+κ/2+1-1/4) (1/100000000000000000),
           Real.rpow_sub hN (ν+κ/2+1) (1/4),
           Real.rpow_add hN (ν+κ/2) 1, Real.rpow_one, Real.rpow_add hN ν (κ/2)]
-        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (1/4))] ; ring
+        field_simp [ne_of_gt (Real.rpow_pos_of_pos hN (1/4))]
       _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hN1 hExpo)
         (mul_nonneg (mul_nonneg (by norm_num) hc) (Real.sqrt_nonneg _))
   refine ⟨hNoise.trans hCNoise,?_,?_⟩
@@ -187,8 +188,8 @@ theorem thin_degree_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ)
     intro i hi
     unfold thinDegreeGridDrift
     by_cases he : i<E
-    · exact (if_pos he : _=F i).symm ▸ hF0 i he
-    · exact (if_neg he : _=S i).symm ▸ hS0 i (mem_range.mp hi)
+    · exact (ite_eq_left he : _=F i).symm ▸ hF0 i he
+    · exact (ite_eq_right he : _=S i).symm ▸ hS0 i (mem_range.mp hi)
   · change (∑ i∈range H,if i<E then F i else S i)≤_
     calc
       _ ≤ (∑ i∈range E,F i)+(∑ i∈range H,S i) := thin_grid_split_sum E H F S hF0 hS0
@@ -265,13 +266,13 @@ theorem thin_degree_grid_noise_nonneg (n i : ℕ) (C : ℝ) (hC : 0≤C) :
 theorem thin_degree_grid_drift_extended_pos {n : ℕ} (hn : 12≤n) (C : ℝ) (hC : 0<C) (i : ℕ) :
     0<thinDegreeGridDriftExtended n i C := by
   by_cases hi : i<(JSP960.BookSingleSurvival.IntegerCut.actualCut lateDegreeThinEta n)
-  · rw [thinDegreeGridDriftExtended,if_pos hi,thinDegreeGridDrift]
+  · rw [thinDegreeGridDriftExtended,ite_eq_left hi,thinDegreeGridDrift]
     have hp := thin_degree_grid_p_pos hn hi.le
     have hN : 0<(n:ℝ) := by exact_mod_cast (by omega : 0<n)
     by_cases he : i<nativeDegreeGridEarly n
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       exact div_pos hC (mul_pos (pow_pos hN _) (pow_pos hp _))
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       have hW : 0<bflSignedWeight lateDegreeThinM 1 0 := by unfold bflSignedWeight; positivity
       have hs : 0<thinDegreeGridStripe n := mul_pos hW (Real.rpow_pos_of_pos hN _)
       exact div_pos (mul_pos hC (Real.sqrt_pos.mpr hs))
@@ -283,7 +284,7 @@ theorem thin_degree_grid_drift_extended_sum (n : ℕ) (C : ℝ) :
       ∑ i∈range ((JSP960.BookSingleSurvival.IntegerCut.actualCut lateDegreeThinEta n)),thinDegreeGridDrift n i C := by
   apply sum_congr rfl
   intro i hi
-  exact if_pos (mem_range.mp hi)
+  exact ite_eq_left (mem_range.mp hi)
 
 #print axioms thin_degree_grid_drift_extended_pos
 #print axioms thin_degree_grid_drift_extended_sum

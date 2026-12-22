@@ -16,11 +16,11 @@ local instance (P : Prop) : Decidable P := Classical.propDecidable P
 
 theorem forwardOrdinaryLinks_iff_chain (pivot : Offer) (L : List Offer) :
     forwardOrdinaryLinks pivot L ↔
-      (pivot::L).Chain' (fun a b => ¬Disjoint (faceEdges a) (faceEdges b)) := by
+      (pivot::L).IsChain (fun a b => ¬Disjoint (faceEdges a) (faceEdges b)) := by
   induction L generalizing pivot with
   | nil => simp [forwardOrdinaryLinks]
   | cons a L ih =>
-    rw [List.chain'_cons]
+    rw [List.isChain_cons_cons]
     exact and_congr_right (fun _ => ih a)
 
 theorem forward_tip_last_of_cons_reverse (pivot : Offer) (head : Offer) (tail : List Offer) :
@@ -56,7 +56,7 @@ theorem backward_path_yields_one_forward_branch
     simp only [A,List.map_reverse,hZ,List.singleton_append]
   have hChain : forwardOrdinaryLinks pivot A := by
     apply (forwardOrdinaryLinks_iff_chain pivot A).mpr
-    rw [←hRev,List.chain'_reverse]
+    rw [←hRev,List.isChain_reverse]
     exact hOrd.1.imp (fun _ _ hq => fun hD => hq hD.symm)
   have hStrict : A.Pairwise (fun u v => prio u<prio v) := by
     rw [show A=ordinary.reverse.map P.kind from rfl,List.pairwise_map,List.pairwise_reverse]

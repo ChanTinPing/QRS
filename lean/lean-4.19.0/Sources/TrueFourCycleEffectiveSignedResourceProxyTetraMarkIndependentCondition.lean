@@ -29,15 +29,15 @@ theorem effective_life_box_leaves_marks_independent
   have hP0 : Measure.pi μ (Set.univ.pi A) ≠ 0 := by
     rw [Measure.pi_pi]
     exact Finset.prod_ne_zero_iff.mpr (fun i _=>hA i)
-  haveI : IsProbabilityMeasure (((Measure.pi μ) (Set.univ.pi A))⁻¹ •
+  have : IsProbabilityMeasure (((Measure.pi μ) (Set.univ.pi A))⁻¹ •
       (Measure.pi μ).restrict (Set.univ.pi A)) := by
     constructor
-    simp only [Measure.smul_apply,smul_eq_mul,Measure.restrict_apply_univ]
+    simp only [smul_apply,smul_eq_mul,Measure.restrict_apply_univ]
     exact ENNReal.inv_mul_cancel hP0 (measure_ne_top _ _)
   symm
   refine Measure.prod_eq (fun s t hs ht=>?_ )
-  rw [Measure.smul_apply,smul_eq_mul,Measure.prod_prod,
-    Measure.smul_apply,smul_eq_mul]
+  rw [smul_apply,smul_eq_mul,Measure.prod_prod,
+    smul_apply,smul_eq_mul]
   ac_rfl
 
 #print axioms effective_life_box_leaves_marks_independent

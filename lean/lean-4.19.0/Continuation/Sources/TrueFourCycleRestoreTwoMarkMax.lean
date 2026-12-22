@@ -9,8 +9,8 @@ noncomputable section
 
 theorem restore_two_uniform_marks_not_tied :
     ∀ᵐ z : ℝ×ℝ ∂(clockMeasure.prod clockMeasure),z.1≠z.2 := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   rw [ae_iff]
   simp only [ne_eq,not_not]
   rw [Measure.prod_apply_symm (measurableSet_eq_fun measurable_fst measurable_snd)]
@@ -29,7 +29,7 @@ theorem restore_two_mark_max (f : ℝ→ℝ) (hf : Continuous f) :
     (∫ z : ℝ×ℝ,f (max z.1 z.2) ∂(clockMeasure.prod clockMeasure)) =
       2*(∫ t in (0:ℝ)..1,t*f t) := by
   let μ := clockMeasure.prod clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let F (z : ℝ×ℝ) := f z.1
   let L := nativeSourceTimeTriangle.indicator F
   let U (z : ℝ×ℝ) := L (Prod.swap z)
@@ -40,7 +40,7 @@ theorem restore_two_mark_max (f : ℝ→ℝ) (hf : Continuous f) :
       by_cases h : z∈nativeSourceTimeTriangle
       · rw [show L z=f z.1 by exact Set.indicator_of_mem h _]
         exact (hB ⟨z.1,⟨hz.1.1.le,hz.1.2⟩,rfl⟩).trans (le_max_right _ _)
-      · rw [show L z=0 by exact Set.indicator_of_not_mem h _,norm_zero]
+      · rw [show L z=0 by exact Set.indicator_of_notMem h _,norm_zero]
         exact le_max_left _ _)
   have hS : MeasurePreserving (Prod.swap : ℝ×ℝ→ℝ×ℝ) μ μ :=
     Measure.measurePreserving_swap
@@ -55,11 +55,11 @@ theorem restore_two_mark_max (f : ℝ→ℝ) (hf : Continuous f) :
       have hL : z∉nativeSourceTimeTriangle := not_le_of_gt hz
       have hU : Prod.swap z∈nativeSourceTimeTriangle := hz.le
       have hUeq : U z = f z.2 := Set.indicator_of_mem hU F
-      rw [hUeq,show L z=0 from Set.indicator_of_not_mem hL F,zero_add]
+      rw [hUeq,show L z=0 from Set.indicator_of_notMem hL F,zero_add]
     · rw [max_eq_left hz.le]
       have hL : z∈nativeSourceTimeTriangle := hz.le
       have hU : Prod.swap z∉nativeSourceTimeTriangle := not_le_of_gt hz
-      simp only [L,U,F,Set.indicator_of_mem hL,Set.indicator_of_not_mem hU,add_zero]
+      simp only [L,U,F,Set.indicator_of_mem hL,Set.indicator_of_notMem hU,add_zero]
   rw [integral_congr_ae hEq,integral_add hI hIU,hUS,←two_mul]
   congr 1
   rw [show (∫ z,L z ∂μ) = (∫ z in nativeSourceTimeTriangle,F z ∂μ) by

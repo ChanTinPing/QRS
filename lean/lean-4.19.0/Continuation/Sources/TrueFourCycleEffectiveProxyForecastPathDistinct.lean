@@ -43,17 +43,17 @@ theorem effective_proxy_forecast_distinct_path_le
   let H₃ : V → V → V → V → ℝ := fun a b c d => if b=d then |f a b c d| else 0
   have hh (a b c d : V) : |Z a b c d|≤H₁ a b c d+H₂ a b c d+H₃ a b c d := by
     by_cases h : distinctCycle a b c d
-    · simp only [Z,h,if_true,sub_self,abs_zero]
+    · simp only [Z,h,ite_true,sub_self,abs_zero]
       unfold H₁ H₂ H₃
       split <;> split <;> split <;> positivity
-    simp only [Z,h,if_false,zero_sub,abs_neg]
+    simp only [Z,h,ite_false,zero_sub,abs_neg]
     by_cases h₁ : a=c
-    · simp only [H₁,if_pos h₁]
+    · simp only [H₁,ite_eq_left h₁]
       have h₂ : 0≤H₂ a b c d := by unfold H₂; split <;> positivity
       have h₃ : 0≤H₃ a b c d := by unfold H₃; split <;> positivity
       linarith only [h₂,h₃]
     by_cases h₂ : a=d
-    · simp only [H₁,H₂,if_neg h₁,if_pos h₂,zero_add]
+    · simp only [H₁,H₂,ite_eq_right h₁,ite_eq_left h₂,zero_add]
       have h₃ : 0≤H₃ a b c d := by unfold H₃; split <;> positivity
       linarith only [h₃]
     by_cases h₃ : b=d
@@ -61,7 +61,7 @@ theorem effective_proxy_forecast_distinct_path_le
     have hEdge : a=b ∨ b=c ∨ c=d := by
       apply Classical.byContradiction
       intro H
-      push_neg at H
+      push Not at H
       exact h ⟨H.1,h₁,h₂,H.2.1,h₃,H.2.2⟩
     rcases hEdge with e|e|e <;>
       simp [f,markPath,e,hZ,H₁,H₂,H₃,h₁,h₂,h₃]
@@ -84,11 +84,11 @@ theorem effective_proxy_forecast_distinct_path_le
       _ ≤ _ := (sum_le_sum (fun b _=>sum_le_sum (fun a _=>sum_le_sum
         (fun d _=>hMid a b d)))).trans hPrice
   have h₂ : (∑ a,∑ b,∑ c,∑ d,H₂ a b c d)≤L*(Fintype.card V:ℝ)*W^2 := by
-    simpa only [H₂,sum_ite_eq,mem_univ,if_true] using
+    simpa only [H₂,sum_ite_eq,mem_univ,ite_true] using
       ((sum_le_sum (fun a _=>sum_le_sum (fun b _=>sum_le_sum
         (fun c _=>hLast a b c a)))).trans hPrice)
   have h₃ : (∑ a,∑ b,∑ c,∑ d,H₃ a b c d)≤L*(Fintype.card V:ℝ)*W^2 := by
-    simpa only [H₃,sum_ite_eq,mem_univ,if_true] using
+    simpa only [H₃,sum_ite_eq,mem_univ,ite_true] using
       ((sum_le_sum (fun a _=>sum_le_sum (fun b _=>sum_le_sum
         (fun c _=>hLast a b c b)))).trans hPrice)
   have hAbs : |∑ a,∑ b,∑ c,∑ d,Z a b c d|≤

@@ -24,15 +24,15 @@ theorem markerGuard_bind_run
   | stop a => simp [bind,stopAtMarkerGuard,run]
   | emit e p ih =>
     cases h : guard pre e
-    · simp only [bind,stopAtMarkerGuard,h,if_false,Bool.false_eq_true,run,ih]
+    · simp only [bind,stopAtMarkerGuard,h,ite_false,Bool.false_eq_true,run,ih]
       cases h2 : ((p.stopAtMarkerGuard guard (pre++[e])).run get).2 <;>
-        simp [h2,List.append_assoc]
+        simp [List.append_assoc]
     · simp [bind,stopAtMarkerGuard,h,run]
   | ask q e p ih =>
     cases h : guard pre e
-    · simp only [bind,stopAtMarkerGuard,h,if_false,Bool.false_eq_true,run,ih]
+    · simp only [bind,stopAtMarkerGuard,h,ite_false,Bool.false_eq_true,run,ih]
       cases h2 : (((p (get q)).stopAtMarkerGuard guard (pre++[e])).run get).2 <;>
-        simp [h2,List.append_assoc]
+        simp [List.append_assoc]
     · simp [bind,stopAtMarkerGuard,h,run]
 
 theorem markerGuard_relabel_run

@@ -44,7 +44,7 @@ theorem stopped_run_eq_clip [DecidableEq Q] [DecidableEq K] (kind : Q→K)
     | some z =>
       rcases z with ⟨p,d⟩
       by_cases hP : p=q <;>
-        simp only [stopWithMarkers,hS,hP,if_true,if_false,run,observedRun,clipObserved,ih]
+        simp only [stopWithMarkers,hS,hP,ite_true,ite_false,run,observedRun,clipObserved,ih]
 
 theorem observedRun_bind {B : Type*} (get : Q→V) (P : AnnotatedProgram Q V E A)
     (K : A→AnnotatedProgram Q V E B) :

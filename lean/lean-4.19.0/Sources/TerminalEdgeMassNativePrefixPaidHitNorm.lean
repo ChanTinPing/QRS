@@ -32,10 +32,10 @@ theorem degree_gate_paid_hit_atom_norm (G : Graph) (T : Finset Offer)
           ∑ e∈q.edges.toFinset,degreeGateIncWeight τ e := by
       by_cases hh : degreeGateDistinctOverlap q τ
       · obtain ⟨hne,e,he,hτ⟩ := hh
-        rw [if_pos (show degreeGateDistinctOverlap q τ from ⟨hne,e,he,hτ⟩),←show degreeGateIncWeight τ e=1 by simp [degreeGateIncWeight,hτ]]
+        rw [ite_eq_left (show degreeGateDistinctOverlap q τ from ⟨hne,e,he,hτ⟩),←show degreeGateIncWeight τ e=1 by simp [degreeGateIncWeight,hτ]]
         exact single_le_sum (f:=degreeGateIncWeight τ)
           (fun e _=>by unfold degreeGateIncWeight; split_ifs <;> norm_num) (List.mem_toFinset.mpr he)
-      · rw [if_neg hh]
+      · rw [ite_eq_right hh]
         exact sum_nonneg (fun e _=>by unfold degreeGateIncWeight; split_ifs <;> norm_num)
     have hM : (∑ e∈q.edges.toFinset,degreeGateIncDegree T e)≤3*d := by
       calc

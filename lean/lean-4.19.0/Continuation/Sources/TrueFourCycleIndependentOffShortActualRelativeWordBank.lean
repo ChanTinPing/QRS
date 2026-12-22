@@ -10,7 +10,7 @@ open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open scoped Classical BigOperators
 noncomputable section
 
-private def offShortBankConstant {α β : Type*} (_E : α ≃ β) [Fintype β] (z : ℝ) : ℝ :=
+def offShortBankConstant {α β : Type*} (_E : α ≃ β) [Fintype β] (z : ℝ) : ℝ :=
   ∑ _x : β,z
 
 /-- One ordered cell's payment after readout in the literal compatible
@@ -81,18 +81,18 @@ theorem off_short_actual_root_relative_to_word_bank
         offShortActualRelativeWordBankPrice N d k B L J a b G base τ e hSort hComplete hD h η := by
     by_cases ok : B≤k ∧ k+1+a+b≤J ∧ a≤L ∧ b≤L
     · refine (hCal τ hτ k hk a ha b hb).trans_eq ?_
-      rw [offShortActualRelativeWordBankPrice,dif_pos ok]
+      rw [offShortActualRelativeWordBankPrice,dite_eq_left ok]
       simp only [offShortBankConstant,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
       congr 1
       symm
       let E := offShortActualNativeToCleanWordBank N d k B L J a b G base τ e hSort
         hComplete ok.1 ok.2.1 hD ok.2.2.1 ok.2.2.2
-      letI := Fintype.ofEquiv _ E
+      let := Fintype.ofEquiv _ E
       exact_mod_cast (Fintype.card_congr (offShortActualNativeToCleanWordBank N d k B L J a b G
         base τ e hSort hComplete ok.1 ok.2.1 hD ok.2.2.1 ok.2.2.2)).symm.trans
           (Fintype.card_coe (A k a b τ))
     · have hEmpty : A k a b τ = ∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro z hz
         obtain ⟨hU,hA,hB⟩ := Finset.mem_filter.mp hz
         obtain ⟨_,_,_,hWin,_,_⟩ :=

@@ -1,6 +1,6 @@
 # Whole-graph coefficient replay
 
-**Verified with Lean 4.19.0 on Windows.** All 7,485 [project modules](MODULES.tsv) passed strict compilation. The [endpoint audit](checks/windows-complete/endpoints.txt) checked the three theorems and two identifications below. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. A separate [kernel replay](checks/windows-complete/kernel.txt) rechecked the safe declarations across 7,487 modules, including both identifications. See the [receipts and reproduction guide](checks/README.md).
+**Historical verification with Lean 4.19.0 on Windows.** All 7,485 [project modules](MODULES.tsv) passed strict compilation. The [endpoint audit](checks/windows-complete/endpoints.txt) checked the three theorems and two identifications below. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. A separate [kernel replay](checks/windows-complete/kernel.txt) rechecked the safe declarations across 7,487 modules, including both identifications. See the [receipts and reproduction guide](checks/README.md).
 
 The root [ActualThinPathAxiomAudit](Sources/ActualThinPathAxiomAudit.lean) imports the accepted-trace comparison and terminal handoff. The three verified declarations in [TrueFourCycleNativeTerminalEndpoints](Sources/TrueFourCycleNativeTerminalEndpoints.lean) are in the namespace `JSP960.TrueFourCycle`.
 
@@ -10,9 +10,14 @@ The root [ActualThinPathAxiomAudit](Sources/ActualThinPathAxiomAudit.lean) impor
 | `uniformDeletion_matched_edge_count_tv_one` | Separation in total variation from the static comparator using the actual edge-count distribution |
 | `uniformDeletion_same_edge_count_mixture_tv_one` | Separation from arbitrary mixtures over feasible edge counts |
 
+The [current comparison](../../../Palomar/TriangleWhole/README.md) uses the
+Lean 4.37.1 root project. The closure manifest below pins this module
+edition. The Windows reports above apply to the earlier source snapshot.
+See [current checks by configuration](../../../docs/palomar/ACCEPTANCE.md).
+
 ## Source selection
 
-The import closure contains 7,485 modules and 151 direct public import names. It uses 5,003 byte-identical files in `../Sources` and 2,482 files in `Sources`. Each row specifies the module, provider, exact SHA-256, Git blob identifier and source-selection stage. The two trees intentionally differ for eight names. The driver selects the specified file for each name, compiles it with its own source root and exposes only validated objects to the next compiler process.
+The import closure contains 7,485 modules. Run `python replay.py --plan-only` to check their source digests, traverse the imports and count distinct public dependencies. The closure uses 5,003 files in `../Sources` and 2,482 files in `Sources`. Each row specifies the module, provider, exact SHA-256, Git blob identifier and source-selection stage. Eight module names occur in both trees. The continuation copy is selected for all eight. The driver selects the specified file for each name, compiles it with its own source root and exposes only validated objects to the next compiler process.
 
 The input stages include the frozen source revision with the single r60 correction, two-sided restoration and adjacent repairs, the coefficient overlay, the independent comparison and the joint thin path. The archive providers were expanded into plain Lean sources. No recovery archive or historical project repository is needed for replay. The terms `cold` and `repair` in the manifest describe the origins of source selections only.
 
@@ -39,7 +44,7 @@ This additional check imports two modules in the manifest and sits outside the 7
 
 ## Strict source repairs
 
-The [repair log](REPAIRS.tsv) gives the before and after SHA-256 digests and the reason for each edit. Rows tagged `strict-repair` in the manifest record changes made during this replay. A changed module and its dependants require fresh verification. Reuse elsewhere requires the same source digest and ordered dependency fingerprints.
+The [repair log](REPAIRS.tsv) records SHA-256 digests and reasons for the original Lean 4.19.0 repairs. The `strict-repair` stage identifies those source selections. The [current manifest](MODULES.tsv) pins each file after the 4.37.1 migration. A changed module and its dependants require fresh verification. Reuse elsewhere requires the same source digest and ordered dependency fingerprints.
 
 The following changes affect how formulas are read or which bounds are available to the proof.
 
@@ -61,7 +66,7 @@ Use Python 3.11 or newer and an LF checkout. Run the following in this directory
 python replay.py --plan-only
 ```
 
-For a strict run use the official Lean 4.19.0 toolchain at commit `6caaee842e94` and a standalone Mathlib checkout at `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Prepare its dependencies at their manifest revisions and obtain their object cache with `lake exe cache get` in the Mathlib checkout. Set `LEAN` to the absolute path of the toolchain's actual Lean executable, `MATHLIB` to that checkout, and `OBJECTS` to a dedicated directory outside the source tree.
+For the current tools use the official Lean 4.37.1 toolchain at commit `6be762c4573d467cf3159beda61a8e74cc269a36` and Mathlib at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Prepare its dependencies at their manifest revisions and obtain their object cache with `lake exe cache get` in the Mathlib checkout. Set `LEAN` to the absolute path of the toolchain's actual Lean executable, `MATHLIB` to that checkout, and `OBJECTS` to a dedicated directory outside the source tree. [Current replay tools and microchecks](TOOLCHAIN-4.37.1.md)
 
 ```sh
 python replay.py --lean "$LEAN" --mathlib "$MATHLIB" --objects "$OBJECTS" --keep-going
@@ -71,11 +76,20 @@ For source trees unpacked from GitHub archives, also pass `--archives DIR`. The 
 
 One coordinator schedules dependency-ready modules, prioritizing the longest remaining chain in the import graph. The default is one compiler at a time. To permit up to four independent modules, append `--jobs 4`. Additional workers start only if available memory can be measured and exceeds the reserve (6,144 MiB by default) by at least 3,072 MiB. This check is a launch heuristic. Each worker runs a separate compiler with `--threads=1 -DwarningAsError=true`. A failed module blocks its dependants. With `--keep-going`, independent branches can still run. A module receipt binds its source digest, the compiler and public object fingerprint, its ordered import fingerprints and its output digest. The driver checks those values before reuse. It writes `environment.json`, `replay.log`, module receipts under `.stamps`, and, only after a successful closure, `axioms.txt`. Each of the three targets must pass a fresh declaration check and depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
-### Reusing mapped imports
+### Frontend worker compatibility mode
 
-The optional `--warm` flag lets an idle Lean process serve another module with the same ordered set of initializers. [ReplayWorker.lean](ReplayWorker.lean) reads the source header, compares its imports with the plan, builds a fresh import state and environment at trust level zero, and processes the source with warnings as errors. The only cached inputs are mapped module data. The worker refuses a different initializer sequence. By default the coordinator retries a rejected or failed request with the standard command-line compiler in a new staging directory. In development mode with `--review-repairs`, an explicit worker failure with a compiler error at the requested source goes directly to the repair queue. Such a failure cannot create a receipt or release a dependency. Transport issues, initializer mismatches and failures without a source diagnostic still trigger a fresh command-line run. It retires workers that reach 5,400 MiB of resident memory. The ordinary 6,500 MiB compiler ceiling also applies.
+The historical `--warm` flag now selects a compatibility worker, with
+one request per Lean process on 4.37.1. The worker reads the source header,
+checks its imports against the plan and invokes the public Lean frontend
+at trust level zero with warnings as errors. The coordinator retries
+transport failures using the command-line compiler. With
+`--review-repairs`, a confirmed source diagnostic can go directly to the
+repair queue. A failed job cannot publish a receipt or release a dependency.
+[Frontend worker](ReplayWorker.lean) · [Compatibility details](TOOLCHAIN-4.37.1.md)
 
-Each warm receipt includes the SHA-256 of the Lean worker source. Both receipt readers check it before reuse. For a run with only the standard command-line compiler, omit `--warm` and select a new object directory.
+Each worker receipt includes the SHA-256 of the Lean worker source. Both
+receipt readers check it before reusing an already verified object. Omit
+`--warm` to use the command-line compiler directly.
 
 ### Checking proof terms and the manuscript statements
 

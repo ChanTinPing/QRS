@@ -99,7 +99,7 @@ theorem longInjective_actual_clean_port_inverse
     exact hR'.2.2.2.2
   have hSome : A≠[]∨B≠[] := by
     by_contra H
-    push_neg at H
+    push Not at H
     have ha₀ : a=0 := by simpa [H.1] using ha.symm
     have hb₀ : b=0 := by simpa [H.2] using hb.symm
     omega

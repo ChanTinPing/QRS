@@ -97,7 +97,7 @@ theorem opposite_routed_legs_choose_disjoint_nonpivot_named_arrivals
     · have hDir : dir j.val=false := decide_eq_false h
       simp only [hDir,Bool.false_eq_true,↓reduceIte]
       apply hVisit₁ j.val (by simp [routedConeProgress,routedNamedRank])
-      simp only [routedConeProgress,routedNamedRank,Bool.false_eq_true,if_false]
+      simp only [routedConeProgress,routedNamedRank,Bool.false_eq_true,ite_false]
       have hOrd := j.val.isLt
       omega
   choose a hPa hT using hA
@@ -108,11 +108,11 @@ theorem opposite_routed_legs_choose_disjoint_nonpivot_named_arrivals
     have hm := hPa j
     cases hDir : dir j.val with
     | false =>
-      simp only [hDir,Bool.false_eq_true,if_false] at hm
+      simp only [hDir,Bool.false_eq_true,ite_false] at hm
       simpa only [hDir] using every_routed_named_gate_uses_its_actual_directional_resource_pair
         hinit ban v vs hv false τ hτ hn k₁ s₁ (Fin.last L) e₁ hSup₁ l₁ r₁ t₁ target path₁ h₁ (a j) j.val hm (hT j)
     | true =>
-      simp only [hDir,if_true] at hm
+      simp only [hDir,ite_true] at hm
       simpa only [hDir] using every_routed_named_gate_uses_its_actual_directional_resource_pair
         hinit ban v vs hv true τ hτ hn k₀ s₀ 0 e₀ hSup₀ l₀ r₀ t₀ target path₀ h₀ (a j) j.val hm (hT j)
   refine ⟨keep,fun j=>dir j.val,a,hMiss,fun j=>⟨hPa j,hT j,?_⟩,?_⟩

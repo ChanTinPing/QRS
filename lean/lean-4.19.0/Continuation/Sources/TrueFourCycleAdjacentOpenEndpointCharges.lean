@@ -37,7 +37,7 @@ theorem adjacent_open_endpoint_right_weighted_charge {n : ℕ}
   have hP (w : AdjacentWedgeKey n) : F w≤ξ*A w+B w := by
     by_cases hk : keep w
     · have h := mul_le_mul_of_nonneg_left (hE w.a) (abs_nonneg (K w))
-      by_cases ht : T w.a <;> simp only [F,A,B,hk,ht,true_and,if_true,if_false] at h ⊢ <;>
+      by_cases ht : T w.a <;> simp only [F,A,B,hk,ht,true_and,ite_true,ite_false] at h ⊢ <;>
         nlinarith only [h]
     · simp [F,A,B,hk]
   have hZero' (w : AdjacentWedgeKey n) (hw : w.c∉H w.v) : F w=0 := by
@@ -49,7 +49,7 @@ theorem adjacent_open_endpoint_right_weighted_charge {n : ℕ}
         apply sum_le_sum
         intro a _
         by_cases h : v≠a ∧ v≠c ∧ a≠c
-        · simpa only [adjacentOpenDenseWedge,dif_pos h] using hP (⟨(v,a,c),h⟩ : AdjacentWedgeKey n)
+        · simpa only [adjacentOpenDenseWedge,dite_eq_left h] using hP (⟨(v,a,c),h⟩ : AdjacentWedgeKey n)
         · simp [adjacentOpenDenseWedge,h]
       _≤_ := by
         rw [sum_add_distrib,←mul_sum]

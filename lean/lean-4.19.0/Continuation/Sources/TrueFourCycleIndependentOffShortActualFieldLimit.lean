@@ -37,7 +37,7 @@ theorem off_short_actual_trunk_field_limit
     let A := physicalTransition G T hw h
     Tendsto (fun J : ℕ => ∑ j∈Finset.range J, ((j.factorial:ℝ)⁻¹*(-(S-u))^j)*
         offFreshShortPhysicalTrunkWalk G T hw h v j e)
-      atTop (𝓝 (∑ f,(exp ℝ ((-(S-u)) • A)) (Pi.single f 1) e*v f)) := by
+      atTop (𝓝 (∑ f,(exp ((-(S-u)) • A)) (Pi.single f 1) e*v f)) := by
   intro v A
   simp_rw [off_fresh_actual_short_trunk_walk_is_power]
   rw [←off_short_linearMap_coordinates]

@@ -34,7 +34,7 @@ theorem effective_proxy_signed_actual_selected_chord
   intro L I t F
   let A := (univ : Finset (Fin (L+1))).filter (fun j=>¬effectiveProxySpokeIndexHead L d₀ d₂ j)
   let B := (univ : Finset (Fin L)).filter (fun j=>¬effectiveProxyFaceIndexHead L d₁ j)
-  simpa only [F,effectiveProxySignedWordCut,Bool.false_eq_true,if_false,A,B] using
+  simpa only [F,effectiveProxySignedWordCut,Bool.false_eq_true,ite_false,A,B] using
     effective_proxy_signed_actual_chord_length hD hU hκ hκ₂ N k hDeq hκL law hQ hSort hVert A B
 
 #print axioms effective_proxy_signed_actual_selected_chord

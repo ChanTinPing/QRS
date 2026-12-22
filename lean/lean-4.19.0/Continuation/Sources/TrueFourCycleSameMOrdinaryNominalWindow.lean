@@ -110,7 +110,7 @@ theorem ordinary_actual_nominal_private_guarded_tail {a v : ℝ} (ha : 0<a)
       rw [mul_pow,←Real.rpow_mul_natCast hN.le]
       norm_num
     have hHalf : (ε/2/4)*N^(3/2:ℝ)=u/2 := by unfold u c; ring
-    have hInitBound := hStep.trans (add_le_add_right hInitial _)
+    have hInitBound := hStep.trans (add_le_add_left hInitial _)
     change _ ≤ ((B₁ n+B₂ n)+B₃ n)+((B₄ n+B₅ n)+B₆ n)
     apply hInitBound.trans
     change

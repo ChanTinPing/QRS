@@ -61,7 +61,7 @@ theorem effective_proxy_mixed_actual_retained {a v : ℝ}
     effective_proxy_mixed_actual_phase_scale,native_terminal_integer_bounds,
     eventually_ge_atTop (1:ℕ)] with n hA hC hLong hBand hScale hNum hn
   intro r h g all hg hGood hHost T D os Γ J S₀ K hK hPrivate hOp hWheels law hlawInst hLaw U hU V hV t s P X L hL
-  letI : ∀ e,IsProbabilityMeasure (law e) := hlawInst
+  let : ∀ e,IsProbabilityMeasure (law e) := hlawInst
   have hD : 1≤D := hNum.1
   have hD₀ : 0<D := zero_lt_one.trans_le hD
   have hNR : (1:ℝ)≤n := by exact_mod_cast hn

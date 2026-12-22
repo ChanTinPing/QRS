@@ -64,7 +64,7 @@ theorem native_C4_prefix_window_to_terminal (δ : ℝ) (hδ : 0<δ) (hδ1 : δ�
     change |M/b-8/3|<δ/4 at hMean
     have h := mul_lt_mul_of_pos_right hMean hb0
     rw [←abs_of_pos hb0,←abs_mul,abs_of_pos hb0] at h
-    have he : (M/b-8/3)*b=M-(8/3:ℝ)*b := by field_simp; ring
+    have he : (M/b-8/3)*b=M-(8/3:ℝ)*b := by field_simp
     rw [he] at h
     linarith only [h]
   have hT : |T-M|<(δ/100000000:ℝ)*X := hNoise
@@ -73,8 +73,8 @@ theorem native_C4_prefix_window_to_terminal (δ : ℝ) (hδ : 0<δ) (hδ1 : δ�
     rw [abs_mul,abs_of_nonneg (by norm_num : 0≤(8/3:ℝ)),abs_sub_comm]
     exact mul_le_mul_of_nonneg_left hShift (by norm_num)
   have h := (abs_add_le ((S-T)+(T-M)+(M-(8/3:ℝ)*b)) ((8/3:ℝ)*(b-c))).trans
-    (add_le_add_right ((abs_add_le ((S-T)+(T-M)) (M-(8/3:ℝ)*b)).trans
-      (add_le_add_right (abs_add_le (S-T) (T-M)) _)) _)
+    (add_le_add_left ((abs_add_le ((S-T)+(T-M)) (M-(8/3:ℝ)*b)).trans
+      (add_le_add_left (abs_add_le (S-T) (T-M)) _)) _)
   have hCapScaled := mul_le_mul_of_nonneg_left hCap hδ.le
   have hb2Scaled := mul_le_mul_of_nonneg_left hb2 hδ.le
   have hδX := mul_pos hδ hX
@@ -82,7 +82,7 @@ theorem native_C4_prefix_window_to_terminal (δ : ℝ) (hδ : 0<δ) (hδ1 : δ�
     rw [show (S-T)+(T-M)+(M-(8/3:ℝ)*b)+(8/3:ℝ)*(b-c)=S-(8/3:ℝ)*c by ring] at h
     nlinarith only [h,hT,hS,hM,hR,hCapScaled,hb2Scaled,hδX]
   change |S/c-8/3|<δ
-  rw [show S/c-8/3=(S-(8/3:ℝ)*c)/c by field_simp; ring,abs_div,abs_of_pos hc0]
+  rw [show S/c-8/3=(S-(8/3:ℝ)*c)/c by field_simp,abs_div,abs_of_pos hc0]
   exact (div_lt_iff₀ hc0).mpr hFinal
 
 private theorem native_rank_C4_window_tail_on_carriers
@@ -111,7 +111,7 @@ private theorem native_rank_C4_window_tail_on_carriers
     dsimp [L]
     have h1 := (tendsto_rpow_neg_atTop (show (0:ℝ)<1 by norm_num)).comp hCast
     have h2 := ((tendsto_rpow_neg_atTop (show (0:ℝ)<1/100 by norm_num)).comp hCast).div_const (((δ/100000000:ℝ)/2560)^2)
-    simpa only [zero_div,add_zero,mul_zero,show -(1/100:ℝ)=-1/100 by ring] using (h1.add h2).const_mul (5:ℝ)
+    simpa only [zero_div,add_zero,mul_zero,show -(1/100:ℝ)=-1/100 by ring] using! (h1.add h2).const_mul (5:ℝ)
   let d (n : ℕ) (r : ActualRank (physicalCompleteOffers n)) :=
     (δ/100000000:ℝ)/(n:ℝ)≤|observedDensity (nativeC4ObservedRoot n r)-nativeC4PrefixPredictedDensity n r|
   let m (n : ℕ) (r : ActualRank (physicalCompleteOffers n)) :=
@@ -150,12 +150,12 @@ private theorem native_rank_C4_window_tail_on_carriers
       have h4 : |nativeC4PrefixSuffixMeanRatio n r-8/3|<δ/4 := lt_of_not_ge (fun H=>h ⟨3,H⟩)
       exact (not_lt_of_ge hBad) (native_C4_prefix_window_to_terminal δ hδ hδ1 (W i) r hn h0 h1 h3 h4)
     change prob (t4RankN n) (fun r=>decide (δ≤nativeRankC4Error n r))≤e i
-    have hComp : prob (t4RankN n) (fun r=>decide (δ≤nativeRankC4Error n r))≤
-        prob (t4RankN n) (fun r=>decide (∃ j,f j r)) := by
+    have h : prob (t4RankN n) (fun r=>decide (δ≤nativeRankC4Error n r)) ≤
+        ∑ j, prob (t4RankN n) (fun r=>decide (f j r)) := by
+      refine le_trans ?_ (t4_prob_finite_exists (t4RankN n) f)
       apply prob_mono_on
       intro r _ hr
-      exact decide_eq_true (hIncl r (of_decide_eq_true hr))
-    have h := hComp.trans (t4_prob_finite_exists _ f)
+      exact @decide_eq_true _ Fintype.decidableExistsFintype (hIncl r (of_decide_eq_true hr))
     rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ] at h
     simp [f] at h
     exact h.trans (by dsimp only [e,n,b] at hNoise' ⊢; linarith only [hD,hNoise'])
@@ -180,7 +180,7 @@ theorem native_rank_C4_error_tail_of_prefix_mean
   have hδ1 : δ≤1 := min_le_right _ _
   have hδε : δ≤ε := min_le_left _ _
   have hCard : Tendsto (fun n : ℕ => Fintype.card (Fin n)) atTop atTop := by
-    simpa only [Fintype.card_fin] using (tendsto_id : Tendsto (id : ℕ → ℕ) atTop atTop)
+    simpa only [Fintype.card_fin] using! (tendsto_id : Tendsto (id : ℕ → ℕ) atTop atTop)
   have hShift := native_rank_C4_window_tail_on_carriers (W:=Fin) hCard δ hδ hδ1
     (hMean (δ/4) (by positivity))
   let tail (n : ℕ) := prob (t4RankN n) (fun r=>decide (δ≤nativeRankC4Error n r))

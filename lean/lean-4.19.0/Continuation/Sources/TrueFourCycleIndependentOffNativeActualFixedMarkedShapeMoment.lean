@@ -66,7 +66,7 @@ theorem off_native_actual_fixed_marked_shape_moment
     degree_gate_fork_mass_pos h hp _ _ _
   have hA : 0≤A := by unfold A; positivity
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
   have hw : w.toReal=dial := ENNReal.toReal_ofReal hDial.1
   refine (off_fresh_short_guarded_host_mono_at_terminal (physicalCompleteOffers N)
     (offShortReleaseGood N) _ (fun G=>A*((degreeGateNativeMarkedSector N d l r k G).card:ℝ))

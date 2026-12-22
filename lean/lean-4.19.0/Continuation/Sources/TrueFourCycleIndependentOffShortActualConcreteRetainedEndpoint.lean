@@ -78,7 +78,7 @@ theorem off_short_actual_injective_retained_dial_price
     have hSort := (hW G hg).2
     have hMem : z∈G.toFinset.attach.biUnion (fun e=>
         offShortActualRootRoster N (depth N i) B L (J N i) G base e hSort) := by
-      simpa only [A,offShortActualAllRootRoster,dif_pos hSort] using hz
+      simpa only [A,offShortActualAllRootRoster,dite_eq_left hSort] using hz
     obtain ⟨e,_,he⟩ := Finset.mem_biUnion.mp hMem
     obtain ⟨τ,_,hτ⟩ := Finset.mem_biUnion.mp he
     obtain ⟨k,_,hk⟩ := Finset.mem_biUnion.mp hτ
@@ -95,15 +95,15 @@ theorem off_short_actual_injective_retained_dial_price
       have hRow := hRead i G hWheel (depth N i) B L (J N i) base hSort dial hS hq
       refine hRow.trans ?_
       dsimp only [E,offShortActualHostDebt,h]
-      simp only [dif_pos hSort,Fin.isValue,show (1:Fin 3)≠0 by decide,
-        show (2:Fin 3)≠0 by decide,show (2:Fin 3)≠1 by decide,if_false,if_true]
+      simp only [dite_eq_left hSort,Fin.isValue,show (1:Fin 3)≠0 by decide,
+        show (2:Fin 3)≠0 by decide,show (2:Fin 3)≠1 by decide,ite_false,ite_true]
       conv_rhs => rw [add_assoc,add_assoc]
-      apply add_le_add_left
+      apply add_le_add_right
       rw [←Finset.sum_add_distrib,←Finset.sum_add_distrib]
       apply Finset.sum_le_sum
       intro e _
       rw [← add_assoc]
-      exact (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      exact (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     · rw [degree_gate_guarded_mean_add,degree_gate_guarded_mean_add,degree_gate_guarded_mean_add,guardedHostMean_mul]
       refine (add_le_add (add_le_add (add_le_add (mul_le_mul_of_nonneg_left hR hq) hCal) hRelax) hTail).trans_eq ?_
       dsimp only [W,offShortActualEndpointBudget,h]

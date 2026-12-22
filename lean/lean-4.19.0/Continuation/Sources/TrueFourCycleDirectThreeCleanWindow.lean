@@ -94,9 +94,9 @@ theorem direct_three_clean_window
   have hCal' j : (callMass (root j) k (time j)).toReal≤(1+η)*benchmark D (time j) := by
     apply hCal
     by_cases h : j=0 <;> simp [time,h,hs]
-  refine (Finset.prod_le_prod (fun _ _=>ENNReal.toReal_nonneg) (fun j _=>hCal' j)).trans_eq ?_
+  refine (Finset.prod_le_prod₀ (fun _ _=>ENNReal.toReal_nonneg) (fun j _=>hCal' j)).trans_eq ?_
   rw [Fin.prod_univ_three]
-  simp only [time,if_pos rfl,show (1:Fin 3)≠0 by decide,show (2:Fin 3)≠0 by decide,if_false]
+  simp only [time,ite_eq_left rfl,show (1:Fin 3)≠0 by decide,show (2:Fin 3)≠0 by decide,ite_false]
   rw [weight, ← benchmark_sq hD.le hs.1]
   ring
 

@@ -52,7 +52,7 @@ theorem queryClock_inj {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
   have hu' := Finset.mem_toList.mp hu
   have hv' := Finset.mem_toList.mp hv
   exact congrArg (fun a : S => a.val) (label.symm.injective
-    (hx (by simpa only [queryClock,rosterClock,dif_pos hu',dif_pos hv'] using h)))
+    (hx (by simpa only [queryClock,rosterClock,dite_eq_left hu',dite_eq_left hv'] using h)))
 
 theorem actualQueryOrder_perm {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
     (x : Fin d → ℝ) (h : ∀ j, x j ≤ 1) :
@@ -60,14 +60,13 @@ theorem actualQueryOrder_perm {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
   apply (List.perm_ext_iff_of_nodup (openedOrder_nodup (Finset.nodup_toList S) _ _)
     (Finset.nodup_toList S)).mpr
   intro u
-  change u ∈ openedOrder S.toList (queryClock label x) 1 ↔ u ∈ S.toList
   rw [mem_openedOrder]
   constructor
   · exact And.left
   · intro hu
     have hu' := Finset.mem_toList.mp hu
     refine ⟨hu,?_⟩
-    simpa only [queryClock,rosterClock,dif_pos hu'] using h (label.symm ⟨u,hu'⟩)
+    simpa only [queryClock,rosterClock,dite_eq_left hu'] using h (label.symm ⟨u,hu'⟩)
 
 theorem queryClock_only_changed_type {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
     (i : Fin d) (x y : Fin d → ℝ) (h : ∀ j, j ≠ i → x j = y j) :
@@ -78,7 +77,7 @@ theorem queryClock_only_changed_type {d : ℕ} {S : Finset Offer} (label : Fin d
       intro hh
       apply hu
       exact congrArg (fun a : S => a.val) (label.symm_apply_eq.mp hh)
-    simpa only [queryClock,rosterClock,dif_pos hm] using h (label.symm ⟨U,hm⟩) hx
+    simpa only [queryClock,rosterClock,dite_eq_left hm] using h (label.symm ⟨U,hm⟩) hx
   · simp [queryClock,rosterClock,hm]
 
 /-- The witness for a specific real root, with its physical type
@@ -121,7 +120,7 @@ theorem actualRoot_difference_has_physicalPivot {d : ℕ} {S : Finset Offer}
     · simp
     · intro U hU
       have hU' := Finset.mem_toList.mp hU
-      simpa only [queryClock,rosterClock,dif_pos hU'] using hn (label.symm ⟨U,hU'⟩)
+      simpa only [queryClock,rosterClock,dite_eq_left hU'] using hn (label.symm ⟨U,hU'⟩)
   have hOcc (a b : Fin d → ℝ) (ha : Function.Injective a) (hb : Function.Injective b)
       (ha1 : ∀ j, a j ≤ 1) (hb1 : ∀ j, b j ≤ 1)
       (hat : ∀ j, a j ≠ t) (hbt : ∀ j, b j ≠ t)
@@ -144,10 +143,10 @@ theorem actualRoot_difference_has_physicalPivot {d : ℕ} {S : Finset Offer}
   change (∃ _, _) ∨ (∃ _, _)
   by_cases ha : e.val ∈ (scan g (openedOrder S.toList (queryClock label x) t)).1 <;>
     by_cases hb : e.val ∈ (scan g (openedOrder S.toList (queryClock label y) t)).1
-  · exact (hDiff (by simp only [pind,ha,hb,if_true])).elim
+  · exact (hDiff (by simp only [pind,ha,hb,ite_true])).elim
   · exact Or.inl (hOcc x y hx hy hx1 hy1 hxt hyt hAgree ha hb)
   · exact Or.inr (hOcc y x hy hx hy1 hx1 hyt hxt (fun j h => (hAgree j h).symm) hb ha)
-  · exact (hDiff (by simp only [pind,ha,hb,if_false])).elim
+  · exact (hDiff (by simp only [pind,ha,hb,ite_false])).elim
 
 end
 end JSP960.TrueFourCycle

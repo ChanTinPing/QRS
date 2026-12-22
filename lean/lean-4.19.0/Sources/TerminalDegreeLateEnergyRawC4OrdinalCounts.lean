@@ -34,7 +34,7 @@ theorem c4Quad_as_consecutive_erases (f : V→V→V→V→ℝ) :
           intro c _ hC
           apply sum_eq_zero
           intro d hd
-          rw [if_neg]
+          rw [ite_eq_right]
           intro hD
           exact hC (by simp [hD.2.1.symm,hD.2.2.2.1.symm])
         _ = _ := by
@@ -47,7 +47,7 @@ theorem c4Quad_as_consecutive_erases (f : V→V→V→V→ℝ) :
               symm
               apply sum_subset (subset_univ _)
               intro d _ h
-              rw [if_neg]
+              rw [ite_eq_right]
               intro hD
               exact h (by simp [hD.2.2.1.symm,hD.2.2.2.2.1.symm,hD.2.2.2.2.2.symm])
             _ = _ := by
@@ -56,7 +56,7 @@ theorem c4Quad_as_consecutive_erases (f : V→V→V→V→ℝ) :
               have h₁ := mem_erase.mp hd
               have h₂ := mem_erase.mp h₁.2
               have h₃ := mem_erase.mp h₂.2
-              rw [if_pos (show distinctCycle a b c d from ⟨hab,hac,h₃.1.symm,hbc,h₂.1.symm,h₁.1.symm⟩)]
+              rw [ite_eq_left (show distinctCycle a b c d from ⟨hab,hac,h₃.1.symm,hbc,h₂.1.symm,h₁.1.symm⟩)]
 
 theorem c4Quad_const_last {n : ℕ} (hn : Fintype.card V=n) (w : V→V→V→ℝ) :
     c4Quad (fun a b c _=>w a b c) =

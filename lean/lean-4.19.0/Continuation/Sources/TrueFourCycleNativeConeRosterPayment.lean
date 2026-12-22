@@ -148,7 +148,7 @@ theorem eventually_native_anchored_cone_error_annealed (W : ℝ) :
           rw [Finset.sum_mul]
           apply Finset.sum_congr rfl
           intro h _
-          cases hEvent : event h <;> simp [hEvent,bit]
+          cases hEvent : event h <;> simp [bit]
         _≤_ := mul_le_mul_of_nonneg_right hSeed hC
     refine (Finset.sum_le_sum (fun y _=>hOne y)).trans ?_
     rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]

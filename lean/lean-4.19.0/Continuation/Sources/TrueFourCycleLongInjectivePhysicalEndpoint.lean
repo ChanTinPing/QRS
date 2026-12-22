@@ -13,10 +13,10 @@ open scoped Classical BigOperators
 noncomputable section
 
 theorem longInjective_link_chain (G : Graph) (x : ℕ) (W : List ℕ) :
-    longInjectiveLinkWalk G x W ↔ List.Chain (fun a b=>edge a b∈G) x W := by
+    longInjectiveLinkWalk G x W ↔ List.IsChain (fun a b=>edge a b∈G) (x :: W) := by
   induction W generalizing x with
   | nil => simp [longInjectiveLinkWalk]
-  | cons y W ih => simp [longInjectiveLinkWalk,List.chain_cons,ih]
+  | cons y W ih => simp only [longInjectiveLinkWalk, List.isChain_cons_cons, ih]
 
 theorem longInjective_list_closed_split_edge (G : Graph) (m : ℕ) (x z : ℕ) (f : Fin m→ℕ)
     (hW : longInjectiveLinkWalk G x (List.ofFn (Fin.snoc (α:=fun _=>ℕ) f z))) :

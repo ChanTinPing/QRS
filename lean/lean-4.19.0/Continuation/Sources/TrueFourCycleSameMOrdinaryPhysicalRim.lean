@@ -23,9 +23,9 @@ theorem ordinary_other_endpoint_canonical (i j : ℕ) :
     ordinaryOtherEndpoint i (canonicalEdge i j)=j := by
   unfold ordinaryOtherEndpoint canonicalEdge
   by_cases h : i≤j
-  · simp only [min_eq_left h,max_eq_right h,if_true]
+  · simp only [min_eq_left h,max_eq_right h,ite_true]
   · have h' := lt_of_not_ge h
-    simp only [min_eq_right h'.le,max_eq_left h'.le,if_neg h'.ne]
+    simp only [min_eq_right h'.le,max_eq_left h'.le,ite_eq_right h'.ne]
 
 def ordinaryVertexEdgeEmbedding (n : ℕ) (i : Fin n) : Fin n ↪ Edge :=
   ⟨fun j=>canonicalEdge i.val j.val,
@@ -99,11 +99,11 @@ theorem ordinary_ordered_field_jump_mass (n : ℕ) (G : Graph)
     · subst j
       simp [ordinaryPrivateFieldJump,nativePrefixGradientField]
     · by_cases he : canonicalEdge i.val j.val∈G
-      · simp only [ordinaryPrivateFieldJump,nativePrefixGradientField,if_neg h,if_pos (show i ≠ j ∧ canonicalEdge i.val j.val ∈ G from ⟨h,he⟩),f]
+      · simp only [ordinaryPrivateFieldJump,nativePrefixGradientField,ite_eq_right h,ite_eq_left (show i ≠ j ∧ canonicalEdge i.val j.val ∈ G from ⟨h,he⟩),f]
       · have hAfter : canonicalEdge i.val j.val∉removeOffer G t := fun hh=>he (mem_of_mem_remove hh)
         unfold ordinaryPrivateFieldJump
         rw [ordinary_native_private_vanish n base _ i j hAfter,ordinary_native_private_vanish n base G i j he,sub_zero,abs_zero]
-        simp only [he,and_false,if_false]
+        simp only [he,and_false,ite_false]
   unfold ordinaryEdgeMass
   simp_rw [hRead]
   have hEq := ordinary_unordered_physical_edge_sum n G hG f

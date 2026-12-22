@@ -1,7 +1,7 @@
 module
 
 public import CriticalQuerySupercriticalWarningLocal
-public import Mathlib.Combinatorics.SimpleGraph.Path
+public import Mathlib.Combinatorics.SimpleGraph.Paths
 @[expose] public section
 
 /-! A finite-radius ball has a certificate with distinct vertex labels
@@ -33,7 +33,7 @@ theorem native_peel_ball_simple_path (G : SimpleGraph V) [DecidableRel G.Adj] (S
     (t : ℕ) (v : V) (hv : v∈nativePeelBall G t S) :
     ∃ u∈S,∃ w : G.Walk u v,w.IsPath∧w.length≤t := by
   obtain ⟨u,hu,w,hw⟩ := native_peel_ball_walk G S t v hv
-  exact ⟨u,hu,w.bypass,w.bypass_isPath,w.length_bypass_le.trans hw⟩
+  exact ⟨u,hu,w.bypass,w.bypass_isPath,w.length_bypass_le_length.trans hw⟩
 
 theorem native_peel_ball_label_path (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V)
     (t : ℕ) (v : V) (hv : v∈nativePeelBall G t S) :

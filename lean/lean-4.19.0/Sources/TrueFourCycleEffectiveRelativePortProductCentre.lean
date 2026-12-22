@@ -20,7 +20,7 @@ theorem effective_port_factor_bernstein_linear {δ : ℝ} (hδ : 0≤δ) (k : �
       calc
         _ = ((1+δ)^j-1)+δ*(1+δ)^j := by rw [pow_succ]; ring
         _ ≤ ((j:ℝ)*δ+δ)*(1+δ)^j := by
-          have H := add_le_add_right ih (δ*(1+δ)^j)
+          have H := add_le_add_left ih (δ*(1+δ)^j)
           convert H using 1; ring
         _ ≤ _ := by
           push_cast

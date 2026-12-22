@@ -51,13 +51,13 @@ theorem effective_proxy_mixed_retained_mask_roster
       f (.cone v L xs)= if (OwnedMarkedCore.cone v L xs).valid T g (roots 0).val
         then A L v xs else 0 := by
     by_cases hv : (OwnedMarkedCore.cone v L xs).valid T g (roots 0).val
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       rfl
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       change A L v xs=0
       unfold A nativeConeCanonicalEffectiveCell
       dsimp only
-      exact if_neg (fun ha=>hv ha.2.2)
+      exact ite_eq_right (fun ha=>hv ha.2.2)
   have hCut :
       (∑ L∈H,∑ v∈range n,∑ xs∈nativeBoundedConeWords n L,
         if ¬(3≤L ∧ 4*L≤nativeTerminalDepth n ∧ effectiveProxyNativeLongRosterStart n≤L/2)
@@ -69,27 +69,27 @@ theorem effective_proxy_mixed_retained_mask_roster
     by_cases hR : 3≤L ∧ 4*L≤nativeTerminalDepth n ∧ L/2<effectiveProxyNativeLongRosterStart n
     · have hNot : ¬(3≤L ∧ 4*L≤nativeTerminalDepth n ∧ effectiveProxyNativeLongRosterStart n≤L/2) :=
         fun hn=>Nat.not_le_of_gt hR.2.2 hn.2.2
-      rw [if_pos hR]
-      simp only [if_pos hNot]
-    · rw [if_neg hR]
+      rw [ite_eq_left hR]
+      simp only [ite_eq_left hNot]
+    · rw [ite_eq_right hR]
       apply sum_eq_zero
       intro v _
       apply sum_eq_zero
       intro xs _
       by_cases hLong : 3≤L ∧ 4*L≤nativeTerminalDepth n ∧ effectiveProxyNativeLongRosterStart n≤L/2
-      · exact if_neg (not_not_intro hLong)
-      · rw [if_pos hLong,hA]
+      · exact ite_eq_right (not_not_intro hLong)
+      · rw [ite_eq_left hLong,hA]
         by_cases hv : (OwnedMarkedCore.cone v L xs).valid T g (roots 0).val
-        · rw [if_pos hv]
+        · rw [ite_eq_left hv]
           have h₃ : 3≤L := hv.1
           have hD : nativeTerminalDepth n<4*L := by omega
           exact effective_proxy_native_cone_effective_depth_zero n T v xs roots t h hD
-        · exact if_neg hv
+        · exact ite_eq_right hv
   refine Eq.trans ?_ (hCut.trans ?_)
   · refine sum_congr rfl fun L _=>sum_congr rfl fun v _=>sum_congr rfl fun xs _=>?_
-    by_cases hX : ¬(3≤L ∧ 4*L≤nativeTerminalDepth n ∧ effectiveProxyNativeLongRosterStart n≤L/2)
-    · rw [if_pos hX,if_pos hX]
-    · rw [if_neg hX,if_neg hX]
+    split <;> rename_i hX
+    · erw [ite_eq_left hX]
+    · erw [ite_eq_right hX]
   simp only [hA]
   exact effective_proxy_native_opposite_partition_all_lengths (g:=g) n R roots hRoots A
 

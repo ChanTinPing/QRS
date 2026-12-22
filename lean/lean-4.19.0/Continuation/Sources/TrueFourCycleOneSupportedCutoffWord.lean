@@ -108,12 +108,12 @@ theorem one_native_cutoff_difference_has_supported_paid_word
     refine ⟨?_,?_,?_⟩
     · obtain ⟨q,hq,hQ⟩ := hAct
       exact ⟨q,hq,hQ.trans hT⟩
-    · simpa only [hTy] using hMark
+    · simpa only [hTy,stamp,scanAt,NativeForwardWord.world] using hMark
     · have hF := hRun (nextCall (W.caller B hinit j,W.key j))
         (forwardDecodedPivot pivot W.inPool j)
         (by rw [hTy]; exact forward_decoded_paid_focus B hinit pivot W.inPool W.noRepeated j)
         (by rw [hTy]; rfl)
-      simpa only [hTy] using hF.2
+      simpa only [hTy,stamp,scanAt,NativeForwardWord.world,pivot] using hF.2
   have hParts (j : Fin w.length) :
       (∃ q∈activeTaggedDeleteTrace (trueFlaggedMark (fun j => (label j).val) i)
         (g.toFinset,g.toFinset) (twoClockOrder i (nativeForwardClock label r)),

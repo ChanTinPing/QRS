@@ -47,6 +47,7 @@ def actualFourOverflow {Root : Type*} {g : Graph} {os : List Offer}
     (mixedTrace (actualPresentation Root g os B cfg.init) D
       (actualFourTerminalJobs cfg.pivot x cfg.a cfg.b cfg.t))).card
 
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2100000 in
 theorem actual_four_terminal_overflow_against_prefix
     {Root : Type*} (T : Finset Offer) (g : Graph) (good : ℕ→Graph→Prop) (steps cap : ℕ)

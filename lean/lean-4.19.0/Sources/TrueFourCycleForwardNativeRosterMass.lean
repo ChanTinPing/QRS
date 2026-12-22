@@ -71,7 +71,7 @@ theorem NativeForwardWord.rosterEvent_eq_nativeWordRoster
       W.rosterEvent B hinit k seen ξ J := by
   classical
   unfold nativeWordRoster
-  rw [dif_pos rfl,dif_pos (Nonempty.intro W)]
+  rw [dite_eq_left rfl,dite_eq_left (Nonempty.intro W)]
   have h (V : NativeForwardWord os label i w) (he : w.length=w.length) :
       V.rosterEvent B hinit k seen ξ (J.map (finCongr he).toEmbedding)=
         W.rosterEvent B hinit k seen ξ J := by
@@ -115,7 +115,7 @@ theorem eventually_native_forward_roster_mass {a : ℝ} (ha : 0<a)
     exact div_nonneg (Real.log_nonneg (by linarith)) (by positivity)
   by_cases hn : n=w.length
   rotate_left
-  · simp only [nativeWordRoster,dif_neg hn,measure_empty,ENNReal.toReal_zero]
+  · simp only [nativeWordRoster,dite_eq_right hn,measure_empty,ENNReal.toReal_zero]
     positivity
   subst n
   by_cases hw : Nonempty (NativeForwardWord os label i w)
@@ -162,7 +162,7 @@ theorem eventually_native_forward_roster_mass {a : ℝ} (ha : 0<a)
     ENNReal.toReal_ofReal (show 0≤1+2*D by linarith),ENNReal.toReal_inv,
     ENNReal.toReal_natCast] at hReal
   rw [mul_pow,div_eq_mul_inv]
-  simpa [mul_comm,mul_left_comm,mul_assoc] using hReal
+  simpa [mul_comm,mul_left_comm,mul_assoc] using! hReal
 
 end
 end JSP960.TrueFourCycle

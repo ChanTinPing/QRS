@@ -36,13 +36,13 @@ theorem effective_proxy_signed_short_selected_cost
   classical
   intro L W μ t H hShort
   by_cases hLW : L<W
-  · rw [if_pos hLW]
+  · rw [ite_eq_left hLW]
     let A := (univ : Finset (Fin (L+1))).filter (effectiveProxySpokeIndexHead L d₀ d₂)
     let B := (univ : Finset (Fin L)).filter (effectiveProxyFaceIndexHead L d₁)
-    simpa only [H,effectiveProxySignedWordCut,if_true,A,B] using
+    simpa only [H,effectiveProxySignedWordCut,ite_true,A,B] using
       (effective_proxy_signed_short_physical_head hD hU hκ N k hκL law hQ hSort hBound A B
         c hc (hShort hLW))
-  · rw [if_neg hLW]
+  · rw [ite_eq_right hLW]
     have hz (v : GraphVertex g) (x y : effectivePhysicalSpoke g v) : H v x y=0 := by
       unfold H
       apply sum_eq_zero

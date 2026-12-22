@@ -39,7 +39,7 @@ theorem effective_proxy_native_closed_coordinates (Γ : Catalog (E:=E) (T:=T))
     intro e
     have h : Continuous (Γ.survive hit e) := by
       unfold Catalog.survive
-      exact continuous_finset_prod _ fun q _=>continuous_const.sub (hh e q)
+      exact continuous_finsetProd _ fun q _=>continuous_const.sub (hh e q)
     exact (((continuous_pi_iff.mp ha) e).div (h.comp ht) (fun u=>(hm _ (hPu u) e).ne')).sub continuous_const
   · apply continuous_pi
     intro e

@@ -45,8 +45,8 @@ theorem off_short_true_backward_row_majorant
         apply Finset.sum_congr rfl
         intro j _
         by_cases hA : A τ j
-        · rw [if_pos hA,if_pos hA,one_mul]
-        · rw [if_neg hA,if_neg hA,zero_mul]
+        · rw [ite_eq_left hA,ite_eq_left hA,one_mul]
+        · rw [ite_eq_right hA,ite_eq_right hA,zero_mul]
       _ ≤ W^(k+1) := by
         rw [pow_succ']
         exact mul_le_mul_of_nonneg_right (hRow e) (pow_nonneg hW _)

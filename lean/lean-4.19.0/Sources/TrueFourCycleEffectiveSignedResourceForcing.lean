@@ -40,17 +40,18 @@ reference matrix; the mismatch `W-B` remains in the source, with its sign. -/
 theorem effective_resource_forced_fixed_duhamel (B : EffectiveEucEnd I) (W : ℝ→EffectiveEucEnd I)
     (z f : ℝ→EuclideanSpace ℝ I) (hW : Continuous W) (hf : Continuous f)
     (hz : ∀ t,HasDerivAt z (f t-W t (z t)) t) (a b : ℝ) :
-    z b = (exp ℝ ((a-b) • B)) (z a)+
-      ∫ t in a..b,(exp ℝ ((t-b) • B)) (f t-(W t-B) (z t)) := by
-  let F : ℝ→EffectiveEucEnd I := fun s=>exp ℝ ((s-b) • B)
+    z b = (exp ((a-b) • B)) (z a)+
+      ∫ t in a..b,(exp ((t-b) • B)) (f t-(W t-B) (z t)) := by
+  let F : ℝ→EffectiveEucEnd I := fun s=>exp ((s-b) • B)
   have hF (s : ℝ) : HasDerivAt F (F s*B) s := by
-    simpa only [F,id_eq,one_smul] using
+    simpa only [F,Function.comp_def,id_eq,one_smul] using
       (hasDerivAt_exp_smul_const (𝕂:=ℝ) B (s-b)).scomp s ((hasDerivAt_id s).sub_const b)
   have hFc : Continuous F := continuous_iff_continuousAt.mpr (fun t=>(hF t).continuousAt)
   have hzc : Continuous z := continuous_iff_continuousAt.mpr (fun t=>(hz t).continuousAt)
   have hD (t : ℝ) : HasDerivAt (fun s=>F s (z s)) (F t (f t-(W t-B) (z t))) t := by
     convert (hF t).clm_apply (hz t) using 1
-    simp only [ContinuousLinearMap.mul_apply,ContinuousLinearMap.sub_apply,map_sub]
+    simp only [ContinuousLinearMap.mul_def,ContinuousLinearMap.comp_apply,
+      sub_apply,map_sub]
     abel
   have hI : IntervalIntegrable (fun t=>F t (f t-(W t-B) (z t))) volume a b :=
     (hFc.clm_apply (hf.sub ((hW.sub continuous_const).clm_apply hzc))).intervalIntegrable a b
@@ -58,7 +59,7 @@ theorem effective_resource_forced_fixed_duhamel (B : EffectiveEucEnd I) (W : ℝ
   have hEnd : F b=1 := by
     unfold F
     rw [sub_self,show (0:ℝ) • B=0 from zero_smul ℝ B, exp_zero]
-  rw [hEnd,ContinuousLinearMap.one_apply] at H
+  rw [hEnd,one_apply_eq_self] at H
   change z b=F a (z a)+ _
   rw [H]
   abel

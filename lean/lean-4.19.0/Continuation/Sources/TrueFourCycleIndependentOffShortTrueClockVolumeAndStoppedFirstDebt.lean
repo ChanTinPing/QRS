@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleIndependentOffShortTrueBackwardRowMajorant
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

@@ -48,7 +48,7 @@ theorem off_short_old_actual_distinct_positive_right_nodup
     exact Finset.disjoint_left.mp hDis (List.mem_toFinset.mpr h)
       (List.mem_toFinset.mpr (by rw [hR]; simp))
   have hRight := (off_short_actual_atlas_arm_tops C t f V hv).1
-  rw [hR,List.nodup_append] at hRight
+  rw [hR,List.nodup_append'] at hRight
   have hcR : c∉R := fun h=>hRight.2.2 h (by simp)
   have hLR : ∀ i∈L,i∉R.reverse := by
     intro i hi hj
@@ -59,14 +59,14 @@ theorem off_short_old_actual_distinct_positive_right_nodup
   have hA : (p::L).Nodup :=
     List.nodup_cons.mpr ⟨hpL,(off_short_actual_atlas_arm_tops C s e W hw).1⟩
   have hAR : ((p::L)++R.reverse).Nodup := by
-    apply List.nodup_append.mpr
+    apply List.nodup_append'.mpr
     refine ⟨hA,List.nodup_reverse.mpr hRight.1,?_⟩
     intro i hi
     rcases List.mem_cons.mp hi with rfl|hi
     · exact fun h=>hpR (List.mem_reverse.mp h)
     · exact hLR i hi
   have hFull : (((p::L)++R.reverse)++[q]).Nodup := by
-    apply List.nodup_append.mpr
+    apply List.nodup_append'.mpr
     refine ⟨hAR,by simp,?_⟩
     intro i hi
     have hne : i≠q := by

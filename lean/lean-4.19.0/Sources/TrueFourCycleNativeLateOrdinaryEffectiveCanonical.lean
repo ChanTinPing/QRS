@@ -99,11 +99,11 @@ theorem eventually_real_tetra_ordinary_effective_stopped_loss :
         (fun _=>rfl) (fun j=>by change (r j).focus.card≤1; simp [r,nativeTerminalRoot,rootCall]) hw hV hW hX
       unfold actualTetraEffectiveLossAtPrefix actualTetraOrdinaryLossAtPrefix
       dsimp only
-      rw [dif_pos hGood,dif_pos hGood]
+      rw [dite_eq_left hGood,dite_eq_left hGood]
       exact hBound
     · unfold actualTetraEffectiveLossAtPrefix actualTetraOrdinaryLossAtPrefix
       dsimp only
-      rw [dif_neg hGood,dif_neg hGood,zero_add]
+      rw [dite_eq_right hGood,dite_eq_right hGood,zero_add]
       exact hCost
   refine (Finset.sum_le_sum (fun i _=>hEach i)).trans ?_
   rw [Finset.sum_add_distrib]

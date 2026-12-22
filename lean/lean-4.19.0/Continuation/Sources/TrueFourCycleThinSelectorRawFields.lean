@@ -107,7 +107,7 @@ theorem off_thin_allowed_end_subset_footprint
       · exact hEnds.1
       · exact hEnds.2
     have hWord : degreeGateWordEnd e ((τ,f)::P)=degreeGateWordEnd f P := by
-      simpa using degree_gate_word_end_append e [(τ,f)] P
+      simpa [degreeGateWordEnd] using degree_gate_word_end_append e [(τ,f)] P
     rw [hWord]
     exact (ih f (some τ) hTail).trans (by
       rw [offRawFaceVerts]
@@ -157,7 +157,7 @@ theorem off_thin_positive_native_selector_read_tape
       degreeGateWordEnd z.1 PL=edge x s ∧ degreeGateWordEnd z.1 PR=edge x t ∧
       (s::U).dropLast++(t::V).reverse=(s::I)++[t] ∧ I.length+1=a+b ∧ F.card=3+k ∧
       let A := (s::I)++[t]
-      A.Chain' (OffThinPhysicalLink G x) ∧
+      A.IsChain (OffThinPhysicalLink G x) ∧
       (∀ (i j : ℕ) (hi : i<A.length) (hj : j<A.length), i<j →
         ¬(i=0 ∧ j=I.length+1) → A[i]≠A[j]) ∧
       (∀ (j : ℕ) (hj : j<A.length), 0<j → j<I.length+1 → A[j]∉F) := by

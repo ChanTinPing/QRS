@@ -21,7 +21,7 @@ theorem effective_proxy_missing_rim_probe_weights
     (j.val<k ∨ j.rev.val<l → effectiveJointMarkWeight ν k l t s marks=0) := by
   classical
   have hmL (h : j.val<k) : effectiveLeftDeadline marks k t (.inr j)=some (marks j) :=
-    if_pos h
+    ite_eq_left h
   have hmR (h : j.rev.val<l) : effectiveRightDeadline marks l s (.inr j)=some (marks j) := by
     have hr : L - (j.val + 1) < l := by simpa only [Fin.val_rev] using h
     simp [effectiveRightDeadline, effectivePathLifeRev, effectiveLeftDeadline, hr]

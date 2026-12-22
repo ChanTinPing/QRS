@@ -48,7 +48,7 @@ theorem ordinary_remove_untouched_iff (G : Graph) (t : Offer) (e : Edge) (he : e
     e∈removeOffer G t ↔ e∈G := by
   refine ⟨mem_of_mem_remove,?_⟩
   intro hG
-  letI : BEq Edge := instBEqEdge_removalProcess
+  let : BEq Edge := instBEqEdge_removalProcess
   have ha : e≠(t.a,t.b) := fun h=>he (by simp [h,Offer.edges])
   have hb : e≠(t.b,t.c) := fun h=>he (by simp [h,Offer.edges])
   have hc : e≠(t.a,t.c) := fun h=>he (by simp [h,Offer.edges])
@@ -104,7 +104,7 @@ theorem ordinary_thick_sum_deleted (n : ℕ) (T : Finset Offer) (G : Graph) (i j
         simp [ordinaryThickDeleted,hh]
       rw [sum_eq_zero hDel]
       simp only [e] at he
-      simp [prefixAdjacency,h,he,e]
+      simp [prefixAdjacency,h,he]
 
 #print axioms ordinary_thick_Euler
 #print axioms ordinary_thick_adjacency_step

@@ -23,15 +23,17 @@ theorem effective_proxy_tetra_global_mixed_integral
     unfold t effectiveLinkPhysicalTime
     exact div_nonneg (sub_nonneg.mpr (Real.one_le_exp (by positivity))) (by positivity)
   have hQ := effective_proxy_safe_profile_cont hD
-  have H := intervalIntegral.integral_mono_on ht (hRc.intervalIntegrable (μ:=volume) _ _)
-    ((continuous_const.mul hQ).intervalIntegrable _ _) hR
+  have H : (∫ s in (0:ℝ)..t, R s) ≤
+      ∫ s in (0:ℝ)..t, 2304 * A * D * effectiveProxySafeProfile D s :=
+    intervalIntegral.integral_mono_on ht (hRc.intervalIntegrable _ _)
+      ((continuous_const.mul hQ).intervalIntegrable _ _) hR
   rw [intervalIntegral.integral_const_mul,effective_proxy_safe_profile_int hD hu] at H
   have hup : Real.exp u-1≤Real.exp u := by linarith
   have h0 : 0<D*Real.exp (-u) := by positivity
   refine (div_le_div_of_nonneg_right H h0.le).trans ?_
   have hx : (2304*A*D)*((Real.exp u-1)/D)≤2304*A*Real.exp u := by
     have E : (2304*A*D)*((Real.exp u-1)/D)=2304*A*(Real.exp u-1) := by
-      field_simp [hD.ne']; ring
+      field_simp [hD.ne']
     rw [E]
     exact mul_le_mul_of_nonneg_left hup (by positivity)
   refine (div_le_div_of_nonneg_right hx h0.le).trans_eq ?_
@@ -40,7 +42,7 @@ theorem effective_proxy_tetra_global_mixed_integral
   rw [div_eq_iff h0.ne',show 2*u=u+u by ring,Real.exp_add]
   calc
     _ = (2304*A*Real.exp u)*(Real.exp (-u)*Real.exp u) := by rw [hInv,mul_one]
-    _ = _ := by field_simp [hD.ne']; ring
+    _ = _ := by field_simp [hD.ne']
 
 #print axioms effective_proxy_tetra_global_mixed_integral
 end

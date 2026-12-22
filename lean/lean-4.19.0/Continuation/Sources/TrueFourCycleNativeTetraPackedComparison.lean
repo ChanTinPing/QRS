@@ -103,8 +103,8 @@ theorem actual_tetra_effective_pivots_full_packed_bound [Fintype Root]
   let F (i : Fin 3) (x : I→ℝ) := nativeEffectivePathRead ban q (r i) (t i) x
   let eval (i : Fin 3) (z : TetraGreedyTape) := packedTetraRead z.1 z.2 (j i) (t i)
   let G (i : Fin 3) (x : I→ℝ) := eval i (pack x)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
   have hPack : MeasurePreserving pack P D := native_tetra_greedy_pack_preserves R d
   have hAgree : ∀ᵐ x ∂P,x∉cut→∀ i,F i x=G i x := by
     have hh := native_tetra_bits_equal_packed_off_raw_depth_failure (B:=B) R hinit d q hq
@@ -122,7 +122,7 @@ theorem actual_tetra_effective_pivots_full_packed_bound [Fintype Root]
     unfold G eval packedTetraRead pathBoolWeight
     split <;> simp
   have hProd {a b : ℝ} (ha : a∈Icc (0:ℝ) 1) (hb : b∈Icc (0:ℝ) 1) : a*b∈Icc (0:ℝ) 1 :=
-    ⟨mul_nonneg ha.1 hb.1,mul_le_one₀ ha.2 hb.1 hb.2⟩
+    ⟨mul_nonneg ha.1 hb.1,((mul_le_of_le_one_left hb.1 ha.2).trans hb.2)⟩
   have hM := effective_bounded_covariance_mismatch P (F 0) (fun x=>F 1 x*F 2 x)
     (G 0) (fun x=>G 1 x*G 2 x) (mF 0) ((mF 1).mul (mF 2))
     (mG 0) ((mG 1).mul (mG 2)) (hF 0) (fun x=>hProd (hF 1 x) (hF 2 x))

@@ -51,7 +51,7 @@ theorem RootedBoundaryForest.ownerAt_independent (F : RootedBoundaryForest V)
         | none => exact (hvK (F.rooted v hv hp)).elim
         | some p =>
           obtain ⟨hpN,hpR⟩ := F.older v hv p hp
-          simp only [RootedBoundaryForest.ownerAt,hvK,if_false,hp]
+          simp only [RootedBoundaryForest.ownerAt,hvK,ite_false,hp]
           exact ih p hpN (by omega) l (by omega)
 
 def RootedBoundaryForest.nearestCore (F : RootedBoundaryForest V) (v : V) : V :=
@@ -70,14 +70,14 @@ theorem RootedBoundaryForest.nearestCore_parent (F : RootedBoundaryForest V)
   · omega
   · unfold RootedBoundaryForest.nearestCore
     rw [h]
-    simp only [RootedBoundaryForest.ownerAt,hn,if_false,hp]
+    simp only [RootedBoundaryForest.ownerAt,hn,ite_false,hp]
     exact (F.ownerAt_independent (F.rank p) p hpN le_rfl k (by omega)).symm
 
 theorem RootedBoundaryForest.nearestCore_mem (F : RootedBoundaryForest V) :
     ∀ v ∈ F.nodes, F.nearestCore v ∈ F.core := by
   intro v hv
   induction h : F.rank v using Nat.strong_induction_on generalizing v with
-  | h n ih =>
+  | ind n ih =>
     by_cases hK : v ∈ F.core
     · exact (F.nearestCore_identity hK).symm ▸ hK
     · cases hp : F.parent v with

@@ -24,10 +24,8 @@ def restore_tuple_equiv (n : ℕ) : (Fin 4 ↪ Fin n) ≃ RestoreDistinctTuple n
     fin_cases i <;> fin_cases j <;>
       first
       | rfl
-      | simp only [Matrix.cons_val_zero,Matrix.cons_val_succ] at h
-        first
-        | contradiction
-        | symm at h; contradiction⟩
+      | contradiction
+      | symm at h; contradiction⟩
   left_inv f := by
     apply Function.Embedding.ext
     intro i
@@ -64,14 +62,18 @@ theorem restore_diamond_seed_mem_eq {n : ℕ} (G : Graph) (e : Fin 4 ↪ Fin n) 
     · exact h (1,2) (by simp)
     · exact h (2,3) (by simp)
     · have hh := h (0,3) (by simp)
-      simpa only [nativeRimEdges,Matrix.cons_val_succ,Matrix.cons_val_zero,edge_comm] using hh
+      change edge (e 3).val (e 0).val∈G
+      rw [edge_comm]
+      exact hh
   · rintro ⟨hA,hR⟩ p hP
     rcases hP with rfl|rfl|rfl|rfl|rfl
     · exact hR 0
     · exact hR 1
     · exact hR 2
     · have hh := hR 3
-      simpa only [nativeRimEdges,Matrix.cons_val_succ,Matrix.cons_val_zero,edge_comm] using hh
+      change edge (e 3).val (e 0).val∈G at hh
+      rw [edge_comm] at hh
+      exact hh
     · exact hA
 
 theorem restore_ordered_axis_count_exact {n : ℕ} (G : Graph) :

@@ -46,9 +46,9 @@ theorem off_long_root_closed_live_both_arms
   let y := (s::A).getLast (List.cons_ne_nil _ _)
   let z := (s::B).getLast (List.cons_ne_nil _ _)
   have hy : (s::A).getLast?=some y :=
-    List.getLast?_eq_getLast (l := s::A) (List.cons_ne_nil _ _)
+    List.getLast?_eq_some_getLast (l := s::A) (List.cons_ne_nil _ _)
   have hz : (s::B).getLast?=some z :=
-    List.getLast?_eq_getLast (l := s::B) (List.cons_ne_nil _ _)
+    List.getLast?_eq_some_getLast (l := s::B) (List.cons_ne_nil _ _)
   have hp : (x::s::A++B).Perm (x::s::U) := by
     rw [←hCat]
     exact (((List.reverse_perm B).symm.append_left A).cons s).cons x

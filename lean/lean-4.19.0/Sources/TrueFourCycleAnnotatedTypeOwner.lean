@@ -58,9 +58,13 @@ theorem stopped_group_owner_read_properties [DecidableEq I] [DecidableEq K]
       constructor
       · intro a ha i z haz
         rcases List.mem_cons.mp ha with rfl|ha
-        · exact (Option.noConfusion (hS.symm.trans haz))
+        · have hImpossible := hS.symm.trans haz
+          cases hImpossible
         · by_cases hEq : k=kind (base a)
-          · exact (Option.noConfusion (hS.symm.trans (hEq ▸ haz)))
+          · have hK := haz
+            rw [← hEq] at hK
+            have hImpossible := hS.symm.trans hK
+            cases hImpossible
           · exact hC a ha i z (by
               show s' (kind (base a))=some (i,z)
               simpa [s',rememberMarker,Function.update_apply,Ne.symm hEq] using haz)
@@ -77,7 +81,7 @@ theorem stopped_group_owner_read_properties [DecidableEq I] [DecidableEq K]
         obtain ⟨hC,hN⟩ := ih (get q) s
         have ht (a : Q) (ha : a∈L) (hEq : k=kind (base a)) : base q=base a := by
           exact hQ.symm.trans (hC a ha i z (hEq ▸ hS))
-        simp only [stopWithGroupOwner,show s (kind (base q))=some (i,z) from hS,hQ,if_true,
+        simp only [stopWithGroupOwner,show s (kind (base q))=some (i,z) from hS,hQ,ite_true,
           queryProgram,Program.run]
         change groupCompatible base kind s (q::L) ∧ groupNoConflict base kind (q::L)
         constructor

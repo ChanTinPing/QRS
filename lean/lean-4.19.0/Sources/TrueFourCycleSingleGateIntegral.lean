@@ -3,6 +3,7 @@ module
 public import TrueFourCycleSingleGate
 public import BookPrivateCavityTape
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 /-! The single-gate identity integrated against the real uniform
@@ -28,7 +29,7 @@ def offMixedSurvival (roster : List Offer) (clock : Offer → ℝ)
   let o := openedOrder roster clock t
   pind (e ∈ (scan g o).1 ∧ Eligible (scan g (beforeClock clock o s)).1 T)
 
-theorem ae_no_match (μ : Measure ℝ) [NoAtoms μ]
+theorem ae_no_match (μ : Measure ℝ) [NullSingletonClass μ]
     (roster : List Offer) (clock : Offer → ℝ) :
     ∀ᵐ s ∂μ, ∀ u ∈ roster, clock u ≠ s := by
   induction roster with
@@ -65,12 +66,12 @@ theorem offMixedSurvival_eq_indicator (roster : List Offer) (clock : Offer → �
     simp [offMixedSurvival,pind,h]
   · have hs : s ∉ {s : ℝ | e ∈ (scan g (openedOrder roster clock t)).1 ∧
         Eligible (scan g (beforeClock clock (openedOrder roster clock t) s)).1 T} := h
-    rw [Set.indicator_of_not_mem hs]
+    rw [Set.indicator_of_notMem hs]
     simp [offMixedSurvival,pind,h]
 
 /-- Integrating the one-gate mark for any atomless probability law; the
 outside array stays fixed and every eligibility condition is physical. -/
-theorem integrated_gate_section (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem integrated_gate_section (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (roster : List Offer) (clock : Offer → ℝ) (T : Offer)
     (g : Graph) (hg : g.Nodup) (hr : roster.Nodup) (hT : T ∉ roster)
     (hi : Set.InjOn clock {u | u ∈ roster})
@@ -94,8 +95,8 @@ theorem integrated_gate_section (μ : Measure ℝ) [IsProbabilityMeasure μ] [No
       by_cases hst : s ≤ t
       · rw [Set.indicator_of_mem (show s ∈ Iic t from hst)]
         simpa only [hst,true_and,a,b,offSurvival,onSurvival,offMixedSurvival] using h
-      · rw [Set.indicator_of_not_mem (show s ∉ Iic t from hst)]
-        simpa only [hst,pind, false_and, if_false,a,b,offSurvival,onSurvival] using h
+      · rw [Set.indicator_of_notMem (show s ∉ Iic t from hst)]
+        simpa only [hst,pind, false_and, ite_false,a,b,offSurvival,onSurvival] using h
     linarith
   have hbInt : Integrable b μ :=
     (((integrable_const a).sub hc).congr hPoint.symm)
@@ -124,7 +125,7 @@ theorem uniform_gate_section
     offSurvival roster clock g e t -
         (∫ s, onSurvival roster clock T g e t s ∂BookPrivateCavity.clockMeasure) =
       ∫ s in Ioc 0 t, offMixedSurvival roster clock T g e t s := by
-  letI : NoAtoms BookPrivateCavity.clockMeasure := by
+  let : NullSingletonClass BookPrivateCavity.clockMeasure := by
     unfold BookPrivateCavity.clockMeasure
     infer_instance
   rw [integrated_gate_section BookPrivateCavity.clockMeasure _ _ _ _ hg hr hT hi he t,

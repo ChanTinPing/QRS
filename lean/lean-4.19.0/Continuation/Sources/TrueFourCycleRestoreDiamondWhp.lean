@@ -40,6 +40,7 @@ theorem restore_diamond_reciprocal_bound (n : ℕ) (hn : 12≤n) :
   have hEq : (n:ℝ)*(1/Real.sqrt (n:ℝ)) = Real.sqrt (n:ℝ) := by
     have hs := Real.sq_sqrt hn0.le
     field_simp [hr.ne']
+    exact hs.symm
   rw [hEq] at hh
   refine ⟨inv_nonneg.mpr (hr.le.trans hh),?_⟩
   rw [show (-1/2:ℝ)=-(1/2) by ring,Real.rpow_neg hn0.le,←Real.sqrt_eq_rpow]
@@ -48,14 +49,14 @@ theorem restore_diamond_reciprocal_bound (n : ℕ) (hn : 12≤n) :
 theorem restore_diamond_m2_tendsto {a : ℝ} (ha : 0<a) (haΓ : a<canonicalBFLGamma) :
     Tendsto (fun n=>restoreDiamondM2 n a) atTop (𝓝 0) := by
   classical
-  letI : Fintype RestoreDiamondOverlap := Fintype.ofFinite _
+  let : Fintype RestoreDiamondOverlap := Fintype.ofFinite _
   let C : ℝ := Fintype.card RestoreDiamondOverlap
   have hInv : Tendsto (fun n:ℕ=>(n:ℝ)⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop (R:=ℝ))
   have hRoot : Tendsto (fun n : ℕ=>(n:ℝ)^(-1/2:ℝ)) atTop (𝓝 0) := by
     have h := (tendsto_rpow_neg_atTop (show (0:ℝ)<1/2 by norm_num)).comp
       (tendsto_natCast_atTop_atTop (R:=ℝ))
-    simpa only [Function.comp_apply,neg_div] using h
+    simpa only [Function.comp_def,neg_div] using h
   have hRest : Tendsto (fun n : ℕ=>32/(n:ℝ)+C*2*(n:ℝ)^(-1/2:ℝ)) atTop (𝓝 0) := by
     simpa only [div_eq_mul_inv,mul_zero,add_zero] using
       (hInv.const_mul (32:ℝ)).add (hRoot.const_mul (C*2))
@@ -125,7 +126,7 @@ theorem restore_actual_prefix_diamond_whp {a : ℝ} (ha : 0<a) (haΓ : a<canonic
     change prob (restorePrefixLaw n) (bad n)≤_
     suffices hMain : prob (restorePrefixLaw n) (bad n)≤
         prob (restorePrefixLaw n) (fun w=> !good n w)+(ε^2)⁻¹*restoreDiamondM2 n a from
-      hMain.trans (add_le_add_right hG _)
+      hMain.trans (add_le_add_left hG _)
     rw [← restore_weightedTest_on_support_eq_prob, ← restore_weightedTest_on_support_eq_prob]
     unfold weightedTest restoreDiamondM2 finiteWeightedMean
     rw [mul_sum,←sum_add_distrib]
@@ -138,10 +139,10 @@ theorem restore_actual_prefix_diamond_whp {a : ℝ} (ha : 0<a) (haΓ : a<canonic
     have hW : 0≤W := (restorePrefixLaw n).weight_nonneg w x.property
     have hSq : 0≤(ε^2)⁻¹*(W*t^2) := by positivity
     by_cases hb : bad n w=true
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       by_cases hg : traceGood (t4ActualGood n a) 0 (physicalCompleteGraph n) w
       · have hg' : ¬(!good n w)=true := by simp [good,hg]
-        rw [if_neg hg',zero_add]
+        rw [ite_eq_right hg',zero_add]
         change decide (ε≤|restoreDiamondCount (n:=n) (host (physicalCompleteGraph n) w)/
           restoreDiamondNorm n-1|)=true at hb
         have h := of_decide_eq_true hb
@@ -154,9 +155,9 @@ theorem restore_actual_prefix_diamond_whp {a : ℝ} (ha : 0<a) (haΓ : a<canonic
           _ ≤ (ε^2)⁻¹*(W*t^2) :=
             mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hs hW) (inv_nonneg.mpr hPos.le)
       · have hg' : (!good n w)=true := by simp only [good,hg,decide_false,Bool.not_false]
-        rw [if_pos hg']
+        rw [ite_eq_left hg']
         exact le_add_of_nonneg_right hSq
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       exact add_nonneg (by split; exact hW; exact le_rfl) hSq
 
 end

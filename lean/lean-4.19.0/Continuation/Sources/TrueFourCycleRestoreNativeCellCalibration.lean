@@ -59,7 +59,7 @@ theorem restore_native_packet_homogeneous_comparison {n J B j : ℕ}
   obtain ⟨inc,_,hProject⟩ := restore_real_five_port_pushforward v G hd es hFull ν
   let live := restoreLiveFive v G
   let τ := restoreSparseLaw live inc ν
-  letI (i : RestorePorts) : IsProbabilityMeasure (τ i) := restore_sparse_law_probabilities live inc ν i
+  let (i : RestorePorts) : IsProbabilityMeasure (τ i) := restore_sparse_law_probabilities live inc ν i
   have hL (i : Fin 4) : Sum.inl i∈live ↔ i∈l := by simp [live,restoreLiveFive,restoreFiveResource,l]
   have hChord : (.inr () : RestorePorts)∈live := by
     obtain ⟨S,hSm,hS⟩ := hActive
@@ -73,27 +73,27 @@ theorem restore_native_packet_homogeneous_comparison {n J B j : ℕ}
     have hF := hLflag.mp (of_decide_eq_true h)
     simp only [restoreLeftPair,Finset.mem_insert,Finset.mem_singleton] at hi
     rcases hi with rfl|rfl
-    · simpa [l,nativeRimEdges] using hF.1
-    · simpa [l,nativeRimEdges] using hF.2.1
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hF.1⟩
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hF.2.1⟩
   have hKR : onR=true → restoreRightPair⊆l := by
     intro h i hi
     have hF := hRflag.mp (of_decide_eq_true h)
     simp only [restoreRightPair,Finset.mem_insert,Finset.mem_singleton] at hi
     rcases hi with rfl|rfl
-    · simpa [l,nativeRimEdges] using hF.1
-    · simpa [l,nativeRimEdges] using hF.2.1
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hF.1⟩
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hF.2.1⟩
   have hIT : off T=true := by
     apply decide_eq_true
     rw [hT]
     intro x hx
     simp only [Finset.mem_insert,Finset.mem_singleton] at hx
-    rcases hx with rfl|rfl|rfl <;> simp [restoreRimVertices]
+    rcases hx with rfl|rfl|rfl <;> simp
   have hIU : off U=true := by
     apply decide_eq_true
     rw [hU]
     intro x hx
     simp only [Finset.mem_insert,Finset.mem_singleton] at hx
-    rcases hx with rfl|rfl|rfl <;> simp [restoreRimVertices]
+    rcases hx with rfl|rfl|rfl <;> simp
   have hTU : T≠U := by
     intro he
     have hh : v.2.1.val∈faceVerts U := by rw [←he,hT]; simp
@@ -125,7 +125,7 @@ theorem restore_native_packet_homogeneous_comparison {n J B j : ℕ}
       rcases hs with ⟨a,ha,rfl⟩|rfl
       · exact (hL a).mpr ha
       · exact hChord
-    simpa only [τ,restoreSparseLaw,dif_pos hi,ν,D] using hLife (es (inc ⟨i,hi⟩)) t ht
+    simpa only [τ,restoreSparseLaw,dite_eq_left hi,ν,D] using hLife (es (inc ⟨i,hi⟩)) t ht
   let P (z : (RestoreNamed off os→ℝ)×(RestorePorts→ℝ)) :=
     restorePackedRimScore b (fun i=>decide (i∈l)) (fun i=>z.2 (.inl i)) (z.2 (.inr ()))
       (u z.1) (w z.1) onL onR

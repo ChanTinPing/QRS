@@ -70,7 +70,7 @@ theorem routed_private_last_member_is_the_shared_mark
         change (x::routedPrivateMembers ban (z::rest)).getLast?=some (e,y)
         cases hE : routedPrivateMembers ban (z::rest) with
         | nil => exact (hNE hE).elim
-        | cons a rest' => simpa only [hE] using hZ
+        | cons a rest' => simpa only [hE, List.getLast?_cons_cons] using hZ
 
 theorem shared_private_pivot_is_decoded_from_one_charged_word
     (hw : ∀ T∈os.toFinset,Eligible g T) (ban : Finset Offer)

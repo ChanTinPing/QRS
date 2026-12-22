@@ -45,7 +45,7 @@ theorem effective_proxy_tetra_global_conversion
     _ = _ := by
       rw [Real.exp_add]
       calc
-        _ = 2304*A*D*Real.exp (-v) := by field_simp [hD.ne']; ring
+        _ = 2304*A*D*Real.exp (-v) := by field_simp [hD.ne']
         _ = (2304*A*D*Real.exp (-v))*(Real.exp (-u)*Real.exp u)*(Real.exp v*Real.exp (-v)) := by rw [hU',hV',mul_one,mul_one]
         _ = _ := by ring
 

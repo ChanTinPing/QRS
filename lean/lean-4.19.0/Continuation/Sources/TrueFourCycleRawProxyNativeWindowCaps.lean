@@ -58,7 +58,7 @@ theorem raw_proxy_neutral_cap_reference_square {D t c : ℝ} (hD : 1≤D)
 theorem raw_proxy_phase_ge_one_of_eight {D : ℝ} (hD : 8≤D) :
     1≤rawProxyPhysicalPhase D := by
   have he : Real.exp (2:ℝ)≤9 := by
-    rw [show (2:ℝ)=(2:ℕ)*(1:ℝ) by norm_num,Real.exp_nat_mul]
+    rw [show (2:ℝ)=(2:ℕ)*(1:ℝ) by norm_num,Real.exp_natCast_mul]
     exact (pow_le_pow_left₀ (Real.exp_nonneg _) Real.exp_one_lt_d9.le 2).trans (by norm_num)
   have h : Real.exp (2:ℝ)≤1+2*D := he.trans (by linarith only [hD])
   have h' := Real.log_le_log (Real.exp_pos _) h
@@ -139,7 +139,7 @@ theorem native_raw_proxy_reference_J_bound (n : ℕ) (h : PrefixTrace (lowerComm
     exact hBound.trans (mul_le_mul_of_nonneg_left (hMono.trans_eq hB) (by norm_num))
   unfold rawProxyRefJ
   change |(x t).2 e j+rawProxyRefNeutralPrimitive (rawProxyRefC n h) t e j|≤5*b
-  refine (abs_add _ _).trans ?_
+  refine (abs_add_le _ _).trans ?_
   rw [abs_of_nonneg hNon]
   linarith only [hCapK,hJfour]
 

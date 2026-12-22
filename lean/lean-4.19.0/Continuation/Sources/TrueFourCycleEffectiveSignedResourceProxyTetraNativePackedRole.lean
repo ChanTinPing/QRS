@@ -24,11 +24,11 @@ theorem effective_tetra_packed_active_role_permute (μ : TetraPortKey→Measure 
     tetraPackedActivePassive (M.prod (Measure.pi μ)) p τ =
       tetraPackedActivePassive (M.prod (Measure.pi μ')) id τ := by
   intro μ' M
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let P := (MeasurableEquiv.piCongrLeft (fun _ : Fin 3=>ℝ) p).symm
   let Q := (MeasurableEquiv.piCongrLeft (fun _ : TetraPortKey=>ℝ) (effectiveTetraPermute p)).symm
   let E := P.prodCongr Q
-  haveI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin 3) clockMeasure) :=
+  have : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin 3) clockMeasure) :=
     by unfold PriorityClockLaw.clockMeasure; infer_instance
   have hMP : MeasurePreserving E (M.prod (Measure.pi μ)) (M.prod (Measure.pi μ')) :=
     ((PriorityClockLaw.exchangeable clockMeasure p).symm).prod

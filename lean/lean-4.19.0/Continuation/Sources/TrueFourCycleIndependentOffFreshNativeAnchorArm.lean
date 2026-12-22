@@ -18,7 +18,7 @@ theorem off_fresh_native_anchor_arm
     ∀ x p, x≠a → canonicalEdge a x∈G →
       degreeGateAllowedWord T (degreeGateOrderedState (a,x)) p W →
       (∀ b∈degreeGateOrientedWords (a,x) W,b.2=true) →
-      (x::(degreeGateOrientedWords (a,x) W).map Prod.fst).Chain'
+      (x::(degreeGateOrientedWords (a,x) W).map Prod.fst).IsChain
         (offFreshPhysicalLink G a) := by
   induction W with
   | nil => intro x p hx hax hW hB; simp [degreeGateOrientedWords]
@@ -59,10 +59,10 @@ theorem off_fresh_native_anchor_arm
         · exact hax
         · exact hSpoke.1
         · exact hSpoke.2
-      change (x::b.1::(degreeGateOrientedWords (degreeGateOrientedNext (a,x) b) W).map Prod.fst).Chain'
+      change (x::b.1::(degreeGateOrientedWords (degreeGateOrientedNext (a,x) b) W).map Prod.fst).IsChain
         (offFreshPhysicalLink G a)
       rw [hNext]
-      exact List.chain'_cons.mpr ⟨hLink,ih b.1 (some z.1) hNewA hSpoke.1 hWord hMore⟩
+      exact List.isChain_cons_cons.mpr ⟨hLink,ih b.1 (some z.1) hNewA hSpoke.1 hWord hMore⟩
 
 /-- The entrance focus may have the anchor second. Then retaining it
 has false first bit, followed by true bits in the native suffix. This
@@ -74,7 +74,7 @@ theorem off_fresh_native_anchor_arm_flipped
     (hW : degreeGateAllowedWord T (degreeGateOrderedState (x,a)) p (z::W))
     (hBit : (degreeGateOrientedLabel (x,a) z).2=false)
     (hBits : ∀ q∈(degreeGateOrientedWords (x,a) (z::W)).tail,q.2=true) :
-    (x::(degreeGateOrientedWords (x,a) (z::W)).map Prod.fst).Chain'
+    (x::(degreeGateOrientedWords (x,a) (z::W)).map Prod.fst).IsChain
       (offFreshPhysicalLink G a) := by
   let b := degreeGateOrientedLabel (x,a) z
   have hNext : degreeGateOrientedNext (x,a) b=(a,b.1) := by
@@ -107,10 +107,10 @@ theorem off_fresh_native_anchor_arm_flipped
     · exact hax
     · exact hSpoke.2
     · exact hSpoke.1
-  change (x::b.1::(degreeGateOrientedWords (degreeGateOrientedNext (x,a) b) W).map Prod.fst).Chain'
+  change (x::b.1::(degreeGateOrientedWords (degreeGateOrientedNext (x,a) b) W).map Prod.fst).IsChain
     (offFreshPhysicalLink G a)
   rw [hNext]
-  exact List.chain'_cons.mpr ⟨hLink,
+  exact List.isChain_cons_cons.mpr ⟨hLink,
     off_fresh_native_anchor_arm G T hT a W b.1 (some z.1) hNewA hSpoke.2 hWord hMore⟩
 
 #print axioms off_fresh_native_anchor_arm

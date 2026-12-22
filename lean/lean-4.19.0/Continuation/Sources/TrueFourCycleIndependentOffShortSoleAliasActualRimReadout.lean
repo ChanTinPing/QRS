@@ -50,7 +50,7 @@ theorem off_short_actual_atlas_step_rim
         · exact (t.ab.trans t.bc).ne (h'.symm.trans h) |>.elim
         · exact t.bc.ne (h'.symm.trans h) |>.elim
     subst x
-    simp only [offShortFormalOther,degreeGateBirthParent,if_pos rfl,hFace]
+    simp only [offShortFormalOther,degreeGateBirthParent,hFace]
     exact ⟨rfl,rfl,hBC⟩
   · have hx : x=t.b := by
       simp only [Finset.mem_insert,Finset.mem_singleton] at hIn hOut
@@ -60,7 +60,11 @@ theorem off_short_actual_atlas_step_rim
         · exact ((t.ab.trans t.bc).ne (h'.symm.trans h)).elim
         · exact (t.bc.ne (h'.symm.trans h)).elim
     subst x
-    simp only [offShortFormalOther,degreeGateBirthParent,if_neg t.ab.ne.symm,if_pos rfl,hFace]
+    have hPrev : offShortFormalOther t.b (degreeGateBirthParent t) = t.a := by
+      unfold offShortFormalOther
+      exact ite_eq_right (show t.b ≠ (degreeGateBirthParent t).1 from t.ab.ne.symm)
+    simp only [hFace,hPrev]
+    simp only [offShortFormalOther,ite_true]
     exact ⟨Finset.insert_comm _ _ _,rfl,hAC⟩
 
 /-- The two actual atlas suffixes can now be injected into literal

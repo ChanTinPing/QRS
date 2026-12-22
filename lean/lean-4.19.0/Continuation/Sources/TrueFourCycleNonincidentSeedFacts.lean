@@ -23,7 +23,7 @@ theorem nonincident_rim_pivot_seed_card
     · exact Finset.mem_union_right _ hC
     · exact Finset.mem_union_left _ hv
   have hLo := Finset.card_le_card hIn
-  rw [Finset.card_insert_of_not_mem hN] at hLo
+  rw [Finset.card_insert_of_notMem hN] at hLo
   have hHi := Finset.card_union_le live (faceEdges z)
   rw [faceEdges_card] at hHi
   exact ⟨hLo,hHi.trans (Nat.add_le_add_right ((Finset.card_le_card hR).trans hL) 3)⟩
@@ -56,13 +56,13 @@ theorem opposite_pivot_edge_excludes_attachment
   have hyB : y≠z.b := fun H=>hy (by simp [faceVerts,H])
   have hyC : y≠z.c := fun H=>hy (by simp [faceVerts,H])
   rcases (show v=z.a ∨ v=z.b ∨ v=z.c by simpa [faceVerts] using hv) with rfl|rfl|rfl <;>
-    simp only [oppositePivotEdge,if_pos,if_neg,hab,hab.symm,hac,hac.symm,hbc,hbc.symm] <;>
+    simp only [oppositePivotEdge,ite_eq_left,hab,hab.symm,hac.symm,hbc.symm] <;>
     constructor <;>
     first
     | solve | simp [faceEdges,Offer.edges]
-    | rw [Finset.card_insert_of_not_mem (by simp [hab,hab.symm,hac,hac.symm,hbc,hbc.symm,hyA,hyA.symm,hyB,hyB.symm,hyC,hyC.symm])]
-      rw [Finset.card_insert_of_not_mem (by simp [hyA,hyB,hyC])]
-      rw [Finset.card_insert_of_not_mem (by simp [hab,hac,hbc]),Finset.card_singleton]
+    | rw [Finset.card_insert_of_notMem (by simp [hab,hab.symm,hac,hac.symm,hbc,hbc.symm,hyA.symm,hyB.symm,hyC.symm])]
+      rw [Finset.card_insert_of_notMem (by simp [hyA,hyB,hyC])]
+      rw [Finset.card_insert_of_notMem (by simp [hab,hac,hbc]),Finset.card_singleton]
 
 /-- Certify either orientation of the requested rim. -/
 theorem opposite_pivot_edge_four_roots

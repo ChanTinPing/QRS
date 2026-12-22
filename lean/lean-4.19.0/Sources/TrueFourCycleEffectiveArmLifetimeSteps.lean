@@ -34,7 +34,7 @@ theorem effective_left_lifetime_product_by_steps {L k : ℕ}
     apply Fin.ext
     change j.val+1-1=j.val
     omega
-  simp only [effectiveLeftDeadline,dif_neg hh,hLt,hIdx]
+  simp only [effectiveLeftDeadline,dite_eq_right hh,hLt,hIdx]
   split <;> simp [effectiveDeadlineTail,effectiveDeadlineSet,offLifetimeTail]
 
 /-- The right-arm mirror uses the arrival on the opposite endpoint

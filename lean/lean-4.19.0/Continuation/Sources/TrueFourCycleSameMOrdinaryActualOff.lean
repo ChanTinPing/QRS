@@ -105,8 +105,8 @@ theorem ordinary_actual_independent_off_forecast_rank_tail (base : Offer)
           -(ε*N^(3/2:ℝ)) := of_decide_eq_true hBad
       have hScale : ε*N^(3/2:ℝ)=25*u := by unfold u e; ring
       linarith only [h₀,h₁,hD,h₂,hEq,hB,hScale]
-    · exact (finite_prob_or_bound P F _).trans (add_le_add_left
-        ((finite_prob_or_bound P G _).trans (add_le_add_left (finite_prob_or_bound P I D) _)) _)
+    · exact (finite_prob_or_bound P F _).trans (add_le_add_right
+        ((finite_prob_or_bound P G _).trans (add_le_add_right (finite_prob_or_bound P I D) _)) _)
 
 #print axioms ordinary_conditional_cycle_good_has_exact_guard
 #print axioms ordinary_forecast_rank_off_exact

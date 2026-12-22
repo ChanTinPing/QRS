@@ -104,7 +104,7 @@ theorem ordinary_joint_thin_absolute_of_actual_sector_bills {I : Type*} [Fintype
     simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul] at H
     refine (div_le_div_of_nonneg_right H (zero_le_one.trans hDen)).trans ?_
     rw [add_div,add_comm]
-    exact add_le_add_left ((div_le_self (mul_nonneg (Nat.cast_nonneg M.card) (hApproxPos N)) hDen).trans hErr) _
+    exact add_le_add_right ((div_le_self (mul_nonneg (Nat.cast_nonneg M.card) (hApproxPos N)) hDen).trans hErr) _
 
 #print axioms ordinary_joint_thin_absolute_of_actual_sector_bills
 end

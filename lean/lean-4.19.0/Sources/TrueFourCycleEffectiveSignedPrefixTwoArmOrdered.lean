@@ -21,7 +21,7 @@ theorem effective_arm_total_sub_head (F : ℝ→EffectiveEucEnd I) (right : Bool
       effectiveOperatorMatrix (effectiveOrderedEvolution right a F b-∑ l ∈ Finset.range k,
         orderedLinkDyson right a F (fun _=>effectiveOrderedEvolution right a F a) l b) := by
   ext i j
-  simp [effectiveArmTotal,effectiveArmHead,effectiveOperatorMatrix,ContinuousLinearMap.sub_apply]
+  simp [effectiveArmTotal,effectiveArmHead,effectiveOperatorMatrix]
 
 /-- Outer integrals of the two-armed effective covariance after keeping all
 chronological orders beyond one native fixed positive word. Both summands

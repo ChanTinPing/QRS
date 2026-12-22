@@ -57,7 +57,7 @@ theorem restore_exterior_eq_trim {n : ℕ} (a b c d : Fin n) (os : List Offer) :
   intro T hT
   have hT' : T∈os.toFinset := List.mem_toFinset.mpr hT
   cases h : nativeRimInternal a b c d T <;>
-    simp [restoreExterior,trimOffers,restoreRimBan,hT',h]
+    simp [restoreRimBan,hT',h]
 
 /-- A fixed internal mask, plus the geometric certificate's smaller variable ban,
     is paid on the full physical pool before trimming. -/

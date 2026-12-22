@@ -101,7 +101,7 @@ theorem eventually_native_open_wedge_full_named_prefix_le_paid_plus_supported_ra
       (hPhys _ hEnd.1.1.1 hEnd.1.2 (native_c4_wheels_restrict hEnd.1.1.2)).1
     unfold nativeOpenWedgeFullNamedLossAtPrefix openWedgeNamedPrefixMarkerEvent
     dsimp only
-    simp only [g, if_pos hGood]
+    simp only [ite_eq_left hGood]
     cases hc : cfg h with
     | none =>
       simp only [measure_empty,ENNReal.toReal_zero,Finset.sum_const_zero,zero_add]
@@ -121,7 +121,7 @@ theorem eventually_native_open_wedge_full_named_prefix_le_paid_plus_supported_ra
         simp only [ok,bareSeed,Bool.and_eq_true,decide_eq_true_eq]
         exact ⟨hGood,hSeed⟩
       rw [hOK]
-      simp only [bit,if_true,one_mul]
+      simp only [bit,ite_true,one_mul]
       let hw : ∀ t∈os.toFinset,Eligible V t := fun t ht=>y.init t (List.mem_toFinset.mp ht)
       let hw₀ : ∀ t∈os.toFinset,Eligible G t :=
         fun t ht=>seed_disabled_catalog_eligible all G T t (List.mem_toFinset.mp ht)
@@ -140,13 +140,13 @@ theorem eventually_native_open_wedge_full_named_prefix_le_paid_plus_supported_ra
           (fun t ht=>y.init t ((mem_trim_iff _ _ _).mp (List.mem_toFinset.mp ht)).1) hW y.width (y.tau j))
       refine hSum.trans ?_
       rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
-      apply add_le_add_left
+      apply add_le_add_right
       have hC := hL.trans (open_wedge_named_depth_factor q row hInt.2.2.2.1)
       have hCR : (L:ℝ)≤(3*(row:ℝ)+1)^q := by exact_mod_cast hC
       exact mul_le_mul_of_nonneg_right hCR hRaw
   · unfold nativeOpenWedgeFullNamedLossAtPrefix openWedgeNamedPrefixMarkerEvent
     dsimp only
-    simp only [g, if_neg hGood]
+    simp only [ite_eq_right hGood]
     simp only [measure_empty,ENNReal.toReal_zero,Finset.sum_const_zero,zero_add]
     exact mul_nonneg (show 0≤bit (ok h) by cases (ok h) <;> simp [bit]) hCost
 

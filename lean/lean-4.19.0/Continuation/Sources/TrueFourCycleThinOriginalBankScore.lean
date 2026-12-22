@@ -71,7 +71,7 @@ theorem off_thin_original_bank_score (N d : ℕ) (G : Graph) (base : Offer)
   have hCont (e : Edge) (τ : Offer) : Continuous (F e τ) :=
     ((continuous_const : Continuous (fun _ : ℝ=>(1:ℝ))).sub continuous_id).mul
       ((continuous_const : Continuous (fun _ : ℝ=>(2:ℝ))).mul
-        (continuous_finset_sum ((longInjectiveOriginalRootMarkBank N d G e τ).filter P)
+        (continuous_finsetSum ((longInjectiveOriginalRootMarkBank N d G e τ).filter P)
           (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
   trans (∑ e∈E,g e*(∑ τ∈T,∫ b in (0:ℝ)..1,F e τ b))/(T.card:ℝ)
   · unfold offThinNativeSignedSector
@@ -89,12 +89,12 @@ theorem off_thin_original_bank_score (N d : ℕ) (G : Graph) (base : Offer)
     simp only [Finset.mem_filter,decide_eq_true_eq]
   have hIntegral (e : Edge) :
       (∫ b in (0:ℝ)..1,(∑ τ∈T,F e τ b))=∑ τ∈T,∫ b in (0:ℝ)..1,F e τ b :=
-    intervalIntegral.integral_finset_sum (f:=F e) (fun τ _=>(hCont e τ).intervalIntegrable _ _)
+    intervalIntegral.integral_finsetSum (f:=F e) (fun τ _=>(hCont e τ).intervalIntegrable _ _)
   have hTotal : (∫ b in (0:ℝ)..1,∑ e∈E,g e*(∑ τ∈T,F e τ b))=
       ∑ e∈E,∫ b in (0:ℝ)..1,g e*(∑ τ∈T,F e τ b) :=
-    intervalIntegral.integral_finset_sum (f:=fun e b=>g e*(∑ τ∈T,F e τ b))
+    intervalIntegral.integral_finsetSum (f:=fun e b=>g e*(∑ τ∈T,F e τ b))
       (fun e _=>(((continuous_const : Continuous (fun _ : ℝ=>g e)).mul
-        (continuous_finset_sum T (fun τ _=>hCont e τ)))).intervalIntegrable _ _)
+        (continuous_finsetSum T (fun τ _=>hCont e τ)))).intervalIntegrable _ _)
   simp_rw [←hIntegral,←intervalIntegral.integral_const_mul]
   rw [←hTotal,←intervalIntegral.integral_div]
   apply intervalIntegral.integral_congr

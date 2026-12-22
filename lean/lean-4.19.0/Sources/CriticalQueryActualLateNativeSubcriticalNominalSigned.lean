@@ -39,7 +39,7 @@ theorem native_0795_subcritical_uniform_nominal_density_tv (β ε : ℝ)
       prob (nativeRankSampleLaw n) (b n)+
         (prob (nativeRankSampleLaw n) (terminalHostDegreeBad n)+
           prob (nativeRankSampleLaw n) (nativeActualEdgePolynomialBad n)) :=
-    (finite_prob_or_bound _ _ _).trans (add_le_add_left (finite_prob_or_bound _ _ _) _)
+    (finite_prob_or_bound _ _ _).trans (add_le_add_right (finite_prob_or_bound _ _ _) _)
   refine ⟨bad,tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hSum
     (Eventually.of_forall hN0) (Eventually.of_forall hB),?_⟩
   let γ := Real.exp (-128)/2

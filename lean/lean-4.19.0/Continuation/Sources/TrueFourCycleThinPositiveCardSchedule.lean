@@ -27,7 +27,7 @@ theorem off_thin_clean_trunk_actual_relative_row
       (offFreshIncidentOffers T e.1 e.2).filter
         (fun τ=>degreeGateThird (canonicalEdge e.1 e.2) τ∉U) := by
     ext τ
-    simp [offThinCleanTrunkRow,offFreshIncidentOffers,hE,mem_faceEdges,and_assoc]
+    simp [offThinCleanTrunkRow,offFreshIncidentOffers,hE,and_assoc]
   rw [hRow]
   exact (off_thin_actual_tip_width N i hN G hG hSharp ⟨e,he⟩ U).1
 
@@ -124,7 +124,7 @@ theorem off_thin_positive_fresh_native_card_schedule (r : ℕ) :
       have H := (hP i G hg e k a b (hSort e he).ne hSort hLong hJ c p).1
       refine H.trans (mul_le_mul_of_nonneg_right ?_ (by positivity))
       unfold εC offThinPositiveRimError
-      apply add_le_add_left
+      apply add_le_add_right
       apply div_le_div_of_nonneg_right _ hh.le
       have h₁ : ((a+b+1:ℕ):ℝ)≤((J+3:ℕ):ℝ) := by exact_mod_cast (show a+b+1≤J+3 by omega)
       have h₂ : ((a+b+1:ℕ):ℝ)+((3+k:ℕ):ℝ)≤2*((J+3:ℕ):ℝ) := by

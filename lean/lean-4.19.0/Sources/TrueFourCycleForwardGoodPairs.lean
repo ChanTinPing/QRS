@@ -90,7 +90,7 @@ theorem forward_good_pairs_control_square
   let good := all.filter (fun ef => ef.2∉forwardBadPartner offers ef.1)
   let bad := all.filter (fun ef => ef.2∈forwardBadPartner offers ef.1)
   have hAll : good.card+bad.card=S.card^2 := by
-    have h := Finset.filter_card_add_filter_neg_card_eq_card
+    have h := Finset.card_filter_add_card_filter_not
       (s:=all) (p:=fun ef : Edge×Edge => ef.2∈forwardBadPartner offers ef.1)
     change bad.card+good.card=all.card at h
     change bad.card+good.card=(S×ˢS).card at h

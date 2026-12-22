@@ -105,8 +105,9 @@ theorem effective_proxy_actual_private_inputs {a v : ℝ}
         intro s hs
         have h := (hL s hs e).2 q heq
         change 0≤F s ∧ F s≤1/16
-        simpa only [F,effectiveProxyPrivateHistory,heq,if_true] using
-          And.intro h.1 ((le_abs_self _).trans (h.2.trans hJbound))
+        simp only [F,effectiveProxyPrivateHistory,heq,ite_true]
+        change 0 ≤ degreeGateNormalHit K D e q s ∧ degreeGateNormalHit K D e q s ≤ 1/16
+        exact ⟨h.1, (le_abs_self _).trans (h.2.trans hJbound)⟩
       have hFull := closure_minimal HH hClosed
       rw [closure_Ico hS.ne] at hFull
       exact hFull hu
@@ -128,7 +129,7 @@ theorem effective_proxy_actual_private_inputs {a v : ℝ}
     rw [sum_const,nsmul_eq_mul]
     have hα : 0≤(1+δ)/D := by positivity
     refine (mul_le_mul_of_nonneg_right (hRows e) hα).trans ?_
-    have H : ((1+ζ)*D)*((1+δ)/D)=(1+ζ)*(1+δ) := by field_simp [hD.ne']; ring
+    have H : ((1+ζ)*D)*((1+δ)/D)=(1+ζ)*(1+δ) := by field_simp [hD.ne']
     rw [H]
     have hP := mul_le_mul (show 1+ζ≤(1001/1000:ℝ) by linarith)
       (show 1+δ≤(1001/1000:ℝ) by linarith) (by positivity) (by norm_num)

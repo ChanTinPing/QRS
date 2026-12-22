@@ -42,7 +42,7 @@ theorem effective_shared_factor_coupled_integral_limit
       exact hMain
     intro K z
     by_cases h : z<t ∧ z<s
-    · simp only [f, effectiveMeetingTerm, if_pos h, Finset.sum_product, Matrix.sum_apply]
+    · simp only [f, effectiveMeetingTerm, ite_eq_left h, Finset.sum_product, Matrix.sum_apply]
     · simp [f, effectiveMeetingTerm,h]
   have hTail : Tendsto (fun K=>R K-S K) atTop (𝓝 0) := by
     apply tendsto_zero_iff_norm_tendsto_zero.mpr

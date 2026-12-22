@@ -30,7 +30,7 @@ theorem off_native_minimal_ordinary_spoke_lift
     rcases mem_insert.mp he with rfl|he
     · norm_num
     · obtain ⟨t,_,ht⟩ := mem_biUnion.mp he
-      simp only [degreeGateSpokes,mem_insert,mem_singleton] at ht
+      simp only [mem_insert,mem_singleton] at ht
       rcases ht with rfl|rfl
       · exact t.ab.trans t.bc
       · exact t.bc
@@ -52,7 +52,7 @@ theorem off_native_ordinary_edge_birth_at_larger
   · have he : y=1 := congrArg Prod.snd hRoot
     omega
   · obtain ⟨q,hq,hSpoke⟩ := mem_biUnion.mp hEdges
-    simp only [degreeGateSpokes,mem_insert,mem_singleton] at hSpoke
+    simp only [mem_insert,mem_singleton] at hSpoke
     rcases hSpoke with hA|hB
     · exact ⟨q,hq,(congrArg Prod.snd hA).symm,Or.inl (congrArg Prod.fst hA).symm⟩
     · exact ⟨q,hq,(congrArg Prod.snd hB).symm,Or.inr (congrArg Prod.fst hB).symm⟩

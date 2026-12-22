@@ -16,13 +16,13 @@ private theorem direct_face_on_three {a b c : ℕ}
     rcases lt_or_gt_of_ne hac with h2|h2 <;>
     rcases lt_or_gt_of_ne hbc with h3|h3
   · exact ⟨⟨a,b,c,h1,h3⟩,rfl⟩
-  · exact ⟨⟨a,c,b,h2,h3⟩,by ext x; simp [faceVerts,or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨a,c,b,h2,h3⟩,by ext x; simp [faceVerts,or_comm]⟩
   · omega
-  · exact ⟨⟨c,a,b,h2,h1⟩,by ext x; simp [faceVerts,or_comm,or_left_comm,or_assoc]⟩
-  · exact ⟨⟨b,a,c,h1,h2⟩,by ext x; simp [faceVerts,or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨c,a,b,h2,h1⟩,by ext x; simp [faceVerts,or_comm,or_left_comm]⟩
+  · exact ⟨⟨b,a,c,h1,h2⟩,by ext x; simp [faceVerts,or_left_comm]⟩
   · omega
-  · exact ⟨⟨b,c,a,h3,h2⟩,by ext x; simp [faceVerts,or_comm,or_left_comm,or_assoc]⟩
-  · exact ⟨⟨c,b,a,h3,h1⟩,by ext x; simp [faceVerts,or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨b,c,a,h3,h2⟩,by ext x; simp [faceVerts,or_comm,or_left_comm]⟩
+  · exact ⟨⟨c,b,a,h3,h1⟩,by ext x; simp [faceVerts,or_comm,or_left_comm]⟩
 
 theorem direct_three_face_edges {a b c : ℕ} {T : Offer}
     (h : faceVerts T=({a,b,c}:Finset ℕ)) (hab : a≠b) (hac : a≠c) (hbc : b≠c) :
@@ -37,7 +37,7 @@ theorem direct_three_face_edges {a b c : ℕ} {T : Offer}
     rcases he with rfl|rfl|rfl <;> assumption
   refine (Finset.eq_of_subset_of_card_le hSub ?_).symm
   rw [faceEdges_card]
-  simp [edge_eq_iff,hab,hac,hbc,hab.symm,hac.symm,hbc.symm]
+  simp [edge_eq_iff,hab,hac,hbc,hab.symm,hbc.symm]
 
 structure DirectOrdinaryFaces (a b c d : ℕ) where
   ac : Offer

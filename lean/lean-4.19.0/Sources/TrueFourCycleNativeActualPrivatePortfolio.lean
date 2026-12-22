@@ -115,7 +115,6 @@ theorem actual_routed_private_child_row_portfolio
   obtain ⟨z,hZ⟩ := hPivot
   have hSkip : Finset.univ \ keep={z} := by
     ext i
-    change i∈Finset.univ \ keep↔i∈({z}:Finset (Fin K.length))
     simp only [keep,Finset.mem_sdiff,Finset.mem_filter,Finset.mem_univ,true_and,not_not,Finset.mem_singleton]
     exact ⟨fun h=>hDiff (congrArg (fun a : Address Unit g (trimOffers os ban) B=>(callStem a.1).length)
       (h.trans hZ.symm)),fun h=>h.symm ▸ hZ⟩

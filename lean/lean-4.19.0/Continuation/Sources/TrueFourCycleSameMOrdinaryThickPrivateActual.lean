@@ -87,7 +87,7 @@ theorem ordinary_private_quarter_from_supported_gram (n r : ℕ) (hn : 12≤n) (
     by_cases hu : u=v
     · subst v
       rfl
-    · simp only [A,ordinaryThickAdjacencyGram,signedCenter,if_neg hu,if_neg (Ne.symm hu),prefixAdjacency_symm G u v]
+    · simp only [A,ordinaryThickAdjacencyGram,signedCenter,ite_eq_right hu,ite_eq_right (Ne.symm hu),prefixAdjacency_symm G u v]
   have hLS (u v : Fin n) : L u v=L v u := by
     simp only [L,E,W,ordinary_native_private_symm n base G u v,prefixAdjacency_symm G u v]
   have hOcc (v : Fin n) : (∑ u,W v u)=(U v).card := by
@@ -108,7 +108,7 @@ theorem ordinary_private_quarter_from_supported_gram (n r : ℕ) (hn : 12≤n) (
       simp [hAD,W,prefixAdjacency,sq_nonneg]
     · change (signedCenter W p u v)^2≤_
       unfold signedCenter
-      rw [if_neg hu,sub_zero]
+      rw [ite_eq_right hu,sub_zero]
       rcases hW u v with hw|hw <;> rw [hw] <;> nlinarith only [hp.le]
   have hAfter (u v : Fin n) : ((A+L) u v)^2≤4*W u v+p^2 := by
     by_cases hu : u=v
@@ -116,7 +116,9 @@ theorem ordinary_private_quarter_from_supported_gram (n r : ℕ) (hn : 12≤n) (
       rw [Matrix.add_apply,hAD,hLD,add_zero]
       simp [W,prefixAdjacency,sq_nonneg]
     · have hBA : (A+L) u v=W u v+L u v-p := by
-        simp only [Matrix.add_apply,A,ordinaryThickAdjacencyGram,signedCenter,if_neg hu,sub_zero,W]
+        rw [Matrix.add_apply]
+        change signedCenter W p u v+L u v=W u v+L u v-p
+        rw [signedCenter,ite_eq_right hu]
         ring
       rw [hBA]
       have hr := abs_le.mp (hE u v)
@@ -187,7 +189,7 @@ theorem ordinary_private_quarter_from_supported_gram (n r : ℕ) (hn : 12≤n) (
     · subst v
       simp [hAD]
     · change |signedCenter W p u v|≤2
-      simp only [signedCenter,if_neg hu,sub_zero]
+      simp only [signedCenter,ite_eq_right hu,sub_zero]
       rcases hW u v with hw|hw <;> rw [hw] <;> exact abs_le.mpr ⟨by linarith [hp1,hp.le],by linarith [hp1,hp.le]⟩
   have hRowSq (A' : Matrix (Fin n) (Fin n) ℝ) (f : ℝ) (hf : f∈Set.Icc 0 4)
       (hA' : ∀ u v,(A' u v)^2≤f*W u v+p^2) (u : Fin n) :
@@ -217,14 +219,17 @@ theorem ordinary_private_quarter_from_supported_gram (n r : ℕ) (hn : 12≤n) (
     by_cases hu : u=v
     · subst v
       simp [signedCenter,nativePrefixGradientField,hAD,hLD,Matrix.add_apply]
-    · unfold A ordinaryThickAdjacencyGram L E
-      simp only [Matrix.add_apply,signedCenter,if_neg hu,sub_zero,W]
+    · change signedCenter (nativePrefixGradientField n G base) (ordinaryNominalCenter n) u v =
+        R₀*(signedCenter W p u v+E u v)
+      simp only [signedCenter,ite_eq_right hu,sub_zero,E,W]
       have H : R₀*p=ordinaryNominalCenter n := by unfold R₀; exact div_mul_cancel₀ _ hp.ne'
       rw [show R₀*(prefixAdjacency G u v-p+
           (nativePrefixGradientField n G base u v/R₀-prefixAdjacency G u v)) =
           nativePrefixGradientField n G base u v-R₀*p by field_simp [hR₀.ne']; ring,H]
   unfold ordinaryPrivateC4 ordinaryThickRawScore
-  rw [hCenter,ordinary_signedC4_scale]
+  have hScale := (congrArg (fun X : Fin n→Fin n→ℝ => signedC4 X) hCenter).trans
+    (ordinary_signedC4_scale (A+L) R₀)
+  rw [hScale]
   have H := mul_le_mul_of_nonneg_left lower (pow_nonneg hR₀.le 4)
   nlinarith only [H,price]
 

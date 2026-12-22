@@ -39,8 +39,8 @@ theorem mixed_edge_mass_deviation_from_variance (n H : ℕ) (T : Finset Offer) (
   rw [mul_div_assoc]
   apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
   by_cases hk : keep h
-  · rw [if_pos hk,native_terminal_edge_variance_rank_exact]
-    simpa only [hk,true_and] using finite_chebyshev_about_center (suffixLaw T (host g h)) (f h) (c h) τ hτ
+  · rw [ite_eq_left hk,native_terminal_edge_variance_rank_exact]
+    simpa only [hk,true_and] using! finite_chebyshev_about_center (suffixLaw T (host g h)) (f h) (c h) τ hτ
   · simp [hk,bit]
 
 theorem eventually_native_terminal_edge_mass_rank_noise {u a : ℝ} (hu : 0<u) (ha : 0<a)

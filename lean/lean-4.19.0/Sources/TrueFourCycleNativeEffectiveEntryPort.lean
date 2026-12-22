@@ -61,7 +61,7 @@ theorem effective_initial_re_root_has_actual_focus_even_if_preplant_not_induced
       simp [hEmpty]
     suffices hFocus : (nextCall (c,T)).focus=(nextCall (effectiveEntryAddress ban e T hOff)).focus by
       unfold logicalPrivateReroot
-      simp only [hOld,List.cons_ne_nil,if_false,hFocus,List.head?_cons]
+      simp only [hOld,List.cons_ne_nil,ite_false,hFocus,List.head?_cons]
       unfold nextCall effectiveEntryAddress
       simp only [rootCall,History.empty,History.push]
       have hTake : [trimmedPresentType ban T hOff].take B=[trimmedPresentType ban T hOff] :=
@@ -70,17 +70,29 @@ theorem effective_initial_re_root_has_actual_focus_even_if_preplant_not_induced
       congr 1
       exact hTake.symm
     ext f
-    simp only [nextCall,effectiveEntryAddress,rootCall,Finset.mem_filter,Finset.mem_univ,true_and,
-      trimmedPresentType,physicalFocus,Finset.map_singleton,Finset.mem_singleton,Function.Embedding.coeFn_mk]
+    change f ∈ (Finset.univ : Finset (HostEdge g)).filter
+      (fun x => x.val ∈ T.val.edges ∧ x.val ∉ physicalFocus c.focus) ↔
+      f ∈ (Finset.univ : Finset (HostEdge g)).filter
+        (fun x => x.val ∈ T.val.edges ∧ x.val ∉ physicalFocus ({e} : Finset (HostEdge g)))
     constructor
-    · intro h
-      exact ⟨h.1,fun hEq=>h.2 (hEq.symm ▸ Finset.mem_map.mpr ⟨e,he.1,rfl⟩)⟩
-    · intro h
-      refine ⟨h.1,?_⟩
+    · intro hf
+      have h := (Finset.mem_filter.mp hf).2
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, h.1, ?_⟩
       intro hF
-      obtain ⟨u,hu',hE⟩ := Finset.mem_map.mp hF
-      have hEq : u=f := Subtype.ext hE
-      exact h.2 (congrArg Subtype.val (hu f ⟨hEq ▸ hu',mem_faceEdges.mpr h.1⟩))
+      have hEq : f.val = e.val := by
+        simpa only [physicalFocus, Finset.map_singleton, Finset.mem_singleton,
+          Function.Embedding.coeFn_mk] using hF
+      exact h.2 (hEq.symm ▸ Finset.mem_map.mpr ⟨e, he.1, rfl⟩)
+    · intro hf
+      have h := (Finset.mem_filter.mp hf).2
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, h.1, ?_⟩
+      intro hF
+      obtain ⟨u, hu', hE⟩ := Finset.mem_map.mp hF
+      have hEq : u = f := Subtype.ext hE
+      have hfEq : f = e := hu f ⟨hEq ▸ hu', mem_faceEdges.mpr h.1⟩
+      apply h.2
+      rw [hfEq]
+      exact Finset.mem_map.mpr ⟨e, Finset.mem_singleton_self e, rfl⟩
 
 end
 end JSP960.TrueFourCycle

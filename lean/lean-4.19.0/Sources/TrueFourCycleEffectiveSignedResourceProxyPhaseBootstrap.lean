@@ -48,7 +48,7 @@ theorem effective_proxy_phase_first_contact {I J : Type*} [Fintype I] [Fintype J
     have hAux (t : ℝ) (ht : t∈Icc 0 u) :
         Y t≤A*Real.exp (3*t)+e*∫ v in (0:ℝ)..t,‖z v‖+Y v := by
       apply (hA' t ht).trans
-      apply add_le_add_left
+      apply add_le_add_right
       exact mul_le_mul_of_nonneg_right he4 (intervalIntegral.integral_nonneg ht.1
         (fun v hv=>add_nonneg (norm_nonneg _) (hYp v (sub ⟨hv.1,hv.2.trans ht.2⟩))))
     have H := effective_proxy_local_bootstrap z g zd gd Y hu.1 hc he hf hB he₁ hce

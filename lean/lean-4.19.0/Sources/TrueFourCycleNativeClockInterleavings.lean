@@ -32,16 +32,16 @@ theorem same_color_word_and_slices_identify_clock_word
       obtain ⟨hC,hTail⟩ := List.cons.inj hMap
       have hHead : a=b := by
         have h := hSlice (p a)
-        simp only [clockColorSlice,List.filter_cons,decide_true,if_true,hC.symm] at h
+        simp only [clockColorSlice,List.filter_cons,decide_true,ite_true,hC.symm] at h
         exact (List.cons.inj h).1
       subst b
       refine congrArg (List.cons a) (ih hTail ?_)
       intro j
       have h := hSlice j
       by_cases hj : p a=j
-      · simp only [clockColorSlice,List.filter_cons,hj,decide_true,if_true,List.cons.injEq,true_and] at h
+      · simp only [clockColorSlice,List.filter_cons,hj,decide_true,ite_true,List.cons.injEq,true_and] at h
         exact h
-      · simp only [clockColorSlice,List.filter_cons,hj,decide_false,if_false] at h
+      · simp only [clockColorSlice,List.filter_cons,hj,decide_false] at h
         exact h
 
 def clockInterleavings {m : ℕ} [Fintype J]
@@ -52,11 +52,11 @@ theorem actual_clock_interleavings_card_le {m : ℕ} [Fintype J]
     (p : Fin m→J) (word : J→List (Fin m)) :
     Nat.card (clockInterleavings p word)≤(Fintype.card J)^m := by
   classical
-  letI : Fintype (clockInterleavings p word) := Subtype.fintype _
+  let : Fintype (clockInterleavings p word) := Subtype.fintype _
   rw [Nat.card_eq_fintype_card]
   calc
     _ ≤ Fintype.card (Fin m→J) := ?_
-    _ = _ := by simp [Fintype.card_fun]
+    _ = _ := by simp
   apply Fintype.card_le_of_injective
     (fun σ : clockInterleavings p word=>fun i : Fin m=>p (σ.val i))
   intro a b h
@@ -78,7 +78,7 @@ theorem measure_clock_interleaving_union_le {Y : Type*} [MeasurableSpace Y]
     (b : ℝ≥0∞) (hA : ∀ σ,μ (A σ)≤b) :
     μ (⋃ σ,A σ)≤((Fintype.card J : ℝ≥0∞)^m)*b := by
   classical
-  letI : Fintype (clockInterleavings p word) := Subtype.fintype _
+  let : Fintype (clockInterleavings p word) := Subtype.fintype _
   have hCount : Fintype.card (clockInterleavings p word)≤(Fintype.card J)^m := by
     simpa only [Nat.card_eq_fintype_card] using actual_clock_interleavings_card_le p word
   calc

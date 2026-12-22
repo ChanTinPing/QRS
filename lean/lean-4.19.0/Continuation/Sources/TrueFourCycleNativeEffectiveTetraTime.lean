@@ -83,7 +83,7 @@ theorem native_tetra_canonical_time_measurable (n : ℕ) (T : Offer) (z : ℕ)
   dsimp only
   split
   · split
-    · letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    · let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
       exact packed_tetra_moment_time_measurable _ _
     · exact measurable_const
   · exact measurable_const

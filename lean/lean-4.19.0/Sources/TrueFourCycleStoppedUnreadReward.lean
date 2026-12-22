@@ -46,7 +46,7 @@ theorem stopped_marked_signed_reward_on_unread
     intro s _
     exact hL.event (fun z=>(if ∀ q∈R,q∉z.1 then score z.2 else 0)∈s)
   have hMeasF : Measurable F := hScore.mul (hReward.comp
-    (measurable_pi_lambda _ (fun q : R => measurable_pi_apply (.inl q.val : Q⊕K))))
+    (Measurable.of_eval (fun q : R => measurable_pi_apply (.inl q.val : Q⊕K))))
   have hMap : AEStronglyMeasurable F (Measure.map dec ν) := by
     rw [hDec.map_eq]
     exact hMeasF.aestronglyMeasurable
@@ -68,8 +68,8 @@ theorem stopped_marked_signed_reward_on_unread
       funext q
       rw [←hX,hEncoder]
       exact annotated_encode_fixes_unread kind P x q.val (h q.val q.property)
-    simp only [value,if_pos h,hTape]
-  · simp only [value,if_neg h,zero_mul]
+    simp only [value,ite_eq_left h,hTape]
+  · simp only [value,ite_eq_right h,zero_mul]
 
 end
 end JSP960.TrueFourCycle

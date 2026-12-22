@@ -79,7 +79,7 @@ theorem off_fresh_actual_ancestor_take_of_shared
       (List.mem_toFinset.mpr (List.getElem_mem hiR))
     have hFormal : L[i]=R[i] := by
       apply degree_gate_offer_address_injective S hs _ _ ht hu
-      simpa only [degreeGateCandidateCode,dif_pos ht,dif_pos hu] using hCode
+      simpa only [degreeGateCandidateCode,dite_eq_left ht,dite_eq_left hu] using hCode
     simpa only [List.getElem_take] using hFormal
 
 #print axioms off_fresh_actual_indexed_ancestor_code

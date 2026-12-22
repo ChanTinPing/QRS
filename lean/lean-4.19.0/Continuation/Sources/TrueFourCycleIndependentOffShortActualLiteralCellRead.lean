@@ -22,7 +22,7 @@ theorem off_short_actual_zero_table_nondiagnonal
     refine Prod.ext ?_ hτ
     exact (congrArg (fun z : DegreeGateHostMarkedObject=>z.2.1.1) he).trans
       (hWV.trans (congrArg (fun z : DegreeGateHostMarkedObject=>z.2.1.2) he).symm)
-  · rw [offShortActualFootprintTable,dif_neg hz] at h
+  · rw [offShortActualFootprintTable,dite_eq_right hz] at h
     exact (off_short_rejected_footprint_not_zero e h).elim
 
 /-- The reverse map first reads the actual physical keys, so the

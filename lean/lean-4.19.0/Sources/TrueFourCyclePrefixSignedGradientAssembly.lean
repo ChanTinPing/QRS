@@ -54,7 +54,6 @@ theorem prefixAdjacency_weighted_gradient (G : Graph) {N : ℕ}
     have hEq : ζ*H^2 = 3*ε*H^2+28*δ*H^2+2*p := by
       dsimp [ζ]
       field_simp [show H≠0 by linarith]
-      ring
     rw [hEq]
     linarith only [hP,hCent a v hav]
   have hBase := signedGradient_coarse_scale W u v hζ hC hX hH hr hrC hZero hWE

@@ -42,7 +42,7 @@ private theorem true_brace_swapped_pointwise {d : ℕ} {os : List Offer}
       rw [Equiv.swap_apply_of_ne_of_ne]
       · intro hh; exact he (congrArg Prod.fst hh)
       · intro hh; exact he (congrArg Prod.fst hh)
-  simp only [hybrid,j.isLt,if_true,pointSwap_apply,h]
+  simp only [hybrid,j.isLt,ite_true,pointSwap_apply,h]
 
 theorem native_seed_marked_brace_eq_physical {g : Graph} {os : List Offer} {d B k : ℕ}
     (hi : ∀ T∈os, Eligible g T) (hg : g.Nodup) (hos : os.Nodup)
@@ -61,7 +61,7 @@ theorem native_seed_marked_brace_eq_physical {g : Graph} {os : List Offer} {d B 
     native_seed_selected_capped_eq_physical hi hg hos label i (e j) (t j) (ht j) x hR hU (hNo j) slot
   have hAll : hybrid X d = fun j => X (j,false) := by
     funext j
-    simp only [hybrid,j.isLt,if_true]
+    simp only [hybrid,j.isLt,ite_true]
   have hSwap : hybrid (pointSwap i X) d = fun j => X (j,decide (j=i)) :=
     true_brace_swapped_pointwise label i x
   have hMid (j : Fin 3) (k : ℕ) : F j (hybrid X k)=G j (hybrid X k) :=

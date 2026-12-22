@@ -34,7 +34,7 @@ theorem effective_tetra_eligible_lifetime_mass
       (Set.univ.pi (fun i => Ioi (t i))) ×ˢ
         {x | ∀ i, tetraOutsideDeadlineL s i < x i ∧ tetraOutsideDeadlineR s i < x i} by
         ext z
-        simp only [Set.mem_setOf_eq,Set.mem_prod,Set.mem_pi,Set.mem_univ,true_implies,Set.mem_Ioi]]
+        simp only [Set.mem_ofPred_eq,Set.mem_prod,Set.mem_pi,Set.mem_univ,true_implies,Set.mem_Ioi]]
   rw [Measure.prod_prod,Measure.pi_pi,separated_lifetime_obligation_mass,Fin.prod_univ_three]
   simp [Fin.prod_univ_three,tetraOutsideDeadlineL,tetraOutsideDeadlineR]
 

@@ -83,7 +83,7 @@ theorem effective_native_endpoint_one_gate
   · have hCut : effectiveScheduledBefore clock t (before++g::after) =
         effectiveScheduledBefore clock t before ++ effectiveScheduledBefore clock t after := by
       unfold effectiveScheduledBefore
-      rw [List.filter_append,List.filter_cons,if_neg (by simp [hTime])]
+      rw [List.filter_append,List.filter_cons,ite_eq_right (by simp [hTime])]
     have hR : ∀ f ∈ (effectiveScheduledBefore clock t before ++
         effectiveScheduledBefore clock t after), root ∉ support f := by
       intro f hf

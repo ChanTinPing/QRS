@@ -57,17 +57,18 @@ theorem ordinary_window_trace_telescopes (T : Finset Offer) (active : ℕ→Grap
       have hh : (active i G ∧ (liveProposals T G).Nonempty) ∧
           traceGood (fun l S=>active l S ∧ (liveProposals T S).Nonempty) (i+1) (removeOffer G u) w := by
         simpa [traceGood,advance] using hw
-      simp only [ordinaryStoppedScalar,if_pos hh.1,host,advance]
+      simp only [ordinaryStoppedScalar,ite_eq_left hh.1,host,advance]
       have hTail := ih (i+1) (removeOffer G u) w (z+ordinaryWindowJump A J i G u) hh.2
       rw [hTail]
       by_cases h : A ≤ i
       · have h₁ : A-i=0 := Nat.sub_eq_zero_of_le h
         have h₂ : A-(i+1)=0 := Nat.sub_eq_zero_of_le (by omega)
-        simp only [h₁,h₂,ordinary_trace_host_zero,ordinaryWindowJump,if_pos h]
+        simp only [h₁,h₂,ordinary_trace_host_zero,ordinaryWindowJump,ite_eq_left h]
+        change _ = z+J (host (removeOffer G u) w)-J G
         ring
       · have h₁ : A-i=(A-(i+1))+1 := by omega
         rw [h₁]
-        simp only [ordinaryTraceHostAt,advance,ordinaryWindowJump,if_neg h,add_zero]
+        simp only [ordinaryTraceHostAt,advance,ordinaryWindowJump,ite_eq_right h,add_zero]
 
 /-- General pointwise debit ledger on the same physical transcript. -/
 theorem ordinary_trace_negative_drift_to_raw (T : Finset Offer) (active : ℕ→Graph→Prop)
@@ -89,7 +90,7 @@ theorem ordinary_trace_negative_drift_to_raw (T : Finset Offer) (active : ℕ→
           traceGood (fun l S=>active l S ∧ (liveProposals T S).Nonempty)
             (i+1) (removeOffer G u) w := by
         simpa [traceGood,advance] using hw
-      simp only [ordinaryStoppedScalar,if_pos hh.1]
+      simp only [ordinaryStoppedScalar,ite_eq_left hh.1]
       have H := ih (i+1) (removeOffer G u) w
         (m+(f i G u-ordinaryLiveMean T f i G)) (b+c i G) (z+f i G u) hh.2
       linarith only [H,hC i G hh.1.1 hh.1.2]

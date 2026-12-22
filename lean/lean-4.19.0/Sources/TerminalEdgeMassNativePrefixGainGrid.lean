@@ -45,9 +45,8 @@ theorem degree_gate_scalar_gain_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ) (
   have hC : 0≤C := by dsimp [C]; positivity
   have hPE : N^(-(5:ℝ)/14)≤p E := by
     have h := (integer_cut_polynomial_corridor (eta:=(1/7:ℝ)) (by norm_num) (by norm_num) hn).1
-    convert h using 1
-    congr 1
-    norm_num
+    change N^(1/7-1/2:ℝ)≤p E at h
+    simpa only [show (1/7-1/2:ℝ)=-(5:ℝ)/14 by norm_num] using h
   have hPJ : N^(-(3:ℝ)/7)≤p J ∧ p J≤2*N^(-(3:ℝ)/7) := by
     -- The upper side is literally the same rounded physical fraction.
     constructor
@@ -74,8 +73,8 @@ theorem degree_gate_scalar_gain_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ) (
       by_cases hp : p i = 0
       · simp [hp]
       field_simp
-      linear_combination C*N*(p i)^3 * (-hR2)
-    simpa only [he] using hEarly
+      linear_combination C * (-hR2)
+    simpa only [he] using! hEarly
   have hMid := degree_gate_mass_grid_scaled_five m (C/(N^2*√N)) J hm (by positivity) (hMass J hPJ0)
   have hMid' : (∑ i∈Ico E J,C/(N^2*√N*(p i)^5))≤C/(12*√N*(p J)^4) := by
     have hPos (i : ℕ) (hi : i∈range J) : 0≤C/(N^2*√N*(p i)^5) := by
@@ -88,14 +87,14 @@ theorem degree_gate_scalar_gain_grid_sums (n : ℕ) (hn : 12≤n) (c ν : ℝ) (
     apply hMid.trans
     have h := mul_le_mul_of_nonneg_left hm' (show 0≤C/(N^2*√N) by positivity)
     refine (div_le_div_of_nonneg_right h (show 0≤12*(p J)^4 by positivity)).trans_eq ?_
-    field_simp [hN.ne']; ring
+    field_simp [hN.ne']
   have hLate := degree_gate_mass_grid_scaled_square_interval m (C*√N) J H hm
     (by positivity) hJH (hMass H hPH).le
   have hLate' : (∑ i∈Ico J H,C*√N*(p i)^2)≤C*√N*N^2*(p J)^3/3 := by
     rw [Finset.sum_Ico_eq_sum_range]
     apply hLate.trans
     have h := mul_le_mul_of_nonneg_left hm' (show 0≤C*√N by positivity)
-    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right h (by positivity)) (by norm_num)
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right h (pow_nonneg hPJ0.le 3)) (by norm_num)
   have hPE2 : N^(-(5:ℝ)/7)≤(p E)^2 := by
     have h := pow_le_pow_left₀ (Real.rpow_nonneg hN.le _) hPE 2
     rw [←Real.rpow_mul_natCast hN.le,show -(5:ℝ)/14*(2:ℕ)=-(5:ℝ)/7 by norm_num] at h

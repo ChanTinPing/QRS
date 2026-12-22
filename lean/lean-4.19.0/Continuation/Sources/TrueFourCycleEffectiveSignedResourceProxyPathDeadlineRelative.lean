@@ -102,7 +102,7 @@ theorem effective_proxy_vertex_kernel_rebase {L k l : ℕ} (h : k+l=L)
         (fun j=>hm j.rev) (effectivePathLifeRev j) hX) hz
   rw [effective_vertex_meeting_kernel_explicit h a,effective_vertex_meeting_kernel_explicit h b]
   by_cases ho : EffectiveOrderedMarkPrefix marks k t ∧ EffectiveOrderedMarkPrefix (fun j=>marks j.rev) l s
-  · simp only [if_pos ho]
+  · simp only [ite_eq_left ho]
     have H := effective_port_trim_shared_center_word S
       (fun j=>effectiveDeadlineTail (a j) (M j))
       (fun j=>effectiveDeadlineTail (b j) (M j))

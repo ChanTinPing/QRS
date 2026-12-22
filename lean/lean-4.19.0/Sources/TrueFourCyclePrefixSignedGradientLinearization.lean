@@ -29,12 +29,12 @@ theorem signed_c4_one_slot_gradient (W Δ : V→V→ℝ) (hΔ : ∀ a, Δ a a=0)
   intro d _
   have H : distinctCycle a b c d ↔
       c ≠ b ∧ c ≠ a ∧ d ≠ b ∧ d ≠ a ∧ c ≠ d := by
-    simp only [distinctCycle,hab,true_and,ne_comm]
+    simp only [distinctCycle,ne_comm]
     tauto
   by_cases h : distinctCycle a b c d
-  · simp only [if_pos h,if_pos (H.mp h)]
+  · simp only [ite_eq_left h,ite_eq_left (H.mp h)]
     ring
-  · simp only [if_neg h,if_neg (fun h'=>h (H.mpr h')),mul_zero]
+  · simp only [ite_eq_right h,ite_eq_right (fun h'=>h (H.mpr h')),mul_zero]
 
 /-- Exact first variation of the ordered cycle polynomial divided by eight.
 The half over ordered edges converts the four cyclic slots. -/

@@ -71,7 +71,7 @@ theorem higher_off_native_low_selects {Root : Type*}
     obtain ⟨a,ha⟩ := label.surjective ⟨j,hj⟩
     have hja : (label a).val=j := congrArg Subtype.val ha
     rw [←hja]
-    simpa [P,job] using hF a
+    simpa [P,job] using! hF a
   obtain ⟨j,hj,hAct,_⟩ := higher_off_actual_pooled_least_root P H hH hC hSeed hEnabled corners
     rfl S hS job k
     (fun j hj b z hz=>(mixed_job_trace_sublist P k _ _ (hMember j hj b)).subset hz)
@@ -83,7 +83,7 @@ theorem higher_off_native_low_selects {Root : Type*}
   obtain ⟨a,ha⟩ := label.surjective ⟨j,hAct⟩
   refine ⟨a,?_⟩
   rw [show (label a).val=j from congrArg Subtype.val ha]
-  simpa only [higher_off_least_ignores_inactive] using hj
+  simpa only [higher_off_least_ignores_inactive] using! hj
 
 #print axioms higher_off_native_low_selects
 end

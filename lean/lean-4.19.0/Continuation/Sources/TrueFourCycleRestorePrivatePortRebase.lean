@@ -50,9 +50,9 @@ theorem restore_real_private_cut_not_tied {g : Graph} {os : List Offer} {B : ℕ
     ∀ᵐ z ∂((Measure.pi fun _ : N=>clockMeasure).prod (Measure.pi h)),
       (∀ i j,z.1 i≠z.2 j) ∧ (∀ j,(1:ℝ)≠z.2 j) ∧ ∀ j,(0:ℝ)≠z.2 j := by
   intro h
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI (j : J) : IsProbabilityMeasure (h j) := native_effective_port_life_probability ban d (e j)
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let (j : J) : IsProbabilityMeasure (h j) := native_effective_port_life_probability ban d (e j)
   have hNe (t : ℝ) (ht : t<2) : ∀ᵐ y ∂(Measure.pi h),∀ j,t≠y j := by
     apply Filter.eventually_all.mpr
     intro j

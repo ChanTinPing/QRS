@@ -57,7 +57,7 @@ theorem effective_native_mixed_positive_face_long {a v : ℝ}
   refine ⟨τ,M,hM,?_⟩
   intro u S θ W F H U V hU hV hUS hVS G Mask d
   obtain ⟨_,hCert,_,_⟩ := hData u
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hN3 : (3:ℝ)≤N := by exact_mod_cast (show 3≤N by omega)
   obtain ⟨hD1,hD2,_,_,_⟩ := native_moving_stripe_pointwise N hN i hg.1.1.1.1
   have hh : 0<h := zero_lt_one.trans_le hD1
@@ -127,7 +127,7 @@ theorem effective_native_mixed_positive_face_long {a v : ℝ}
   have hh' := mul_le_mul_of_nonneg_right hm' (mul_nonneg hc (inv_nonneg.mpr hm.le))
   have hR : (∑ x,∑ y,Mask x y)*(c*cardR⁻¹)≤(2*h)*c := by
     refine hh'.trans_eq ?_
-    field_simp [hm.ne']; ring
+    field_simp [hm.ne']
   gcongr
 
 #print axioms effective_native_mixed_positive_face_long

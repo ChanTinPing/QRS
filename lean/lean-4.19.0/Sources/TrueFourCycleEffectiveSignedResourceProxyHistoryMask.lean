@@ -60,6 +60,7 @@ theorem effective_proxy_history_masked_picard (row : I→Finset T)
   refine effective_proxy_bounded_picard (fun t x=>effectiveProxyHistoryMask row (F t x))
     x₀ hS hC (L:=L) ?_ (fun x=>h.continuous.comp_continuousOn (hTime x)) ?_
   · intro t ht
+    change LipschitzWith L (effectiveProxyHistoryMask row ∘ F t)
     simpa only [one_mul] using h.comp (hLip t ht)
   · intro t ht x
     exact (effective_proxy_history_mask_norm row _).trans (hBound t ht x)

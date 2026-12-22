@@ -32,13 +32,11 @@ theorem mem_remove_offer_toFinset_iff {g : Graph} (h : g.Nodup) (T : Offer) (e :
   · intro he
     exact ⟨mem_of_mem_remove he,fun hTouch=>not_mem_remove_of_touched h (mem_faceEdges.mp hTouch) he⟩
   · rintro ⟨he,hn⟩
-    letI : BEq Edge := instBEqEdge_removalProcess
-    letI : LawfulBEq Edge := by
+    let : BEq Edge := instBEqEdge_removalProcess
+    let : LawfulBEq Edge := by
       constructor
-      · intro a b hab
-        exact of_decide_eq_true hab
-      · intro a
-        exact of_decide_eq_self_eq_true a
+      intro a b hab
+      exact of_decide_eq_true hab
     unfold removeOffer
     have hNot : e∉T.edges := fun h=>hn (mem_faceEdges.mpr h)
     simp only [Offer.edges,List.mem_cons,List.not_mem_nil,or_false,not_or] at hNot
@@ -66,7 +64,7 @@ theorem native_tetra_killed_is_card_difference {g : Graph} (h : g.Nodup) (n : �
     (nativeTetraLiveRoster n g).card-(nativeTetraLiveRoster n (removeOffer g T)).card=
       (nativeTetraKilledBy n g T).card := by
   have hs : nativeTetraKilledBy n g T⊆nativeTetraLiveRoster n g := Finset.filter_subset _ _
-  rw [native_tetra_surviving_roster_exact h n T,Finset.card_sdiff hs]
+  rw [native_tetra_surviving_roster_exact h n T,Finset.card_sdiff_of_subset hs]
   have hC : (nativeTetraKilledBy n g T).card≤(nativeTetraLiveRoster n g).card := Finset.card_le_card hs
   omega
 
@@ -103,8 +101,8 @@ theorem native_tetra_triangle_charge_exact (T : Offer) (V : Finset ℕ) :
     obtain ⟨e,he⟩ := hNe
     have hN : ¬Disjoint (tetraNamedSeed V) (faceEdges T) :=
       Finset.not_disjoint_iff.mpr ⟨e,hSub he,he⟩
-    rw [Finset.inter_eq_left.mpr hSub,faceEdges_card,if_neg hN,if_pos hI]
-  · rw [if_neg hI,Nat.add_zero]
+    rw [Finset.inter_eq_left.mpr hSub,faceEdges_card,ite_eq_right hN,ite_eq_left hI]
+  · rw [ite_eq_right hI,Nat.add_zero]
     have hOne : (faceEdges T∩tetraNamedSeed V).card≤1 := by
       by_contra h
       obtain ⟨e,he,f,hf,hef⟩ := Finset.one_lt_card.mp (lt_of_not_ge h)
@@ -116,8 +114,8 @@ theorem native_tetra_triangle_charge_exact (T : Offer) (V : Finset ℕ) :
         ⟨(mem_tetraNamedSeed.mp heS).1,(mem_tetraNamedSeed.mp heS).2.1,
           (mem_tetraNamedSeed.mp hfS).1,(mem_tetraNamedSeed.mp hfS).2.1⟩))
     by_cases hD : Disjoint (tetraNamedSeed V) (faceEdges T)
-    · rw [if_pos hD,Finset.disjoint_iff_inter_eq_empty.mp hD.symm,Finset.card_empty]
-    · rw [if_neg hD]
+    · rw [ite_eq_left hD,Finset.disjoint_iff_inter_eq_empty.mp hD.symm,Finset.card_empty]
+    · rw [ite_eq_right hD]
       obtain ⟨e,he,hp⟩ := Finset.not_disjoint_iff.mp hD
       have hpos : 0<(faceEdges T∩tetraNamedSeed V).card :=
         Finset.card_pos.mpr ⟨e,Finset.mem_inter.mpr ⟨hp,he⟩⟩
@@ -130,7 +128,7 @@ theorem accepted_prefix_tetra_loss_mean
       (nativeTetraLiveRoster n (advance g u)).card:ℕ) : ℝ)) =
       (∑ t∈liveProposals all g,((nativeTetraKilledBy n g t).card:ℝ)) /
         (liveProposals all g).card := by
-  rw [liveChoice_mean,if_pos hChoice]
+  rw [liveChoice_mean,ite_eq_left hChoice]
   congr 1
   apply Finset.sum_congr rfl
   intro T _

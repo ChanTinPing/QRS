@@ -12,7 +12,7 @@ private theorem off_long_root_pow_exp_one (δ : ℝ) (hδ : 0≤δ) (k : ℕ)
     (hk : (k:ℝ)*δ≤1) : (1+δ)^k≤Real.exp 1 := by
   calc
     _ ≤ (Real.exp δ)^k := pow_le_pow_left₀ (by positivity) (by simpa [add_comm] using Real.add_one_le_exp δ) k
-    _ = Real.exp ((k:ℝ)*δ) := by rw [Real.exp_nat_mul]
+    _ = Real.exp ((k:ℝ)*δ) := by rw [Real.exp_natCast_mul]
     _ ≤ _ := Real.exp_le_exp.mpr hk
 
 /-- One same-host sharp return theorem: the projective residual

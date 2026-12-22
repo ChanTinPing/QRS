@@ -40,7 +40,7 @@ theorem effective_mixed_short_duplicate_word_abs {p q : ℕ} (k : ℕ)
   have hR' : Continuous (fun z : X=>effectiveArmOrderedConvolution R (z.2 0) V) :=
     (effective_arm_convolution_joint_continuous R hR).comp hz₂
   have hD' : Continuous (fun z : X=>∏ j,A j (z.1 j)*W j (z.2 j.rev)) := by
-    apply continuous_finset_prod _ 
+    apply continuous_finsetProd _
     intro j _
     exact ((hA j).comp ((continuous_apply j).comp continuous_fst)).mul
       ((hW j).comp ((continuous_apply j.rev).comp continuous_snd))
@@ -59,7 +59,7 @@ theorem effective_mixed_short_duplicate_word_abs {p q : ℕ} (k : ℕ)
           (mul_le_mul_of_nonneg_left (sub_le_self _ hz.2.2.1) hC) _) (by positivity))
     have hMbound : |∏ j,A j (z.1 j)*W j (z.2 j.rev)|≤(C*C)^(k+1) := by
       rw [abs_prod]
-      have h := Finset.prod_le_prod (s:=Finset.univ) (g:=fun _ : Fin (k+1)=>C*C)
+      have h := Finset.prod_le_prod₀ (s:=Finset.univ) (g:=fun _ : Fin (k+1)=>C*C)
         (fun j _=>abs_nonneg (A j (z.1 j)*W j (z.2 j.rev)))
         (fun j _=>by
           rw [abs_mul]

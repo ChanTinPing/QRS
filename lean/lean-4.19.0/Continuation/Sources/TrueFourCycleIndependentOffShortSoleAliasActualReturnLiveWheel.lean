@@ -155,12 +155,12 @@ theorem off_short_actual_return_selected_live_wheel
       else (offShortAliasJoinedRim (p::A) (q::B')).Nodup := by
     by_cases he : s=t
     · have hpq : p=q := by unfold p q; rw [he]
-      rw [if_pos hpq]
-      simpa only [he,if_pos rfl,if_true,List.map_cons,p,q,A,B'] using hPack
+      rw [ite_eq_left hpq]
+      simpa only [he,ite_eq_left rfl,ite_true,List.map_cons,p,q,A,B'] using hPack
     · have hpq : p≠q :=
         (off_short_old_actual_sigma_distinct_roles C σ hσ s t hS hT he x hxs hxt).2.1
-      rw [if_neg hpq]
-      simpa only [if_neg he,List.map_cons] using hPack
+      rw [ite_eq_right hpq]
+      simpa only [ite_eq_right he,List.map_cons] using hPack
   have hNative : z∈degreeGateNativeMarkedSector N d (k+1+a) (k+1+b) (k+1) G := by
     rcases hz with hz|hz
     · exact (off_short_old_actual_selected_card_guard N d k a b L B G base shared z hz).2.1
@@ -314,14 +314,15 @@ theorem off_short_actual_return_selected_live_wheel
       intro h
       exact hvx (hi (Finset.mem_erase.mpr ⟨hvc,hOldV⟩) (Finset.mem_erase.mpr ⟨hxc,hX⟩) h)
     have hND : (offShortAliasJoinedRim (p::A) (p::B')).dropLast.Nodup := by
-      simpa only [←hpq,if_pos rfl,if_true] using hPacked
+      simpa only [←hpq,ite_eq_left rfl,ite_true] using hPacked
     have hFace' : faceEdges P.terminal={edge (C.φ x) p,edge (C.φ x) (C.φ v₀),edge p (C.φ v₀)} :=
       hPhys ▸ hFace
     obtain ⟨w,hw,hEq,hLive⟩ := off_short_old_shared_literal_join_live_code N G P.terminal
       (C.φ x) p (C.φ v₀) y P.left P.right A B' hG hLiveσ hFace' hTr₁ hTr₂ hLiveA hLiveB hLast₁
       hY₂ hXA hXB hLong hND (fun h=>hXP (List.mem_of_mem_dropLast h)) hzJ hZX
     dsimp only [width]
-    rw [←hAL,←hBL,hShared,←hpq]
+    subst a b
+    rw [hShared,←hpq]
     exact ⟨w,hw,hLive,C.φ v₀,hEq,hFace'⟩
   · obtain ⟨_,hpq,hFace⟩ := off_short_old_actual_sigma_distinct_roles C σ hσ s t hS hT he x hxs hxt
     change p≠q at hpq
@@ -354,12 +355,13 @@ theorem off_short_actual_return_selected_live_wheel
       P.rightStart P.terminal (C.φ x) p q y A B' P.left P.right hpq hVertices
       hTr₁ hTr₂ hLast₁ hY₂ hAdmitA hAdmitB
     have hND : (offShortAliasJoinedRim (p::A) (q::B')).Nodup := by
-      simpa only [if_neg hpq] using hPacked
+      simpa only [ite_eq_right hpq] using hPacked
     obtain ⟨w,hw,hEq,hLive⟩ := off_short_old_distinct_literal_join_live_code N G P.terminal
       (C.φ x) p q y P.left P.right A B' hG hLiveσ hFace' hTr₁ hTr₂ hLiveA hLiveB
       hLast₁ hY₂ hXA hXB hLong hND hXP
     dsimp only [width]
-    rw [←hAL,←hBL,hShared]
+    subst a b
+    rw [hShared]
     exact ⟨w,hw,hLive,hEq,hFace'⟩
 
 

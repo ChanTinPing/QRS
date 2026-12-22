@@ -51,7 +51,7 @@ def effectiveMeetingClockEquiv {L : â„•} (j : Fin L) : EffectiveMeetingClock j â
           change i.val=j.rev.val at hh
           exact i.isLt.ne hh
         change effectivePathClockToMeeting j a.rev=.inr (.inr i)
-        simp only [effectivePathClockToMeeting,dif_neg h,dif_neg he,Fin.rev_rev]
+        simp only [effectivePathClockToMeeting,dite_eq_right h,dite_eq_right he,Fin.rev_rev]
         rfl
   right_inv i := by
     unfold effectivePathClockToMeeting

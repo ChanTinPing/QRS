@@ -47,7 +47,7 @@ theorem off_thin_actual_middle_uniform_selection (r L : ℕ) (base : Offer) :
   let A := offShortReleaseCutA
   let W : ℕ := ⌈2*h⌉₊
   let dial := ENNReal.ofReal b
-  letI : Fact (dial≤1) := ⟨by unfold dial; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
+  let : Fact (dial≤1) := ⟨by unfold dial; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
   have hOne : 1≤(N:ℝ) := by exact_mod_cast (show 1≤N by omega)
   have hN0 : 0<(N:ℝ) := zero_lt_one.trans_le hOne
   obtain ⟨hh,hhN,_,_,_⟩ := native_moving_stripe_pointwise N hN i hi
@@ -68,7 +68,7 @@ theorem off_thin_actual_middle_uniform_selection (r L : ℕ) (base : Offer) :
       (zero_le_one.trans hh)).trans (Nat.le_ceil _)
   have hRow := degree_gate_native_host_row_bound N A i W G hg.1.2.1 hW'
   have hqChoice : Classical.choose (hCal i hi)≤q := by
-    simpa only [Q,dif_pos hi] using hq
+    simpa only [Q,dite_eq_left hi] using hq
   have hCal' : DegreeGatePhysicalRowCal N q G dial h 2 := by
     have H := (Classical.choose_spec (hCal i hi)) G hg.1 dial
     intro τ ht j hj e Z hZ s hs
@@ -97,8 +97,8 @@ theorem off_thin_physical_middle_dial_continuous
     (N d q J : ℕ) (G : Graph) (Select : DegreeGateHostMarkedObject→Prop) (K : Edge→ℝ) :
     Continuous (offThinPhysicalMiddleDial N d q J G Select K) := by
   unfold offThinPhysicalMiddleDial
-  refine (continuous_finset_sum _ (fun e _=>continuous_finset_sum _ (fun t _=>?_))).div_const _
-  exact continuous_const.mul (continuous_const.mul (continuous_finset_sum _
+  refine (continuous_finsetSum _ (fun e _=>continuous_finsetSum _ (fun t _=>?_))).div_const _
+  exact continuous_const.mul (continuous_const.mul (continuous_finsetSum _
     (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
 
 def offThinArchivedCleanMiddlePath (N : ℕ) (q d : ℕ→ℕ) (base : Offer)

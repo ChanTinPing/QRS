@@ -49,7 +49,6 @@ theorem off_fresh_finite_link_row_volume
     (fun x=>by simp only [pow_one]; linarith only [(abs_le.mp (h1 x)).1])
     (fun x=>by simp only [pow_one]; linarith only [(abs_le.mp (h1 x)).2])
     (fun t x y=>by
-      change (∑ z,(B^t) x z*(B^(1:ℕ)) z y)=(B^(t+1)) x y
       rw [pow_one,pow_succ,Matrix.mul_apply])
   intro t ht x
   have hTR : (t:ℝ)*δ≤(R:ℝ)*δ := mul_le_mul_of_nonneg_right (by exact_mod_cast ht) hδ

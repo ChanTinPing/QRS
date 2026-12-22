@@ -50,7 +50,7 @@ theorem t4_portable_guarded_seed_lower {η : ℝ} (hη : 0<η) (hη1 : η≤1/2)
       have h2 : m≤m₀-3*(i:ℝ) := by dsimp [m]; linarith
       have h3 := (div_le_div_of_nonneg_left (by positivity : 0≤3*β) hm h2).trans hb.le
       have h4 : 0≤3*β/(m₀-3*(i:ℝ)) := div_nonneg (by positivity) (hm.le.trans h2)
-      simp only [stay,if_pos hi,stay']
+      simp only [stay,ite_eq_left hi,stay']
       exact ⟨by linarith,by linarith⟩
     · simp [stay,hi]
   have hStep (i : ℕ) (G : Graph) (hG : good i G)
@@ -63,11 +63,11 @@ theorem t4_portable_guarded_seed_lower {η : ℝ} (hη : 0<η) (hη1 : η≤1/2)
       have hY0 := (Real.rpow_pos_of_pos hn0 _).trans_le hY
       have h := t4_step_seed_stay_lower _ F G hF hA hAlive Y δ hY0 hd0 hδ hRow
       rw [hMass] at h
-      simpa only [stay,if_pos hi,stay',β,mul_assoc] using h
+      simpa only [stay,ite_eq_left hi,stay',β,mul_assoc] using h
     · simp [stay,hi]
   have h := t4_survival_lower_with_failed_gate (physicalCompleteOffers n) F good stay hS hStep
     H 0 (physicalCompleteGraph n) hF
-  rw [t4PrefixFloor_congr_before H H 0 (by omega) (B:=stay') (fun j hj=>if_pos hj)] at h
+  rw [t4PrefixFloor_congr_before H H 0 (by omega) (B:=stay') (fun j hj=>ite_eq_left hj)] at h
   have hBase := t4PrefixFloor_mass_ratio m₀ β b (β/(1-b)) H 0 (by simpa [m] using hm) hβ
     (by simp [b,m]) hb le_rfl
   simp only [Nat.zero_add,Nat.cast_zero,mul_zero,sub_zero] at hBase

@@ -35,16 +35,16 @@ theorem mixed_marked_clock_cover
     apply mixed_clock_cover prefixes clock hFinite (A i) (part i) (gate i) upper
     · intro h hh x hx
       obtain ⟨c,hc,hM⟩ := hCover i h hh x hx
-      exact ⟨c,by simpa only [part,hc,if_pos] using hM⟩
+      exact ⟨c,by simpa only [part,hc,ite_eq_left] using hM⟩
     · intro c h x hx
       by_cases hh : mark c h = some i
-      · have hM : x ∈ covered c h := by simpa only [part,hh,if_pos] using hx
+      · have hM : x ∈ covered c h := by simpa only [part,hh,ite_eq_left] using hx
         simp [gate,hh,hSupport c h x hM]
       · simp [part,hh] at hx
     · intro c h hh hg
       have hk := Bool.and_eq_true_iff.mp hg
       have hm := of_decide_eq_true hk.2
-      simpa only [part,hm,if_pos] using hBound c h hh hk.1
+      simpa only [part,hm,ite_eq_left] using hBound c h hh hk.1
   have hSum (c : J) : (∑ i, prob prefixes (gate i c)) ≤ prob prefixes (ok c) := by
     unfold prob
     rw [Finset.sum_comm]

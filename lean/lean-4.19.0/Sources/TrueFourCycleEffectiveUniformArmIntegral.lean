@@ -29,8 +29,8 @@ theorem effective_uniform_arm_mass_succ {k : ℕ} (w : Fin (k+1)→ℝ→ℝ)
   let f : ℝ→ℝ := fun z=>w 0 z*effectiveUniformArmMass (fun i=>w i.succ) a z
   have hF (z : ℝ) : (if a<z ∧ z<b then f z else 0) = (Ioo a b).indicator f z := by
     by_cases h : a<z ∧ z<b
-    · rw [if_pos h,indicator_of_mem (show z∈Ioo a b from h)]
-    · rw [if_neg h,indicator_of_not_mem (show z∉Ioo a b from h)]
+    · rw [ite_eq_left h,indicator_of_mem (show z∈Ioo a b from h)]
+    · rw [ite_eq_right h,indicator_of_notMem (show z∉Ioo a b from h)]
   change (∫ z, (if a<z ∧ z<b then f z else 0) ∂JSP960.BookPrivateCavity.clockMeasure)=_
   simp_rw [hF]
   rw [MeasureTheory.integral_indicator measurableSet_Ioo]

@@ -40,7 +40,7 @@ theorem off_native_actual_atlas_middle_fragment
     by_cases h0 : i=0
     · simp [h0,v,offNativeAtlasCutResource]
     · have hLt : i-1<j := by omega
-      simp only [v,offNativeAtlasCutResource,if_neg h0,List.getElem?_take_of_lt hLt]
+      simp only [v,offNativeAtlasCutResource,ite_eq_right h0,List.getElem?_take_of_lt hLt]
   rw [hCut,List.take_take,Nat.min_eq_left hi] at hI
   rw [hCut] at hMiddle
   exact ⟨hI,hMiddle,hLast⟩

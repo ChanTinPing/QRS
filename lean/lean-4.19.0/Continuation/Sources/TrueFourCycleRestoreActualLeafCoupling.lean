@@ -52,7 +52,7 @@ theorem restore_actual_master_all_leaves {n J : ℕ} (a b c d : Fin n)
               (timed priv catalog nextCall k (restoreRoot R.edges k i) t).2=true := by
   intro off os ext k I P
   let cs := restoreRootSlots (os:=ext) R.edges k
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   obtain ⟨dec,hLaw,hPins⟩ := restore_native_tape_full_measured clockMeasure k 1 cs
   refine ⟨dec,hLaw,?_⟩
   have hMaster := restore_master_reproduction (A:=I) (off:=off) (os:=os) clockMeasure
@@ -63,7 +63,7 @@ theorem restore_actual_master_all_leaves {n J : ℕ} (a b c d : Fin n)
   let get : I→ℝ := fun o=>z.2 (.inr o.2)
   have hPrio (u : OfferType ext) : rawReplicaPriority ext y (fun _=>0) u.val=prio u.val := by
     change (if h : u.val∈ext.toFinset then y (⟨u.val,h⟩,0) else 0)=prio u.val
-    rw [dif_pos u.property]
+    rw [dite_eq_left u.property]
     change z.2 (.inr u)=physicalTapeExtend os x (restoreExternalOfferEmb off u).val
     rw [physicalTapeExtend_apply]
     exact (restore_master_physical_off z u).symm

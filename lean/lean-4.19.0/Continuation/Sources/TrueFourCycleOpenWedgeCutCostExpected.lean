@@ -52,14 +52,14 @@ theorem eventually_native_open_wedge_cut_cost_expected :
   let A (h : PrefixTrace H) := {x | traceGood good 0 g h ∧ x∈raw h}
   let W (p : ↑all) (h : PrefixTrace H) :=
     {x | traceGood good 0 g h ∧ x∈raw h∪nativeOpenWedgeDirtyByName n all (G h) T fake roots t p.val}
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hPoint (h : PrefixTrace H) :
       nativeOpenWedgeCutCostAtPrefix n T fake roots t h≤
         (1/2:ℝ)*∑ p : ↑all,((μ h (W p h)).toReal+(μ h (A h)).toReal) := by
     unfold nativeOpenWedgeCutCostAtPrefix
     dsimp only
     by_cases hg : traceGood good 0 g h
-    · rw [if_pos hg]
+    · rw [ite_eq_left hg]
       apply mul_le_mul_of_nonneg_left _ (by norm_num)
       let e : OfferType (os h)↪↑all :=
         ⟨fun u=>⟨u.val,prefix_seed_disabled_offer_mem_complete (G h) T u⟩,
@@ -68,8 +68,9 @@ theorem eventually_native_open_wedge_cut_cost_expected :
       have hSum := Finset.sum_le_sum_of_subset_of_nonneg
         ((Finset.univ.map e).subset_univ) (f:=f) (fun _ _ _=>by unfold f; positivity)
       rw [Finset.sum_map] at hSum
-      simpa only [f,W,A,hg,true_and,e] using hSum
-    · rw [if_neg hg]
+      simp only [f,W,A,hg,true_and,e] at hSum ⊢
+      exact hSum
+    · rw [ite_eq_right hg]
       positivity
   have hN1 : (1:ℝ)≤n := by exact_mod_cast hn
   have hN : (0:ℝ)<n := by linarith
@@ -81,8 +82,9 @@ theorem eventually_native_open_wedge_cut_cost_expected :
     · have hEnd : nativeC4Strong n H (G h) := by
         simpa only [zero_add] using native_c4_trace_endpoint good h hg
       have hG := (hPhys _ hEnd.1.1.1 hEnd.1.2 (native_c4_wheels_restrict hEnd.1.1.2)).1
-      simpa only [A,raw,hg,true_and] using hRaw all (G h) T hG (completeTriangleRoster_card n)
-    · simp [A,hg,Real.rpow_nonneg]
+      simp only [A,raw,hg,true_and]
+      exact hRaw all (G h) T hG (completeTriangleRoster_card n)
+    · simp [A,hg]
   have hAM : mixedClockMass Q μ A≤2*(n:ℝ)^(-20:ℝ) := by
     unfold mixedClockMass
     calc

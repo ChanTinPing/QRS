@@ -24,16 +24,16 @@ theorem effective_mixed_duplicate_partition_sum {P Q X : ℝ}
       apply Finset.sum_le_sum
       intro k _
       by_cases hk : K≤k+1
-      · simp only [if_pos hk,add_zero]
+      · simp only [ite_eq_left hk,add_zero]
         have hh := add_le_add (hA k) (hM k hk)
         simpa only [←add_mul] using hh
-      · simp only [if_neg hk]
+      · simp only [ite_eq_right hk]
         have hh : A k≤(P+Q)*f k := (hA k).trans
           (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hQ) (hf k))
-        exact add_le_add_right hh _
+        exact add_le_add_left hh _
     _ ≤ _ := by
       rw [Finset.sum_add_distrib,←Finset.mul_sum]
-      apply add_le_add_right
+      apply add_le_add_left
       refine (mul_le_mul_of_nonneg_left (effective_duplicate_nonempty_finite_factor hX hhalf n)
         (add_nonneg hP hQ)).trans_eq ?_
       ring

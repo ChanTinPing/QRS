@@ -30,9 +30,9 @@ theorem forest_decorated_finish_slice_linear
     apply sum_congr rfl
     intro x _
     by_cases hx : bad seen x
-    · simp only [if_pos hx]
+    · simp only [ite_eq_left hx]
       simp [sliceMean]
-    · simp only [if_neg hx,sliceMean_smul,ih]
+    · simp only [ite_eq_right hx,sliceMean_smul,ih]
 
 omit [DecidableEq V] in
 theorem forest_decorated_finish_nodup_sandwich
@@ -54,23 +54,23 @@ theorem forest_decorated_finish_nodup_sandwich
     have hT (x : V) (hx : ¬forestDecoratedChordBad G par seen x) :
         (seen++[x]).Nodup ∧ (seen++[x]).length+k=S := by
       refine ⟨List.nodup_append.mpr ⟨hn,by simp,?_⟩,?_⟩
-      · intro z hz hzx
-        have hz' : z=x := by simpa using hzx
-        exact hx (Or.inl (hz' ▸ hz))
+      · intro z hz y hy hzy
+        have hy' : y=x := by simpa using hy
+        exact hx (Or.inl ((hzy.trans hy') ▸ hz))
       · simp only [List.length_append,List.length_singleton]
         omega
     constructor
     · apply sum_le_sum
       intro x _
       by_cases hx : forestDecoratedChordBad G par seen x
-      · rw [if_pos hx,if_pos hx,mul_zero]
-      · rw [if_neg hx,if_neg hx,mul_left_comm L]
+      · rw [ite_eq_left hx,ite_eq_left hx,mul_zero]
+      · rw [ite_eq_right hx,ite_eq_right hx,mul_left_comm L]
         exact mul_le_mul_of_nonneg_left (ih _ (hT x hx).1 (hT x hx).2).1 (hA _ _)
     · apply sum_le_sum
       intro x _
       by_cases hx : forestDecoratedChordBad G par seen x
-      · rw [if_pos hx,if_pos hx,mul_zero]
-      · rw [if_neg hx,if_neg hx,mul_left_comm U]
+      · rw [ite_eq_left hx,ite_eq_left hx,mul_zero]
+      · rw [ite_eq_right hx,ite_eq_right hx,mul_left_comm U]
         exact mul_le_mul_of_nonneg_left (ih _ (hT x hx).1 (hT x hx).2).2 (hA _ _)
 
 end

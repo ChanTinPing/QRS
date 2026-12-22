@@ -41,12 +41,12 @@ theorem higher_off_native_rank_cell_debt {n s : ℕ}
   classical
   intro K I f G E hG hE low p hp hi hk hr hs
   let μ : Measure (I→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let U : Set (I→ℝ) := {z | ∀ j,z j<1}
   have hU : MeasurableSet U := by
     unfold U
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter (fun j => measurableSet_lt (measurable_pi_apply j) measurable_const)
   have hZero : μ Uᶜ=0 := by
     have h := higher_off_clock_lt_one_ae (I:=I)
@@ -68,13 +68,13 @@ theorem higher_off_native_rank_cell_debt {n s : ℕ}
     apply Finset.measurable_prod
     intro i _
     exact ((measurable_offSurvival_array K g _ 1).comp
-      (measurable_pi_lambda _ (fun o => measurable_pi_apply (o,0)))).sub
+      (Measurable.of_eval (fun o => measurable_pi_apply (o,0)))).sub
       ((measurable_offSurvival_array K g _ 1).comp
-        (measurable_pi_lambda _ (fun o => measurable_pi_apply (o,i.succ))))
+        (Measurable.of_eval (fun o => measurable_pi_apply (o,i.succ))))
   have hAbs (z : I→ℝ) : |f z|≤1 := by
     unfold f
     rw [Finset.abs_prod]
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro i _
       positivity
     · intro i _

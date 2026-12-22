@@ -45,13 +45,13 @@ theorem off_short_actual_whole_row_sigma_readout
   apply Finset.sum_congr rfl
   intro b hb
   by_cases h : B≤k ∧ k+1+a+b≤J ∧ a≤L ∧ b≤L
-  · rw [offShortActualSigmaCellSum,dif_pos h]
+  · rw [offShortActualSigmaCellSum,dite_eq_left h]
     let E := offShortActualCompatibleSigmaEquiv N d k B L J a b G base τ e hSort hComplete
       h.1 h.2.1 hD h.2.2.1 h.2.2.2
-    letI : Fintype (OffShortNativeCompatibleSigma N d a b k G τ e) := Fintype.ofEquiv _ E.symm
+    let : Fintype (OffShortNativeCompatibleSigma N d a b k G τ e) := Fintype.ofEquiv _ E.symm
     exact (off_short_actual_compatible_sigma_weight N d k B L J a b G base τ e hSort
       hComplete h.1 h.2.1 hD h.2.2.1 h.2.2.2 dial).symm
-  · rw [offShortActualSigmaCellSum,dif_neg h]
+  · rw [offShortActualSigmaCellSum,dite_eq_right h]
     apply Finset.sum_eq_zero
     intro z hz
     exfalso

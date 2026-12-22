@@ -61,7 +61,7 @@ private theorem ownedEagerBraceBits_measurableFibers {X : Type*}
   let key := ownedAddress kind owner core
   have h := compiledEagerBraceBits_measurableFibers (fun x o => get x (key o))
     (fun o => hGet (key o)) kind i children fuel tA tB tC rA rB rC
-  simpa only [ownedActivePassiveBits,run_relabelProgram,key] using
+  simpa only [ownedActivePassiveBits,run_relabelProgram,key,Function.comp_def] using
     h.comp (fun z => (z.1.map key,z.2))
 
 theorem frozen_ownedEagerBraceBits_signed_exact [Fintype O] [Fintype R] [DecidableEq R]

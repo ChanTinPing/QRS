@@ -135,7 +135,7 @@ theorem arbitrary_selector_actual_and_effective_answers_agree_until_geometry
     have ho' : Action.invoke c o∈xs := ho
     have hPref : xs<+:(U.run x).1 := U.markerGuard_run_is_prefix guard x []
     have hClean0 : good [] := by
-      simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+      simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
     have hClean : good xs := by
       simpa only [List.nil_append] using
         U.markerGuard_all_available_prefixes_good good x [] hClean0
@@ -218,7 +218,7 @@ theorem clean_arbitrary_effective_reads_unique_logical_owner
   have hEq : H.run x=G.run x := arbitrary_selector_actual_and_effective_answers_agree_until_geometry hinit
     seed seen ban D Js hRoot (fun J hJ=>(hWord J hJ).1) hCanon hAll hBan x
   have hInit : good [] := by
-    simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hClean : good (G.run x).1 := by
     simpa only [List.nil_append] using
       U.markerGuard_all_available_prefixes_good good x [] hInit (show (G.run x).1<+:(G.run x).1 by rfl)

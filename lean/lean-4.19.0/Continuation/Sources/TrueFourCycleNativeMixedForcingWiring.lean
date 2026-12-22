@@ -72,8 +72,8 @@ theorem native_raw_mixed_gate_is_three_actual_reads {d : ℕ} (S : Finset Offer)
   let μ : Measure (S→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
   let U (j : Fin 3) (x : S→ℝ) :=
     offSurvival S.toList (rosterClock S x) G (e j) (nativeGateCutoffs t s j)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hNo : ∀ᵐ x ∂μ,∀ a,x a≠s := by
     rw [ae_all_iff]
     intro a
@@ -86,10 +86,10 @@ theorem native_raw_mixed_gate_is_three_actual_reads {d : ℕ} (S : Finset Offer)
       intro a ha b hb hab
       have ha' := Finset.mem_toList.mp ha
       have hb' := Finset.mem_toList.mp hb
-      exact congrArg Subtype.val (hI (by simpa only [c,rosterClock,dif_pos ha',dif_pos hb'] using hab))
+      exact congrArg Subtype.val (hI (by simpa only [c,rosterClock,dite_eq_left ha',dite_eq_left hb'] using hab))
     have hCS (a : Offer) (ha : a∈S.toList) : c a≠s := by
       have ha' := Finset.mem_toList.mp ha
-      simpa only [c,rosterClock,dif_pos ha'] using hn ⟨a,ha'⟩
+      simpa only [c,rosterClock,dite_eq_left ha'] using hn ⟨a,ha'⟩
     have hz (j : Fin 3) (hj : j≠0) : nativeGateCutoffs t s j=s := by
       fin_cases j <;> simp_all [nativeGateCutoffs]
     have h0 : nativeGateCutoffs t s 0=t := rfl

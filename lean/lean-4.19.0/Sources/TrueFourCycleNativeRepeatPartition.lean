@@ -17,7 +17,7 @@ theorem off_native_painted_loss_mono {X Y : Type*} [DecidableEq X] [DecidableEq 
     A.card-(A.image f).card ≤ U.card-(U.image f).card := by
   classical
   have hSplit : A ∪ (U \ A) = U := union_sdiff_of_subset hAU
-  have hCard := Finset.card_sdiff hAU
+  have hCard := Finset.card_sdiff_of_subset hAU
   have hA := Finset.card_le_card hAU
   have hImage : (U.image f).card ≤ (A.image f).card + (U \ A).card := by
     calc

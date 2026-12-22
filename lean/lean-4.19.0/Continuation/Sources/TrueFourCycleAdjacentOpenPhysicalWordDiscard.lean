@@ -54,7 +54,7 @@ def adjacentKeptEndpointEquiv (g : Graph) (v : GraphVertex g) {D : ℝ} {L a c :
     · rintro ⟨j,hMiss⟩
       have hLink := x.val.property j
       unfold effectivePhysicalLink at hLink
-      rw [if_neg (fun h=>hMiss h.2)] at hLink
+      rw [ite_eq_right (fun h=>hMiss h.2)] at hLink
       exact hLink rfl
   invFun y := by
     let x : Fin (L+1)↪effectivePhysicalSpoke g v := ⟨y.val.val,y.property.1⟩
@@ -74,7 +74,7 @@ def adjacentKeptEndpointEquiv (g : Graph) (v : GraphVertex g) {D : ℝ} {L a c :
         · exact hh
         · exact (y.property.2.2 ⟨j,hh⟩).elim
       unfold effectivePhysicalLink
-      rw [if_pos ⟨hOff,hR⟩]
+      rw [ite_eq_left ⟨hOff,hR⟩]
       exact inv_ne_zero hD
     · intro i j hij hEnds hEdge
       exact y.property.2.1 ⟨i,j,hij,hEnds,hEdge⟩
@@ -118,7 +118,7 @@ theorem adjacent_open_physical_word_discard
     by_cases hI : Function.Injective x.val.val
     · by_cases hCh : adjacentEndpointProperChord x.val
       · unfold C
-        rw [if_pos ⟨hI,hCh⟩]
+        rw [ite_eq_left ⟨hI,hCh⟩]
         exact (hCov x.val).trans (le_add_of_nonneg_left (hR x.val))
       · have hMiss : adjacentEndpointNoRim x.val := by
           by_cases hh : adjacentEndpointNoRim x.val
@@ -130,7 +130,7 @@ theorem adjacent_open_physical_word_discard
         rw [hz,abs_zero]
         exact add_nonneg (hR _) (hC _)
     · unfold R
-      rw [if_pos hI]
+      rw [ite_eq_left hI]
       exact (hCov x.val).trans (le_add_of_nonneg_right (hC x.val))
   refine (Finset.sum_le_sum (fun x _=>hBad x)).trans ?_
   change (∑ x : {x : I // ¬adjacentEndpointKeep x},(R+C) x.val)≤_

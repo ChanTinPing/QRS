@@ -45,7 +45,7 @@ theorem adjacent_physical_survival_has_continuous_lifetime (m : ℝ→ℝ)
       max_le_max_left _ (min_le_min_left _ (sub_le_sub_left hst _))
     exact mul_le_mul (ha (adjacentPhysicalClip_mem _) (adjacentPhysicalClip_mem _) hClip)
       hRamp (le_max_left _ _) (hNon _ (adjacentPhysicalClip_mem _))
-  let F : StieltjesFunction :=
+  let F : StieltjesFunction ℝ :=
     ⟨fun t=>1-G t,fun a b h=>sub_le_sub_left (hG h) _,
       fun t=>(continuous_const.sub hC).continuousWithinAt⟩
   have hL : Tendsto F atBot (𝓝 (0:ℝ)) := by

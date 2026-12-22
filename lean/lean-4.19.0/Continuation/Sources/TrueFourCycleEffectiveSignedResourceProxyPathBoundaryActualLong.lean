@@ -60,7 +60,7 @@ theorem effective_native_boundary_actual_occupied_long {a v : ℝ}
   change 2200*((N:ℝ)^v)^3*nativeDegreeMovingStripe N i≤1 at hSmall
   refine ⟨τ,M,hM,?_⟩
   intro u S θ W F MM R U hU hUS len hLen m hMP hMC s hMS φ
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   obtain ⟨hW,_,hEnt,hFrow,hWrow,hFlat,hMask,hMass,hNum⟩:=hUse u
   have hh : 0<h := zero_lt_one.trans_le (native_moving_stripe_pointwise N hN i hg.1.1.1.1).1
   have hθ (e : CutEdge g) (z : ℝ) : 1/2≤θ e z := by

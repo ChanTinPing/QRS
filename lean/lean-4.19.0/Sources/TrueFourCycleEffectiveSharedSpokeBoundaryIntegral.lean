@@ -32,7 +32,7 @@ theorem effective_empty_right_spoke_integrand_packed {p : ℕ}
   change _ = effectiveRightEmptySpokeCenter ν t s a * effectiveSpokeLeftArm ν t a x
   have ha : a=m (Fin.last p) := effective_last_clock_data_value p m
   have hx (i : Fin (p+1)) (hi : i.val<p) : effectiveCompleteMarkPrefix x i=m i := by
-    rw [effectiveCompleteMarkPrefix,dif_pos hi]
+    rw [effectiveCompleteMarkPrefix,dite_eq_left hi]
     exact effective_last_clock_data_left p m ⟨i.val,hi⟩
   have ho := effective_window_prefix_congr _ _ hx a t
   have hd := effective_left_deadline_prefix_congr _ _ hx t

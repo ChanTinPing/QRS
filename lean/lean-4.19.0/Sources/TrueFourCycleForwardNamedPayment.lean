@@ -45,7 +45,7 @@ theorem clean_forward_named_probability
     PriorityClockLaw.clockMeasure clockMeasure cert ≤
       β^m*(ENNReal.ofReal (timeBudget D))^m*((m.factorial : ℝ≥0∞)⁻¹) := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let lengths := fun _ : Fin 1 => m
   let key' : (Σ j,Fin (lengths j)) ↪ OfferType os := forwardSinglePacket key
   let SA := Address Unit g (trimOffers os (forwardNamedBan key)) B
@@ -84,7 +84,7 @@ theorem clean_forward_named_probability
       simp only [Fin.prod_univ_one]
       calc
         _ ≤ ∏ i : Fin m, β*weightENN D (u 0 i) := by
-          apply Finset.prod_le_prod'
+          apply Finset.prod_le_prod
           intro i _
           exact hPair i _ (hUnit 0 i)
         _ = _ := by rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin])

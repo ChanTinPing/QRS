@@ -22,11 +22,11 @@ theorem adjacent_local_centered_unit_box {n : ℕ} (G : Graph) (m : CutEdge G→
   by_cases he : i=j
   · simp [adjacentLocalCentered,he]
   · by_cases hG : edge i.val j.val∈G.toFinset
-    · rw [adjacentLocalCentered,if_neg he,dif_pos hG]
+    · rw [adjacentLocalCentered,ite_eq_right he,dite_eq_left hG]
       apply abs_le.mpr
       have hh := hm ⟨edge i.val j.val,hG⟩
       exact ⟨by linarith only [hh.1,hc.2],by linarith only [hh.2,hc.1]⟩
-    · rw [adjacentLocalCentered,if_neg he,dif_neg hG,zero_sub,abs_neg,abs_of_nonneg hc.1]
+    · rw [adjacentLocalCentered,ite_eq_right he,dite_eq_right hG,zero_sub,abs_neg,abs_of_nonneg hc.1]
       exact hc.2
 
 /-- Changing the unused diagonal of the raw centered field is exact for

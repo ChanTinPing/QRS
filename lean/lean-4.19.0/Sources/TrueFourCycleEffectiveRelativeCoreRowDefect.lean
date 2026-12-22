@@ -14,7 +14,7 @@ theorem effective_offer_vertex_card (t : Offer) : (effectiveOfferVertices t).car
   have h₁ := t.ab
   have h₂ := t.bc
   unfold effectiveOfferVertices
-  rw [Finset.card_insert_of_not_mem,Finset.card_insert_of_not_mem,Finset.card_singleton]
+  rw [Finset.card_insert_of_notMem,Finset.card_insert_of_notMem,Finset.card_singleton]
   · simpa using h₂.ne
   · simp [h₁.ne,h₁.trans h₂ |>.ne]
 
@@ -38,7 +38,7 @@ theorem effective_offer_eq_edge_extra_vertex {e : Edge} {t s : Offer} {v : ℕ}
   let U : Finset ℕ := {e.1,e.2,v}
   have hUC : U.card=3 := by
     unfold U
-    rw [Finset.card_insert_of_not_mem,Finset.card_insert_of_not_mem,Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem,Finset.card_insert_of_notMem,Finset.card_singleton]
     · simpa using hv₂.symm
     · simp [hNE,hv₁.symm]
   have hS (t' : Offer) (he : e∈faceEdges t') (hv : v∈effectiveOfferVertices t') :

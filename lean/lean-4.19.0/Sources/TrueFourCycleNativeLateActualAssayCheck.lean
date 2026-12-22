@@ -68,7 +68,7 @@ theorem pairedOldChecks_measurable_on_fixed_word (cat : C→List O) (next : O→
     (L : List Q) :
     MeasurableSet {x : Q→ℝ |
       pairedOldChecks cat next fuel caller key mark old (L.map (fun p=>(p,x p)))=true} := by
-  simp only [pairedOldChecks,decide_eq_true_eq,Set.setOf_forall]
+  simp only [pairedOldChecks,decide_eq_true_eq,Set.ofPred_forall]
   exact MeasurableSet.iInter fun j=>
     capturedAssayCheck_measurable_on_fixed_word cat next (fuel j) (caller j) (key j) (mark j) (old j) L
 

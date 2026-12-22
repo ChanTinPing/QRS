@@ -59,7 +59,7 @@ theorem off_short_actual_root_relaxation_debt_rejected_words
       · simpa only [Y,Finset.filter_filter,P,v] using off_short_actual_compatible_cell_word_weight
           N d k B L J a b G base τ e hSort hComplete hWin.1 hWin.2 hD (by omega) (by omega) h
       · have hLeft : offShortActualOrderedLengthCell N d k B L J a b G base τ e hSort=∅ := by
-          apply Finset.eq_empty_iff_forall_not_mem.mpr
+          apply Finset.eq_empty_iff_forall_notMem.mpr
           intro z hz
           obtain ⟨hU,hA,hB⟩ := Finset.mem_filter.mp hz
           obtain ⟨_,_,_,hWin',_,_⟩ :=

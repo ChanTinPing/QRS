@@ -31,15 +31,15 @@ theorem off_short_old_actual_sigma_distinct_roles
   rcases hS with rfl|rfl <;> rcases hT with rfl|rfl
   · exact (hNe rfl).elim
   · have hX : x=σ.c := by
-      simp only [offExposeEndpoints,Prod.fst,Prod.snd,Finset.mem_insert,Finset.mem_singleton] at hX₁ hX₂
+      simp only [offExposeEndpoints,Finset.mem_insert,Finset.mem_singleton] at hX₁ hX₂
       rcases hX₁ with h|h
       · rcases hX₂ with h'|h'
         · exact (σ.ab.ne (h.symm.trans h')).elim
         · exact h'
       · exact h
     subst x
-    simp only [offShortFormalOther,Prod.fst,Prod.snd,
-      if_neg (σ.ab.trans σ.bc).ne.symm,if_neg σ.bc.ne.symm]
+    simp only [offShortFormalOther,
+      ite_eq_right (σ.ab.trans σ.bc).ne.symm,ite_eq_right σ.bc.ne.symm]
     have hAB : C.φ σ.a≠C.φ σ.b := by
       have he : edge (C.φ σ.a) (C.φ σ.b)∈faceEdges (C.physical σ) := by
         rw [hFace]
@@ -51,15 +51,15 @@ theorem off_short_old_actual_sigma_distinct_roles
     simp only [Finset.mem_insert,Finset.mem_singleton,edge_comm]
     tauto
   · have hX : x=σ.c := by
-      simp only [offExposeEndpoints,Prod.fst,Prod.snd,Finset.mem_insert,Finset.mem_singleton] at hX₁ hX₂
+      simp only [offExposeEndpoints,Finset.mem_insert,Finset.mem_singleton] at hX₁ hX₂
       rcases hX₂ with h|h
       · rcases hX₁ with h'|h'
         · exact (σ.ab.ne (h.symm.trans h')).elim
         · exact h'
       · exact h
     subst x
-    simp only [offShortFormalOther,Prod.fst,Prod.snd,
-      if_neg (σ.ab.trans σ.bc).ne.symm,if_neg σ.bc.ne.symm]
+    simp only [offShortFormalOther,
+      ite_eq_right (σ.ab.trans σ.bc).ne.symm,ite_eq_right σ.bc.ne.symm]
     have hAB : C.φ σ.a≠C.φ σ.b := by
       have he : edge (C.φ σ.a) (C.φ σ.b)∈faceEdges (C.physical σ) := by
         rw [hFace]

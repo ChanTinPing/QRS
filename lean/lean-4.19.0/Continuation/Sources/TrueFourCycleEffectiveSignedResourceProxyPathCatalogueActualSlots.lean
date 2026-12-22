@@ -21,7 +21,7 @@ theorem effective_proxy_slot_index_actual_incidence (g : Graph) (T : Finset Offe
   unfold effectiveProxyPhysicalSlotIndex
   have H : ∃ k : Fin 3,rawProxyPhysicalIncidence g T hw q k=
       rawProxyPhysicalIncidence g T hw q i := ⟨i,rfl⟩
-  rw [dif_pos H]
+  rw [dite_eq_left H]
   exact raw_proxy_physical_incidence_injective g T hw q H.choose_spec
 
 /-- Literal external effective active/neutral scalar when indexed by

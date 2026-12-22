@@ -39,9 +39,9 @@ theorem off_short_native_retained_lower_tail
   let F (N i : ℕ) (G : Graph) := offNativeRetainedDialScore N (depth N i) G (A N i G) (grad N i G)
   have hC (N i : ℕ) (G : Graph) : Continuous (F N i G) := by
     unfold F offNativeRetainedDialScore
-    simpa only [mul_div_assoc] using
-      (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-        (off_native_retained_signed_dial_continuous N (depth N i) G (A N i G) (grad N i G) 1)
+    simp only [mul_div_assoc]
+    exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+      (off_native_retained_signed_dial_continuous N (depth N i) G (A N i G) (grad N i G) 1)
   exact off_short_accepted_integrated_phase_tail good F price hC hPay hSum hGuard ε hε
 
 end

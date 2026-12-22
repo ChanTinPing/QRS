@@ -144,7 +144,7 @@ theorem fixed_long_mixed_exterior_chamber_payment
   apply le_trans ?_ hBound'
   have hMeas : MeasurableSet pay :=
     measurable_paid_chamber_of_bank read old (fun i : I=>i.2.val) (fun _=>q) oldPin
-      (measurable_pi_lambda _ (fun _=>measurable_pi_apply _)) key (fun i=>slot (src i.1)) id
+      (Measurable.of_eval (fun _=>measurable_pi_apply _)) key (fun i=>slot (src i.1)) id
   apply event_le_restricted_split_measure ν split event C pay hMeas
   intro x hx
   obtain ⟨hOld,hTime,hUnit,hRows⟩ := hEvent x hx
@@ -167,7 +167,7 @@ theorem fixed_long_mixed_exterior_chamber_payment
         intro j u hu
         rw [(catalog_mem.mp (retainedSideCatalog_subset _ _ hu)).1]
         cases hj : j with
-        | inl t => simp [c,hj,initialFreshRows,rootCall,History.empty,hQ]
+        | inl t => simp [c,initialFreshRows,rootCall,History.empty,hQ]
         | inr t => simpa [c,hj,initialFreshRows,attachCallTag] using (hCats t).2.2)
       oldPin (pF∘eF) (fun i u=>taggedAttachmentScopeEmbedding ban (u,rSide i u))
       x key hPA (by intro i u; exact hA i u)

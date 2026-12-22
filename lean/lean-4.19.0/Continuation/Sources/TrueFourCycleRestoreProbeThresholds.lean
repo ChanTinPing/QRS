@@ -76,19 +76,19 @@ theorem restore_product_bits_is_threshold (J : Finset I) (x : I→ℝ) (u : ℝ)
     constructor
     · intro h i hi
       have hh := h i
-      simpa only [if_pos hi,restoreReadCut] using hh
+      simpa only [ite_eq_left hi,restoreReadCut] using hh
     · intro h i
       by_cases hi : i∈J <;> simp [restoreReadCut,hi,h]
   rw [h]
   by_cases hAll : ∀ i∈J,u<x i
   · rw [show (∏ i∈J,restoreRealBit (u<x i))=(∏ _i∈J,(1:ℝ)) from
-      prod_congr rfl (fun i hi=>if_pos (hAll i hi))]
-    rw [show restoreRealBit (∀ i∈J,u<x i)=1 from if_pos hAll]
+      prod_congr rfl (fun i hi=>ite_eq_left (hAll i hi))]
+    rw [show restoreRealBit (∀ i∈J,u<x i)=1 from ite_eq_left hAll]
     exact prod_const_one
-  · rw [show restoreRealBit (∀ i∈J,u<x i)=0 from if_neg hAll]
-    push_neg at hAll
+  · rw [show restoreRealBit (∀ i∈J,u<x i)=0 from ite_eq_right hAll]
+    push Not at hAll
     obtain ⟨i,hi,hBad⟩ := hAll
-    exact prod_eq_zero hi (if_neg (not_lt.mpr hBad))
+    exact prod_eq_zero hi (ite_eq_right (not_lt.mpr hBad))
 
 omit [Fintype I] [DecidableEq I] in
 theorem restore_mul_probes_one_event (r s : I→Option ℝ) (x : I→ℝ) :

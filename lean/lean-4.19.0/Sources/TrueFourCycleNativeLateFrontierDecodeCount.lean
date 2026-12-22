@@ -50,7 +50,7 @@ theorem actual_retained_mark_decodes_its_old_word
     decodedOldWord seed ban rows marks z=some w := by
   classical
   unfold decodedOldWord
-  rw [dif_pos (show ∃ w,HasDecodedOldWord seed ban rows marks z w from ⟨w,h⟩)]
+  rw [dite_eq_left (show ∃ w,HasDecodedOldWord seed ban rows marks z w from ⟨w,h⟩)]
   congr 1
   exact decoded_old_word_determined_by_the_one_mark seed ban rows marks z _ _
     (Classical.choose_spec _) h

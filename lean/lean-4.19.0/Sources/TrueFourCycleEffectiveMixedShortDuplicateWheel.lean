@@ -69,7 +69,7 @@ theorem effective_short_native_duplicate_wheel_mean (p q k r : ℕ) {a : ℝ} (h
   refine (hMean h C hC good w hCap).trans_eq ?_
   change 2*(E/h^(k+1))*(N:ℝ)*h=2*E*(N:ℝ)/h^k
   rw [pow_succ h]
-  field_simp [hh.ne']; ring
+  field_simp [hh.ne']
 
 #print axioms effective_short_native_duplicate_wheel_mean
 end

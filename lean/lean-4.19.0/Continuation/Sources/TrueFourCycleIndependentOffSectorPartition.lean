@@ -44,7 +44,7 @@ theorem off_first_return_long_iff (u v w z : Bool) (r m k : ℕ) :
       u=false ∧ v=true ∧ w=true ∧ r=1 ∧ z=false ∧ k≤m := by
   cases u <;> cases v <;> cases w <;> cases z <;>
     by_cases h0 : r=0 <;> by_cases h1 : r=1 <;> by_cases h2 : r=2 <;>
-    by_cases hk : m<k <;> simp_all [offSecondSector, Nat.not_lt]
+    by_cases hk : m<k <;> simp_all [offSecondSector]
   all_goals split <;> simp
 
 /-- Exact no-loss partition: classify actual ordered marked occurrences

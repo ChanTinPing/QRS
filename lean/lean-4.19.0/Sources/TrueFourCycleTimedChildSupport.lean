@@ -29,17 +29,17 @@ theorem timedBatch_recorded_invoke_is_direct_or_child
     · have hBody : (run a v).1⊆(timedBatch run c t ((a,v)::ls)).1 := by
         intro z hz
         cases hPass : (run a v).2
-        · simp only [timedBatch,hv,if_pos,hPass,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append]
+        · simp only [timedBatch,hv,ite_eq_left,hPass,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append]
           exact Or.inr (Or.inl hz)
-        · simp only [timedBatch,hv,if_pos,hPass,List.mem_cons]
+        · simp only [timedBatch,hv,ite_eq_left,hPass,List.mem_cons]
           exact Or.inr hz
       have had :
         Action.invoke d o=Action.invoke c a ∨ Action.invoke d o∈(run a v).1 ∨
           Action.invoke d o∈(timedBatch run c t ls).1 ∧ (run a v).2=false := by
         cases hPass : (run a v).2
-        · simp only [timedBatch,hv,if_pos,hPass,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append] at h
+        · simp only [timedBatch,hv,ite_eq_left,hPass,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append] at h
           simpa [hPass] using h
-        · simp only [timedBatch,hv,if_pos,hPass,List.mem_cons] at h
+        · simp only [timedBatch,hv,ite_eq_left,hPass,List.mem_cons] at h
           exact h.elim Or.inl (fun h => Or.inr (Or.inl h))
       rcases had with he|hC|⟨hT,hRun⟩
       · obtain ⟨rfl,rfl⟩ := Action.invoke.inj he
@@ -47,7 +47,7 @@ theorem timedBatch_recorded_invoke_is_direct_or_child
       · exact Or.inr ⟨(a,v),List.mem_cons_self,hv,hC,hBody⟩
       · have hTail : (timedBatch run c t ls).1⊆(timedBatch run c t ((a,v)::ls)).1 := by
           intro z hz
-          simp only [timedBatch,hv,if_pos,hRun,Bool.false_eq_true,if_false,List.mem_cons,List.mem_append]
+          simp only [timedBatch,hv,ite_eq_left,hRun,Bool.false_eq_true,ite_false,List.mem_cons,List.mem_append]
           exact Or.inr (Or.inr hz)
         rcases ih hT with ⟨rfl,v,hV,hvt,hS⟩|⟨p,hV,hvt,hM,hS⟩
         · exact Or.inl ⟨rfl,v,List.mem_cons_of_mem _ hV,hvt,hS.trans hTail⟩

@@ -98,7 +98,7 @@ theorem effective_proxy_actual_conditional_row_cap :
   have hDeg (w : SuffixRanks A G) :
       (degree (H w) u.val:ℝ)≤2*Real.sqrt (n:ℝ)+(n:ℝ)*bit (q w) := by
     by_cases hb : q w=true
-    · simp only [hb,bit,if_true,mul_one]
+    · simp only [hb,bit,ite_true,mul_one]
       linarith only [hFull w,Real.sqrt_nonneg (n:ℝ)]
     · have hU : (degree (H w) u.val:ℝ)< (1+z)*d := lt_of_not_ge fun H₀=>
         hb ((t4ClassicalBit_iff _).mpr ⟨u,Or.inr H₀⟩)
@@ -106,7 +106,7 @@ theorem effective_proxy_actual_conditional_row_cap :
         (mul_le_mul_of_nonneg_right (show 1+z≤2 by linarith) hd).trans
           (mul_le_mul_of_nonneg_left hS (by norm_num))
       have hf : q w=false := Bool.eq_false_iff.mpr hb
-      simpa only [hf,bit,Bool.false_eq_true,if_false,mul_zero,add_zero] using hU.le.trans hUp
+      simpa only [hf,bit,Bool.false_eq_true,ite_false,mul_zero,add_zero] using hU.le.trans hUp
   have H' : mean P (fun w=>(degree (H w) u.val:ℝ))≤
       2*Real.sqrt (n:ℝ)+(n:ℝ)*effectiveProxyConditionalDegreeFailure n h := by
     unfold mean effectiveProxyConditionalDegreeFailure prob

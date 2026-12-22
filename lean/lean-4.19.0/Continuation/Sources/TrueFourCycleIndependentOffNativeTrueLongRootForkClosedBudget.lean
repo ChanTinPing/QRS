@@ -53,7 +53,7 @@ theorem off_native_true_long_root_signed_relative_budget
   have hs := off_native_true_long_root_signed_clock J L hJL S
   change (∑ w∈R,c w)=_ at hs
   rw [hs]
-  exact add_le_add_left hErr _
+  exact add_le_add_right hErr _
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

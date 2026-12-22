@@ -32,7 +32,7 @@ theorem measurable_open_wedge_raw_small {g : Graph} {os : List Offer} {B m : ℕ
     MeasurableSet (openWedgeRawSmall hi seed seen phys p q r t) := by
   have h := (measurableSet_native_six_excess hi phys.symm (phys p) (r 0) (r 1) (r 2)
     (t 0) (t 1) (t 2) q seed seen (·≤1)).preimage (nativeFin2TapeEquiv os).measurable
-  simpa only [Set.preimage_setOf_eq,nativeFin2TapeEquiv_apply,openWedgeRawSmall,
+  simpa only [Set.preimage_ofPred_eq,nativeFin2TapeEquiv_apply,openWedgeRawSmall,
     true_raw_six_jobs_are_canonical hi phys p r t] using h
 
 theorem bounded_two_stage_score_discard {X : Type*} [MeasurableSpace X] (ν : Measure X)
@@ -60,7 +60,7 @@ theorem bounded_two_stage_score_discard {X : Type*} [MeasurableSpace X] (ν : Me
   have hB (x) : |small.indicator a x|≤1 := by
     by_cases hx : x∈small
     · simpa only [Set.indicator_of_mem hx] using hAb x
-    · simp [Set.indicator_of_not_mem hx]
+    · simp [Set.indicator_of_notMem hx]
   have hLoss := integral_signed_discard_by_outer_mass ν (small.indicator a) hA hB raw rawᶜ hr
     (Filter.Eventually.of_forall (fun _ hb _=>hb))
   calc
@@ -89,9 +89,9 @@ theorem actual_open_wedge_raw_capped_discard {g : Graph} {os : List Offer} {B m 
       (ν (rawᶜ∪dirty)).toReal+(ν rawᶜ).toReal := by
   classical
   intro r ν F f raw small hCover
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hTape : Measurable (nativeFin2Tape (os:=os)) := by
     rw [show nativeFin2Tape (os:=os) = ⇑(nativeFin2TapeEquiv os) from
       (funext (nativeFin2TapeEquiv_apply os)).symm]

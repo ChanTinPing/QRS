@@ -61,7 +61,7 @@ theorem recordCheckedProgram_measurable_fibers
           exact (hOk z.1 z.2).compl
       · have he : {x | (z.1,(z.2,ok (List.map (fun q=>(q,get x q)) z.1) z.2))=y}=∅ := by
           ext x
-          simp only [Set.mem_setOf_eq,Set.mem_empty_iff_false,iff_false]
+          simp only [Set.mem_ofPred_eq,Set.mem_empty_iff_false,iff_false]
           intro hx
           apply hData
           exact congrArg (fun w : List Q×(A×Bool)=>(w.1,w.2.1)) hx
@@ -75,7 +75,7 @@ theorem checked_read_scope_accept_iff {Q A : Type*} (P : Program Q ℝ A)
       (fun z=>accept (z.1,z.2.1) ∧ z.2.2=true) ↔
       get∈stoppedScopeCell P read accept ∧
       ok ((P.run get).1.map (fun a=>(a,get a))) (P.run get).2=true := by
-  simp only [stoppedScopeCell,Set.mem_setOf_eq,recordCheckedProgram_run,List.nil_append,and_assoc]
+  simp only [stoppedScopeCell,Set.mem_ofPred_eq,recordCheckedProgram_run,List.nil_append,and_assoc]
 
 end
 end JSP960.TrueFourCycle

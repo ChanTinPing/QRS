@@ -51,7 +51,7 @@ theorem actual_paid_mark_birth_ordinal_under_zero_extra
       hAt.1 hKnown hEnabled h
     have hAll := extraSnapshot_monotone_append P hHost hChrono hCanon hSeed he
     rw [←hFullEq,hZero] at hAll
-    exact Finset.not_mem_empty _ hAll
+    exact Finset.notMem_empty _ hAll
   let beforeMark := pre++[oneRead]
   have hTb : (visit P J.caller J.offer).third∉advance P seen beforeMark := by
     simpa [beforeMark,oneRead] using hFresh
@@ -81,7 +81,6 @@ theorem actual_paid_mark_birth_ordinal_under_zero_extra
     omega
   refine ⟨⟨b.length,hlt⟩,rfl,?_⟩
   have hGet := congrArg (fun zs : List PivotVisit => zs[b.length]?) ha
-  dsimp only at hGet
   rw [List.getElem?_eq_getElem hlt,List.getElem?_append_right le_rfl,Nat.sub_self] at hGet
   exact Option.some.inj hGet
 

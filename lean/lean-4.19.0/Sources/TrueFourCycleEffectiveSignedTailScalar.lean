@@ -2,7 +2,7 @@ module
 
 public import TrueFourCycleEffectiveSignedNativeLossPower
 public import TrueFourCycleEffectiveRelativePortProductCentre
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -52,7 +52,7 @@ theorem effective_signed_tail_margin_power (K : ℕ) {v : ℝ} (hv : 0<v)
       _ ≤ (Real.exp (2*ρ))^(K+1) :=
         pow_le_pow_left₀ (by positivity) (by
           linarith only [Real.add_one_le_exp (2*ρ)]) _
-      _ = Real.exp (((K+1:ℕ):ℝ)*(2*ρ)) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (((K+1:ℕ):ℝ)*(2*ρ)) := (Real.exp_natCast_mul _ _).symm
       _ ≤ 2 := (Real.exp_le_exp.mpr hprod).trans_eq (Real.exp_log (by norm_num))
   refine ⟨h2,?_⟩
   intro α β hα hab hβ
@@ -66,7 +66,7 @@ theorem effective_signed_tail_margin_power (K : ℕ) {v : ℝ} (hv : 0<v)
           (mul_le_mul_of_nonneg_left hΔ (by positivity))
       _ = (24000*(K+1:ℕ)*ζ)*X^4 + 12000*ζ*X^6 := by unfold ρ; ring
       _ ≤ (24000*(K+1:ℕ)*ζ)*X^6+12000*ζ*X^6 :=
-        add_le_add_right (mul_le_mul_of_nonneg_left hXpow (by positivity)) _
+        add_le_add_left (mul_le_mul_of_nonneg_left hXpow (by positivity)) _
       _ = _ := by unfold C; push_cast; ring
   have hB : (C:ℝ)*(N:ℝ)^(8198*v+canonicalBFLGamma/10)*ζ≤1 := by
     have H := (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right

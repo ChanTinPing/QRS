@@ -72,7 +72,7 @@ theorem off_thin_link_chain_graft
     refine ⟨(t,edge x y)::W,⟨hFace,rfl,hsy,hTrace⟩,
       ⟨ht,hParent,hp₁,hp₂,hNe,hAllowed⟩,by simp [hLen],?_⟩
     have hStep : degreeGateWordEnd (edge x s) ((t,edge x y)::W)=degreeGateWordEnd (edge x y) W := by
-      simpa using degree_gate_word_end_append (edge x s) [(t,edge x y)] W
+      simpa [degreeGateWordEnd] using degree_gate_word_end_append (edge x s) [(t,edge x y)] W
     rw [hStep,hEnd]
     cases R <;> simp [List.getLast?]
 

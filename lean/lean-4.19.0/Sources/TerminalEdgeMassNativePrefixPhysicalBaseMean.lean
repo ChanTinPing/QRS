@@ -29,16 +29,16 @@ theorem degree_gate_physical_base_mean_deriv (g : Graph) (T : Finset Offer)
     (fun i q hq=>degree_gate_physical_catalog_incident g T hw i q hq) s hs).1
   let F (e : Edge) := if he : e∈g.toFinset then (C.degreeGateParameterLogForce τ (Z s) (Y s) h ⟨e,he⟩).v 0 else 0
   have hE (e : Edge) (he : e∈g.toFinset) : HasDerivAt (fun t=>z t e) (F e) s := by
-    simpa only [z,F,degreeGateLiftCutEdge,dif_pos he] using hF ⟨e,he⟩
+    simpa only [z,F,degreeGateLiftCutEdge,dite_eq_left he] using hF ⟨e,he⟩
   have hSum : HasDerivAt (fun t=>∑ e∈g.toFinset,z t e) (∑ e∈g.toFinset,F e) s :=
-    HasDerivAt.sum (fun e he=>hE e he)
+    HasDerivAt.fun_sum (fun e he=>hE e he)
   have hEforce (e : Edge) (he : e∈g.toFinset) :
       F e=1-(∑ q∈T.filter (fun q=>e∈q.edges),P q e)/h := by
     let e₀ : CutEdge g := ⟨e,he⟩
     have hY (i : CutEdge g) (q : CutFace T) : (Y s i q).v 0<1 :=
       degree_gate_parameter_clamped_hit_lt_one C τ M hM h S hh hS hCut s i q 0
     have H := degree_gate_lifted_physical_force_eq g T hw τ (Z s) (Y s) 0 h (by simp) e₀ hY
-    simp only [F,dif_pos he,P]
+    simp only [F,dite_eq_left he,P]
     simpa only [degreeGateAttenuation,mul_zero,sub_zero,ite_self,one_mul] using H
   have hQsum :
       (∑ e∈g.toFinset,∑ q∈T.filter (fun q=>e∈q.edges),P q e) =

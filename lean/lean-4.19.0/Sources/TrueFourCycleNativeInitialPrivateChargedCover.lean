@@ -196,7 +196,7 @@ theorem actual_private_pivot_in_its_charged_decoded_code
   have hPassP (j : (S×Bool)⊕K₀) :
       privateRowPass (retainedSideCatalog {ter (cl j).root} (cl j)) q (mark (src j)) (bank j) := by
     cases j <;> exact hPass₀ _
-  rw [chargedInitialDecodedEvent,if_pos hG]
+  rw [chargedInitialDecodedEvent,ite_eq_left hG]
   let mark' (j : DecodedInitialChartMarks ban v vs code) := x (decodedInitialMarkKey ban v vs τ code j,
     decodedInitialSelector ban v vs code num i (decodedInitialLane ban v vs code j)
       (decodedInitialMarkKey ban v vs τ code j))
@@ -211,8 +211,9 @@ theorem actual_private_pivot_in_its_charged_decoded_code
     rw [hRk,hRk]
     exact hRankP (fM i) (fM j) hc hM'
   · intro j
-    change privateRowPass (retainedSideCatalog {decodedInitialTerminal ban v vs code
-      (decodedInitialRow ban v vs code j).root} (decodedInitialRow ban v vs code j)) q
+    change privateRowPass (retainedSideCatalog
+      ({decodedInitialTerminal ban v vs code (decodedInitialRow ban v vs code j).root} : Set _)
+      (decodedInitialRow ban v vs code j)) q
       (mark' (decodedInitialSrc ban v vs code j))
       (fun a=>x (taggedAttachmentScopeEmbedding ban
         (a,decodedInitialSelector ban v vs code num i (decodedInitialLane ban v vs code

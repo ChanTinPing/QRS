@@ -58,7 +58,7 @@ theorem longInjective_actual_retained_schedule
     refine ⟨q+J+1,?_⟩
     intro d hd base e b hb
     let dial : ℝ≥0∞ := ENNReal.ofReal b
-    letI : Fact (dial≤1) := ⟨by simpa [dial] using ENNReal.ofReal_le_ofReal hb.2⟩
+    let : Fact (dial≤1) := ⟨by simpa [dial] using ENNReal.ofReal_le_ofReal hb.2⟩
     have hBReal : dial.toReal=b := ENNReal.toReal_ofReal hb.1
     have H := hr d hd base e hSort dial
     rw [hBReal] at H
@@ -77,7 +77,7 @@ theorem longInjective_actual_retained_schedule
   have hq : q0 N i G≤d := (Finset.le_sup hV).trans hd
   have H := hN i G hG
   unfold q0 at hq
-  rw [dif_pos H] at hq
+  rw [dite_eq_left H] at hq
   exact H.choose_spec d hq
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

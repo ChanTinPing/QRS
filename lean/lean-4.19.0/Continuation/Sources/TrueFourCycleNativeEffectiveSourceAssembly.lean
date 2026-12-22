@@ -64,24 +64,24 @@ theorem native_physical_minus_owned_half_exact (n : ℕ) (T : Offer)
   unfold nativePhysicalHalfBraceAtPrefix nativeOwnedTransferCellError
   dsimp only
   by_cases hGood : traceGood (nativeC4Strong n) 0 g h ∧ Eligible G T
-  · rw [if_pos hGood,dif_pos hGood]
+  · rw [ite_eq_left hGood,dite_eq_left hGood]
     have hC (C : OwnedMarkedCore) : nativeOwnedHalfBraceAtPrefix n T roots t h C=
       (1/2:ℝ)*∑ p : OfferType os,∫ x,nativeOwnedCellRawScore hi T (roots 0).val C phys p q
         (fun j=>nativeSeedScanRoot all (2*q) hGood.2 (roots j)) t x
         ∂(PriorityClockLaw.clockMeasure clockMeasure) := by
       cases C <;>
         simp only [nativeOwnedHalfBraceAtPrefix,nativeConeCanonicalOwnCell,
-          nativeTetraCanonicalOwnCell,g,G,all,q,os,phys,hi,if_pos hGood.1,dif_pos hGood.2]
+          nativeTetraCanonicalOwnCell,g,G,all,q,os,phys,ite_eq_left hGood.1,dite_eq_left hGood.2]
     simp_rw [hC,←Finset.mul_sum,←mul_sub,abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤1/2)]
     rfl
-  · rw [if_neg hGood,dif_neg hGood]
+  · rw [ite_eq_right hGood,dite_eq_right hGood]
     have hC (C : OwnedMarkedCore) : nativeOwnedHalfBraceAtPrefix n T roots t h C=0 := by
       by_cases hh : traceGood (nativeC4Strong n) 0 g h
       · have hN : ¬Eligible G T := fun hT=>hGood ⟨hh,hT⟩
         cases C <;> simp only [nativeOwnedHalfBraceAtPrefix,nativeConeCanonicalOwnCell,
-          nativeTetraCanonicalOwnCell,g,G,if_pos hh,dif_neg hN]
+          nativeTetraCanonicalOwnCell,g,G,ite_eq_left hh,dite_eq_right hN]
       · cases C <;> simp only [nativeOwnedHalfBraceAtPrefix,nativeConeCanonicalOwnCell,
-          nativeTetraCanonicalOwnCell,g,if_neg hh]
+          nativeTetraCanonicalOwnCell,g,ite_eq_right hh]
     simp [hC]
 
 def nativeOwnedTetraCellError (n : ℕ) (T : Offer)

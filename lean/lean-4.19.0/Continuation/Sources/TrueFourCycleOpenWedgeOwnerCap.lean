@@ -106,9 +106,9 @@ theorem nonzero_raw_open_wedge_owner_has_capped_length
     have hSeed : (e j).val∈conePathSeed v xs := by
       fin_cases j
       · change (e 0).val∈conePathSeed v xs
-        rw [he₀,hA]; simp [conePathSeed,coneSpoke]
+        rw [he₀,hA]; simp [conePathSeed]
       · change (e 1).val∈conePathSeed v xs
-        rw [he₁,hC]; simp [conePathSeed,coneSpoke]
+        rw [he₁,hC]; simp [conePathSeed]
       · change (e 2).val∈conePathSeed v xs
         rw [he₂,hFake]; simp [conePathSeed,xs]
     rw [hRaw]

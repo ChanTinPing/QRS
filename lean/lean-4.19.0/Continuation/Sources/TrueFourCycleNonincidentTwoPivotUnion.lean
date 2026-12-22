@@ -16,7 +16,7 @@ theorem accepted_offer_edges_in_start (g : Graph) (ts : List Offer) :
   | cons A ts ih =>
     by_cases hA : Eligible g A
     · intro T hT e he
-      simp only [scan,hA,if_true,List.mem_cons] at hT
+      simp only [scan,hA,ite_true,List.mem_cons] at hT
       rcases hT with rfl|hT
       · exact (eligible_iff_edges.mp hA) e he
       · exact mem_of_mem_remove (ih _ T hT e he)
@@ -31,7 +31,7 @@ theorem scan_accepted_disjoint_edge (g : Graph) (ts : List Offer) (hg : g.Nodup)
   | cons T ts ih =>
     by_cases hT : Eligible g T
     · intro A hA B hB hAB e he hBedge
-      simp only [scan,hT,if_true,List.mem_cons] at hA hB
+      simp only [scan,hT,ite_true,List.mem_cons] at hA hB
       rcases hA with rfl|hA
       · rcases hB with rfl|hB
         · exact hAB rfl
@@ -96,14 +96,14 @@ theorem openedOrder_filter_roster
       simp only [mem_openedOrder,List.mem_filter]
       tauto)
   let R (a b : Offer) := p a<p b ∨ a=b
-  letI : IsAntisymm Offer R := ⟨by
+  let : Std.Antisymm R := ⟨by
     intro A B hAB hBA
     rcases hAB with hAB|h
     · rcases hBA with hBA|h
       · exact False.elim (lt_asymm hAB hBA)
       · exact h.symm
     · exact h⟩
-  apply List.eq_of_perm_of_sorted (r:=R) hPerm
+  refine List.Perm.eq_of_pairwise' (r:=R) ?_ ?_ hPerm
   · exact (openedOrder_sorted (hN.filter keep) p (hI.mono (fun _ hA=>hF _ hA)) s).imp Or.inl
   · exact ((openedOrder_sorted hN p hI s).filter keep).imp Or.inl
 

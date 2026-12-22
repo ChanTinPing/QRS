@@ -71,7 +71,7 @@ theorem effective_shared_mark_rest_is_two_arms {L : ℕ} (j : Fin L)
     omega
   by_cases hL : i=Sum.inl j.castSucc
   · subst i
-    rw [effectiveSharedFactorRest,if_pos rfl, effective_left_deadline_remove_last j _
+    rw [effectiveSharedFactorRest,ite_eq_left rfl, effective_left_deadline_remove_last j _
       _ _ (fun h=>hN (Sum.inl.inj h).symm) hi]
     have hR : effectiveRightDeadline marks j.rev.val s
         (Sum.inl j.castSucc)=none := by
@@ -81,14 +81,14 @@ theorem effective_shared_mark_rest_is_two_arms {L : ℕ} (j : Fin L)
     rw [hR,effective_deadline_merge_right_none]
   · by_cases hR : i=Sum.inl j.succ
     · subst i
-      rw [effectiveSharedFactorRest,if_neg hL,if_pos rfl,
+      rw [effectiveSharedFactorRest,ite_eq_right hL,ite_eq_left rfl,
         effective_right_deadline_remove_last j _ _ _ hL hi]
       have hL' : effectiveLeftDeadline marks j.val t (Sum.inl j.succ)=none := by
         rw [effective_left_spoke_none]
         simp
       rw [hL']
       cases effectiveRightDeadline marks j.rev.val s (Sum.inl j.succ) <;> rfl
-    · rw [effectiveSharedFactorRest, if_neg hL,if_neg hR,
+    · rw [effectiveSharedFactorRest, ite_eq_right hL,ite_eq_right hR,
         effective_left_deadline_remove_last j _ _ _ hR hi,
         effective_right_deadline_remove_last j _ _ _ hL hi]
 

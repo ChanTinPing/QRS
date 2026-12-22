@@ -22,13 +22,13 @@ private theorem sorted_face_exists {x y z : ℕ} (hxy : x ≠ y)
     rcases lt_or_gt_of_ne hxz with hxz|hzx <;>
     rcases lt_or_gt_of_ne hyz with hyz|hzy
   · exact ⟨⟨x,y,z,hxy,hyz⟩,rfl⟩
-  · exact ⟨⟨x,z,y,hxz,hzy⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨x,z,y,hxz,hzy⟩,by ext a; simp [or_comm]⟩
   · omega
-  · exact ⟨⟨z,x,y,hzx,hxy⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
-  · exact ⟨⟨y,x,z,hyx,hxz⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨z,x,y,hzx,hxy⟩,by ext a; simp [or_comm,or_left_comm]⟩
+  · exact ⟨⟨y,x,z,hyx,hxz⟩,by ext a; simp [or_left_comm]⟩
   · omega
-  · exact ⟨⟨y,z,x,hyz,hzx⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
-  · exact ⟨⟨z,y,x,hzy,hyx⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨y,z,x,hyz,hzx⟩,by ext a; simp [or_comm,or_left_comm]⟩
+  · exact ⟨⟨z,y,x,hzy,hyx⟩,by ext a; simp [or_comm,or_left_comm]⟩
 
 private theorem seed_edge_not_from_positive_rank {E : Enrollment} {x y : ℕ}
     (hx : 0<E.rank x) : edge x y∉E.seed := by

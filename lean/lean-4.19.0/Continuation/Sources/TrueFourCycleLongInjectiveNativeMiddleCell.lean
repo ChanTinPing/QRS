@@ -45,7 +45,7 @@ theorem longInjective_middle_cell_card
     unfold Z longInjectiveMiddleCellAt at hz
     split at hz
     · exact ⟨(mem_filter.mp hz).2.1,(mem_filter.mp hz).1⟩
-    · exact False.elim (Finset.not_mem_empty z hz)
+    · exact False.elim (Finset.notMem_empty z hz)
   refine (Finset.card_le_card_of_injOn P (t:=longInjectiveRawPairCover T e none k a b)
     (fun z hz=>?_ ) ?_).trans (longInjective_rawPairCover_card T D hR e none k a b)
   · obtain ⟨hE,hS⟩ := hKeys z hz
@@ -122,7 +122,7 @@ theorem longInjective_middle_cell_mass
           mul_le_mul_of_nonneg_right
             (longInjective_positive_coefficient_growth m δ ρ hδ₁ hρ₁) (by positivity)
         _ = W := by unfold W; ring
-    · exact False.elim (Finset.not_mem_empty z hz)
+    · exact False.elim (Finset.notMem_empty z hz)
   refine (sum_le_sum hPoint).trans ?_
   simp only [sum_const,nsmul_eq_mul]
   exact longInjective_middle_factorial_cell h (D:ℝ) S (degreeGateModelQ h 1) (Z.card:ℝ) W

@@ -45,6 +45,7 @@ theorem decode_capped_shape_contains_seed
     rw [←h.2.2]
     intro e he
     apply Finset.mem_insert_of_mem
+    apply Finset.mem_insert_of_mem
     apply Finset.mem_union_left
     unfold LabelledPlane.decodedScaffold
     exact Finset.mem_union_left _ (Finset.mem_union_left _ he)

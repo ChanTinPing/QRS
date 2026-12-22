@@ -69,7 +69,7 @@ theorem preplanted_raw_rejection_iff_physical_full_trace_extra
   have hH : ∀ T∈os,faceEdges T⊆g.toFinset := fun T hT f hf=>
     List.mem_toFinset.mpr ((eligible_iff_edges.mp (hinit T hT)) f (mem_faceEdges.mp hf))
   have hS : seed⊆within seen g.toFinset := hAll.symm ▸ Finset.Subset.rfl
-  have hEmpty : good [] := by simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+  have hEmpty : good [] := by simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   constructor
   · rintro ⟨z,hz⟩
     obtain ⟨hPre,hBad⟩ := marker_guard_comes_from_actual_prefix (sequenceGuard good) y [] U z hz
@@ -80,7 +80,7 @@ theorem preplanted_raw_rejection_iff_physical_full_trace_extra
     have h := extraSnapshot_monotone_append P hH
       (hL ▸ mixedTrace_chronology P D jobs seen hSeen) hCanon hS
     rw [←hL]
-    exact (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hN)).trans_le (Finset.card_le_card h)
+    exact (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hN)).trans_le (Finset.card_le_card h)
   · intro hFullExtra
     cases hAt : (G.run y).2 with
     | inr z => exact ⟨z,rfl⟩
@@ -120,7 +120,8 @@ theorem fixed_core_named_pivot_family_le_physical_rejection_budget
   intro P guard E hA
   apply Finset.sum_le_sum
   intro i _
-  apply (measure_mono (hA i)).trans
+  have hSub : A i ⊆ {x | ∃ z, ((E i).run x).2 = .inr z} := fun _ hx => hA i _ hx
+  apply (measure_mono hSub).trans
   have h := preplanted_late_rejection_physical_effective_probability_eq hinit seed seen ban D (Js i)
     hLen (hRoot i) (hWord i) (hCap i) hCanon hAll hBan
   refine h.le.trans ?_

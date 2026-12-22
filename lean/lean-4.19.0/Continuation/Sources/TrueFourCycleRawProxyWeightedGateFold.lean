@@ -1,7 +1,11 @@
 module
 
 -- Unverified source: finite reference-only gate comparison.
-public import Mathlib
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-! A weighted gate fold for the *actual-to-proxy* comparison, not the
@@ -83,26 +87,26 @@ theorem raw_proxy_weighted_history_fold
       (∑ t,∑ i,c t*(∫ s in (0:ℝ)..u,B s t i)) =
         ∫ s in (0:ℝ)..u,∑ t,∑ i,c t*B s t i := by
     simp only [←intervalIntegral.integral_const_mul]
-    rw [intervalIntegral.integral_finset_sum]
+    rw [intervalIntegral.integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro t _
-      rw [intervalIntegral.integral_finset_sum]
+      rw [intervalIntegral.integral_finsetSum]
       exact fun i _=>(hBC t i).intervalIntegrable 0 u
-    · exact fun t _=>(continuous_finset_sum _ (fun i _=>hBC t i)).intervalIntegrable 0 u
+    · exact fun t _=>(continuous_finsetSum _ (fun i _=>hBC t i)).intervalIntegrable 0 u
   have hNow (s : ℝ) : (∑ t,∑ i,c t*B s t i)≤3*(R*X s+W s) := by
     unfold B
     rw [raw_proxy_weighted_cyclic_sum]
     apply mul_le_mul_of_nonneg_left _ (by norm_num)
     unfold A W
     simp only [mul_add,Finset.sum_add_distrib]
-    exact add_le_add_right (hInc s) _
+    exact add_le_add_left (hInc s) _
   have hWin :
       (∫ s in (0:ℝ)..u,∑ t,∑ i,c t*B s t i) ≤ 3*(∫ s in (0:ℝ)..u,R*X s+W s) := by
     have hLeftC : Continuous (fun s=>∑ t,∑ i,c t*B s t i) :=
-      continuous_finset_sum _ (fun t _=>continuous_finset_sum _ (fun i _=>hBC t i))
-    have hXC : Continuous X := continuous_finset_sum _ (fun a _=>(hδ a).abs)
+      continuous_finsetSum _ (fun t _=>continuous_finsetSum _ (fun i _=>hBC t i))
+    have hXC : Continuous X := continuous_finsetSum _ (fun a _=>(hδ a).abs)
     have hWC : Continuous W :=
-      continuous_finset_sum _ (fun t _=>continuous_finset_sum _ (fun i _=>continuous_const.mul (hG t i).abs))
+      continuous_finsetSum _ (fun t _=>continuous_finsetSum _ (fun i _=>continuous_const.mul (hG t i).abs))
     rw [←intervalIntegral.integral_const_mul]
     exact intervalIntegral.integral_mono_on hu (hLeftC.intervalIntegrable 0 u)
       ((continuous_const.mul ((continuous_const.mul hXC).add hWC)).intervalIntegrable 0 u)

@@ -28,14 +28,16 @@ theorem effective_proxy_actual_marginal_matrix_delta
   let g := rawProxyHost n h
   have hAlias := effective_proxy_canonical_private_is_native_gradient_field g base τ K hK
   ext u v
-  rw [Matrix.sub_apply,hAlias u v]
+  change effectiveProxyActualConditionalMatrix n h u v - nativePrefixGradientField n g base u v =
+    effectiveProxyLiveScalarMatrix g (nativeProxyConditionalDelta n h K) u v
+  rw [hAlias u v]
   by_cases H : u≠v ∧ canonicalEdge u.val v.val∈rawProxyHost n h
-  · simp only [g,effectiveProxyLiveScalarMatrix,dif_pos H]
+  · simp only [g,effectiveProxyLiveScalarMatrix,dite_eq_left H]
     unfold effectiveProxyActualConditionalMatrix nativeProxyConditionalDelta
     have hne := H.1
     simp only [ne_eq,hne,not_false_eq_true,true_and]
     rfl
-  · simp only [g,effectiveProxyLiveScalarMatrix,dif_neg H]
+  · simp only [g,effectiveProxyLiveScalarMatrix,dite_eq_right H]
     rw [sub_zero]
     by_cases huv : u=v
     · unfold effectiveProxyActualConditionalMatrix mean

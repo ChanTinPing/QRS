@@ -92,7 +92,7 @@ theorem logicalSeedPort_unique_when_present
   classical
   have h : ∃ a : HostEdge g,a.val∈seed ∧ a.val∈faceEdges (earliestLogicalFace ban o) := ⟨e,he,heF⟩
   unfold logicalSeedPort
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg some (Subtype.ext (outside_face_has_unique_planted_resource hAll hH hN
     h.choose_spec.1 he h.choose_spec.2 heF))
 

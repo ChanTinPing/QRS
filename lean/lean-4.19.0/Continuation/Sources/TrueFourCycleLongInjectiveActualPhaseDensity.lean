@@ -47,7 +47,7 @@ theorem longInjective_same_cut_phase_amplitude (N i : ℕ) (hn : 12≤N) (hi : i
     rw [hId]
     field_simp [hS.ne',hhS.ne']
     have ht : (Real.sqrt h)^2=h := Real.sq_sqrt hh.le
-    linear_combination -6 * degreeGateModelQ h 1 * Real.sqrt (N:ℝ) * ht
+    linear_combination -degreeGateModelQ h 1 * ht
   refine ⟨mul_nonneg (by positivity) hQ.1,?_⟩
   rw [H]
   have H' := mul_le_mul_of_nonneg_left hQ.2 (show 0≤6/Real.sqrt (N:ℝ) by positivity)

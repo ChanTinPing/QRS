@@ -44,7 +44,7 @@ theorem off_native_deficit_saturated_on_endpoints
   intro y hy hz
   have hMem := mem_inter.mpr ⟨hy,hz⟩
   rw [Finset.card_eq_zero.mp hZero] at hMem
-  exact not_mem_empty _ hMem
+  exact notMem_empty _ hMem
 
 theorem off_native_minimal_disjoint_alias_is_cross_endpoint
     {X Y : Type*} [DecidableEq X] [DecidableEq Y] (paint : X→Y)

@@ -47,9 +47,9 @@ theorem effective_proxy_signed_centre_norm_bounds
       (show 0≤A^2*B by positivity)
     apply signed_operator_absolute_row_column _ (by positivity)
     · intro i
-      simpa only [effective_euclidean_matrix_entry] using (H.1 i).trans HH
+      simpa only [effective_euclidean_matrix_entry,rowAbs] using (H.1 i).trans HH
     · intro j
-      simpa only [effective_euclidean_matrix_entry] using (H.2 j).trans HH
+      simpa only [effective_euclidean_matrix_entry,columnAbs] using (H.2 j).trans HH
 
 #print axioms effective_proxy_signed_centre_norm_bounds
 end

@@ -69,9 +69,9 @@ theorem paired_batches_project_named_invokes
     obtain ⟨hP,hB⟩ := ih (fun a ha=>h a (List.mem_cons_of_mem _ ha))
     by_cases hv : v<t
     · cases hD : (child o v).2 <;>
-        simp only [List.map_cons, timedBatch, hv, if_true, hBit, hD, Bool.false_eq_true,
-          if_false,projectedInvokes_invoke,projectedInvokes_append,hk,hChild,hP,hB,and_self]
-    · simpa only [List.map_cons,timedBatch,hv,if_false] using And.intro hP hB
+        simp only [List.map_cons, timedBatch, hv, ite_true, hBit, hD, Bool.false_eq_true,
+          ite_false,projectedInvokes_invoke,projectedInvokes_append,hk,hChild,hP,hB,and_self]
+    · simpa only [List.map_cons,timedBatch,hv,ite_false] using And.intro hP hB
 
 end
 end JSP960.TrueFourCycle

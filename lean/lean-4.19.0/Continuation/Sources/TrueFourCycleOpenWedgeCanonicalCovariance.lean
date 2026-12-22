@@ -156,26 +156,26 @@ theorem eventually_open_wedge_actual_to_anchored_owner :
         (hNot : ¬C.anchored v a c) : f C=0 := by
       have hn : ¬C.valid T V v (edge v a) fake := fun h=>hNot (valid_open_wedge_has_fixed_anchor h)
       unfold V at hn
-      simp only [f,nativeOpenWedgeCellRawScore,if_neg hn,integral_zero,Finset.sum_const_zero]
+      simp only [f,nativeOpenWedgeCellRawScore,ite_eq_right hn,integral_zero,Finset.sum_const_zero]
     have hJoin (L : ℕ) (x : ValidAnchoredInitialLink n L v a c) :
         nativeOpenWedgeCanonicalOwnCell n T v x.val.val roots t h=(1/2:ℝ)*f ⟨L,x.val.val⟩ := by
       change own L x.val.val (conePathClosure x.val.val)=_
       rw [hPath x]
       unfold own
       dsimp only
-      rw [if_pos ⟨hOk,hNo⟩,dif_pos hElig,h0]
+      rw [ite_eq_left ⟨hOk,hNo⟩,dite_eq_left hElig,h0]
     rw [show nativeOpenWedgeCovarianceAtPrefix n T v a c t h=
         rootCov clockMeasure (physicalRootFunction phys.symm G (edge v a) (t 0))
           (physicalRootFunction phys.symm G (edge v c) (t 1)) by
         unfold nativeOpenWedgeCovarianceAtPrefix
         dsimp only
-        rw [if_pos hGood]]
+        rw [ite_eq_left hGood]]
     simp_rw [hJoin,←Finset.mul_sum]
     rw [←native_open_wedge_roster_anchored_sum n q v a c f hZero]
     refine hTop.trans_eq ?_
     unfold nativeOpenWedgeCutCostAtPrefix
     dsimp only
-    rw [if_pos hOk]
+    rw [ite_eq_left hOk]
     congr 1
     apply Finset.sum_congr rfl
     intro p _
@@ -193,12 +193,12 @@ theorem eventually_open_wedge_actual_to_anchored_owner :
       dsimp only
       split
       · rename_i hf
-        rw [dif_neg (fun hT=>hGood ⟨hf.1,hf.2,hT⟩)]
+        rw [dite_eq_right (fun hT=>hGood ⟨hf.1,hf.2,hT⟩)]
       · rfl
     simp only [hZero,Finset.sum_const_zero,sub_zero]
     unfold nativeOpenWedgeCovarianceAtPrefix
     dsimp only
-    rw [if_neg hGood,abs_zero]
+    rw [ite_eq_right hGood,abs_zero]
     exact native_open_wedge_cut_cost_nonneg n T fake roots t h
 
 end

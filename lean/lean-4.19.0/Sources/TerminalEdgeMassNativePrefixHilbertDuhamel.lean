@@ -19,10 +19,11 @@ theorem degree_gate_frobenius_duhamel {α τ : Type*} [Fintype α]
     (hInit : ∀ τ∈T,J τ 0=K τ 0)
     (hsJ : ∀ τ∈T,∀ s∈Set.Ioo 0 S,HasDerivAt (J τ) (A (J τ s)+F τ s+E τ s) s)
     (hsK : ∀ τ∈T,∀ s∈Set.Ioo 0 S,HasDerivAt (K τ) (A (K τ s)+F τ s) s)
-    (hOp : ∀ s∈Set.Icc 0 S,‖exp ℝ (s • A)‖≤B)
+    (hOp : ∀ s∈Set.Icc 0 S,‖exp (s • A)‖≤B)
     (hBound : ∀ s∈Set.Icc 0 S,(∑ τ∈T,‖E τ s‖^2)≤C) :
     (∑ τ∈T,‖J τ S-K τ S‖^2)≤S^2*B^2*C := by
-  let U (t : ℝ) := exp ℝ ((S-t) • A)
+  let +nondep : NormedAlgebra ℚ (EucOp α) := NormedAlgebra.restrictScalars ℚ ℝ _
+  let U (t : ℝ) := exp ((S-t) • A)
   let H (τ : τ) (t : ℝ) := U t (E τ t)
   have hCont0 : Continuous U := exp_continuous.comp
     ((continuous_const.sub continuous_id).smul continuous_const)
@@ -35,7 +36,7 @@ theorem degree_gate_frobenius_duhamel {α τ : Type*} [Fintype α]
       abel
     have Hr := vector_duhamel_identity_interior A z (E τ) S hS
       ((hJ τ ht).sub (hK τ ht)) hDiff ((hCont τ ht).intervalIntegrable 0 S)
-    change z S=(exp ℝ (S • A)) (z 0)+∫ t in (0:ℝ)..S,H τ t at Hr
+    change z S=(exp (S • A)) (z 0)+∫ t in (0:ℝ)..S,H τ t at Hr
     simpa only [z,hInit τ ht,sub_self,map_zero,zero_add] using Hr
   simp_rw [sum_congr rfl (fun τ ht=>congrArg (fun x=>‖x‖^2) (hEq τ ht))]
   have hF (t : ℝ) (ht : t∈Set.Icc 0 S) : (∑ τ∈T,‖H τ t‖^2)≤B^2*C := by

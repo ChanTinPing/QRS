@@ -45,11 +45,11 @@ theorem off_thin_native_sector_partition {I : Type*} [Fintype I] (N d : ℕ)
     simp only [←Finset.mul_sum,hSum]
   have hCont (e : Edge) (τ : Offer) (j : I) : Continuous (C e τ j) :=
     (continuous_const.sub continuous_id).mul (continuous_const.mul
-      (continuous_finset_sum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
+      (continuous_finsetSum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
   have hI (e : Edge) (τ : Offer) :
       (∫ b in (0:ℝ)..1,(1-b)*degreeGateDirectCurv T d e none 1 τ b)=
       ∑ j : I,∫ b in (0:ℝ)..1,C e τ j b := by
-    rw [←intervalIntegral.integral_finset_sum]
+    rw [←intervalIntegral.integral_finsetSum]
     · exact intervalIntegral.integral_congr (fun b _=>hPart e τ b)
     · intro j _
       exact (hCont e τ j).intervalIntegrable _ _
@@ -203,7 +203,7 @@ theorem ordinary_joint_thin_budget_of_actual_sector_bills {I : Type*} [Fintype I
       simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul] at H
       refine (div_le_div_of_nonneg_right H (zero_le_one.trans hDen)).trans ?_
       rw [add_div,add_comm]
-      exact add_le_add_left ((div_le_self (mul_nonneg (Nat.cast_nonneg M.card) (hApproxPos N)) hDen).trans hErr) _
+      exact add_le_add_right ((div_le_self (mul_nonneg (Nat.cast_nonneg M.card) (hApproxPos N)) hDen).trans hErr) _
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

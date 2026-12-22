@@ -51,7 +51,7 @@ theorem off_native_root_trace_layout_unique
       (s::P).Nodup ∧ (s::Q).Nodup ∧ x∉s::P ∧ x∉s::Q := by
     obtain ⟨hx,h⟩ := List.nodup_cons.mp h
     obtain ⟨hs,h⟩ := List.nodup_cons.mp h
-    obtain ⟨hP,hQ,_⟩ := List.nodup_append.mp h
+    obtain ⟨hP,hQ,_⟩ := List.nodup_append'.mp h
     exact ⟨List.nodup_cons.mpr ⟨fun h=>hs (List.mem_append_left _ h),hP⟩,
       List.nodup_cons.mpr ⟨fun h=>hs (List.mem_append_right _ h),hQ⟩,
       fun h=>hx (List.mem_append_left Q h),

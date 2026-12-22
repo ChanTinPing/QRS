@@ -14,7 +14,7 @@ theorem off_long_root_signed_partial_exp_tail (J : ℕ) (x : ℝ) :
       ((2:ℝ)^J)⁻¹*Real.exp (2*|x|) := by
   have hSum : HasSum (fun j : ℕ => x^j/(j.factorial:ℝ)) (Real.exp x) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ x
+    exact NormedSpace.expSeries_div_hasSum_exp x
   have hT := hSum.tendsto_sum_nat
   have hLim := (hT.sub_const (∑ j∈range J,x^j/(j.factorial:ℝ))).abs
   apply le_of_tendsto hLim
@@ -58,7 +58,7 @@ theorem off_long_root_signed_clock_poly_bill
   have hTail' : ((2:ℝ)^(J+1))⁻¹*Real.exp (2 * |(-2*S)|)≤1 := by
     rw [abs_of_nonpos (by linarith),show 2*(-(-2*S))=4*S by ring]
     have H := Real.exp_le_exp.mpr hJ
-    rw [Real.exp_nat_mul,Real.exp_log (by norm_num : (0:ℝ)<2)] at H
+    rw [Real.exp_natCast_mul,Real.exp_log (by norm_num : (0:ℝ)<2)] at H
     calc
       _ ≤ ((2:ℝ)^(J+1))⁻¹*((2:ℝ)^(J+1)) := mul_le_mul_of_nonneg_left H (by positivity)
       _ = _ := inv_mul_cancel₀ (by positivity)

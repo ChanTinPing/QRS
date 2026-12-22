@@ -65,8 +65,12 @@ theorem ordered_link_exact_finite_tail_from_interior_derivative
   intro q hq
   have hC : Continuous (fun u => if right then -(E u*F u) else -(F u*E u)) := by
     cases right
-    · simpa only [Bool.false_eq_true,if_false] using (hF.mul hE).neg
-    · simpa only [if_true] using (hE.mul hF).neg
+    · simp only [Bool.false_eq_true,ite_false]
+      change Continuous (-(F * E))
+      exact (hF.mul hE).neg
+    · simp only [ite_true]
+      change Continuous (-(E * F))
+      exact (hE.mul hF).neg
   unfold orderedLinkVolterra
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hq.1 hE.continuousOn
     (fun v hv => hDeriv v ⟨hv.1,hv.2.trans_le hq.2⟩) (hC.intervalIntegrable a q)]

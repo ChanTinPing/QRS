@@ -36,18 +36,19 @@ theorem off_short_actual_root_tail_sum
   let C := (2:ℝ)⁻¹^(J+1)*(9*Real.exp 4)*h^2
   let W := ∑ m∈range (2*L+1),S^m*(∑ f : CutEdge G,|offShortActualLocalField N d L G h m f|)
   let F (u : ℝ) (f : CutEdge G) := ∑ m∈range (2*L+1),(-u)^m*offShortActualLocalField N d L G h m f
-  let U (e : CutEdge G) (u : ℝ) := ∑ f : CutEdge G,(exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e * F u f
+  let U (e : CutEdge G) (u : ℝ) := ∑ f : CutEdge G,(exp ((-(S-u)) • P)) (Pi.single f 1) e * F u f
   let V (e : CutEdge G) (u : ℝ) := ∑ k∈range (J+1), ((-(S-u))^k/(k.factorial:ℝ)) *
     (∑ f : CutEdge G,(P^k) (Pi.single f 1) e*F u f)
   let H (e : CutEdge G) (u : ℝ) := U e u-V e u
+  let : NormedAlgebra ℚ (ResourceOp (CutEdge G)) := NormedAlgebra.restrictScalars ℚ ℝ _
   have hS : 0≤S := (degree_gate_normal_horizon_pos h (by linarith)).le
   have hU (e : CutEdge G) : Continuous (U e) := by
     unfold U
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro f _
     apply Continuous.mul
-    · have hc : Continuous (fun u : ℝ => exp ℝ ((-(S-u)) • P)) :=
-        (NormedSpace.exp_continuous (𝕂:=ℝ)).comp
+    · have hc : Continuous (fun u : ℝ => exp ((-(S-u)) • P)) :=
+        NormedSpace.exp_continuous.comp
           ((continuous_const.sub continuous_id).neg.smul continuous_const)
       exact (continuous_apply e).comp (hc.clm_apply (continuous_const (y:=Pi.single f 1)))
     · unfold F
@@ -56,7 +57,7 @@ theorem off_short_actual_root_tail_sum
   have hH (e : CutEdge G) : Continuous (H e) := (hU e).sub (hV e)
   have hD (u : ℝ) (hu : u∈Icc (0:ℝ) S) : ∑ e : CutEdge G,|H e u|≤C*W := by
     have hEq (e : CutEdge G) : H e u =
-        ∑ f : CutEdge G, ((exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e -
+        ∑ f : CutEdge G, ((exp ((-(S-u)) • P)) (Pi.single f 1) e -
            ∑ k∈range (J+1), ((-(S-u))^k/(k.factorial:ℝ))*(P^k) (Pi.single f 1) e)*F u f := by
       unfold H U V
       simp only [sub_mul,Finset.sum_sub_distrib,Finset.sum_mul,Finset.mul_sum,mul_assoc]
@@ -91,11 +92,11 @@ theorem off_short_actual_root_tail_sum
         simpa only [Real.norm_eq_abs] using
           (intervalIntegral.norm_integral_le_integral_norm (f:=H e) hS))
     _ = q*(∫ u in (0:ℝ)..S,∑ e : CutEdge G,|H e u|) := by
-      rw [intervalIntegral.integral_finset_sum (fun e _=>hAbs e)]
+      rw [intervalIntegral.integral_finsetSum (fun e _=>hAbs e)]
     _ ≤ q*(∫ _u in (0:ℝ)..S,C*W) := by
       apply mul_le_mul_of_nonneg_left _ hq
       exact intervalIntegral.integral_mono_on hS
-        ((continuous_finset_sum _ fun e _ => (hH e).abs).intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _) hD
+        ((continuous_finsetSum _ fun e _ => (hH e).abs).intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _) hD
     _ = _ := by simp [C,W]; ring
 
 end

@@ -50,7 +50,7 @@ theorem longInjective_finite_band_exact
   have hPoly (J : ℕ) : Continuous (longInjectiveAlternatingPhase J) :=
     by
       unfold longInjectiveAlternatingPhase
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro i _
       exact (longInjective_phase_term_continuous i).comp continuous_id.neg
   have hP (c : ℕ) : IntervalIntegrable (P c) volume 0 S :=

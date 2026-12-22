@@ -46,7 +46,7 @@ theorem effective_proxy_native_cfg_port_chart
       omega
     have hMem : edge (xs j.castSucc) (xs j.succ)∈g.toFinset := (y.rim j).property
     unfold effectiveProxyRimField
-    simp only [hp,dif_pos (And.intro hNe hMem)]
+    simp only [hp,dite_eq_left (And.intro hNe hMem)]
     congr 1
   · intro hL t
     have hNe : xs (Fin.last L)≠xs 0 := by
@@ -59,7 +59,7 @@ theorem effective_proxy_native_cfg_port_chart
         ←y.h2]
       exact y.e₂.property
     unfold effectiveProxyRimField
-    simp only [hp,dif_pos (And.intro hNe hMem)]
+    simp only [hp,dite_eq_left (And.intro hNe hMem)]
     congr 1
     apply Subtype.ext
     rw [y.h2,conePathClosure,edge_comm]

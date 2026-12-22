@@ -50,7 +50,7 @@ theorem physical_terminal_order_on_chamber
   have hp := (List.perm_ext_iff_of_nodup
     (openedOrder_nodup S.nodup_toList clock 1) hL).mpr hMem
   let R (A B : Offer) := clock A < clock B ∨ A = B
-  letI : IsAntisymm Offer R := ⟨by
+  let : Std.Antisymm R := ⟨by
     intro A B hAB hBA
     rcases hAB with hAB | hAB
     · rcases hBA with hBA | hBA
@@ -65,7 +65,7 @@ theorem physical_terminal_order_on_chamber
     exact hx hij
   have hEqual : (openedOrder S.toList clock 1).Pairwise R :=
     (openedOrder_sorted S.nodup_toList clock hInj 1).imp Or.inl
-  exact List.eq_of_perm_of_sorted hp hEqual hSorted
+  exact hp.eq_of_pairwise' hEqual hSorted
 
 theorem physical_terminal_pair_moment_rank
     (all : Finset Offer) (g : Graph) (e f : Edge) (θ : ℝ→ℝ→ℝ) :
@@ -81,7 +81,7 @@ theorem physical_terminal_pair_moment_rank
     c4PhaseOrder (fun j=>(lab j).val) x
   let F (x : Fin (Fintype.card (OfferType os))→ℝ) :=
     θ (pind (e∈(scan g (L x)).1)) (pind (f∈(scan g (L x)).1))
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   unfold rootMean
   rw [integral_congr_ae (g:=F)]
   · apply integral_priority_with_label lab

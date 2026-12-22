@@ -110,7 +110,7 @@ theorem timed_core_compile
     have hSame :
         tail.filterMap (timedBareCore root P ((t,e)::tail)) =
           tail.filterMap (timedBareCore root (privateTimedAdvance P (t,e)) tail) := by
-      apply List.filterMap_congr
+      apply List.filterMap_congr rfl
       intro f hf
       have hh : privateTimedBefore P ((t,e)::tail) f.1 =
           privateTimedBefore (privateTimedAdvance P (t,e)) tail f.1 := by

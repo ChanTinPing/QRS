@@ -31,10 +31,10 @@ private theorem offShortReleaseTrace_sublist
     change _ ∧ w.1.isSome ∧ _ at hD hT ⊢
     have hAdvance : (advance G w.1).Sublist G := by
       cases h : w.1 with
-      | none => simp [JSP960.BookSingleSurvival.PrefixMixture.advance,h]
+      | none => simp [JSP960.BookSingleSurvival.PrefixMixture.advance]
       | some τ =>
-        simp only [JSP960.BookSingleSurvival.PrefixMixture.advance,h,removeOffer]
-        letI : BEq Edge := instBEqEdge_removalProcess
+        simp only [JSP960.BookSingleSurvival.PrefixMixture.advance,removeOffer]
+        let : BEq Edge := instBEqEdge_removalProcess
         exact (List.erase_sublist (α:=Edge)).trans
           ((List.erase_sublist (α:=Edge)).trans (List.erase_sublist (α:=Edge)))
     exact ⟨⟨hD.1,hT.1,hs⟩,hD.2.1,ih _ _ w.2 (hAdvance.trans hs) hD.2.2 hT.2.2⟩

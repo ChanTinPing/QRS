@@ -34,7 +34,7 @@ theorem native_packed_tetra_moment_continuousAt
     (hL : ∀ i,ν (.inl (j i)) ({t i}:Set ℝ)=0) :
     ContinuousAt (tetraPackedActivePassive ((Measure.pi μ).prod (Measure.pi ν)) j) t := by
   let D : Measure TetraGreedyTape := (Measure.pi μ).prod (Measure.pi ν)
-  letI : IsProbabilityMeasure D := by unfold D; infer_instance
+  let : IsProbabilityMeasure D := by unfold D; infer_instance
   let F (i : Fin 3) (s : Fin 3→ℝ) (z : TetraGreedyTape) :=
     packedTetraRead z.1 z.2 (j i) (s i)
   have hMeas (i : Fin 3) (s : Fin 3→ℝ) : Measurable (F i s) := by
@@ -59,7 +59,7 @@ theorem native_packed_tetra_moment_continuousAt
   have h0 : ContinuousAt (fun s=>∫ z,F 0 s z ∂D) t :=
     native_marked_integral_continuousAt_of_local_agreement D _ t (hMeas 0) 1 (hB 0) (hEvent 0)
   have h12 : ContinuousAt (fun s=>∫ z,F 1 s z*F 2 s z ∂D) t := by
-    apply native_marked_integral_continuousAt_of_local_agreement D _ t
+    apply native_marked_integral_continuousAt_of_local_agreement D (fun s z => F 1 s z * F 2 s z) t
       (fun s=>(hMeas 1 s).mul (hMeas 2 s)) 1
     · intro s z
       rw [abs_mul]
@@ -68,7 +68,8 @@ theorem native_packed_tetra_moment_continuousAt
       filter_upwards [h₁,h₂] with s hs₁ hs₂
       rw [hs₁,hs₂]
   have h012 : ContinuousAt (fun s=>∫ z,F 0 s z*(F 1 s z*F 2 s z) ∂D) t := by
-    apply native_marked_integral_continuousAt_of_local_agreement D _ t
+    apply native_marked_integral_continuousAt_of_local_agreement D
+      (fun s z => F 0 s z * (F 1 s z * F 2 s z)) t
       (fun s=>(hMeas 0 s).mul ((hMeas 1 s).mul (hMeas 2 s))) 1
     · intro s z
       simp only [abs_mul]
@@ -88,7 +89,7 @@ theorem native_tetra_canonical_time_continuousAt_below_two (n : ℕ) (T : Offer)
   dsimp only
   split
   · split
-    · letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    · let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
       apply native_packed_tetra_moment_continuousAt
       · intro i
         simp [clockMeasure]

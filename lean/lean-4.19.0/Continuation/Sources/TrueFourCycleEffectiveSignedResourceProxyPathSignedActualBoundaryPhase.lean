@@ -56,7 +56,7 @@ theorem effective_proxy_signed_actual_boundary_phase {a v : ℝ}
   refine ⟨k+1,by omega,?_⟩
   filter_upwards [hB,eventually_ge_atTop (12:ℕ)] with n hB hn
   intro r g hg T hw Γ D K hK hPr law hLawI hLawC hLaw U hU len hLen θ
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLawI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLawI
   have hDval : D=sharedBFLD n (lowerCommonSteps n) := by
     unfold D
     rw [lowerCommonD_matches_wheelDensity,wheel_completeMass_choose]

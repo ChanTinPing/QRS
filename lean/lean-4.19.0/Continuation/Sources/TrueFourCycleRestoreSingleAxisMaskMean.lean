@@ -126,13 +126,13 @@ theorem eventually_restore_actual_single_axis_mask_mean :
       have hRaw : restoreActualOneDiagMaskRaw n v M w = (if mask w=true then raw else 0) := rfl
       rw [hRaw]
       by_cases hh : higherOffNativeKeep n w=true
-      · rw [if_pos hh]
+      · rw [ite_eq_left hh]
         by_cases hm : mask w=true
-        · rw [if_pos hm,if_pos (hKeep w hh hm)]
-          simp only [ref,if_pos hm,le_refl]
-        · simp only [ref,if_neg hm,sub_self,abs_zero]
+        · rw [ite_eq_left hm,ite_eq_left (hKeep w hh hm)]
+          simp only [ref,ite_eq_left hm,le_refl]
+        · simp only [ref,ite_eq_right hm,sub_self,abs_zero]
           split <;> positivity
-      · rw [if_neg hh]
+      · rw [ite_eq_right hh]
         split <;> positivity
   · have hf (w : PrefixTrace H) : mask w=false := by
       cases h : mask w

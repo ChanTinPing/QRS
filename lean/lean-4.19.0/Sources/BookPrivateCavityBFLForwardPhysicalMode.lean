@@ -24,7 +24,7 @@ theorem actual_link_row_sum (g : Graph) (os : Finset Offer)
       b • starMask (graphLeft g) (graphRight g) x one := by
     ext i
     simp only [starMask_coord,PiLp.smul_apply,smul_eq_mul,u,starUnitVector,
-      resourceEuclidean_coord,one,m,b,mul_one]
+      resourceEuclidean_coord,one,b,mul_one]
     ring_nf
     rw [starMark_sq]
   have hu : A u = b • A one := by
@@ -51,7 +51,7 @@ theorem physical_link_true_mode (g : Graph) (os : Finset Offer)
     let A := localLinkOp (physicalTransition g os hw D) (graphLeft g) (graphRight g) x;
     let u := starUnitVector (graphLeft g) (graphRight g) x;
     ∃ z : EuclideanSpace ℝ (CutEdge g), ∃ ell : ℝ, ‖z‖=1 ∧ A z=ell•z ∧
-      1-eps ≤ ell ∧ ell ≤ 1+eps ∧ 1-2*eps ≤ (inner u z:ℝ)^2 ∧
+      1-eps ≤ ell ∧ ell ≤ 1+eps ∧ 1-2*eps ≤ (inner ℝ u z:ℝ)^2 ∧
       ‖A-ell•averageProjection z‖≤eps := by
   let A := localLinkOp (physicalTransition g os hw D) (graphLeft g) (graphRight g) x
   let u := starUnitVector (graphLeft g) (graphRight g) x
@@ -72,10 +72,10 @@ theorem physical_link_true_mode_sup (g : Graph) (os : Finset Offer)
     (hEig : localLinkOp (physicalTransition g os hw D) (graphLeft g) (graphRight g) x z=ell•z)
     (hE : ‖localLinkOp (physicalTransition g os hw D) (graphLeft g) (graphRight g) x -
       ell•averageProjection z‖≤eps)
-    (hC : (inner z (starUnitVector (graphLeft g) (graphRight g) x):ℝ) ≠0)
+    (hC : (inner ℝ z (starUnitVector (graphLeft g) (graphRight g) x):ℝ) ≠0)
     (k : ℕ) (i : CutEdge g) :
     |z i| ≤ (H^(k+1)*(Real.sqrt (incidenceDegree (graphLeft g) (graphRight g) x))⁻¹+
-      eps^(k+1))/(ell^(k+1)*|(inner z (starUnitVector (graphLeft g) (graphRight g) x):ℝ)|) := by
+      eps^(k+1))/(ell^(k+1)*|(inner ℝ z (starUnitVector (graphLeft g) (graphRight g) x):ℝ)|) := by
   let u := starUnitVector (graphLeft g) (graphRight g) x
   let b := (Real.sqrt (incidenceDegree (graphLeft g) (graphRight g) x))⁻¹
   have hu := starUnitVector_norm (graphLeft g) (graphRight g) x

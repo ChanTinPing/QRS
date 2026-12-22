@@ -29,7 +29,7 @@ theorem degree_gate_child_local_occurrence_frobenius {ι : Type*} (T : Finset Of
       simp only [←mul_sum,Finset.sum_const,nsmul_eq_mul,degree_gate_offer_card]
       have hX (q : Offer) : (∑ τ∈U,∑ f∈q.edges.toFinset,(F f q τ)^2)=
           ∑ f∈q.edges.toFinset,∑ τ∈U,(F f q τ)^2 := sum_comm
-      simp only [hX,←mul_sum]
+      simp only [hX]
       push_cast
       ring
 

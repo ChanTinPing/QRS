@@ -64,7 +64,7 @@ theorem effective_proxy_duplicate_suffix_exact_fubini {p q : ℕ}
       EffectiveOrderedMarkWindow y (q+1) a b <;> simp [hw]
   simp_rw [h]
   by_cases hy : EffectiveOrderedMarkWindow y (q+1) a b
-  · simp only [hy,and_true,if_true]
+  · simp only [hy,and_true,ite_true]
     rw [←MeasureTheory.integral_const_mul]
     apply integral_congr_ae
     filter_upwards [] with x

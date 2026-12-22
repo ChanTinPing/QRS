@@ -18,9 +18,11 @@ theorem ordered_monomial_integral (k : ℕ) (a t : ℝ) :
   have hd (x : ℝ) : HasDerivAt G ((x-a)^k) x := by
     have h := (((hasDerivAt_id x).sub_const a).pow (k+1)).div_const ((k+1 : ℕ) : ℝ)
     convert h using 1
-    simp only [id_eq,one_mul,mul_one]
-    have hk : ((k+1 : ℕ) : ℝ) ≠ 0 := by positivity
-    field_simp
+    · funext y
+      rfl
+    · simp only [id_eq,Nat.add_sub_cancel,mul_one]
+      have hk : ((k+1 : ℕ) : ℝ) ≠ 0 := by positivity
+      field_simp [hk]
   have hc : Continuous (fun x : ℝ => (x-a)^k) := (continuous_id.sub continuous_const).pow _
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x) (hc.intervalIntegrable a t)]
   simp [G]
@@ -52,8 +54,8 @@ theorem ordered_link_dyson_factorial
       have hx' : x ∈ Icc a S := ⟨hx.1,hx.2.trans ht.2⟩
       have hNorm : ‖J x‖ ≤ ‖F x‖*‖g x‖ := by
         cases right
-        · simpa only [J,Bool.false_eq_true,if_false,norm_neg] using norm_mul_le (F x) (g x)
-        · simpa only [J,if_true,norm_neg,mul_comm] using norm_mul_le (g x) (F x)
+        · simpa only [J,Bool.false_eq_true,ite_false,norm_neg] using norm_mul_le (F x) (g x)
+        · simpa only [J,ite_true,norm_neg,mul_comm] using norm_mul_le (g x) (F x)
       calc
         _ ≤ L*(C*L^k*(x-a)^k/(k.factorial : ℝ)) :=
           hNorm.trans (mul_le_mul (hFt x hx') (ih x hx') (norm_nonneg _) hL)
@@ -69,8 +71,6 @@ theorem ordered_link_dyson_factorial
         have hk : ((k:ℝ)+1) ≠ 0 := by positivity
         have hfac : (k.factorial:ℝ) ≠ 0 := by positivity
         field_simp [hk,hfac]
-        ring_nf
-        simp
 
 end
 end JSP960.TrueFourCycle

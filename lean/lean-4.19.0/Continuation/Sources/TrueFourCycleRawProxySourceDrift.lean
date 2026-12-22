@@ -27,11 +27,11 @@ theorem raw_proxy_neutral_and_error_drift {I T : Type*} [Fintype I] [DecidableEq
     calc
       _ ≤ |-(E T i+C T i*(δ (f T i)+G T i))*triadicSide (σ (f T i))| := le_abs_self _
       _ = |E T i+C T i*(δ (f T i)+G T i)| := by rw [abs_mul,abs_neg,hSign,mul_one]
-      _ ≤ |E T i|+|C T i*(δ (f T i)+G T i)| := abs_add _ _
+      _ ≤ |E T i|+|C T i*(δ (f T i)+G T i)| := abs_add_le _ _
       _ ≤ |E T i|+(|C T i| * |δ (f T i)|+|C T i| * |G T i|) := by
         rw [abs_mul,←mul_add]
-        exact add_le_add_left (mul_le_mul_of_nonneg_left (abs_add _ _) (abs_nonneg _)) _
-      _ ≤ |E T i|+(D⁻¹*|δ (f T i)|+3*q^2*|G T i|) := add_le_add_left
+        exact add_le_add_right (mul_le_mul_of_nonneg_left (abs_add_le _ _) (abs_nonneg _)) _
+      _ ≤ |E T i|+(D⁻¹*|δ (f T i)|+3*q^2*|G T i|) := add_le_add_right
         (add_le_add (mul_le_mul_of_nonneg_right (hC₀ T i) (abs_nonneg _))
           (mul_le_mul_of_nonneg_right (hC₁ T i) (abs_nonneg _))) _
       _ = _ := by ring
@@ -51,7 +51,7 @@ theorem raw_proxy_neutral_and_error_drift {I T : Type*} [Fintype I] [DecidableEq
     _ ≤ (∑ T,∑ i,|E T i|)+D⁻¹*(2*D*X)+3*q^2*(∑ T,∑ i,|G T i|) := by
       gcongr
     _ = _ := by
-      have h : D⁻¹*(2*D*X)=2*X := by field_simp [hD.ne']; ring
+      have h : D⁻¹*(2*D*X)=2*X := by field_simp [hD.ne']
       rw [h]
       unfold X
       ring

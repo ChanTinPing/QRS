@@ -2,7 +2,7 @@ module
 
 public import TrueFourCycleHigherOffNativePaidCell
 public import TrueFourCycleHigherOffSeriesNumerics
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -137,9 +137,9 @@ theorem eventually_higher_off_scalar_cut_gates :
       (show 1+2*D≤9*(n:ℝ)^(2*sharedCutEta) by nlinarith only [hNpow,hDu]).trans hNineN
     have hh := Real.log_le_log (by positivity : 0<1+2*D) hBig
     rw [Real.log_rpow hn0] at hh
-    simpa [sharedCutEta] using hh
+    simpa [sharedCutEta,div_eq_mul_inv] using hh
   refine ⟨hd',⟨hp0,hP⟩,⟨by unfold eta; positivity,?_⟩,hRat',hLog⟩
-  simpa only [eta,show -(nativeC4CutA/4)=-nativeC4CutA/4 by ring] using hEtaN
+  simpa only [eta,show -(nativeC4CutA/4)=-nativeC4CutA/4 by ring] using! hEtaN
 
 #print axioms eventually_higher_off_scalar_cut_gates
 #print axioms higher_off_fixed_profile_rate

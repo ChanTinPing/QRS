@@ -23,7 +23,7 @@ theorem off_fresh_short_backwards_union
       fun ⟨i,ha,hb⟩ => ⟨ha,i,hb⟩⟩
   rw [hEq]
   refine Finset.card_biUnion_le.trans ?_
-  simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
+  simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using!
     (Finset.sum_le_sum (s := (Finset.univ : Finset (Fin k))) (fun i _ => hB i))
 
 end

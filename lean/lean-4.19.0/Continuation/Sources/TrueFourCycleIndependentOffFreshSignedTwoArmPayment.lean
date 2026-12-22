@@ -43,7 +43,7 @@ theorem off_fresh_long_signed_payment {I : Type*}
     _ ≤ _ := by
       have H := mul_le_mul_of_nonneg_left hS (mul_nonneg hη hw)
       calc
-        _ ≤ η*w*((1+γ)*A)+w*(γ*A) := add_le_add_right H _
+        _ ≤ η*w*((1+γ)*A)+w*(γ*A) := add_le_add_left H _
         _ = _ := by ring
 
 #print axioms off_fresh_short_signed_payment

@@ -70,8 +70,6 @@ theorem direct_one_nuisance_mixed_upper
       (of_decide_eq_true h)
     have hQ : pre.filter (fun T=> !(decide (T=U)))=Q := by
       congr 1
-      funext T
-      by_cases h : T=U <;> simp [h]
     rwa [←hQ]
   have h := direct_mixed_three_bit_mask_upper
     (physicalEdgeBit g full e) (physicalEdgeBit g pre d) (physicalEdgeBit g pre f)

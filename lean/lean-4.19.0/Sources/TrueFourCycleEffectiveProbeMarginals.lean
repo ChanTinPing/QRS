@@ -20,14 +20,14 @@ def EffectiveRightProbeEvent {L : ℕ} (k : ℕ) (t : ℝ) : Set (EffectiveProbe
 theorem effective_left_probe_event_measurable {L : ℕ} (k : ℕ) (t : ℝ) :
     MeasurableSet (EffectiveLeftProbeEvent (L:=L) k t) := by
   unfold EffectiveLeftProbeEvent
-  simp only [setOf_and,setOf_forall]
+  simp only [ofPred_and,ofPred_forall]
   exact ((effective_ordered_prefix_measurable k t).preimage measurable_fst).inter
     (MeasurableSet.iInter (fun i=>effective_left_lifetime_event_measurable k t i))
 
 theorem effective_right_probe_event_measurable {L : ℕ} (k : ℕ) (t : ℝ) :
     MeasurableSet (EffectiveRightProbeEvent (L:=L) k t) := by
   unfold EffectiveRightProbeEvent
-  simp only [setOf_and,setOf_forall]
+  simp only [ofPred_and,ofPred_forall]
   exact ((effective_ordered_reflected_prefix_measurable k t).preimage measurable_fst).inter
     (MeasurableSet.iInter (fun i=>effective_right_lifetime_event_measurable k t i))
 

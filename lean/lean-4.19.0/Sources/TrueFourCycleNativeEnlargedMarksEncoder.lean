@@ -96,10 +96,10 @@ theorem BirthLog.actual_capped_shape_code_of_enlarged_marks {m n : ℕ} (L : Bir
       (Finset.univ : Finset (Fin new.card)).image
         (fun i => edge z.third (dictionaryRead (L.initial ∪
           ((F.mapNodes L.visibleShapeNode).visibleBirthList.map Prod.fst).toFinset) 0 (refs i))) ∪
-      {edge z.third (dictionaryRead ((F.mapNodes L.visibleShapeNode).decodedScaffold L.seed L.extra)
-        (0,0) pivotRef).1,edge z.third
+      {(edge z.third (dictionaryRead ((F.mapNodes L.visibleShapeNode).decodedScaffold L.seed L.extra)
+        (0,0) pivotRef).1), (edge z.third
           (dictionaryRead ((F.mapNodes L.visibleShapeNode).decodedScaffold L.seed L.extra)
-            (0,0) pivotRef).2}) = _
+            (0,0) pivotRef).2)}) = _
   rw [L.visible_label_set M F hF,L.decodedScaffold_eq M F L.extra hF]
   change some (F.mapNodes L.visibleShapeNode,M,S ∪
     (Finset.univ : Finset (Fin new.card)).image

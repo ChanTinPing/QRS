@@ -69,14 +69,14 @@ theorem effective_proxy_forecast_native_budget {n : ℕ} (hn : 2≤n)
     by_cases huv : u=w
     · simp [huv]
     unfold A nativePrefixGradientField
-    rw [if_neg huv,if_neg (Ne.symm huv),hEdge]
+    rw [ite_eq_right huv,ite_eq_right (Ne.symm huv),hEdge]
   have hEntry (z : ℝ) (hz : z∈Icc (min p q) (max p q)) (u w : Fin n) :
       |signedCenter A z u w|≤3 := by
     have hZ : |z|≤2 := (hCur z hz).trans
       (div_le_self (by norm_num) (Real.one_le_sqrt.mpr hN))
     by_cases h : u=w
     · simp [signedCenter,h,hzB]
-    simp only [signedCenter,h,if_false,sub_zero]
+    simp only [signedCenter,h,ite_false,sub_zero]
     have H := abs_sub_le (A u w) 0 z
     simp only [sub_zero,zero_sub,abs_neg,abs_of_nonneg (hA u w).1] at H
     exact H.trans (by linarith only [(hA u w).2,hZ])
@@ -86,7 +86,7 @@ theorem effective_proxy_forecast_native_budget {n : ℕ} (hn : 2≤n)
       by_cases hw : u=w
       · subst w
         simp [signedCenter,hzB,abs_nonneg]
-      · simp only [signedCenter,hw,if_false,sub_zero]
+      · simp only [signedCenter,hw,ite_false,sub_zero]
         simpa only [sub_zero,zero_sub,abs_neg,abs_of_nonneg (hA u w).1]
           using abs_sub_le (A u w) 0 z
     calc
@@ -98,12 +98,12 @@ theorem effective_proxy_forecast_native_budget {n : ℕ} (hn : 2≤n)
         have hh : √N≠0 := (Real.sqrt_pos.mpr hN₀).ne'
         have hNq : N*(2/√N)=2*√N := by
           field_simp [hh]
-          rw [mul_assoc,Real.mul_self_sqrt hN₀.le,mul_comm]
+          exact (Real.sq_sqrt hN₀.le).symm
         rw [hNq]
         ring
   let S := ∑ a,(∑ b,signedCenter A q a b)^2
   have hS : 0≤S := sum_nonneg fun _ _=>sq_nonneg _
-  letI : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
   have H := effective_proxy_forecast_center_polynomial A p q 3 (8*√N)
     (by norm_num) (by positivity) hs hzB hEntry hRow
   simp only [Fintype.card_fin] at H
@@ -130,7 +130,7 @@ theorem effective_proxy_forecast_native_budget {n : ℕ} (hn : 2≤n)
       norm_num
     rw [mul_pow,hh,Real.sqrt_eq_rpow]
     calc
-      _ = (8*κ^3)*(N^(1/2:ℝ)*N^(3:ℝ)*N^(-2:ℝ)) := by rw [show N^(3:ℝ)=N^3 by simpa using Real.rpow_natCast N 3];ring
+      _ = (8*κ^3)*(N^(1/2:ℝ)*N^(3:ℝ)*N^(-2:ℝ)) := by rw [show N^(3:ℝ)=N^3 by simp];ring
       _ = (8*κ^3)*N^(3/2:ℝ) := by rw [←Real.rpow_add hN₀,←Real.rpow_add hN₀];norm_num
       _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only [hκ₃]) (by positivity)
   have hT₃ : (3*3*N*(8*√N)^2/2)*d≤(288*κ)*N^(3/2:ℝ) := by

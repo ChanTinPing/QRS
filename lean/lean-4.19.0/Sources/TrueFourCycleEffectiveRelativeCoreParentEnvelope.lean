@@ -28,7 +28,7 @@ theorem effective_core_parent_envelope (C D : Catalog (E:=E) (T:=T))
   have hLarge : 0≤S/h := div_nonneg hS hh.le
   by_cases hD : a∈D.offers e
   · unfold effectiveRowPresentHit
-    rw [if_pos hD,if_pos (hSub hD)]
+    rw [ite_eq_left hD,ite_eq_left (hSub hD)]
     have H := mul_le_mul_of_nonneg_left (hKept hD) (by norm_num : (0:ℝ)≤4)
     refine H.trans ?_
     calc
@@ -41,7 +41,7 @@ theorem effective_core_parent_envelope (C D : Catalog (E:=E) (T:=T))
         linarith
   · by_cases hC : a∈C.offers e
     · unfold effectiveRowPresentHit
-      rw [if_neg hD,if_pos hC,zero_sub,abs_neg]
+      rw [ite_eq_right hD,ite_eq_left hC,zero_sub,abs_neg]
       refine (mul_le_mul_of_nonneg_left (hGone hC) (by norm_num)).trans ?_
       have H : (1:ℝ)≤1+x+y := by linarith
       calc
@@ -50,7 +50,7 @@ theorem effective_core_parent_envelope (C D : Catalog (E:=E) (T:=T))
         _ = (192*S/h)*1 := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left H (by positivity)
     · unfold effectiveRowPresentHit
-      rw [if_neg hD,if_neg hC,sub_self,abs_zero,mul_zero]
+      rw [ite_eq_right hD,ite_eq_right hC,sub_self,abs_zero,mul_zero]
       positivity
 
 #print axioms effective_core_parent_envelope

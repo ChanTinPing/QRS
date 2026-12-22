@@ -18,6 +18,8 @@ private theorem noRaw_hybrid_of_replica {d : ℕ} {S : Finset Offer} (label : Fi
   let slot (i : Fin d) := if i.val < k then false else true
   apply rawOfferWalk_le_replicaLongWalk label x slot l
   convert hw using 2
+  funext i
+  by_cases hi : i.val < k <;> simp [slot,hybrid,hi]
 
 private theorem noRaw_hybridSwap_of_replica {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
     (l : ℕ) (x : RawTwoTape d) (h : ¬ replicaLongWalk label l x) (k : ℕ) (j : Fin d) :

@@ -61,12 +61,12 @@ theorem adjacent_open_native_short_physical_roster {n : ℕ} (D : ℝ) (hD : D�
   have h := adjacent_open_canonical_sum_live_subtype w hist hLL
   dsimp only at h
   rw [h]
-  simp only [dif_pos hLL]
+  simp only [dite_eq_left hLL]
   let e := adjacentAnchoredGenuinePhysicalEquiv L u (n:=n) (a:=w.a.val) (c:=w.c.val)
     hD hLL hG hN
   let F (X : AdjacentAnchoredGenuinePath n g L w.v.val w.a.val w.c.val) :=
     nativeOpenWedgeCanonicalEffectiveCell n w.triangle w.v.val X.val.val.val w.roots (fun _=>1) hist
-  letI : Fintype (AdjacentAnchoredGenuinePath n g L w.v.val w.a.val w.c.val) := by
+  let : Fintype (AdjacentAnchoredGenuinePath n g L w.v.val w.a.val w.c.val) := by
     change Fintype {x : ValidAnchoredInitialLink n L w.v.val w.a.val w.c.val //
       adjacentLiteralOpenCellLive g w.v.val x.val.val}
     infer_instance

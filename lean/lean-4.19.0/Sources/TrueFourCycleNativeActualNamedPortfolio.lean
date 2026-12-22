@@ -73,12 +73,12 @@ theorem actual_opposite_routed_named_portfolio_has_simultaneously_paid_rows
     rw [←(hPaths j).2.1]
     cases hL : leg j with
     | false =>
-      simp only [hL,Bool.false_eq_true,if_false] at h ⊢
+      simp only [hL,Bool.false_eq_true,ite_false] at h ⊢
       exact real_routed_named_path_mark_pays_two_original_singleton_rows hw ban
         k₁ q h₁q s₁ hSup₁ t₁ X₁ Y₁ target path₁ row hRow hRX hRY hP₁
         (o j) h (hPaths j).2.2
     | true =>
-      simp only [hL,if_true] at h ⊢
+      simp only [hL,ite_true] at h ⊢
       exact real_routed_named_path_mark_pays_two_original_singleton_rows hw ban
         k₀ q h₀q s₀ hSup₀ t₀ X₀ Y₀ target path₀ row hRow hLX hLY hP₀
         (o j) h (hPaths j).2.2

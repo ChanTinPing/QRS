@@ -108,7 +108,7 @@ theorem eventually_native_owned_tetra_roster_annealed (W : ℝ) :
     · have hFrame : F z =
           ⟨nativeTetraCanonicalVertices T z hz hT,nativeTetraCanonicalEdgeRoots T z hz hT roots⟩ := by
         unfold F nativeTetraGlobalExteriorFrame
-        exact dif_pos hz
+        exact dite_eq_left hz
       unfold A
       rw [hFrame]
       exact hC T z hz hT roots hRoots t h ht

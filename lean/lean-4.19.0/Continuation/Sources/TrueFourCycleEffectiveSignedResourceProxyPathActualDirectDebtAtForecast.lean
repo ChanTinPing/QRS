@@ -27,7 +27,7 @@ theorem effective_proxy_centered_actual_is_natural_on
   · subst v
     simp [signedCenter,nativeIndependentOnMatrix,two_side_physical_matrix_diag,effectiveProxyActualConditionalMatrix,mean,pind]
   · rw [native_independent_on_matrix_apply n h p u v huv]
-    simp only [signedCenter,effectiveProxyActualConditionalMatrix,ne_eq,huv,if_false,sub_zero,not_false_eq_true,true_and]
+    simp only [signedCenter,effectiveProxyActualConditionalMatrix,ne_eq,huv,ite_false,sub_zero,not_false_eq_true,true_and]
     rfl
 
 theorem effective_proxy_direct_signed_debt_le_literal

@@ -23,7 +23,7 @@ theorem restore_private_slot_inverse {g : Graph} {J : ℕ} (e : Fin J ↪ HostEd
     restorePrivateSlot e (e i).val=some i := by
   unfold restorePrivateSlot
   have h : ∃ j,(e j).val=(e i).val := ⟨i,rfl⟩
-  rw [dif_pos h,e.injective (Subtype.ext h.choose_spec)]
+  rw [dite_eq_left h,e.injective (Subtype.ext h.choose_spec)]
 
 theorem restore_private_life_live_slot {g : Graph} {J : ℕ} (e : Fin J ↪ HostEdge g)
     (life : Fin J→ℝ) (i : Fin J) :

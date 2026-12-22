@@ -117,7 +117,7 @@ theorem off_short_old_actual_selected_stopped_moment (L B a b : ℕ) (base : Off
       change (∀ z∈Fibre k,_) ∧ (∀ z∈Fibre k,_) ∧ (∀ z : Fibre k,_) ∧ (∀ z∈Fibre k,_)
       have impossible (z : DegreeGateHostMarkedObject) (hz : z ∈ Fibre k) : False := by
         rw [hEmpty] at hz
-        exact Finset.not_mem_empty z hz
+        exact Finset.notMem_empty z hz
       exact ⟨fun z hz => (impossible z hz).elim,
         fun z hz => (impossible z hz).elim,
         fun z => (impossible z.val z.property).elim,

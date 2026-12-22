@@ -43,7 +43,7 @@ def optionalNamedSite (S : Bool→Finset A) :=
 theorem optional_named_site_card_le (S : Bool→Finset A) (h : ∀ b,(S b).card≤2) :
     Nat.card (optionalNamedSite S)≤5 := by
   classical
-  letI (b : Bool) : Fintype (directedNamedTagPairs (S b)) := Fintype.ofFinite _
+  let (b : Bool) : Fintype (directedNamedTagPairs (S b)) := Fintype.ofFinite _
   unfold optionalNamedSite
   rw [Nat.card_eq_fintype_card,Fintype.card_option,Fintype.card_sigma]
   have hB (b : Bool) : Fintype.card (directedNamedTagPairs (S b))≤2 := by
@@ -55,7 +55,7 @@ theorem optional_named_site_card_le (S : Bool→Finset A) (h : ∀ b,(S b).card�
 
 instance optionalNamedSite_finite (S : Bool→Finset A) : Finite (optionalNamedSite S) := by
   classical
-  letI (b : Bool) : Fintype (directedNamedTagPairs (S b)) := Fintype.ofFinite _
+  let (b : Bool) : Fintype (directedNamedTagPairs (S b)) := Fintype.ofFinite _
   exact Finite.of_fintype (Option (Σ b : Bool,directedNamedTagPairs (S b)))
 
 def namedLinePortfolio {I : Type*} (S : I→Bool→Finset A) :=
@@ -65,11 +65,11 @@ theorem named_line_portfolio_card_le {I : Type*} [Fintype I]
     (S : I→Bool→Finset A) (h : ∀ i b,(S i b).card≤2) :
     Nat.card (namedLinePortfolio S)≤5^(Fintype.card I) := by
   classical
-  letI (i : I) : Fintype (optionalNamedSite (S i)) := Fintype.ofFinite _
+  let (i : I) : Fintype (optionalNamedSite (S i)) := Fintype.ofFinite _
   unfold namedLinePortfolio
   rw [Nat.card_eq_fintype_card,Fintype.card_pi]
   rw [show (5:ℕ)^(Fintype.card I)=∏ _ : I,(5:ℕ) by simp]
-  apply Finset.prod_le_prod'
+  apply Finset.prod_le_prod
   intro i _
   rw [←Nat.card_eq_fintype_card]
   exact optional_named_site_card_le (S i) (h i)

@@ -38,15 +38,15 @@ theorem ordinary_quarter_scaled_step_numbers (N p P w x : ℝ)
     rw [hDepth,Real.rpow_neg hN0.le,Real.rpow_neg hp.le]
     have hNpow : N^(5/4:ℝ)=N*N^(1/4:ℝ) := by
       rw [show (5/4:ℝ)=1+1/4 by norm_num,Real.rpow_add hN0,Real.rpow_one]
-    have hppow : p^(7/2:ℝ)*p=p^4*p^(1/2:ℝ) := by
-      rw [←Real.rpow_natCast p 4]
-      calc
-        _ = p^(7/2:ℝ)*p^(1:ℝ) := by rw [Real.rpow_one]
-        _ = _ := by rw [←Real.rpow_add hp,←Real.rpow_add hp]; congr 1; norm_num
+    have hppow : p^(7/2:ℝ)=p^3*p^(1/2:ℝ) := by
+      rw [←Real.rpow_natCast p 3,←Real.rpow_add hp]
+      congr 1
+      norm_num
     rw [hNpow]
     field_simp [hN0.ne',hp.ne',(Real.rpow_pos_of_pos hN0 (1/4:ℝ)).ne',
       (Real.rpow_pos_of_pos hp (1/2:ℝ)).ne',(Real.rpow_pos_of_pos hp (7/2:ℝ)).ne']
-    nlinarith only [congrArg (fun z=>P^3*N^2*N^(1/4:ℝ)*z) hppow]
+    rw [hppow]
+    ring
   have hFlux := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hw' (by norm_num : (0:ℝ)≤16)) hF
   rw [hFluxEq] at hFlux
   have hT : 16*w*(4096*h)≤65536*(1/(N*p^2)) := by

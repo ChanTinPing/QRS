@@ -21,8 +21,8 @@ noncomputable section
 theorem raw_proxy_full_marginal_mem_unit (S : Finset Offer) (G : Graph) (e : Edge) (t : ℝ) :
     rawResourceMarginal S G e t ∈ Icc (0:ℝ) 1 := by
   let μ : Measure (S→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let F (x : S→ℝ) := offSurvival S.toList (rosterClock S x) G e t
   have hF : Integrable F μ := integrable_scan_bit μ (measurable_offSurvival_array S G e t)
   have hB (x : S→ℝ) : F x∈Icc (0:ℝ) 1 := by unfold F offSurvival pind; split <;> norm_num
@@ -38,7 +38,7 @@ theorem native_raw_proxy_full_initial (n : ℕ) (h : PrefixTrace (lowerCommonSte
     (show (0:ℝ)≤1 from zero_le_one)
   change pind (a.val∈rawProxyHost n h)-nativeRawProxyFull n h a.val 0= _ at hI
   have h₀ : 1-nativeRawProxyFull n h a.val 0=0 := by
-    simpa only [pind,if_pos ha,Set.Ioc_self,MeasureTheory.setIntegral_empty,Finset.sum_const_zero] using hI
+    simpa only [pind,ite_eq_left ha,Set.Ioc_self,MeasureTheory.setIntegral_empty,Finset.sum_const_zero] using hI
   linarith only [h₀]
 
 structure RawProxyNativeWindow (n : ℕ) (h : PrefixTrace (lowerCommonSteps n)) (D : ℝ)
@@ -198,8 +198,8 @@ theorem eventually_native_raw_proxy_comparison_weighted :
         (rawProxyPrimitive (nativeRawProxyActiveMixedError n h) 1+
           rawProxyPrimitive (nativeRawProxyActiveEqualError n h) 1) := by
     dsimp only at hNCompare
-    simpa only [r,z,raw_proxy_unit_clip_eq h₁,q,B,E,nativeRawProxyActiveMixedError,
-      nativeRawProxyActiveEqualError,nativeRawHistoryEqual] using hNCompare
+    simp only [r,z,raw_proxy_unit_clip_eq h₁,q,B,E] at hNCompare
+    exact hNCompare
   exact hFinal.trans (mul_le_mul_of_nonneg_left (hRoster h) (by positivity))
 
 #print axioms eventually_native_raw_proxy_comparison_weighted

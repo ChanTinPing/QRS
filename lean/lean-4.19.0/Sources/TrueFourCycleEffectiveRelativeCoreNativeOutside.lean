@@ -84,7 +84,7 @@ theorem effective_core_native_outside_relative {a v : ℝ}
         have hHit (q : CutFace (liveProposals A g)) (hq : q∈F.offers e) :
             0<1-J e q t := by
           have H := ((hInput s hs' e).2 hCap q).1
-          rw [effectiveRowPresentHit,if_pos hq] at H
+          rw [effectiveRowPresentHit,ite_eq_left hq] at H
           exact sub_pos.mpr (H.trans_lt (by norm_num))
         exact Finset.prod_pos hHit
       have hAlg : D.survive J' e t-F.survive J e t=

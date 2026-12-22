@@ -27,7 +27,7 @@ theorem higher_off_palette_colour_decoded {m : ℕ} (L : BirthLog m)
   have hUZ : edge u z∈faceEdges U := edge_mem_faceEdges_iff.mpr ⟨hu,hz,hzu.symm⟩
   have hVZ : edge (L.label i) z∈faceEdges U := edge_mem_faceEdges_iff.mpr ⟨hv,hz,hzv.symm⟩
   have hUZne : edge u z≠edge u (L.label i) := by simp [edge_eq_iff,hzv,hzu]
-  have hVZne : edge (L.label i) z≠edge u (L.label i) := by simp [edge_eq_iff,huv,Ne.symm huv,hzu]
+  have hVZne : edge (L.label i) z≠edge u (L.label i) := by simp [edge_eq_iff,Ne.symm huv,hzu]
   have hOrd (e : Edge) (he : e∈faceEdges U) (hne : e≠edge u (L.label i)) :
       e∈L.ordinary := by
     have hn : e∉L.extra := by simpa only [hE,Finset.mem_singleton] using hne

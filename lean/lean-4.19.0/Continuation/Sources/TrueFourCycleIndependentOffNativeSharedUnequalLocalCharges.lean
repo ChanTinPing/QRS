@@ -19,11 +19,11 @@ theorem off_native_actual_anchor_child_unique (t : Offer) (x : ℕ)
     p=q := by
   rcases hp with rfl|rfl <;> rcases hq with rfl|rfl
   · rfl
-  · simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hx hxp hxq
+  · simp only [offExposeEndpoints,degreeGateBirthParent,mem_insert,mem_singleton] at hx hxp hxq
     have hab := t.ab
     have hbc := t.bc
     omega
-  · simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hx hxp hxq
+  · simp only [offExposeEndpoints,degreeGateBirthParent,mem_insert,mem_singleton] at hx hxp hxq
     have hab := t.ab
     have hbc := t.bc
     omega
@@ -63,11 +63,11 @@ theorem off_native_actual_distinct_focus_marker_cap
     by_cases ha : a=c
     · have hb : b≠d := by intro h'; exact h (Prod.ext ha h')
       subst c
-      simp [hb,Ne.symm hb,hE.2.2.ne,hF.2.2.ne,hE.2.2.ne.symm,hF.2.2.ne.symm]
+      simp [hb,hE.2.2.ne,hF.2.2.ne,hE.2.2.ne.symm]
     · by_cases hb : a=d
       · subst d
         have hbc : c<b := hF.2.2.trans hE.2.2
-        simp [ha,Ne.symm ha,hE.2.2.ne,hE.2.2.ne.symm,hbc.ne,hbc.ne.symm]
+        simp [ha,Ne.symm ha,hE.2.2.ne,hE.2.2.ne.symm,hbc.ne.symm]
       · have hc : c≠d := hF.2.2.ne
         have hSub : ({a,c,d}:Finset ℕ)⊆{a,b,c,d} := by
           intro z hz

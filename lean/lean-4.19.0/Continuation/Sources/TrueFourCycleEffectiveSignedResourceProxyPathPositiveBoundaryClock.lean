@@ -104,7 +104,7 @@ theorem effective_proxy_empty_right_joint_integrand_packed {p : ℕ}
   change _ = effectiveProxyRightEmptyJointCenter ν t s a * effectiveSpokeLeftArm ν t a x
   have ha : a=m (Fin.last p) := effective_last_clock_data_value p m
   have hx (i : Fin (p+1)) (hi : i.val<p) : effectiveCompleteMarkPrefix x i=m i := by
-    rw [effectiveCompleteMarkPrefix,dif_pos hi]
+    rw [effectiveCompleteMarkPrefix,dite_eq_left hi]
     exact effective_last_clock_data_left p m ⟨i.val,hi⟩
   have ho := effective_window_prefix_congr _ _ hx a t
   have hd := effective_left_deadline_prefix_congr _ _ hx t
@@ -161,7 +161,7 @@ theorem effective_proxy_empty_left_joint_integrand_packed {p : ℕ}
     rw [effective_last_clock_data_value,effective_reverse_clock_value]
     simp
   have hy (i : Fin (p+1)) (hi : i.val<p) : effectiveCompleteMarkPrefix y i=m i.rev := by
-    rw [effectiveCompleteMarkPrefix,dif_pos hi]
+    rw [effectiveCompleteMarkPrefix,dite_eq_left hi]
     change (effectiveLastClockData p (effectiveReverseClockData (p+1) m)).1 ⟨i.val,hi⟩=_
     rw [effective_last_clock_data_left,effective_reverse_clock_value]
     rfl

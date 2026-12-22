@@ -30,7 +30,7 @@ theorem off_short_old_atlas_step_mem_ancestry
   have hRoster := (degree_gate_ancestral_births_geom C hs f hf).1
     (List.mem_toFinset.mpr hBirth)
   have hEq : X[i.val]=τ := degree_gate_candidate_code_inj C hs hRoster ht
-    (hCX.trans (hi.trans (by unfold degreeGateCandidateCode; rw [dif_pos ht])))
+    (hCX.trans (hi.trans (by unfold degreeGateCandidateCode; rw [dite_eq_left ht])))
   exact hEq ▸ hBirth
 
 /-- The rim support uses literal positive ancestry, not the

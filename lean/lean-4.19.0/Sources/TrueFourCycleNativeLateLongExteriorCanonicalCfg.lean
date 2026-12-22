@@ -47,7 +47,7 @@ theorem eventually_canonical_native_long_ordinary_cfg_is_actual :
   have h := hC g T vs hv hL hG hT hAll t
   unfold canonicalNativeLongOrdinaryCfg
   dsimp only
-  rw [if_pos ⟨hL,hv,hG,hT,hAll⟩,dif_pos h]
+  rw [ite_eq_left ⟨hL,hv,hG,hT,hAll⟩,dite_eq_left h]
   exact ⟨h.choose,rfl,h.choose_spec⟩
 
 end

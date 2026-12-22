@@ -42,7 +42,7 @@ private theorem direct_stopped_seed_zero (n : ℕ) (V : Finset ℕ) (S : Finset 
   unfold directNativeStoppedSeedMean
   simp
 
-private def directLiteralRateTerm (n : ℕ) (c C : ℝ) (l : Fin 5) : ℝ :=
+def directLiteralRateTerm (n : ℕ) (c C : ℝ) (l : Fin 5) : ℝ :=
   (192*C^(l.val-1)*c^(4-l.val))*(n:ℝ)^(3/2-1/10000000000:ℝ)*Real.log (3*(n:ℝ))+
     (4*directDirtySeriesConst c l.val)*(n:ℝ)^(21/20:ℝ)+
     (12*81*1521*3^(l.val+2)*c^(4-l.val))*(n:ℝ)^(71/50:ℝ)+76*(n:ℝ)^(-12:ℝ)
@@ -124,12 +124,14 @@ theorem eventually_direct_literal_cell_aggregate (p b : ℕ→ℝ) (c C : ℝ)
       obtain ⟨hLive,hf⟩ := direct_exact_seed_events v S h hExact
       have hF := hf.mpr hFace
       unfold directActualFiniteCharge
-      simp only [hLive,hF,if_true,direct_seed_live_count]
+      simp only [hLive,hF,ite_true,direct_seed_live_count]
       dsimp only [f,L,live]
       rw [Finset.mul_sum,Finset.mul_sum,←Finset.sum_add_distrib]
       apply Finset.sum_le_sum
       intro j _
-      cases hz : directSeedLive v S j <;> simp [hz,mul_add,mul_assoc]
+      by_cases hz : directSeedLive v S j = true
+      · simp [hz,mul_add,mul_assoc]
+      · simp [hz]
     have hRim (j : Fin 4) : N^4*box (f j)≤directGlobalRate n c C := by
       by_cases hj : live j=true
       · have he : labelledOrdinaryRimEdge v.val j∈S := of_decide_eq_true hj
@@ -138,7 +140,7 @@ theorem eventually_direct_literal_cell_aggregate (p b : ℕ→ℝ) (c C : ℝ)
         have hExpand : box (f j)= (p n)^(4-L)*
           ((b n)^(L-1)*(box (directPairPay n v j)+box (directBackgroundPay n v j))+
             (2*box (directPositiveClip n v j)+box (directBackgroundPay n v j))) := by
-          simp only [f,hj,if_true,box,direct_stopped_seed_scale,direct_stopped_seed_mean_add]
+          simp only [f,hj,ite_true,box,direct_stopped_seed_scale,direct_stopped_seed_mean_add]
         have hB1 : (b n)^(L-1)≤1 := pow_le_one₀ hb hb₁
         let clean := q^S.card*((1+η)^3*benchmark D 1)*timeBudget D
         let dirty := directNativeDirt n S.card

@@ -40,8 +40,8 @@ theorem adjacent_hybrids_agree_off_pivot (i j : Fin d) (x : RawTwoTape d) (h : j
   have hI : (j.val < i.val+1)↔j.val < i.val := by omega
   unfold hybrid
   by_cases q : j.val < i.val
-  · simp only [if_pos q,if_pos (hI.mpr q)]
-  · simp only [if_neg q,if_neg (fun h=>q (hI.mp h))]
+  · simp only [ite_eq_left q,ite_eq_left (hI.mpr q)]
+  · simp only [ite_eq_right q,ite_eq_right (fun h=>q (hI.mp h))]
 
 def EffectiveActiveLeg (hinit : ∀ T∈os,Eligible g T) (seed : Finset Edge) (ban : Finset Offer)
     (num : EffectiveScopedBase g os B ban≃Fin d) (pivot : Fin d) (depth : ℕ)
@@ -90,7 +90,7 @@ theorem effective_bool_flip_supplies_active_leg
       left right t c w hR₁ hR₂ hW
     exact ⟨⟨c,a,b,pivotalActions nextCall c w,hAnc,hFocus,hStart,by change (pivotalActions P.next c w).length/2≤_; omega⟩,w,rfl,rfl,hT,hW⟩
   have hAg (o : Address Root g os B) (hn : kind o≠num.symm pivot) : L o=R o :=
-    hAgree _ (fun hEq=>hn (num.apply_eq_iff_eq_symm_apply.mp hEq))
+    hAgree _ (fun hEq=>hn (num.eq_symm_apply.mpr hEq))
   change (timed L cat nextCall depth c t).2≠(timed R cat nextCall depth c t).2 at h
   cases hL:(timed L cat nextCall depth c t).2 <;> cases hR:(timed R cat nextCall depth c t).2
   · exact (h (hL.trans hR.symm)).elim

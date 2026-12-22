@@ -26,7 +26,7 @@ theorem effective_proxy_positive_spoke_series (s t : Finset ℕ)
   have hf : Continuous f := by
     unfold f
     refine (Real.continuous_exp.comp (continuous_fst.min continuous_snd)).mul
-      (continuous_finset_sum _ fun p _=>?_ )
+      (continuous_finsetSum _ fun p _=>?_ )
     unfold effectiveFactorialLengthWeight
     fun_prop
   have hg : Continuous g := by

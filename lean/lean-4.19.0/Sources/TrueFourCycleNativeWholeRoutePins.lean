@@ -66,8 +66,8 @@ theorem actual_whole_link_and_private_word_pins_covered
     have hf : e=f := congrArg Prod.fst hEq
     have ha : P[j].2=a := congrArg Prod.snd hEq
     rw [←hf,←ha,hE]
-    simpa only [List.nil_append] using private_stem_chain_terminal_prefix e [] P h _
-      (List.getElem_mem j.isLt)
+    have hMem : P[j] ∈ P := List.getElem_mem j.isLt
+    simpa only [List.nil_append] using private_stem_chain_terminal_prefix e [] P h P[j] hMem
 
 end
 end JSP960.TrueFourCycle

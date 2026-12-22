@@ -47,8 +47,7 @@ theorem openFanTriangle_rim_arm {L : ℕ} (hL : 4 ≤ L)
     ∃ i j : Fin L, (fanForward i j ∨ fanForward j i) ∧
       ({a,b,c} : Finset (FanVertex L)) = {.inl (),.inr i,.inr j} := by
   cases a <;> cases b <;> cases c <;>
-    simp only [openFanTriangle,openFanAdj,plantedFanSeed,false_and,and_false,true_and,
-      and_true] at h
+    simp only [openFanTriangle,openFanAdj,plantedFanSeed,false_and,and_false,true_and] at h
   · rename_i x i j
     cases x
     obtain ⟨hR,hN⟩ := h
@@ -79,7 +78,7 @@ theorem openFanTriangle_rim_arm {L : ℕ} (hL : 4 ≤ L)
       · exact (hN (Or.inl hS)).elim
       · exact (hN (Or.inr hS)).elim
     · ext v
-      simp [or_assoc,or_left_comm,or_comm]
+      simp [or_left_comm,or_comm]
   · exact (fanRim_no_triangle hL _ _ _ h.1 h.2.1 h.2.2.1).elim
 
 theorem openFan_spoke_row_card {L : ℕ} (i : Fin L) :
@@ -115,9 +114,9 @@ theorem openFan_spoke_row_card {L : ℕ} (i : Fin L) :
       unfold fanForward at *
       rcases hj with hj|hj <;> rcases hk with hk|hk
       · omega
-      · rw [if_pos hj,if_neg (show i.val+1 ≠ k.val by omega)] at hEq
+      · rw [ite_eq_left hj,ite_eq_right (show i.val+1 ≠ k.val by omega)] at hEq
         exact False.elim ((by decide : (0 : Fin 2) ≠ 1) hEq)
-      · rw [if_neg (show i.val+1 ≠ j.val by omega),if_pos hk] at hEq
+      · rw [ite_eq_right (show i.val+1 ≠ j.val by omega),ite_eq_left hk] at hEq
         exact False.elim ((by decide : (1 : Fin 2) ≠ 0) hEq)
       · omega
     exact congrArg Sum.inr (Fin.ext hv)

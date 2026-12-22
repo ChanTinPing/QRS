@@ -38,7 +38,7 @@ theorem effective_proxy_left_probe_probability_arm {L k : ℕ} (hk : k≤L) (t :
     (((Measure.pi (fun _ : Fin L=>clockMeasure)).prod (Measure.pi ν))
       (EffectiveLeftProbeEvent k t)).toReal =
       offLifetimeTail (ν (.inl 0)) t*effectiveUniformArmMass (effectiveSpokeLeftStep hk ν) 0 t := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let P := Measure.pi (fun _ : Fin L=>clockMeasure)
   let Q := Measure.pi (fun _ : Fin k=>clockMeasure)
   let e : Fin k ↪ Fin L :=

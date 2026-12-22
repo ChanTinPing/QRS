@@ -25,8 +25,8 @@ theorem effective_proxy_operator_is_same_private_field
     {D u : ℝ} (hD : 0<D) (hu : u∈Icc 0 (degreeGateNormHorizon D)) (e : E) :
     Γ.survive (extendMap K) e (effectiveLinkPhysicalTime D u)=
       Real.exp (-u)*effectiveCavityPhaseRatio Γ τ M D (degreeGateNormHorizon D) e u := by
-  letI : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by norm_num⟩
-  letI : Fact ((0 : ℝ≥0∞) ≤ 1) := ⟨by norm_num⟩
+  let : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by norm_num⟩
+  let : Fact ((0 : ℝ≥0∞) ≤ 1) := ⟨by norm_num⟩
   have hShift : Tendsto (Γ.degreeGateDepthMap τ (ENNReal.ofReal (0:ℝ))) atTop (𝓝 K) := by
     have H := hK.comp (tendsto_add_atTop_nat 1)
     apply H.congr

@@ -63,7 +63,7 @@ theorem native_adjacent_gram_of_common_edge_field {N r i : ℕ} {a : ℝ} {g : G
     apply (abs_add_le _ _).trans
     rw [abs_of_nonneg hp.le]
     calc
-      _ ≤ 2*(N:ℝ)^(-canonicalBFLError)*((N:ℝ)*p)+p := add_le_add_right hB p
+      _ ≤ 2*(N:ℝ)^(-canonicalBFLError)*((N:ℝ)*p)+p := add_le_add_left hB p
       _ ≤ ε*(N:ℝ)*p := by
         have H : (1/(N:ℝ))*(N:ℝ)*p=p := by field_simp
         dsimp [ε]
@@ -99,25 +99,25 @@ theorem native_adjacent_gram_of_common_edge_field {N r i : ℕ} {a : ℝ} {g : G
       · let e : CutEdge g := ⟨_,List.mem_toFinset.mpr he⟩
         have he' : canonicalEdge x.val y.val∈g.toFinset := e.property
         have hEdge : x ≠ y ∧ canonicalEdge x.val y.val ∈ g.toFinset := ⟨hxy, he'⟩
-        have hP' : P x y=m e/R := by simp only [P,adjacentNativePrivateAdjacency,dif_pos hEdge,e]
-        rw [hP',show prefixAdjacency g x y=1 from if_pos ⟨hxy,he⟩,mul_one,
+        have hP' : P x y=m e/R := by simp only [P,adjacentNativePrivateAdjacency,dite_eq_left hEdge,e]
+        rw [hP',show prefixAdjacency g x y=1 from ite_eq_left ⟨hxy,he⟩,mul_one,
           ←div_self hR.ne',←sub_div,abs_div,abs_of_pos hR]
         exact (div_le_iff₀ hR).mpr ((hM e).trans_eq (mul_comm _ _))
       · have he' : canonicalEdge x.val y.val∉g.toFinset := fun hh=>he (List.mem_toFinset.mp hh)
-        simp [P,adjacentNativePrivateAdjacency,prefixAdjacency,hxy,he,he']
+        simp [P,adjacentNativePrivateAdjacency,prefixAdjacency,hxy,he]
   have hW (x y : Fin N) : |W x y-signedCenter (prefixAdjacency g) p x y|≤δ*(prefixAdjacency g x y+p) := by
     by_cases hxy : x=y
     · subst y
       simp [W,P,signedCenter,adjacentNativePrivateAdjacency,prefixAdjacency,hδ,hp.le,mul_nonneg]
     · have H : W x y-signedCenter (prefixAdjacency g) p x y =
-        (P x y-prefixAdjacency g x y)-(c/R-p) := by simp only [W,signedCenter,if_neg hxy,sub_zero]; ring
+        (P x y-prefixAdjacency g x y)-(c/R-p) := by simp only [W,signedCenter,ite_eq_right hxy,sub_zero]; ring
       rw [H]
       exact (abs_sub _ _).trans ((add_le_add (hP x y) hShift).trans_eq (mul_add _ _ _).symm)
   have hB : (fun x y=>R*W x y)=B := by
     funext x y
     by_cases hxy : x=y
     · subst y; simp [W,P,B,signedCenter,adjacentNativePrivateAdjacency]
-    · simp only [W,B,signedCenter,if_neg hxy,sub_zero,P,mul_sub]
+    · simp only [W,B,signedCenter,ite_eq_right hxy,sub_zero,P,mul_sub]
       field_simp [hR.ne']
   refine ⟨fun x=>by simp [B,signedCenter,adjacentNativePrivateAdjacency],?_⟩
   rw [←hB]

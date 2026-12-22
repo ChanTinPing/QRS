@@ -79,7 +79,7 @@ theorem eventually_ordinary_fixed_center_rank_negative_debit {a v : ℝ} (ha : 0
     unfold ordinaryNativeAccumulatedDebit
     change _ ≤ (∑ i∈range H,guardedHostMean T guard (c i) i 0 G)+_
     simp only [←sum_add_distrib,degree_gate_guarded_mean_add]
-    exact sum_le_sum (fun i _=>add_le_add_left (degree_gate_guarded_mean_const_le T guard (b i) (hB i) i 0 G) _)
+    exact sum_le_sum (fun i _=>add_le_add_right (degree_gate_guarded_mean_const_le T guard (b i) (hB i) i 0 G) _)
   have hRate := ordinary_actual_cumulative_cost n hn v
   have hP' :
       prob (actualRankLaw T) (fun z=>
@@ -90,7 +90,7 @@ theorem eventually_ordinary_fixed_center_rank_negative_debit {a v : ℝ} (ha : 0
           (fun S=>c i S+b i) i 0 G)/u := hP
   rw [hG] at hP'
   exact hP'.trans (add_le_add (div_le_div_of_nonneg_right hRate.2 (sq_nonneg u))
-    (div_le_div_of_nonneg_right (hSum.trans (add_le_add_left hRate.1 _)) hu.le))
+    (div_le_div_of_nonneg_right (hSum.trans (add_le_add_right hRate.1 _)) hu.le))
 
 #print axioms eventually_ordinary_fixed_center_rank_negative_debit
 end

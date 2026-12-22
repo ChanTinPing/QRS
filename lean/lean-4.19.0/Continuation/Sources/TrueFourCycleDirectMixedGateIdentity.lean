@@ -30,7 +30,7 @@ theorem direct_mixed_gate_mean_eq_three_physical
         d∈(scan g (openedOrder S.toList (rosterClock S x) s)).1}).toReal := by
   classical
   intro μ
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let K : Set (S→ℝ) := {x | e∈(scan g (openedOrder S.toList (rosterClock S x) 1)).1 ∧
         f∈(scan g (openedOrder S.toList (rosterClock S x) s)).1 ∧
         d∈(scan g (openedOrder S.toList (rosterClock S x) s)).1}
@@ -53,7 +53,7 @@ theorem direct_mixed_gate_mean_eq_three_physical
       intro u hu v hv he
       have hu' := Finset.mem_toList.mp hu
       have hv' := Finset.mem_toList.mp hv
-      exact congrArg Subtype.val (hI (by simpa only [p,rosterClock,dif_pos hu',dif_pos hv'] using he))
+      exact congrArg Subtype.val (hI (by simpa only [p,rosterClock,dite_eq_left hu',dite_eq_left hv'] using he))
     let on := openedOrder S.toList p 1
     let pre := openedOrder S.toList p s
     have hCut : beforeClock p on s=pre := by
@@ -68,7 +68,7 @@ theorem direct_mixed_gate_mean_eq_three_physical
       · intro h
         refine ⟨⟨h.1,h.2.trans hs⟩,lt_of_le_of_ne h.2 ?_⟩
         have hU := Finset.mem_toList.mp h.1
-        simpa only [p,rosterClock,dif_pos hU] using hTie ⟨u,hU⟩
+        simpa only [p,rosterClock,dite_eq_left hU] using hTie ⟨u,hU⟩
     have hBefore : e∈(scan g on).1→e∈(scan g pre).1 := by
       intro h
       have hEq := openedOrder_prefix (Finset.nodup_toList S) p hInj hs
@@ -99,11 +99,11 @@ theorem direct_mixed_gate_mean_eq_three_physical
     · have hh : e∈(scan g on).1 ∧ f∈(scan g pre).1 ∧ d∈(scan g pre).1 := h
       rw [Set.indicator_of_mem h]
       simp [pind,hh.1,hBefore hh.1,hh.2.1,hh.2.2]
-    · rw [Set.indicator_of_not_mem h]
+    · rw [Set.indicator_of_notMem h]
       have hh : ¬(e∈(scan g on).1 ∧ e∈(scan g pre).1 ∧
           f∈(scan g pre).1 ∧ d∈(scan g pre).1) :=
         fun H=>h ⟨H.1,H.2.2.1,H.2.2.2⟩
-      simp only [pind,if_neg hh]
+      simp only [pind,ite_eq_right hh]
   unfold rawGateMixedMean
   rw [integral_congr_ae hAE,integral_indicator hK]
   simp [Measure.real,μ,K]

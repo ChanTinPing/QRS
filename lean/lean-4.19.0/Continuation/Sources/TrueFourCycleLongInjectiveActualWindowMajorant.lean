@@ -50,7 +50,6 @@ theorem longInjective_actual_window_majorant (N i q : ℕ) (K : ℝ)
     unfold longInjectiveDegreeRelative longInjectiveDegreeThreshold
     change (128*x*δ*Real.log x+1)/x=_
     field_simp [hx.ne']
-    ring
   refine ⟨hδx,by rw [hDeg]; positivity,?_⟩
   change 2*((2*(q:ℝ)*3^q+1)*δ+4*(J:ℝ)*δ+longInjectiveDegreeRelative N i)≤_
   rw [hDeg]

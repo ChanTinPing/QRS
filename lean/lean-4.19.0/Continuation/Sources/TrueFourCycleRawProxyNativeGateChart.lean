@@ -51,7 +51,7 @@ theorem native_raw_proxy_mixed_gate_cells (n : ℕ) (T : Offer) (i : Fin 3)
       Eligible (host (physicalCompleteGraph n) h) T := ⟨hGood,hElig⟩
   unfold nativeActualMixedTimeForcing at hA
   dsimp only at hA
-  rw [if_pos hGuard] at hA
+  rw [ite_eq_left hGuard] at hA
   have hρ0 : ρ 0 = i := by simp [ρ,nativePhysicalRoleSwap]
   have hA' :
       rawGateMixedMean (S.erase T) T G e t s-
@@ -89,7 +89,7 @@ theorem native_raw_proxy_equal_gate_cells (n : ℕ) (T : Offer) (i : Fin 3)
       Eligible (host (physicalCompleteGraph n) h) T := ⟨hGood,hElig⟩
   unfold nativeActualEqualTimeForcing at hA
   dsimp only at hA
-  rw [if_pos hGuard] at hA
+  rw [ite_eq_left hGuard] at hA
   have hA' :
       gateEligibilityMean (S.erase T) G T t-L 0*L 1*L 2 =
         nativeDisabledConnectedAtPrefix n T (nativeGateRootOrder T ρ) (fun _=>t) h := hA

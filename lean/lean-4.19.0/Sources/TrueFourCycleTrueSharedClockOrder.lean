@@ -57,7 +57,7 @@ theorem twoClock_flags_disagree_exact {d : ℕ} (i : Fin d) (q : Fin d × Bool)
 
 theorem swap_clock_eq_selected {d : ℕ} (i j : Fin d) (x : RawTwoTape d) :
     hybrid (pointSwap i x) d j=x (twoClockChoose i j) := by
-  simp only [hybrid,if_pos j.isLt,pointSwap_apply,twoClockChoose]
+  simp only [hybrid,ite_eq_left j.isLt,pointSwap_apply,twoClockChoose]
   by_cases hj : j=i
   · subst j
     simp [pointSwapIndex]
@@ -70,7 +70,7 @@ private theorem c4_strict_sort_of_nodup {O : Type*} (L : List O) (f : O → ℝ)
     (L.mergeSort (fun u v => decide (f u ≤ f v))).Pairwise (fun u v => f u < f v) := by
   have hle : (L.mergeSort (fun u v => decide (f u ≤ f v))).Pairwise (fun u v => f u ≤ f v) := by
     simpa only [decide_eq_true_eq] using
-      (List.sorted_mergeSort (le := fun u v => decide (f u ≤ f v))
+      (List.pairwise_mergeSort (le := fun u v => decide (f u ≤ f v))
         (fun a b c hab hbc => decide_eq_true (le_trans (of_decide_eq_true hab) (of_decide_eq_true hbc)))
         (fun a b => by simp [le_total]) L)
   have hn := (List.mergeSort_perm L (fun u v => decide (f u ≤ f v))).symm.nodup hN
@@ -83,14 +83,14 @@ private theorem c4_sorted_perm_unique {O : Type*} (f : O → ℝ) {L R : List O}
     (hP : L.Perm R) (hL : L.Pairwise (fun u v => f u<f v))
     (hR : R.Pairwise (fun u v => f u<f v)) : L=R := by
   let r (u v : O) := f u<f v ∨ u=v
-  letI : IsAntisymm O r := ⟨by
+  let : Std.Antisymm r := ⟨by
     intro u v huv hvu
     rcases huv with h|h
     · rcases hvu with h'|h'
       · exact (lt_asymm h h').elim
       · exact h'.symm
     · exact h⟩
-  exact List.eq_of_perm_of_sorted (r:=r) hP (hL.imp Or.inl) (hR.imp Or.inl)
+  exact hP.eq_of_pairwise' (r:=r) (hL.imp Or.inl) (hR.imp Or.inl)
 
 private theorem twoClock_order_extract
     {d : ℕ} (i : Fin d) (x : RawTwoTape d) (hx : Function.Injective x)
@@ -181,8 +181,8 @@ theorem finite_flagged_scan_projection {Q : Type*} (label : Q → Offer) (flag :
   | cons q qs ih =>
     cases hF : flag q
     · simpa only [List.foldl_cons,flaggedSingleDelete,hF,Bool.false_and,
-        Bool.false_eq_true,if_false,List.filter_cons] using ih g hg
-    · simp only [List.foldl_cons,List.filter_cons,hF,if_true,List.map_cons]
+        Bool.false_eq_true,ite_false,List.filter_cons] using ih g hg
+    · simp only [List.foldl_cons,List.filter_cons,hF,ite_true,List.map_cons]
       have hTest : offerEdges (label q) ⊆ g.toFinset ↔ Eligible g (label q) := by
         rw [eligible_iff_edges]
         simp only [Finset.subset_iff,mem_offerEdges,List.mem_toFinset]
@@ -218,7 +218,6 @@ theorem true_shared_clock_schedule_projection {d : ℕ}
       rw [List.map_cons,List.foldl_cons,ih]
       rfl
   rw [trueResampleSchedule,hp]
-  simp only [Prod.fst,Prod.snd]
   rw [finite_flagged_scan_projection (fun (q : Fin d × Bool) => label q.1) leftPriorityFlag L g hg,
      finite_flagged_scan_projection (fun (q : Fin d × Bool) => label q.1) (rightPriorityFlag i) L g hg]
   rw [show L=twoClockOrder i x from rfl,actual_sorted_left_is_shared_schedule i x hx label,
@@ -246,9 +245,9 @@ def rawPhysicalFinEdge (n : ℕ) : Sym2 (Fin n) → Edge :=
 theorem rawPhysicalFinEdge_injective (n : ℕ) : Function.Injective (rawPhysicalFinEdge n) := by
   intro q r
   induction q using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     induction r using Sym2.ind with
-    | h c d =>
+    | mk c d =>
       intro he
       change edge a.val b.val = edge c.val d.val at he
       obtain ⟨h₁,h₂⟩ | ⟨h₁,h₂⟩ := edge_eq_iff.mp he
@@ -270,10 +269,19 @@ theorem mem_c4_phase_host_physical_iff (n : ℕ) (g : Graph) (hg : Canonical g)
     (q : Sym2 (Fin n)) :
     q∈c4PhaseHost n g ↔ rawPhysicalFinEdge n q ∈ g.toFinset := by
   induction q using Sym2.ind with
-  | h a b =>
-    simp only [c4PhaseHost,Finset.mem_filter,Finset.mem_univ,true_and,List.mem_toFinset,
-      c4PhaseSite,rawPhysicalFinEdge,Sym2.lift_mk,decide_eq_true_eq]
-    exact physical_canonical_adjacency g hg a.val b.val
+  | mk a b =>
+    classical
+    unfold c4PhaseHost
+    constructor
+    · intro h
+      have hSite := (Finset.mem_filter.mp h).2
+      change decide (adjacent g a.val b.val) = true at hSite
+      exact List.mem_toFinset.mpr ((physical_canonical_adjacency g hg _ _).mp
+        (of_decide_eq_true hSite))
+    · intro h
+      have hAdjacent := (physical_canonical_adjacency g hg a.val b.val).mpr
+        (List.mem_toFinset.mp h)
+      exact Finset.mem_filter.mpr ⟨@Finset.mem_univ _ (c4Sym2Fintype n) _, decide_eq_true hAdjacent⟩
 
 theorem true_shared_clock_c4_cascade_bound {d : ℕ}
     (n : ℕ) (g : Graph) (hg : g.Nodup) (hCanon : Canonical g)
@@ -292,7 +300,7 @@ theorem true_shared_clock_c4_cascade_bound {d : ℕ}
   have hCard : U.card ≤ V.card := by
     apply Finset.card_le_card_of_injOn (rawPhysicalFinEdge n)
     · intro q hq
-      simpa only [U,V,F,G,Finset.mem_union,Finset.mem_sdiff,
+      simpa only [U,V,F,G,Finset.mem_coe,Finset.mem_union,Finset.mem_sdiff,
         mem_c4_phase_host_physical_iff n A hA,mem_c4_phase_host_physical_iff n B hB] using hq
     · exact (rawPhysicalFinEdge_injective n).injOn
   have hDis : Disjoint (F\G) (G\F) := by

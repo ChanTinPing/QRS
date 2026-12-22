@@ -23,7 +23,7 @@ theorem effective_core_native_port_life_relative {g : Graph} {os : List Offer} {
   rw [effective_core_native_port_life_tail_exact ban d e ht]
   rw [←div_self hm.ne',←sub_div,abs_div,abs_of_pos hm]
   apply (div_le_iff₀ hm).mpr
-  have h := hb.trans (add_le_add_left ha _)
+  have h := hb.trans (add_le_add_right ha _)
   rw [abs_of_pos hm] at h
   exact h.trans_eq (by ring)
 

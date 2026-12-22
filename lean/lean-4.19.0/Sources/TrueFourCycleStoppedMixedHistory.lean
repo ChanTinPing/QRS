@@ -49,7 +49,9 @@ theorem mixedTrace_position_exact_prefix
       · change (U ++ W).take (i+1) =
           (U ++ mixedTrace P k pre) ++ (mixedJobTrace P k J).take (j+1)
         have hN : i+1 = U.length+(i'+1) := by omega
-        rw [hN,List.take_append,hTake,List.append_assoc]
+        rw [hN,List.take_length_add_append]
+        change U ++ (mixedTrace P k Js).take (i'+1) = _
+        rw [hTake,List.append_assoc]
       · change (U ++ W)[i] = (mixedJobTrace P k J)[j]
         rw [List.getElem_append_right (Nat.le_of_not_gt h)]
         exact hAt

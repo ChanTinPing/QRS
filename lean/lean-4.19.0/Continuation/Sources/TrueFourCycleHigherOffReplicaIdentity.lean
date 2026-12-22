@@ -19,10 +19,7 @@ theorem higher_off_private_replica_section
     (hA : ∀ i, Integrable (A i) ν) (x : X) :
     (∫ y : I→X, (∏ i, (A i x-A i (y i))) ∂(Measure.pi (fun _ : I=>ν))) =
       ∏ i, (A i x-(∫ z,A i z ∂ν)) := by
-  letI : MeasureSpace X := ⟨ν⟩
-  letI : SigmaFinite (volume : Measure X) := by change SigmaFinite ν; infer_instance
-  change (∫ y : I→X, ∏ i, (A i x-A i (y i))) = _
-  rw [integral_fintype_prod_eq_prod I (fun i (z : X)=>A i x-A i z)]
+  rw [integral_fintype_prod_eq_prod (μ := fun _ : I => ν) (fun i (z : X)=>A i x-A i z)]
   apply prod_congr rfl
   intro i _
   change (∫ z,A i x-A i z ∂ν)=_

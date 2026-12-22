@@ -33,13 +33,12 @@ theorem forward_fresh_invocation_exact_position
   have hL : firstIntroductions seen (timelineVisits P (pre++Action.invoke c o::tail)) = front++v::rest := by
     simp only [timelineVisits_append,firstIntroductions_append,timelineVisits_invoke_cons,
       firstIntroductions,show (visit P c o).third∉seenAfter seen (timelineVisits P pre) from hn,
-      if_false,front,v,rest]
+      ite_false,front,v,rest]
   have hIn : front.length<(firstIntroductions seen (timelineVisits P (pre++Action.invoke c o::tail))).length := by
     rw [hL,List.length_append,List.length_cons]
     omega
   refine ⟨⟨front.length,hIn⟩,rfl,?_⟩
   have hOpt := congrArg (fun xs : List PivotVisit => xs[front.length]?) hL
-  dsimp only at hOpt
   rw [List.getElem?_eq_getElem hIn,List.getElem?_append_right le_rfl,Nat.sub_self] at hOpt
   exact Option.some.inj hOpt
 
@@ -144,8 +143,8 @@ theorem forward_positive_actual_record_dichotomy
         some ((firstIntroductions seen (timelineVisits P full)).get j') at hh
       exact (Option.some.inj hh).symm.trans hGet
     have hRank : L.resourceRank (L.bornEdge j' false)=j'.val+1 := by
-      rw [L.resourceRank_born]
-      exact ((hFull.invoked_legal P hHost).first_legal.rank_of_get j')
+      exact (L.resourceRank_born j' false).trans
+        ((hFull.invoked_legal P hHost).first_legal.rank_of_get j')
     have hPivot : L.pivot j'∈(P.data J.caller).focus := by
       have h := (visit_spec P hAt.1).2
       have hC := hCanon _ (List.mem_toFinset.mpr (P.focusInHost _ _ h))

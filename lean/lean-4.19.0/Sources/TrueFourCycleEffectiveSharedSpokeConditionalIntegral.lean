@@ -27,7 +27,7 @@ theorem effective_spoke_kernel_integrable {L k l : ℕ} (h : k+l=L)
   have hJ := effective_joint_mark_weight_bounds ν k l t s x
   have hA := effective_left_mark_weight_bounds ν k t x
   have hB := effective_right_mark_weight_bounds ν l s x
-  have hAB : A x*B x≤1 := mul_le_one₀ hA.2 hB.1 hB.2
+  have hAB : A x*B x≤1 := ((mul_le_of_le_one_left hB.1 hA.2).trans hB.2)
   have hAB0 : 0≤A x*B x := mul_nonneg hA.1 hB.1
   change ‖J x-A x*B x‖≤2
   rw [Real.norm_eq_abs,abs_le]

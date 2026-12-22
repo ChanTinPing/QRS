@@ -51,7 +51,7 @@ theorem one_fake_spread_loss
     calc
       p^(X.erase y).card = p^(X.erase y).card*(p⁻¹*p) := by rw [hInv,mul_one]
       _ = p⁻¹*(p^(X.erase y).card*p) := by ring
-  · rw [Finset.erase_eq_of_not_mem hy]
+  · rw [Finset.erase_eq_of_notMem hy]
     have hInv : 1≤p⁻¹ := (one_le_inv₀ hp).mpr hp'
     simpa only [one_mul] using
       mul_le_mul_of_nonneg_right hInv (pow_nonneg hp.le X.card)

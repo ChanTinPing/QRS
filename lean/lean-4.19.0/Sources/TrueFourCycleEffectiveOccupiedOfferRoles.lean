@@ -38,25 +38,25 @@ theorem effective_oriented_role_triple (t : Offer) (root : Fin 3→{e // e∈fac
               | exact False.elim (h02 (h0.trans h2.symm))
               | exact False.elim (h12 (h1.trans h2.symm))
   · refine ⟨t.b,t.a,t.c,hab.symm,hbc,hac,?_,?_,?_,?_⟩
-    all_goals simp [effectiveOfferVertices,Finset.insert_comm,h0,h1,h2,hComm,edge_of_le hAB.le,
+    all_goals simp [effectiveOfferVertices,Finset.insert_comm,h0,h1,h2,hComm,
       edge_of_le hBC.le,edge_of_le hAC.le]
   · refine ⟨t.a,t.b,t.c,hab,hac,hbc,rfl,?_,?_,?_⟩
     all_goals simp [h0,h1,h2,edge_of_le hAB.le,edge_of_le hBC.le,edge_of_le hAC.le]
   · refine ⟨t.b,t.c,t.a,hbc,hab.symm,hac.symm,?_,?_,?_,?_⟩
-    all_goals simp [effectiveOfferVertices,Finset.insert_comm,h0,h1,h2,hComm,hComm'',
-      edge_of_le hAB.le,edge_of_le hBC.le,edge_of_le hAC.le]
-    ext z; simp [effectiveOfferVertices,or_comm,or_left_comm,or_assoc]
+    all_goals simp [effectiveOfferVertices,h0,h1,h2,hComm,hComm'',
+      edge_of_le hBC.le]
+    ext z; simp [or_comm,or_left_comm]
   · refine ⟨t.c,t.b,t.a,hbc.symm,hac.symm,hab.symm,?_,?_,?_,?_⟩
     all_goals simp [effectiveOfferVertices,Finset.insert_comm,h0,h1,h2,hComm,hComm',hComm'']
-    ext z; simp [effectiveOfferVertices,or_comm,or_left_comm,or_assoc]
+    ext z; simp [or_comm,or_left_comm]
   · refine ⟨t.a,t.c,t.b,hac,hab,hbc.symm,?_,?_,?_,?_⟩
-    all_goals simp [effectiveOfferVertices,Finset.insert_comm,h0,h1,h2,hComm',
-      edge_of_le hAB.le,edge_of_le hBC.le,edge_of_le hAC.le]
-    ext z; simp [effectiveOfferVertices,or_comm,or_left_comm,or_assoc]
+    all_goals simp [effectiveOfferVertices,h0,h1,h2,hComm',
+      edge_of_le hAB.le,edge_of_le hAC.le]
+    ext z; simp [or_comm]
   · refine ⟨t.c,t.a,t.b,hac.symm,hbc.symm,hab,?_,?_,?_,?_⟩
     all_goals simp [effectiveOfferVertices,Finset.insert_comm,h0,h1,h2,hComm',hComm'',
       edge_of_le hAB.le]
-    ext z; simp [effectiveOfferVertices,or_comm,or_left_comm,or_assoc]
+    ext z; simp [or_comm]
 
 theorem effective_oriented_offer_occupied_label (g : Graph) (t : Offer) (ht : Eligible g t)
     (root : Fin 3→{e // e∈faceEdges t}) (hi : Function.Injective root) :

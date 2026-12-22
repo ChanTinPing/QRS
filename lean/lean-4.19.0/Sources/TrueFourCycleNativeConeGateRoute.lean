@@ -27,7 +27,7 @@ theorem actual_cone_gate_route_forward
     (c : C) (k : Fin L) (ls : List (Fin L×O))
     (hPar : (P.data c).parent=some (τ k)) (hF : (P.data c).focus⊆{coneSpoke v vs k.succ,coneRim vs k})
     (hRoute : actualConeGateRoute P τ c ls) :
-    (k::ls.map Prod.fst).Chain' (fun i j=>j.val=i.val+1) := by
+    (k::ls.map Prod.fst).IsChain (fun i j=>j.val=i.val+1) := by
   induction ls generalizing c k with
   | nil => simp
   | cons x ls ih =>
@@ -35,7 +35,7 @@ theorem actual_cone_gate_route_forward
     obtain ⟨ho,hKind,hTail⟩ := hRoute
     obtain ⟨hNext,hPorts⟩ := native_cone_next_gate_forward P v vs hv τ hτ ho k j hPar hKind hF
     have hp : (P.data (P.next o)).parent=some (τ j) := (P.childParent c o ho).trans (congrArg some hKind)
-    exact List.chain'_cons.mpr ⟨hNext,ih (P.next o) j hp (by rw [hPorts]) hTail⟩
+    exact List.isChain_cons_cons.mpr ⟨hNext,ih (P.next o) j hp (by rw [hPorts]) hTail⟩
 
 theorem actual_cone_gate_route_backward
     (P : Presentation O C g os) (v : ℕ) (vs : Fin (L+1) ↪ ℕ) (hv : ∀ i,v≠vs i)
@@ -44,7 +44,7 @@ theorem actual_cone_gate_route_backward
     (hPar : (P.data c).parent=some (τ k))
     (hF : (P.data c).focus⊆{coneSpoke v vs k.castSucc,coneRim vs k})
     (hRoute : actualConeGateRoute P τ c ls) :
-    (k::ls.map Prod.fst).Chain' (fun i j=>i.val=j.val+1) := by
+    (k::ls.map Prod.fst).IsChain (fun i j=>i.val=j.val+1) := by
   induction ls generalizing c k with
   | nil => simp
   | cons x ls ih =>
@@ -52,15 +52,15 @@ theorem actual_cone_gate_route_backward
     obtain ⟨ho,hKind,hTail⟩ := hRoute
     obtain ⟨hNext,hPorts⟩ := native_cone_next_gate_backward P v vs hv τ hτ ho k j hPar hKind hF
     have hp : (P.data (P.next o)).parent=some (τ j) := (P.childParent c o ho).trans (congrArg some hKind)
-    exact List.chain'_cons.mpr ⟨hNext,ih (P.next o) j hp (by rw [hPorts]) hTail⟩
+    exact List.isChain_cons_cons.mpr ⟨hNext,ih (P.next o) j hp (by rw [hPorts]) hTail⟩
 
 theorem ascending_cone_route_index (k : Fin L) (ls : List (Fin L))
-    (h : (k::ls).Chain' (fun i j=>j.val=i.val+1)) :
+    (h : (k::ls).IsChain (fun i j=>j.val=i.val+1)) :
     ∀ i (hi : i<ls.length), ls[i].val=k.val+i+1 := by
   induction ls generalizing k with
   | nil => simp
   | cons q qs ih =>
-    obtain ⟨h1,h2⟩ := List.chain'_cons.mp h
+    obtain ⟨h1,h2⟩ := List.isChain_cons_cons.mp h
     intro i hi
     cases i with
     | zero => exact h1
@@ -70,12 +70,12 @@ theorem ascending_cone_route_index (k : Fin L) (ls : List (Fin L))
       omega
 
 theorem descending_cone_route_index (k : Fin L) (ls : List (Fin L))
-    (h : (k::ls).Chain' (fun i j=>i.val=j.val+1)) :
+    (h : (k::ls).IsChain (fun i j=>i.val=j.val+1)) :
     ∀ i (hi : i<ls.length), ls[i].val+i+1=k.val := by
   induction ls generalizing k with
   | nil => simp
   | cons q qs ih =>
-    obtain ⟨h1,h2⟩ := List.chain'_cons.mp h
+    obtain ⟨h1,h2⟩ := List.isChain_cons_cons.mp h
     intro i hi
     cases i with
     | zero => exact h1.symm

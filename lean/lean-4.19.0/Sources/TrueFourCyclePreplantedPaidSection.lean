@@ -40,7 +40,7 @@ theorem preplanted_shape_old_section_paid
     PriorityClockLaw.clockMeasure clockMeasure L ≤
       ∏ j, callMass (rootCall (g:=g) (os:=trimOffers os F.shapeBan) (L:=B) () (requestHostFocus g (q j))) k (t j) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let W := Address Unit g (trimOffers os F.shapeBan) B
   let phys : (Σ _ : J,W)→OfferType os×Rep := physicalShapeReadKey F B pick
   let P (j : J) := shapeReplayScanner (g:=g) (os:=os) F B k (t j) (q j)

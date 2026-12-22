@@ -17,7 +17,7 @@ private theorem measurable_ordered_marks_param {X : Type*} [MeasurableSpace X]
     (hm : ∀ i,Measurable (fun x=>m x i)) (ht : Measurable t) :
     MeasurableSet {x | EffectiveOrderedMarkPrefix (m x) k (t x)} := by
   unfold EffectiveOrderedMarkPrefix
-  simp only [setOf_and,setOf_forall]
+  simp only [ofPred_and,ofPred_forall]
   apply MeasurableSet.inter
   · refine MeasurableSet.iInter (fun i=>?_ )
     by_cases hi : i.val<k
@@ -36,15 +36,15 @@ private theorem measurable_left_life_param {X : Type*} [MeasurableSpace X]
   cases i with
   | inl i =>
     by_cases h0 : i.val=0
-    · simpa only [effectiveLeftDeadline,dif_pos h0,effectiveDeadlineSet,Set.mem_Ioi] using
+    · simpa only [effectiveLeftDeadline,dite_eq_left h0,effectiveDeadlineSet,Set.mem_Ioi] using
         measurableSet_lt ht (hd (.inl i))
     · by_cases hi : i.val≤k
-      · simp only [effectiveLeftDeadline,dif_neg h0,if_pos hi,effectiveDeadlineSet,Set.mem_Ioi]
+      · simp only [effectiveLeftDeadline,dite_eq_right h0,ite_eq_left hi,effectiveDeadlineSet,Set.mem_Ioi]
         exact measurableSet_lt (hm _) (hd (.inl i))
       · simp [effectiveLeftDeadline,h0,hi,effectiveDeadlineSet]
   | inr i =>
     by_cases hi : i.val<k
-    · simpa only [effectiveLeftDeadline,if_pos hi,effectiveDeadlineSet,Set.mem_Ioi] using
+    · simpa only [effectiveLeftDeadline,ite_eq_left hi,effectiveDeadlineSet,Set.mem_Ioi] using
         measurableSet_lt (hm i) (hd (.inr i))
     · simp [effectiveLeftDeadline,hi,effectiveDeadlineSet]
 
@@ -60,7 +60,7 @@ private theorem measurable_left_probe_param {X : Type*} [MeasurableSpace X] {L :
   change MeasurableSet {z : X×EffectiveProbeTape L |
     EffectiveOrderedMarkPrefix (m z) k (t z.1) ∧
     ∀ i,d z i∈effectiveDeadlineSet (effectiveLeftDeadline (m z) k (t z.1) i)}
-  rw [setOf_and,setOf_forall]
+  rw [ofPred_and,ofPred_forall]
   exact (measurable_ordered_marks_param m (t∘Prod.fst) k hm (ht.comp measurable_fst)).inter
     (MeasurableSet.iInter
       (measurable_left_life_param m d (t∘Prod.fst) k hm hd (ht.comp measurable_fst)))
@@ -77,10 +77,10 @@ private theorem measurable_right_probe_param {X : Type*} [MeasurableSpace X] {L 
   change MeasurableSet {z : X×EffectiveProbeTape L |
     EffectiveOrderedMarkPrefix (m z) l (s z.1) ∧
     ∀ i,z.2.2 i∈effectiveDeadlineSet (effectiveRightDeadline z.2.1 l (s z.1) i)}
-  rw [setOf_and,setOf_forall]
+  rw [ofPred_and,ofPred_forall]
   exact (measurable_ordered_marks_param m (s∘Prod.fst) l hm (hs.comp measurable_fst)).inter
     (MeasurableSet.iInter (fun i=>by
-      simpa only [m,d,effectiveRightDeadline,effective_path_life_rev_rev] using
+      simpa only [m,d,effectiveRightDeadline,effective_path_life_rev_rev,Function.comp_apply] using
         measurable_left_life_param m d (s∘Prod.fst) l hm hd
           (hs.comp measurable_fst) (effectivePathLifeRev i)))
 
@@ -102,7 +102,7 @@ theorem effective_passive_cone_measurable_horizons {X : Type*} [MeasurableSpace 
         {z | z.2∈EffectiveRightProbeEvent l (s z.1)} := by
       ext z
       simp only [EffectiveJointProbeEvent,EffectiveLeftProbeEvent,EffectiveRightProbeEvent,
-        mem_inter_iff,mem_setOf_eq,forall_and]
+        mem_inter_iff,mem_ofPred_eq,forall_and]
       tauto
     have hM : MeasurableSet {z : X×EffectiveProbeTape L |
         z.2∈EffectiveJointProbeEvent k l (t z.1) (s z.1)} := by

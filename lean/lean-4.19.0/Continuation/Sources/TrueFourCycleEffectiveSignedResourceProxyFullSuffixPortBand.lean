@@ -33,7 +33,7 @@ theorem effective_proxy_full_suffix_port_band_at_cut
         offLifetimeTail (nativeEffectivePortLifeLaw (os:=os) (B:=L) B d e) t ≤ 2*effectiveProxySafeProfile D t := by
   have hη : 0 < sharedCutEta/2 := by norm_num [sharedCutEta]
   have hLim : Tendsto (fun n : ℕ => (61481:ℝ)*(n:ℝ)^(-(sharedCutEta/2))) atTop (𝓝 0) := by
-    simpa only [mul_zero] using (((tendsto_rpow_neg_atTop hη).comp
+    simpa only [mul_zero,Function.comp_apply] using (((tendsto_rpow_neg_atTop hη).comp
       (tendsto_natCast_atTop_atTop (R:=ℝ))).const_mul (61481:ℝ))
   have hSmall := hLim.eventually (eventually_le_nhds (by norm_num : (0:ℝ)<1/4))
   filter_upwards [effective_core_native_outside_cut ha haε hv hvε hc 2,

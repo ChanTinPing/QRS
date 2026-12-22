@@ -51,7 +51,7 @@ theorem off_short_actual_fresh_infinite_root_stopped {v : ℝ} (hv : 0<v)
   · have hg' : offShortReleaseGood N i G := by simpa using hg
     refine (hRoot i G hg'.1 d L base shared hS hq).trans_eq ?_
     rw [Finset.sum_eq_single_of_mem (a+b) (Finset.mem_range.mpr (Nat.lt_succ_self _))]
-    · simp only [offShortFreshFixedForcing,if_pos rfl]
+    · simp only [offShortFreshFixedForcing]
       change q*((N:ℝ)^v*S*(S^(a+b)*(∑ f : CutEdge G,
         |A*((offShortFreshActualPortsAtPivot N d L a b G base shared f).card:ℝ)|)))=_
       simp only [abs_mul,abs_of_nonneg hA,abs_of_nonneg (Nat.cast_nonneg (α:=ℝ) _),←Finset.mul_sum,

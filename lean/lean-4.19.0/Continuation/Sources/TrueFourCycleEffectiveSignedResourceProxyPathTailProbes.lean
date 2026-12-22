@@ -56,7 +56,7 @@ theorem effective_proxy_extended_marked_rectangle {I X : Type*} [Fintype I]
     ((μ.prod (Measure.pi (fun i=>effectiveProxyPortTailExtension (ν i)))) A).toReal =
     ((μ.prod (Measure.pi ν)) A).toReal := by
   let ν' := fun i=>effectiveProxyPortTailExtension (ν i)
-  letI : ∀ i,IsProbabilityMeasure (ν' i) := fun i=>inferInstance
+  let : ∀ i,IsProbabilityMeasure (ν' i) := fun i=>inferInstance
   change ((μ.prod (Measure.pi ν')) A).toReal = _
   rw [hA] at hm ⊢
   rw [effective_marked_lifetime_rectangle_real μ ν' p l r hm,
@@ -64,10 +64,10 @@ theorem effective_proxy_extended_marked_rectangle {I X : Type*} [Fintype I]
   apply integral_congr_ae
   filter_upwards [] with x
   by_cases hx : p x
-  · simp only [if_pos hx]
+  · simp only [ite_eq_left hx]
     simpa only [effectiveDeadline_pi_mass] using
       effective_proxy_extended_deadline_rectangle ν (l x) (r x) (hl x hx) (hr x hx)
-  · simp only [if_neg hx]
+  · simp only [ite_eq_right hx]
 
 #print axioms effective_proxy_extended_marked_rectangle
 end

@@ -101,7 +101,7 @@ theorem longInjective_actual_retained_score_from_roots
   have H' : 2*((G.card:ℝ)*(B*C))≤(12*B*C*(T.card:ℝ))/h := by
     apply (le_div_iff₀ hh).mpr
     nlinarith only [H]
-  exact H'.trans_eq (by field_simp [hh.ne']; rfl)
+  exact H'.trans_eq (div_mul_eq_mul_div _ _ _).symm
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -54,11 +54,16 @@ theorem off_native_completion_exact_append {X : Type*} [DecidableEq X]
           have hJ := (ih (P++[v]) V hL).mp hR j (by simpa using hj) (by simpa using hj')
           simpa [List.append_assoc] using hJ
       · intro h
-        refine Finset.mem_biUnion.mpr ⟨v,by simpa using h 0 (by simp) (by simp),?_⟩
+        have hHead := h 0 (by simp) (by simp)
+        simp only [List.getElem_cons_zero,List.take_zero,List.append_nil] at hHead
+        refine Finset.mem_biUnion.mpr ⟨v,hHead,?_⟩
         have hR : (P++[v])++V∈degreeGateCompletionWords next Q (P++[v]) := by
           apply (ih (P++[v]) V hL).mpr
           intro j hQ hV
-          simpa [List.append_assoc] using h (j+1) (by simpa) (by simpa)
+          have hj := h (j+1) (by simpa) (by simpa)
+          simp at hj
+          rw [List.append_assoc,List.singleton_append]
+          exact hj
         simpa only [List.append_assoc,List.singleton_append] using hR
 
 end

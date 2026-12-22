@@ -53,7 +53,7 @@ theorem effective_proxy_native_neutral_canonical_core
         (∫ x,effectivePathLeftRead s x ∂P)*(∫ x,effectivePathRightRead s x ∂P)
     else 0 := by
   intro P t
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have ht := (effective_proxy_native_cone_horizon_abi roots v xs s s).2
   change t=_ at ht
   by_cases h : (roots 1).val=coneSpoke v xs (Fin.last L)

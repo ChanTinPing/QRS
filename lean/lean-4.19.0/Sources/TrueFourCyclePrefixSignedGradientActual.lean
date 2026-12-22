@@ -18,7 +18,8 @@ def prefixAdjacency (G : Graph) {N : ℕ} (u v : Fin N) : ℝ :=
 
 theorem prefixAdjacency_symm (G : Graph) {N : ℕ} (u v : Fin N) :
     prefixAdjacency G u v = prefixAdjacency G v u := by
-  simp [prefixAdjacency, canonicalEdge, min_comm, max_comm, ne_comm]
+  unfold prefixAdjacency
+  exact if_congr (by simp [canonicalEdge, min_comm, max_comm, ne_comm]) rfl rfl
 
 theorem prefixAdjacency_square (G : Graph) {N : ℕ} {u v : Fin N} (huv : u≠v) :
     signedSquare (prefixAdjacency G) u v =
@@ -40,25 +41,29 @@ theorem prefixAdjacency_square (G : Graph) {N : ℕ} {u v : Fin N} (huv : u≠v)
     rw [prefixAdjacency_symm G x v]
     unfold prefixAdjacency
     by_cases h1 : u ≠ x ∧ canonicalEdge u.val x.val ∈ G <;>
-      by_cases h2 : v ≠ x ∧ canonicalEdge v.val x.val ∈ G <;> simp [h1,h2,S,and_assoc]
+      by_cases h2 : v ≠ x ∧ canonicalEdge v.val x.val ∈ G <;> simp [h1,h2]
   rw [hSum]
   congr 1
   apply card_bij (fun x _ => x.val)
   · intro x hx
     simp only [S,mem_filter,mem_univ,true_and] at hx
-    simp [commonNeighbors, Finset.forall_mem_insert, x.isLt, show x.val ≠ u.val from
-      fun h=>hx.1 (Fin.ext h.symm), show x.val ≠ v.val from fun h=>hx.2.2.1 (Fin.ext h.symm),
-      hx.2.1,hx.2.2.2,canonicalEdge]
+    simp [commonNeighbors, x.isLt, show x.val ≠ u.val from
+      fun h=>hx.1 (Fin.ext h.symm), show x.val ≠ v.val from fun h=>hx.2.2.1 (Fin.ext h.symm)]
     exact ⟨hx.2.1,hx.2.2.2⟩
   · intro x _ y _ h
     exact Fin.ext h
   · intro x hx
-    simp only [commonNeighbors,mem_filter,mem_range,Finset.forall_mem_insert,
-      Finset.mem_singleton,ne_eq] at hx
-    let y : Fin N := ⟨x,hx.1⟩
-    refine ⟨y,?_ ,rfl⟩
-    simp [S, y, canonicalEdge]
-    aesop
+    simp only [commonNeighbors,mem_filter] at hx
+    obtain ⟨hx,hDifferent,hEdges⟩ := hx
+    let y : Fin N := ⟨x,mem_range.mp hx⟩
+    refine ⟨y,mem_filter.mpr ⟨mem_univ _,?_⟩,rfl⟩
+    have hu : u.val ∈ ({u.val,v.val} : Finset ℕ) := mem_insert_self _ _
+    have hv : v.val ∈ ({u.val,v.val} : Finset ℕ) := mem_insert_of_mem (mem_singleton_self _)
+    refine ⟨?_,hEdges _ hu,?_,hEdges _ hv⟩
+    · intro h
+      exact hDifferent ((congrArg Fin.val h) ▸ hu)
+    · intro h
+      exact hDifferent ((congrArg Fin.val h) ▸ hv)
 
 #print axioms prefixAdjacency_square
 end

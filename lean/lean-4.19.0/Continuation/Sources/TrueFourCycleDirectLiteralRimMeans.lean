@@ -102,7 +102,9 @@ theorem eventually_direct_literal_rim_means :
         directNativeNuisance n S.card := by
       have ho := hNI Z R.complete e R.partner S R.vertex 1 le_rfl R.partnerFace R.absent
         R.onEdge R.disjoint R.unequal (by omega) he
-      simpa [directNativeStoppedSeedMean,R.roots,directNativeNuisance,directNativeQ,directNativeEta] using ho
+      dsimp only at ho
+      rw [R.roots] at ho
+      exact ho
     unfold directBackgroundPay
     dsimp only
     rw [direct_stopped_seed_mean_add]

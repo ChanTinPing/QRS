@@ -91,7 +91,7 @@ theorem actual_open_cone_named_paid_old_record_retains_phase_and_order
   have hPre : oldTrace<+:mixedTrace P D J :=
     true_answer_sweep_stop_is_prefix_of_physical_jobs hinit seed ban D Js guard x
   have hClean0 : extraSnapshot P seed seen []=∅ := by
-    simp [P,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [P,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hClean : extraSnapshot P seed seen oldTrace=∅ :=
     U.markerGuard_all_available_prefixes_good (fun ys=>extraSnapshot P seed seen ys=∅)
       x [] hClean0 List.prefix_rfl
@@ -172,7 +172,7 @@ theorem actual_open_cone_named_paid_old_record_retains_phase_and_order
       rw [hAt]
       change x (predictableScopedReplayClock seed ban o (stage.select o.2.val))=prio o.2
       unfold predictableScopedReplayClock prio
-      rw [dif_pos hN]
+      rw [dite_eq_left hN]
     have hRank := paid_named_invocation_dominates_later_clock_in_its_actual_old_phase
       hinit v vs hv τ hτ seed seen dir' job.root hDirection (hStart j) part
       (hBlock.2.2.1 j) hCore hDepth c o (mark i) hInv' hO' hR job.get prio hGet D job.cutoff hD

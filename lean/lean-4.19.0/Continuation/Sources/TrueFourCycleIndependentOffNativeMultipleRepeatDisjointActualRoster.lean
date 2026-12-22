@@ -108,7 +108,7 @@ theorem off_native_multi_disjoint_actual_paid_subset (equal : Bool) (N d Dmax l 
     intro he
     rw [he] at hEnds
     have hOrdered : degreeGateOrderedState w.val.1=w.val.1 := hCanonical
-    simpa only [degreeGateOfferAddress,hφ0,hφ1,Prod.eta,hOrdered,hW,hV]
+    simpa only [degreeGateOfferAddress,hφ0,hφ1,Prod.eta,hOrdered,hW,hV,Bool.false_eq_true,ite_false]
       using hEnds
   have H := off_native_multi_disjoint_actual_chart_paid_mem equal N Dmax A G C hs
     (degree_gate_unique_top_layers T w.val.1.1 w.val.1.2 base d)

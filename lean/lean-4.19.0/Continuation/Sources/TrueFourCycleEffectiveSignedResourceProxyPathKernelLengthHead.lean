@@ -61,8 +61,9 @@ theorem effective_proxy_occupied_dyson_length_head
       continuous_pi (fun i=>continuous_pi (fun j=>(continuous_apply i).comp (continuous_apply j)))
     have h := (hL.mul (show Tendsto (fun _ : ℕ=>C z) atTop (𝓝 (C z)) from tendsto_const_nhds)).mul
       (hT.continuousAt.tendsto.comp hR)
-    have h' := ((continuous_apply j).continuousAt.tendsto.comp
-      ((continuous_apply i).continuousAt.tendsto.comp h))
+    have hEntry : Continuous (fun A : Matrix I I ℝ => A i j) :=
+      (continuous_apply j).comp (continuous_apply i)
+    have h' := hEntry.continuousAt.tendsto.comp h
     simpa only [Q,P,Function.comp_def,Finset.sum_product,←Matrix.sum_apply,
       effective_signed_rectangular_arms] using h'
   apply effective_proxy_occupied_total_length_head M _ hM _ hK hU hV hc hB

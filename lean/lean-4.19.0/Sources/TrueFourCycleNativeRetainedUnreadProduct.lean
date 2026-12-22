@@ -35,7 +35,7 @@ theorem measurable_retainedGateEvent
     (slot : I→P) (F : Set (P→ℝ)) (hF : MeasurableSet F) :
     MeasurableSet (retainedGateEvent a fuel pin rPin rSide slot F) := by
   let map (x : Address R g os B×Rep→ℝ) (p : P) := x (pin p,rPin p)
-  have hm : Measurable map := measurable_pi_lambda _ (fun _=>measurable_pi_apply _)
+  have hm : Measurable map := Measurable.of_eval (fun _=>measurable_pi_apply _)
   have hE (i : I) : MeasurableSet {x : Address R g os B×Rep→ℝ |
       x (a i,rSide i (a i))<x (pin (slot i),rPin (slot i)) →
         rawFailed (a i) (fuel i) (fun q=>x (q,rSide i q))} := by
@@ -46,7 +46,7 @@ theorem measurable_retainedGateEvent
       (fun _=>measurable_pi_apply _)
     convert hU.compl.union hV using 1
     ext x
-    simp only [mem_setOf_eq,mem_union,mem_compl_iff]
+    simp only [mem_ofPred_eq,mem_union,mem_compl_iff]
     tauto
   have hEq : retainedGateEvent a fuel pin rPin rSide slot F=(map⁻¹'F)∩
       (⋂ i,{x : Address R g os B×Rep→ℝ |
@@ -74,7 +74,7 @@ theorem retained_private_gate_product_on_unread_coordinates
     ∫⁻ t in F,∏ i,failMass (a i) (fuel i) (t (slot i))
       ∂(JSP960.PriorityClockLaw.clockMeasure clockMeasure) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let S := retainedGateEvent a fuel pin rPin rSide slot F
   have hS : MeasurableSet S := measurable_retainedGateEvent a fuel pin rPin rSide slot F hF
   let embedding : {q // free q}↪Q := ⟨Subtype.val,Subtype.val_injective⟩
@@ -82,10 +82,10 @@ theorem retained_private_gate_product_on_unread_coordinates
   let K (y : {q // free q}→ℝ) (p : Address R g os B×Rep) := fillUnread free y (key p)
   have hK (p : Address R g os B×Rep) : Measurable (fun y=>K y p) := by
     by_cases h : free (key p)
-    · simpa only [K,fillUnread,dif_pos h] using measurable_pi_apply (⟨key p,h⟩ : {q // free q})
-    · simpa only [K,fillUnread,dif_neg h] using
+    · simpa only [K,fillUnread,dite_eq_left h] using measurable_pi_apply (⟨key p,h⟩ : {q // free q})
+    · simpa only [K,fillUnread,dite_eq_right h] using
         (measurable_const : Measurable (fun _ : ({q // free q}→ℝ)=>(0:ℝ)))
-  have hSet : MeasurableSet (K⁻¹'S) := hS.preimage (measurable_pi_lambda _ hK)
+  have hSet : MeasurableSet (K⁻¹'S) := hS.preimage (Measurable.of_eval hK)
   have hEq : proj⁻¹'(K⁻¹'S)=(fun x : Q→ℝ=>fun p=>x (key p))⁻¹'S := by
     ext x
     have hW (p : Address R g os B×Rep) (hp : free (key p)) :
@@ -98,7 +98,7 @@ theorem retained_private_gate_product_on_unread_coordinates
         rawFailed (a i) (fuel i) (fun q=>x (key (q,rSide i q))) := by
       unfold rawFailed
       rw [branch_congr (a i) (fuel i) (hCap i) _ _ (fun q hq=>hW _ (hFreeSide i q hq))]
-    simp only [mem_preimage,S,retainedGateEvent,mem_setOf_eq,hTime,hA,hBr]
+    simp only [mem_preimage,S,retainedGateEvent,mem_ofPred_eq,hTime,hA,hBr]
   have hL := (clock_marginal_embedding clockMeasure embedding).measure_preimage hSet.nullMeasurableSet
   have hR := (clock_marginal_embedding clockMeasure key).measure_preimage hS.nullMeasurableSet
   calc

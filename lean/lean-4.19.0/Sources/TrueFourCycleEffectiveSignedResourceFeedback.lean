@@ -54,7 +54,6 @@ theorem effective_resource_weighted_feedback {S P b c A : ℝ} {X Y : ℝ → �
         dsimp only
         rw [Real.exp_sub]
         field_simp [(Real.exp_pos u).ne']
-        ring
       _ ≤ _ := by
         have H := mul_le_mul_of_nonneg_left (exp_weighted_linear_kernel_le_one hu.1)
           (mul_nonneg hM₀ (Real.exp_pos u).le)
@@ -62,7 +61,7 @@ theorem effective_resource_weighted_feedback {S P b c A : ℝ} {X Y : ℝ → �
   have hAll (u : ℝ) (hu : u∈Set.Icc 0 S) :
       X u≤((P+P^2)*A+(P*c+P^2*b)*M)*Real.exp u := by
     have H := (hMain u hu).trans (mul_le_mul_of_nonneg_left
-      (add_le_add (add_le_add_left (hAux u hu) _) (mul_le_mul_of_nonneg_left (hSingle u hu) hc)) hP)
+      (add_le_add (add_le_add_right (hAux u hu) _) (mul_le_mul_of_nonneg_left (hSingle u hu) hc)) hP)
     have H' := mul_le_mul_of_nonneg_left (hDouble u hu) (mul_nonneg (sq_nonneg P) hb)
     nlinarith only [H,H']
   have hAt : M≤(P+P^2)*A+(P*c+P^2*b)*M :=

@@ -53,6 +53,9 @@ theorem native_adaptive_count_fibre_mass
   | zero =>
     cases t
     simp [nativeAdaptiveCountRead,pathLaw,nilLaw]
+    apply congrArg (eventProb (piLaw P))
+    funext ω
+    exact propext ⟨And.left, fun hω => ⟨hω,rfl⟩⟩
   | succ n ih =>
     obtain ⟨x,t⟩ := t
     cases hAsk : ask h with
@@ -65,7 +68,7 @@ theorem native_adaptive_count_fibre_mass
             (fun ω=>(∀ i∈S,ω i=v i)∧nativeAdaptiveCountRead ask ω n (none::h)=t) := by
           funext ω
           apply propext
-          simp only [nativeAdaptiveCountRead,hAsk,Option.map_none,Option.map_some]
+          simp only [nativeAdaptiveCountRead,hAsk,Option.map_none]
           constructor
           · rintro ⟨ha,he⟩
             exact ⟨ha,congrArg Prod.snd he⟩
@@ -78,7 +81,7 @@ theorem native_adaptive_count_fibre_mass
             (fun _=>False) := by
           funext ω
           apply propext
-          simp only [nativeAdaptiveCountRead,hAsk,Option.map_none,Option.map_some]
+          simp only [nativeAdaptiveCountRead,hAsk,Option.map_none]
           constructor
           · rintro ⟨_,he⟩
             cases congrArg Prod.fst he
@@ -94,7 +97,7 @@ theorem native_adaptive_count_fibre_mass
             (fun _=>False) := by
           funext ω
           apply propext
-          simp only [nativeAdaptiveCountRead,hAsk,Option.map_none,Option.map_some]
+          simp only [nativeAdaptiveCountRead,hAsk,Option.map_some]
           constructor
           · rintro ⟨_,he⟩
             cases congrArg Prod.fst he

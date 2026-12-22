@@ -115,7 +115,7 @@ theorem off_thin_choose_bill_depth (r : ℕ)
   filter_upwards [hPrice] with N hPrice
   intro i hi
   have hEx : ∃ d,Ready N i d := hPrice i hi
-  exact hEx.choose_spec (depth N i) (by simpa only [D,dif_pos hEx] using hDepth N i)
+  exact hEx.choose_spec (depth N i) (by simpa only [D,dite_eq_left hEx] using hDepth N i)
 
 theorem off_thin_joint_tail_add_approx (r : ℕ)
     (A B C : ∀ N,PrefixTrace (lowerCommonSteps N)→ℝ)

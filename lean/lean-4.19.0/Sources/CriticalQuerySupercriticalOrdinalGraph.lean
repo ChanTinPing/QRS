@@ -17,12 +17,13 @@ def nativeOrdinalPrefixGraph (D : ForestPlantedOrdinalFrame) (seed : Finset (ℕ
     SimpleGraph (Fin D.known) where
   Adj a b := a≠b ∧ (a.val,b.val)∈nativeOrdinalPrefixPairs D seed
   symm := by
+    constructor
     intro a b h
     refine ⟨h.1.symm,?_⟩
     have hm := h.2
     simp only [nativeOrdinalPrefixPairs,mem_union,native_pgw_symmetrized_mem] at hm ⊢
     tauto
-  loopless := fun _ h=>h.1 rfl
+  loopless := ⟨fun _ h=>h.1 rfl⟩
 
 instance (D : ForestPlantedOrdinalFrame) (seed : Finset (ℕ×ℕ)) :
     DecidableRel (nativeOrdinalPrefixGraph D seed).Adj :=

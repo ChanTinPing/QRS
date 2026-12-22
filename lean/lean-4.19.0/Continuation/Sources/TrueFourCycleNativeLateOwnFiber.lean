@@ -98,7 +98,7 @@ theorem actual_clean_axis_owned_integral_eq_clean_integral
       have hC := marker_guard_completed_exact guard y [] U bits h
       have hFirst : (U.run y).1=(G.run y).1 := congrArg Prod.fst hC
       have hEmpty0 : extraSnapshot P seed seen []=∅ := by
-        simp [P,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+        simp [P,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
       have hClean : extraSnapshot P seed seen (G.run y).1=∅ :=
         U.markerGuard_all_available_prefixes_good (fun xs=>extraSnapshot P seed seen xs=∅)
           y [] hEmpty0 List.prefix_rfl

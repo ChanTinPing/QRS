@@ -16,6 +16,7 @@ open scoped Classical Topology
 noncomputable section
 local instance : DecidableEq Offer := Classical.decEq _
 
+set_option maxHeartbeats 600000 in
 theorem eventually_higher_off_native_paid_fixed_cell_rate :
     ∀ᶠ n : ℕ in atTop,
       let T := physicalCompleteOffers n
@@ -46,8 +47,7 @@ theorem eventually_higher_off_native_paid_fixed_cell_rate :
   filter_upwards [eventually_higher_off_native_paid_fixed_cell,eventually_higher_off_scalar_cut_gates,
     eventually_higher_off_fixed_profile_constant_absorbs,eventually_ge_atTop (1:ℕ)]
     with n hSeries hGate hAbs hn
-  intro T g H k width δ p seen hSeen seed hSeedPos hInitial hSize hSeedEnds s hs rim hRim fallback
-  intro os ini root X A
+  intro T g H k width δ p seen hSeen seed hSeedPos hInitial hSize hSeedEnds s hs rim hRim fallback os ini root X A
   let d := lowerCommonD n
   let eta := 3*(n:ℝ)^(-nativeC4CutA/4)
   have hn' : (1:ℝ)≤n := by exact_mod_cast hn
@@ -57,8 +57,7 @@ theorem eventually_higher_off_native_paid_fixed_cell_rate :
   have hP := higher_off_fixed_profile_rate (p:=p) (eta:=eta) (d:=d) (n:=(n:ℝ))
     seed.card (s+s) hn' hd hp0 hSize hs8 he hR hLog hAbs
   apply hS.trans
-  norm_num [d,eta,Nat.cast_mul,Nat.cast_add,Nat.cast_pow] at hP ⊢
-  exact hP
+  simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one] using! hP
 
 #print axioms eventually_higher_off_native_paid_fixed_cell_rate
 end

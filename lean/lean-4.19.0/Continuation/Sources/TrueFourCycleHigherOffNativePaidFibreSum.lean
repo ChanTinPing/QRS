@@ -55,7 +55,7 @@ theorem higher_off_native_paid_fibres_to_numerator
       · simp [show keep w=false from Bool.eq_false_iff.mpr hK]
     rw [h]
     positivity
-  · letI : ∀ w,MeasurableSpace (X w) := inst
+  · let : ∀ w,MeasurableSpace (X w) := inst
     exact higher_off_paid_one_cell_rate D clock excess rawBad keep q
       (fun w=>higherOffLiteralBinContribution n (host g w) (cell w) v bin)
       n p r ell (by exact_mod_cast hn) hp hCount hQ hPoint hEx hRaw

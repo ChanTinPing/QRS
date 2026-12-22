@@ -41,7 +41,7 @@ theorem forwardOmissionChoices_card (n b : ℕ) :
       apply Finset.sum_le_sum
       intro k hk
       exact (Nat.choose_le_pow n k).trans
-        ((pow_le_pow_left' (Nat.le_succ n) k).trans
+        ((pow_le_pow_left (Nat.le_succ n) k).trans
           (pow_le_pow_right₀ (by omega : 1≤n+1) (Nat.le_of_lt_succ (Finset.mem_range.mp hk))))
     _ = _ := by simp
 
@@ -77,7 +77,7 @@ theorem forward_paid_sum_with_bounded_omissions
         unfold K
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         exact_mod_cast (forwardOmissionChoices_card n b).trans
-          (Nat.mul_le_mul_left _ (pow_le_pow_left' (Nat.add_le_add_right hn 1) b))
+          (Nat.mul_le_mul_left _ (pow_le_pow_left (Nat.add_le_add_right hn 1) b))
   have hRowsum (n : ℕ) (hn : n∈Finset.range (cap+1)) :
       ∑ w∈W n,∑ J∈forwardOmissionChoices n b,(ν (cert n w J)).toReal ≤
         K*((9*(B:ℝ)*s)^n/(n.factorial:ℝ)) := by

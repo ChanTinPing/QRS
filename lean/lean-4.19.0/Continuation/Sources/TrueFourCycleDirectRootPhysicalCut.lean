@@ -34,7 +34,7 @@ theorem direct_raw_root_eq_actual_cutoff
     intro A hA B hB he
     have hA' : A∈os.toFinset := List.mem_toFinset.mpr hA
     have hB' : B∈os.toFinset := List.mem_toFinset.mpr hB
-    simp only [p,forwardNamedPrio,hA',hB',dif_pos] at he
+    simp only [p,forwardNamedPrio,hA',hB',dite_eq_left] at he
     exact congrArg Subtype.val (hx he)
   have hOrd : ∀ T,T∈os ↔ T∈ord := by
     intro T

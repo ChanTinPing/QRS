@@ -84,6 +84,7 @@ theorem off_fixed_two_raw_retained_paid_forward
     have hX (j : Fin m) : x (key j,false)=y.1 0 j := by
       change x ((forwardMixedKey key) ⟨0,j⟩)=r (key' ⟨0,j⟩)
       simp [x,fillOffClock,hNamed,key']
+      rfl
     refine ⟨?_,?_,?_⟩
     · intro a b hab
       rw [←hX,←hX]
@@ -102,7 +103,7 @@ theorem off_fixed_two_raw_retained_paid_forward
         refine ⟨hF.1,?_,?_⟩
         · intro j
           apply List.Nodup.of_map (f:=fun p : OfferType os×Bool=>p.1.val)
-          simpa only [List.map_map,Function.comp_def] using hF.2.1 j
+          simpa only [List.map_map,Function.comp_def,run,children,roots,c,kind,ban,thinType] using hF.2.1 j
         · intro j l hne
           apply List.disjoint_left.mpr
           intro T hTj hTl
@@ -121,7 +122,9 @@ theorem off_fixed_two_raw_retained_paid_forward
       change x (thinType ban a.2,false)=r (kind ⟨j,a⟩).val
       simp [x,fillOffClock,hReduced,kind]
   · intro j hj t ht
-    simpa only [roots,if_neg hj,children,shapeReplay_probability_eq_callMass] using hPriv j t ht
+    simp only [roots,ite_eq_right hj,children]
+    change callMass (c j) k t ≤ β*weightENN D t
+    exact hPriv j t ht
 
 #print axioms off_fixed_two_raw_retained_paid_forward
 end

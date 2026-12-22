@@ -16,7 +16,7 @@ theorem off_thin_empty_rim_labels (G : Graph) (e : Edge) (he : e∈G.toFinset)
     let x := offThinEmptyAnchor e side
     let s := offThinEmptyStart e side
     let U := s::R.val
-    R.val.length=m ∧ U.Chain' (OffThinPhysicalLink G x) ∧ R.val.getLast?.getD s=s ∧
+    R.val.length=m ∧ U.IsChain (OffThinPhysicalLink G x) ∧ R.val.getLast?.getD s=s ∧
       (∀ (i j : ℕ) (hi : i<U.length) (hj : j<U.length), i<j →
         ¬(i=0 ∧ j=m) → U[i]≠U[j]) ∧
       (∀ (j : ℕ) (hj : j<U.length), 0<j → j< m → U[j]∉({e.1,e.2}:Finset ℕ)) := by
@@ -48,7 +48,7 @@ theorem off_thin_empty_fresh_envelope_complete
   have hB : B.card=2 := by
     have hNotMem : e.1∉({e.2}:Finset ℕ) := by
       simpa only [Finset.mem_singleton] using (hSort e he).ne
-    rw [hBEq,Finset.card_insert_of_not_mem hNotMem,Finset.card_singleton]
+    rw [hBEq,Finset.card_insert_of_notMem hNotMem,Finset.card_singleton]
   have hRoot : ({x,s}:Finset ℕ)⊆B := by
     rw [hBEq,hE]
     rcases le_total x s with h|h
@@ -75,7 +75,7 @@ theorem off_thin_empty_fresh_envelope_complete
   have hDisj' : Disjoint B I.toFinset := by
     exact Finset.disjoint_left.mpr fun u hu hI =>
       Finset.disjoint_left.mp hDisj hu (by
-        letI : DecidableEq ℕ := fun a b => Classical.propDecidable (a=b)
+        let : DecidableEq ℕ := fun a b => Classical.propDecidable (a=b)
         exact List.mem_toFinset.mpr (by simpa using hI))
   obtain ⟨L,V,y,hL,hV,hYL,hYR,hCount,hJoin⟩ := off_thin_masked_split_footprint B s s I a b
     hIL (hRoot (by simp)) (hRoot (by simp)) hND hDisj'

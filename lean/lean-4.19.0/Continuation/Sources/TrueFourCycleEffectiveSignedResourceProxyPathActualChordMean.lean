@@ -68,7 +68,7 @@ theorem effective_proxy_actual_chord_envelope_mean
       apply (Nat.le_floor_iff hb).mpr
       push_cast
       linarith only [hL k hk]
-    have hh := card_le_card hSub
+    have hh := Finset.card_le_card hSub
     rw [Finset.card_range] at hh
     exact_mod_cast hh
   have hMoment : (∑ k∈S,((k:ℝ)+3)^2)≤B^3 := by

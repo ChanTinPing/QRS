@@ -24,9 +24,9 @@ theorem adjacent_local_centered_symmetric {n : ℕ} (G : Graph) (m : CutEdge G�
     by_cases hj : edge i.val j.val∈G.toFinset
     · have hi : edge j.val i.val∈G.toFinset := heq ▸ hj
       have hEt : (⟨edge i.val j.val,hj⟩ : CutEdge G)=⟨edge j.val i.val,hi⟩ := Subtype.ext heq
-      simp only [adjacentLocalCentered,he,eh,if_false,dif_pos hj,dif_pos hi,hEt]
+      simp only [adjacentLocalCentered,he,eh,ite_false,dite_eq_left hj,dite_eq_left hi,hEt]
     · have hi : edge j.val i.val∉G.toFinset := heq ▸ hj
-      simp only [adjacentLocalCentered,he,eh,if_false,dif_neg hj,dif_neg hi]
+      simp only [adjacentLocalCentered,he,eh,ite_false,dite_eq_right hj,dite_eq_right hi]
 
 theorem adjacent_local_centered_dense_l1_le {n : ℕ} (G : Graph) (x y : CutEdge G→ℝ) (c : ℝ) :
     (∑ i : Fin n,∑ j : Fin n,|adjacentLocalCentered G x c i j-adjacentLocalCentered G y c i j|)≤
@@ -87,7 +87,7 @@ theorem adjacent_local_centered_dense_l1_le {n : ℕ} (G : Graph) (x y : CutEdge
   have hCell (p : S) : F p.val=loss (E p) := by
     have hp := hMem p
     unfold F loss adjacentLocalCentered
-    rw [if_neg hp.1.ne,if_neg hp.1.ne,dif_pos hp.2,dif_pos hp.2,sub_sub_sub_cancel_right]
+    rw [ite_eq_right hp.1.ne,ite_eq_right hp.1.ne,dite_eq_left hp.2,dite_eq_left hp.2,sub_sub_sub_cancel_right]
     rfl
   have hP : (∑ p∈S,F p)≤∑ e : CutEdge G,loss e := by
     calc
@@ -113,7 +113,7 @@ theorem adjacent_raw_physical_marginal_absent_at_one (T : Finset Offer) (G : Gra
     intro he
     unfold suffixTerminal terminalGraph at he
     exact hE (mem_of_mem_scan _ _ he)
-  simp only [pind,if_neg hn,mul_zero]
+  simp only [pind,ite_eq_right hn,mul_zero]
 
 /-- The native passive factor and the dense supported extension agree
 at every off-diagonal pair on the same accepted forecast. -/
@@ -123,10 +123,10 @@ theorem adjacent_raw_passive_uses_local_centered {n : ℕ} (G : Graph) (i j : Fi
         (fun e=>rawResourceMarginal (liveProposals (physicalCompleteOffers n) G) G e.val 1)
         (nativePrefixMeanDensity n G) i j := by
   unfold nativeAdjacentTruePassive adjacentLocalCentered
-  rw [if_neg hij]
+  rw [ite_eq_right hij]
   by_cases he : edge i.val j.val∈G.toFinset
-  · rw [dif_pos he]
-  · rw [dif_neg he,adjacent_raw_physical_marginal_absent_at_one _ _ _
+  · rw [dite_eq_left he]
+  · rw [dite_eq_right he,adjacent_raw_physical_marginal_absent_at_one _ _ _
       (fun h=>he (List.mem_toFinset.mpr h))]
 
 #print axioms adjacent_local_centered_dense_l1_le

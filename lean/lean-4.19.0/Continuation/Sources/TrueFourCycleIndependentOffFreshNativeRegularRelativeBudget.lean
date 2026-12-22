@@ -18,7 +18,7 @@ theorem off_fresh_attach_two_terminal_errors
     (hRows : |A-M|≤ε*M) :
     |α*(A*(L*R))-α*M|≤(ε+2*ρ)*(α*M) := by
   have hT : L*R∈Icc (0:ℝ) 1 :=
-    ⟨mul_nonneg hL.1 hR.1,mul_le_one₀ hL.2 hR.1 hR.2⟩
+    ⟨mul_nonneg hL.1 hR.1,((mul_le_of_le_one_left hR.1 hL.2).trans hR.2)⟩
   have hTR := off_fresh_two_terminal_factor_loss L R ρ hL hR hLR.1 hLR.2
   have hRowsPos : 0≤ε*M := (abs_nonneg _).trans hRows
   rw [←mul_sub,abs_mul,abs_of_nonneg hα]

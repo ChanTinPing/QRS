@@ -29,7 +29,7 @@ theorem off_short_finite_port_negative_kernel
         (w p*h⁻¹^(1+a p+b p)*(-1:ℝ)^(a p+b p)*
           ((a p+b p).choose (a p):ℝ)*offFreshDividedPower (a p+b p) u)) := by
   intro S C
-  simp only [Finset.sum_neg_distrib.symm]
+  simp only [← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro p _
   apply Finset.sum_congr rfl

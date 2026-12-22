@@ -44,10 +44,10 @@ theorem forward_partial_product_omitted_budget
     by_cases hi : i∈skip
     · have h := paid_weight_omitted_cost D hD (ht i)
       have h1 : K*weightENN D (time i)≤β*(K*weightENN D (time i)) := by
-        simpa only [one_mul] using mul_le_mul_right' hβ (K*weightENN D (time i))
-      simpa only [q,if_pos hi,mul_assoc] using (hOmit i hi).trans (h.trans h1)
+        simpa only [one_mul] using mul_le_mul_left hβ (K*weightENN D (time i))
+      simpa only [q,ite_eq_left hi,mul_assoc] using (hOmit i hi).trans (h.trans h1)
     · simpa [q,hi] using hKept i hi
-  apply (Finset.prod_le_prod' (fun i _ => hSafe i)).trans_eq
+  apply (Finset.prod_le_prod (fun i _ => hSafe i)).trans_eq
   rw [Finset.prod_mul_distrib,Finset.prod_mul_distrib,Finset.prod_const,
     Finset.card_univ,Fintype.card_fin]
   congr 2
@@ -79,7 +79,7 @@ theorem forward_partial_named_clock_payment
     PriorityClockLaw.clockMeasure clockMeasure cert≤
       (β^m*(ENNReal.ofReal (1+2*D))^skip.card) *
         (ENNReal.ofReal (timeBudget D))^m*((m.factorial : ℝ≥0∞)⁻¹) := by
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hm := physical_fixed_certificate_upper_on (fun _ : Fin 1 => m) key clockMeasure
     children roots depth (fun i u => u 0 i)
     (fun i => (measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1)))

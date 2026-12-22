@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-public import Mathlib.Analysis.SpecialFunctions.Integrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -13,13 +13,14 @@ def longInjectivePhaseTerm (k : ℕ) (t : ℝ) : ℝ := t^k/(Nat.factorial k:ℝ
 theorem longInjective_phase_primitive (k : ℕ) (t : ℝ) :
     HasDerivAt (longInjectivePhaseTerm (k+1)) (longInjectivePhaseTerm k t) t := by
   have hF : (Nat.factorial k:ℝ)≠0 := by exact_mod_cast (Nat.factorial_ne_zero k)
-  have hp := ((hasDerivAt_id t).pow (k+1)).div_const (Nat.factorial (k+1):ℝ)
-  convert hp using 1
+  have hp : HasDerivAt (fun x : ℝ => x^(k+1)) ((k+1:ℕ)*t^k) t := by
+    change HasDerivAt (id ^ (k+1)) _ t
+    simpa using (hasDerivAt_id t).pow (k+1)
   unfold longInjectivePhaseTerm
+  convert hp.div_const (Nat.factorial (k+1):ℝ) using 1
   rw [Nat.factorial_succ]
   push_cast
   field_simp [hF]
-  ring
 
 theorem longInjective_phase_term_continuous (k : ℕ) :
     Continuous (longInjectivePhaseTerm k) :=
@@ -45,7 +46,8 @@ theorem longInjective_phase_beta (S : ℝ) (k r : ℕ) :
     have hA (u : ℝ) : HasDerivAt A (-longInjectivePhaseTerm k (S-u)) u := by
       have H := (longInjective_phase_primitive k (S-u)).comp u
         ((hasDerivAt_const u S).sub (hasDerivAt_id u))
-      simpa only [A,Function.comp_apply,id,zero_sub,mul_neg,mul_one] using H
+      change HasDerivAt (longInjectivePhaseTerm (k+1) ∘ fun v => S-v) _ u
+      simpa only [zero_sub,mul_neg,mul_one] using H
     have hI := intervalIntegral.integral_mul_deriv_eq_deriv_mul
       (fun u _=>hA u) (fun u _=>longInjective_phase_primitive r u)
       (((longInjective_phase_term_continuous k).comp (continuous_const.sub continuous_id)).neg.intervalIntegrable 0 S)

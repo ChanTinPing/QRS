@@ -37,7 +37,7 @@ theorem measurableSet_rawReach_after_clock_map {X O C : Type*} [MeasurableSpace 
         ⋃ o : ↥l, ({x | get x o.val < t x} ∩
           {x | RawReach (get x) cat next q (next o.val) (get x o.val)}) := by
       ext x
-      simp only [RawReach,mem_setOf_eq,mem_iUnion,mem_inter_iff,Subtype.exists]
+      simp only [RawReach,mem_ofPred_eq,mem_iUnion,mem_inter_iff,Subtype.exists]
       exact ⟨fun ⟨o,ho,h⟩=>⟨o,List.mem_toFinset.mpr ho,h⟩,
         fun ⟨o,ho,h⟩=>⟨o,List.mem_toFinset.mp ho,h⟩⟩
     rw [he]
@@ -52,7 +52,7 @@ theorem measurable_routedBraceScore [Fintype Root] (ban : Finset Offer)
   let next := realRoutedEffectiveNext (Root:=Root) (g:=g) (os:=os) (B:=B) ban
   let get (x : Fin d→ℝ) := x∘num∘realRoutedEffectiveKey (Root:=Root) ban
   let O := RealRoutedEffectiveAddress Root g os ban B
-  letI : Fintype O := Fintype.ofFinite _
+  let : Fintype O := Fintype.ofFinite _
   let y (x : Fin d→ℝ) := ((JSP960.BookSingleSurvival.Eager.scanner
     (cat∘next) q t (cat (.inl a))).run (get x)).2
   have hGet (o : O) : Measurable (fun x=>get x o) := measurable_pi_apply _
@@ -64,7 +64,7 @@ theorem measurable_routedBraceScore [Fintype Root] (ban : Finset Offer)
     change pathBoolWeight ((timed (get x) cat next q (.inl a) t).2)=_
     rw [hh]
     change pathBoolWeight (y x) = _
-    cases hy : y x <;> simp [pathBoolWeight,hy]
+    cases y x <;> simp [pathBoolWeight]
   rw [hEq]
   exact Measurable.ite hY measurable_const measurable_const
 
@@ -91,23 +91,24 @@ theorem measurableSet_actualEffectiveInitialGuard (ban : Finset Offer) (q : ℕ)
   let key := realRoutedEffectiveKey (Root:=Root) (g:=g) (os:=os) (B:=B) ban
   have hI : MeasurableSet {x : K→ℝ | Function.Injective x} := by
     show MeasurableSet {x : K→ℝ | ∀ (i j : K),x i=x j→i=j}
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro i
     apply MeasurableSet.iInter
     intro j
     by_cases h : i=j
     · simp [h]
-    · simpa only [h,imp_false] using
-        (measurableSet_eq_fun (show Measurable (fun x : K→ℝ=>x i) from measurable_pi_apply i)
-          (measurable_pi_apply j)).compl
+    · simp only [h,imp_false]
+      change MeasurableSet ({x : K→ℝ | x i = x j}ᶜ)
+      exact (measurableSet_eq_fun (show Measurable (fun x : K→ℝ=>x i) from measurable_pi_apply i)
+        (measurable_pi_apply j)).compl
   have hU : MeasurableSet {x : K→ℝ | ∀ w,x w∈Icc (0:ℝ) 1} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter (fun w=>measurableSet_Icc.preimage (measurable_pi_apply w))
   have hA (c : Call Root g os B) (t : ℝ) :
       MeasurableSet {x : K→ℝ | ∀ s : R→Bool,
         ¬RawReach (fun z=>x (key z,s (key z))) cat next q (.inl c) t} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter (fun s=>(measurableSet_rawReach_after_clock_map cat next
       (fun (x : K→ℝ) z=>x (key z,s (key z))) (fun _=>measurable_pi_apply _)
       q (.inl c) (fun _=>t) measurable_const).compl)

@@ -51,14 +51,22 @@ theorem effective_proxy_live_scalar_matrix_sum {n : ℕ} (g : Graph)
     have H : (a e).1 ≠ (a e).2 ∧ canonicalEdge (a e).1.val (a e).2.val ∈ g :=
       ⟨hne,hcan.symm ▸ List.mem_toFinset.mp e.property⟩
     unfold M effectiveProxyLiveScalarMatrix
-    rw [dif_pos H]
+    rw [dite_eq_left H]
     apply congrArg f
     apply congrArg d
     apply Subtype.ext
     exact hcan
   have hM (i j : Fin n) : M (j,i) = M (i,j) := by
+    have hEdge : canonicalEdge j.val i.val = canonicalEdge i.val j.val := by
+      simp only [canonicalEdge, min_comm j.val i.val, max_comm j.val i.val]
     unfold M effectiveProxyLiveScalarMatrix
-    simp [canonicalEdge,min_comm j.val i.val,max_comm j.val i.val,ne_comm]
+    by_cases h : i ≠ j ∧ canonicalEdge i.val j.val ∈ g
+    · have h' : j ≠ i ∧ canonicalEdge j.val i.val ∈ g := ⟨Ne.symm h.1, hEdge.symm ▸ h.2⟩
+      rw [dite_eq_left h', dite_eq_left h]
+      exact congrArg (fun e => f (d e)) (Subtype.ext hEdge)
+    · have h' : ¬(j ≠ i ∧ canonicalEdge j.val i.val ∈ g) := fun H =>
+        h ⟨Ne.symm H.1, hEdge ▸ H.2⟩
+      rw [dite_eq_right h', dite_eq_right h]
   have hDisj : Disjoint E (E.map σ) := by
     apply disjoint_left.mpr
     intro p hp hσ
@@ -83,7 +91,7 @@ theorem effective_proxy_live_scalar_matrix_sum {n : ℕ} (g : Graph)
             simp [σ,a,e,canonicalEdge,min_eq_right hlt.le,max_eq_left hlt.le]
         exact False.elim (hp (mem_union_right _ (mem_map.mpr
           ⟨a e,mem_map.mpr ⟨e,mem_univ _,rfl⟩,HE⟩)))
-    · simpa only [M,effectiveProxyLiveScalarMatrix,dif_neg H] using hf
+    · simpa only [M,effectiveProxyLiveScalarMatrix,dite_eq_right H] using hf
   have hE : (∑ p∈E, M p) = ∑ e : CutEdge g, f (d e) := by
     unfold E
     rw [sum_map]

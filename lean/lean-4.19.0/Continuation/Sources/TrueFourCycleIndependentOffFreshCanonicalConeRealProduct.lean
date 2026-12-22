@@ -45,9 +45,9 @@ theorem off_fresh_canonical_cone_real_product
     have hNo : ¬(o=m ∨ o=n) := fun h=>h.elim
       (fun h=>hM (h ▸ ho)) (fun h=>hN (h ▸ ho))
     dsimp only [R]
-    rw [if_neg hNo]
+    rw [ite_eq_right hNo]
     have h := off_fresh_ordinary_cone_atom_factor T d e p m n o ho τ a (time o)
-    simpa only [hType o ho,if_false,one_mul,Prod.eta] using h
+    simpa only [hType o ho,ite_false,one_mul,Prod.eta] using h
   have hR : (∏ o∈O,R o) = (1-hit m)*(1-hit n)*(∏ o∈V,(1-hit o)) := by
     change (∏ o∈insert m (insert n V),R o)=_
     rw [Finset.prod_insert hM',Finset.prod_insert hN,

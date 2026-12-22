@@ -41,7 +41,7 @@ theorem adjacent_actual_first_excess_measurable {Root : Type*} [Fintype Root]
   have h := actual_mixed_trace_measurable P k Js hGet hRoot hCut
   convert h.event (fun xs=>1≤(extraSnapshot P seed seen xs).card) using 1
   ext x
-  simp only [Js,higherOffPhysicalJobs,List.map_ofFn,Function.comp_def,Set.mem_setOf_eq]
+  simp only [Js,higherOffPhysicalJobs,List.map_ofFn,Function.comp_def,Set.mem_ofPred_eq]
   rfl
 
 #print axioms adjacent_actual_first_excess_measurable

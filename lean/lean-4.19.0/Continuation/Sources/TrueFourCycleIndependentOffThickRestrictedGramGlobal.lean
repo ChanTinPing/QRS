@@ -66,9 +66,9 @@ theorem off_thick_restricted_square_row_cap
       intro j _
       by_cases h : i=j
       · subst j
-        simp only [if_pos rfl]
+        simp only [eq_self,ite_true]
         exact (hDiag i).trans (le_add_of_nonneg_right he)
-      · simpa only [if_neg h,zero_add] using hOff i j h
+      · simpa only [ite_eq_right h,zero_add] using hOff i j h
     _ ≤ _ := by
       rw [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul]
       exact add_le_add hOne (mul_le_mul_of_nonneg_right hR he)

@@ -123,7 +123,7 @@ theorem off_long_root_actual_absolute_tail :
       have hi' : (i:ℝ)≤lowerCommonSteps N := by exact_mod_cast hi.le
       unfold offLongRootNativeHarmonic
       exact div_nonneg (by positivity) (by linarith)
-    simpa only [offLongRootActualScore,if_neg hStage,abs_zero] using hp
+    simpa only [offLongRootActualScore,ite_eq_right hStage,abs_zero] using hp
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

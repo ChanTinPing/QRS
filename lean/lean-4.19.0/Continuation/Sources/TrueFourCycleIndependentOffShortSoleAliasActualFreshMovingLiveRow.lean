@@ -37,7 +37,7 @@ theorem off_short_actual_fresh_live_row (N i : ℕ) (hN : 12≤N) (G : Graph)
     Prod.ext (min_eq_left hS) (max_eq_right hS)
   have hF : offFreshIncidentOffers T f.val.1 f.val.2=edgeHitChoices T f.val := by
     ext τ
-    simp [offFreshIncidentOffers,edgeHitChoices,hCanon,mem_faceEdges,and_comm]
+    simp [offFreshIncidentOffers,edgeHitChoices,hCanon]
   rw [hF]
   have hScaled := mul_le_mul_of_nonneg_right hNorm hPos.le
   rw [←abs_of_nonneg hPos.le,←abs_mul,abs_of_nonneg hPos.le,sub_mul,one_mul,div_mul_cancel₀ _ hPos.ne', abs_sub_comm] at hScaled

@@ -80,7 +80,7 @@ theorem effective_left_read_membership (i : EffectivePathKey) (k : ℕ) :
     i ∈ effectiveLeftReadRange k ↔
       (i.1 = 0 ∧ i.2 ≤ k) ∨ (i.1 ≠ 0 ∧ i.2 < k) := by
   rcases i with ⟨c,q⟩
-  fin_cases c <;> simp [effectiveLeftReadRange,Nat.lt_succ_iff]
+  fin_cases c <;> simp [effectiveLeftReadRange]
 
 theorem effective_right_read_membership (i : EffectivePathKey) (L l : ℕ) :
     i ∈ effectiveRightReadRange L l ↔

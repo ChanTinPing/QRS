@@ -55,7 +55,7 @@ theorem nativeSameM_overlap_le_C4_larger (W : Type*) [Fintype W] [DecidableEq W]
   have hcp : c≤p := min_le_left _ _
   change c ≤ (if !R G then p else 0)+(if c4StaticWindowBad G.1 then c else 0)+(if c4BiasWindowBad G.1 then p else 0)
   cases h1 : R G <;> cases h2 : c4StaticWindowBad G.1 <;> cases h3 : c4BiasWindowBad G.1 <;>
-    simp [h1,h2,h3] <;> try linarith
+    simp <;> try linarith
   have hh := hR G h2 h3
   simp [h1] at hh
 
@@ -79,7 +79,7 @@ theorem actual_static_sameM_TV_one_of_true_C4_larger
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h
     · filter_upwards with i
       unfold weightedTest
-      simp only [if_true]
+      simp only [ite_true]
       exact Finset.sum_nonneg (fun G _=>le_min (actualPhysicalStaticMass_nonneg (W i) G)
         (uniformMatchingSection_nonneg staticGraphEdgeCount _ (actualPhysicalStaticMass_nonneg (W i)) _))
     · filter_upwards with i
@@ -165,7 +165,8 @@ theorem actual_static_sameM_TV_one_of_prefix_lower_C4
     dsimp [L]
     have h1 := (tendsto_rpow_neg_atTop (show (0:ℝ)<1 by norm_num)).comp hCast
     have h2 := ((tendsto_rpow_neg_atTop (show (0:ℝ)<1/100 by norm_num)).comp hCast).div_const ((c4PrefixErr/2560)^2)
-    simpa only [zero_div,add_zero,mul_zero,show -(1/100:ℝ)=-1/100 by ring] using (h1.add h2).const_mul (5:ℝ)
+    simpa only [zero_div,add_zero,mul_zero,Function.comp_def,show -(1/100:ℝ)=-1/100 by ring]
+      using (h1.add h2).const_mul (5:ℝ)
   let d (n : ℕ) (r : ActualRank (physicalCompleteOffers n)) :=
     c4PrefixErr/(n:ℝ)≤|observedDensity (nativeC4ObservedRoot n r)-nativeC4PrefixPredictedDensity n r|
   let m (n : ℕ) (r : ActualRank (physicalCompleteOffers n)) :=
@@ -207,7 +208,7 @@ theorem actual_static_sameM_TV_one_of_prefix_lower_C4
       simp [hBad] at hGood
     change prob (t4RankN n) (fun r=> !nativeRankC4Larger n r)≤e i
     have hComp : prob (t4RankN n) (fun r=> !nativeRankC4Larger n r)≤
-        prob (t4RankN n) (fun r=>decide (∃ j,f j r)) := by
+        prob (t4RankN n) (fun r=>@decide (∃ j,f j r) Fintype.decidableExistsFintype) := by
       unfold prob
       apply sum_le_sum
       intro r hr

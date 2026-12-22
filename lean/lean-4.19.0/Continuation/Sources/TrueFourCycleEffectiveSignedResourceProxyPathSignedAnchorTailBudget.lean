@@ -60,7 +60,7 @@ theorem effective_proxy_signed_anchor_tail_budget (B : ℝ) (o : ℕ) :
           (show 0≤(n:ℝ)^8 by positivity)
         nlinarith only [H]
   rw [←mul_assoc]
-  have hReal : (n:ℝ)^9=(n:ℝ)^(9:ℝ) := by norm_num [←Real.rpow_natCast]
+  have hReal : (n:ℝ)^9=(n:ℝ)^(9:ℝ) := (Real.rpow_natCast (n:ℝ) 9).symm
   exact hTail K _ _ hK (hStrong.trans_eq hReal)
     (by linarith only [hU.2,hV.2])
 

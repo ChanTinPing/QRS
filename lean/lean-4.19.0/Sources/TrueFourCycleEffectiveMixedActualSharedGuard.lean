@@ -52,7 +52,7 @@ theorem effective_mixed_actual_shared_guard_loss {a c : ℝ} (ha : 0<a) (hΓ : a
       simp
     change bit (!(E u))≤bit (!(A u))+bit (!(B u))
     rw [hEq]
-    cases hA : A u <;> cases hB : B u <;> simp [hA,hB,bit]
+    cases hA : A u <;> cases hB : B u <;> simp [bit]
   exact hP.trans ((add_le_add hNatN hAnaN).trans_eq (by ring))
 
 theorem effective_mixed_prefix_endpoint_shared (N r : ℕ) (a : ℝ)

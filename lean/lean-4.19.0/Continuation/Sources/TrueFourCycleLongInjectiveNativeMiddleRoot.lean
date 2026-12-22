@@ -49,7 +49,7 @@ theorem longInjective_middle_selected_into_cells
   refine mem_biUnion.mpr ⟨m,hm,mem_biUnion.mpr ⟨s,mem_range.mpr hsm,
     mem_biUnion.mpr ⟨a,mem_range.mpr ha',?_⟩⟩⟩
   unfold longInjectiveMiddleCellAt
-  rw [hEqL,hEqR,hEqK,if_pos ⟨hL,hR⟩]
+  rw [hEqL,hEqR,hEqK,ite_eq_left ⟨hL,hR⟩]
   exact mem_filter.mpr ⟨hSector,hE,hClean⟩
 
 theorem longInjective_middle_root_tail

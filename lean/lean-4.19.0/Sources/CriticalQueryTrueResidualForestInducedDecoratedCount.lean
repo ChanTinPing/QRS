@@ -28,11 +28,11 @@ theorem forest_selected_cycle_degree_sandwich
     exact prod_congr rfl (fun i _=>hA _ _)
   have hLo (g : Fin n→V) : lo^n≤∏ i : Fin n,d (g i) := by
     simpa only [prod_const,card_univ,Fintype.card_fin] using
-      (prod_le_prod (s:=(univ:Finset (Fin n))) (f:=fun _=>lo) (g:=fun i=>d (g i))
+      (prod_le_prod₀ (s:=(univ:Finset (Fin n))) (f:=fun _=>lo) (g:=fun i=>d (g i))
         (fun _ _=>hlo) (fun i _=>(hd (g i)).1))
   have hHi (g : Fin n→V) : (∏ i : Fin n,d (g i))≤hi^n := by
     simpa only [prod_const,card_univ,Fintype.card_fin] using
-      (prod_le_prod (s:=(univ:Finset (Fin n))) (f:=fun i=>d (g i)) (g:=fun _=>hi)
+      (prod_le_prod₀ (s:=(univ:Finset (Fin n))) (f:=fun i=>d (g i)) (g:=fun _=>hi)
         (fun i _=>hlo.trans (hd (g i)).1) (fun i _=>(hd (g i)).2))
   have hW (g : Fin n→V) : 0≤forestCyclicTapeWeight P g := prod_nonneg (fun i _=>hP _ _)
   constructor
@@ -41,17 +41,17 @@ theorem forest_selected_cycle_degree_sandwich
     apply sum_le_sum
     intro g _
     by_cases hg : good g
-    · rw [if_pos hg,if_pos hg,hWt]
+    · rw [ite_eq_left hg,ite_eq_left hg,hWt]
       exact mul_le_mul_of_nonneg_right (hLo _) (hW _)
-    · rw [if_neg hg,if_neg hg,mul_zero]
+    · rw [ite_eq_right hg,ite_eq_right hg,mul_zero]
   · unfold forestSelectedCycleWeight
     rw [mul_sum]
     apply sum_le_sum
     intro g _
     by_cases hg : good g
-    · rw [if_pos hg,if_pos hg,hWt]
+    · rw [ite_eq_left hg,ite_eq_left hg,hWt]
       exact mul_le_mul_of_nonneg_right (hHi _) (hW _)
-    · rw [if_neg hg,if_neg hg,mul_zero]
+    · rw [ite_eq_right hg,ite_eq_right hg,mul_zero]
 
 
 def forestInducedDecoratedCount {n : ℕ} [NeZero n] (G : SimpleGraph V) (A : V→V→ℝ)
@@ -115,23 +115,23 @@ theorem forest_induced_decorated_core_count
     apply sum_le_sum
     intro g _
     by_cases hg : forestInducedTape G g
-    · rw [if_pos hg,if_pos hg]
+    · rw [ite_eq_left hg,ite_eq_left hg]
       apply mul_le_mul_of_nonneg_left _ (hW g)
       have hh := (forest_induced_decoration_physical_count G A P d par lo hi b c hlo hhi hb hc
         hP hCap hRow hCD hd hA k (List.ofFn g)).1
       simpa only [loK,E₂,List.length_ofFn] using hh
-    · rw [if_neg hg,if_neg hg,zero_mul]
+    · rw [ite_eq_right hg,ite_eq_right hg,zero_mul]
   have hDecoU : Deco≤Core*hi^k := by
     unfold Core forestSelectedCycleWeight Deco forestInducedDecoratedCount
     rw [sum_mul]
     apply sum_le_sum
     intro g _
     by_cases hg : forestInducedTape G g
-    · rw [if_pos hg,if_pos hg]
+    · rw [ite_eq_left hg,ite_eq_left hg]
       exact mul_le_mul_of_nonneg_left
         (forest_induced_decoration_physical_count G A P d par lo hi b c hlo hhi hb hc
           hP hCap hRow hCD hd hA k (List.ofFn g)).2 (hW g)
-    · rw [if_neg hg,if_neg hg,zero_mul]
+    · rw [ite_eq_right hg,ite_eq_right hg,zero_mul]
   change lo^(n+k)*(1-E₁)*(1-E₂)≤Deco ∧ Deco≤hi^(n+k)*(1+E₁)
   refine ⟨le_trans ?_ hDecoL,hDecoU.trans ?_⟩
   · rw [pow_add,show lo^n*lo^k*(1-E₁)*(1-E₂)=(lo^n*(1-E₁))*loK by unfold loK; ring]

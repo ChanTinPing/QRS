@@ -66,10 +66,13 @@ theorem actual_clean_named_path_replay
     change (timed _ _ _ _ _ _).2 = (if out then _ else false)
     cases hOut : out
     · exact Bool.eq_false_iff.mpr fun h=>Bool.false_ne_true ((hb.mp h).1 ▸ hOut).symm
-    · simp only [hOut,↓reduceIte]
+    · simp only [↓reduceIte]
       cases hGate : gate c with
       | none =>
-        exact hb.mpr ⟨hOut,fun o ho hbo _=>Option.noConfusion (hGate.symm.trans ((hCatalog c hc o).mp ⟨ho,hbo⟩))⟩
+        refine hb.mpr ⟨hOut, ?_⟩
+        intro o ho hbo _
+        have hImpossible := hGate.symm.trans ((hCatalog c hc o).mp ⟨ho,hbo⟩)
+        cases hImpossible
       | some o =>
         have ho := (hCatalog c hc o).mpr hGate
         have hOne (z : Address Root g os B) (hz : z∈catalog c) (hB : z.2.val∈ban) : z=o :=

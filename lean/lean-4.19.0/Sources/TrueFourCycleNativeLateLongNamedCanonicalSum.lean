@@ -133,7 +133,7 @@ theorem eventually_native_long_named_exterior_actual_prefix_sum :
     intro b _
     dsimp only
     rw [hCard,show 2*k.val+4+1+2*(b+1)=7+2*(k.val+b) by omega]
-    simp only [actualLongNamedLengthPrice,L,Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,Nat.cast_pow]
+    simp only [actualLongNamedLengthPrice,L,Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
     rfl
   have hAll (k : Fin A) : F k≤(n:ℝ)^k.val*R k.val := by
     unfold F

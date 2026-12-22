@@ -56,13 +56,15 @@ theorem effective_proxy_mix_clip_budget {D p ρ u t m P K : ℝ}
       (effective_proxy_phase_cubic_cap (by linarith))
   have hF : |P|/m≤2*((p/D^3)*Real.exp (3*u)) := by
     have hA : Real.exp (-u)/m≤2 := (div_le_iff₀ hm').mpr (by linarith)
-    rw [show |P|/m=(Real.exp (-u)/m)*(|P|/Real.exp (-u)) by field_simp [hm'.ne',hQ.ne']; ring]
+    have hRatio : |P|/m=(Real.exp (-u)/m)*(|P|/Real.exp (-u)) := by
+      field_simp [hm'.ne',hQ.ne']
+    rw [hRatio]
     exact mul_le_mul hA hP (by positivity) (by norm_num)
   have hPY : 2*(p/D^3)*(6*D*Real.sqrt D)≤ρ/16 := by
     have H : 2*(p/D^3)*(6*D*Real.sqrt D)=12*p/(D*Real.sqrt D) := by
       field_simp [hd.ne',hSQ.ne']
       have Hb := Real.sq_sqrt hd.le
-      linear_combination 12*p*D^2*Hb
+      linear_combination 12*p*Hb
     rw [H]
     apply (div_le_iff₀ (mul_pos hd hSQ)).mpr
     have H₁ := mul_le_mul_of_nonneg_right (show (192:ℝ)≤D by linarith)

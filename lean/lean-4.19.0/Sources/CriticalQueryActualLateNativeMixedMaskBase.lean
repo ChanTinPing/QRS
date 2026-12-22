@@ -35,13 +35,13 @@ theorem native_hidden_constraints_independent_of_visible (R : Finset V) (M : Fin
     intro e he
     have hx := h1 e he
     have hM : e∉M := fun hm=>disjoint_left.mp (mem_filter.mp ht).2 he hm
-    simpa only [nativeMaskedFill,dif_neg hM] using hx
+    simpa only [nativeMaskedFill,dite_eq_right hM] using hx
   · intro h1 t ht h0
     apply h1 t ht
     intro e he
     have hx := h0 e he
     have hM : e∉M := fun hm=>disjoint_left.mp (mem_filter.mp ht).2 he hm
-    simpa only [nativeMaskedFill,dif_neg hM] using hx
+    simpa only [nativeMaskedFill,dite_eq_right hM] using hx
 
 omit [Fintype V] in
 def nativePureMaskTriangleRoster (R : Finset V) (M : Finset (Finset V)) :=
@@ -100,7 +100,7 @@ theorem native_layer_mask_triangle_roster_partition (R : Finset V) (M : Finset (
       exact disjoint_left.mp hd he (hs he)
     simp only [nativeLayerPureMaskTriangleRoster,nativeLayerMixedMaskTriangleRoster,nativeHiddenMaskTriangleRoster,
       nativeMixedMaskTriangleRoster,maskedVisibleTriangleRoster,maskedTwoTriangleRoster,mem_union,
-      mem_product,mem_filter,mem_univ,true_and,Prod.fst,Prod.snd,mem_singleton]
+      mem_product,mem_filter,mem_univ,true_and,mem_singleton]
     by_cases ht : t∈triangleRoster R
     · have H := hPure ht
       tauto
@@ -194,7 +194,7 @@ theorem native_two_mask_pure_normalizer_product (R : Finset V) (M : Finset (Fins
     have hh := native_two_mask_pure_avoidance_iff R M (e x).1 (fun b=>if b then (e x).2.2 else (e x).2.1)
     change pred (e.symm (e x))↔_ at hh
     rw [e.symm_apply_apply] at hh
-    simp only [Bool.false_eq_true,if_false,if_true] at hh
+    simp only [Bool.false_eq_true,ite_false,ite_true] at hh
     unfold f
     by_cases hV : Veto (e x).1 <;> by_cases h0 : HVeto (e x).2.1 <;> by_cases h1' : HVeto (e x).2.2
     all_goals have hEquiv : pred x↔(Veto (e x).1∧HVeto (e x).2.1∧HVeto (e x).2.2) := hh

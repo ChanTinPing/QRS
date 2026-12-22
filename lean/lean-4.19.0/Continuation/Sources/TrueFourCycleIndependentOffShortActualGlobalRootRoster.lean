@@ -22,7 +22,7 @@ theorem off_short_actual_global_filter_is_root
     (offShortActualAllRootRoster N d B L J G base).filter (fun z=>z.1=e.val) =
       offShortActualRootRoster N d B L J G base e hSort := by
   unfold offShortActualAllRootRoster
-  rw [dif_pos hSort]
+  rw [dite_eq_left hSort]
   ext z
   constructor
   · intro h

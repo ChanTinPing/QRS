@@ -20,11 +20,12 @@ private theorem physical_clock_ancestor_iff
   have hA : A.toFinset⊆S.roster :=
     (degree_gate_ancestral_births_geom S hs (degreeGateBirthParent u) (S.live u hu).1).1
   have hc : degreeGateCandidateCode S hs t=degreeGateOfferAddress S hs t ht := by
-    rw [degreeGateCandidateCode,dif_pos ht]
+    rw [degreeGateCandidateCode,dite_eq_left ht]
   change t∈A ↔ _
   rw [←hc,show (degreeGateOfferAddress S hs u hu).1=
-    degreeGateResourceAddress S hs (degreeGateBirthParent u) (S.live u hu).1 from rfl,
-    ←degree_gate_ancestral_code_atlas]
+    degreeGateResourceAddress S hs (degreeGateBirthParent u) (S.live u hu).1 from rfl]
+  refine Iff.trans ?_ (degree_gate_ancestral_code_atlas S hs (degreeGateBirthParent u)
+    (S.live u hu).1 (degreeGateCandidateCode S hs t))
   constructor
   · intro h
     exact mem_image_of_mem _ (List.mem_toFinset.mpr h)
@@ -82,7 +83,7 @@ theorem off_thin_original_mark_tag_no_impossible
   have h := longInjective_original_root_mark_native_sector N d G e t he z hz
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact off_native_original_lift_no_injective_disjoint _ _ _ _
 
 theorem off_thin_original_mark_tag_nested_iff
@@ -101,14 +102,14 @@ theorem off_thin_original_mark_tag_nested_iff
   change offNativeNested C hs J.t J.u J.ht J.hu=false ↔ _ at hNest
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   change J.sector J.third (longInjectiveCommonCount z) (offThinRectangleCutoff L z)=.nested ↔ _
   rw [←hNest]
   unfold OffNativeOrderedMarkLift.sector offOriginalMarkedSector offNativeExposureSector offSecondSector
-  cases hB : offNativeNested C hs J.t J.u J.ht J.hu
-  · simp only [hB,Bool.false_eq_true,if_false]
+  cases offNativeNested C hs J.t J.u J.ht J.hu
+  · simp only [Bool.false_eq_true,ite_false]
     split_ifs <;> simp_all
-  · simp [hB]
+  · simp
 
 /-- The empty formal-disjoint injective cell carries no coefficient in
 the complete native derivative on a reachable host. -/
@@ -135,7 +136,7 @@ theorem off_thin_native_classified_sector_partition
       apply mul_eq_zero_of_right
       apply Finset.sum_eq_zero
       intro z hz
-      letI : DecidablePred (fun z=>tag z=.injectiveDisjoint) := fun _ => Classical.propDecidable _
+      let : DecidablePred (fun z=>tag z=.injectiveDisjoint) := fun _ => Classical.propDecidable _
       have H := Finset.mem_filter.mp hz
       exact (off_thin_original_mark_tag_no_impossible N d L G base e τ
         (Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr (hG.subset (List.mem_toFinset.mp he)),

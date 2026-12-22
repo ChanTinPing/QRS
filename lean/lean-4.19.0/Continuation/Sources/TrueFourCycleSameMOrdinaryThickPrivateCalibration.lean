@@ -139,7 +139,7 @@ theorem eventually_ordinary_private_supported_calibration {a v : ℝ} (ha : 0<a)
       exact (div_le_div_of_nonneg_left zero_le_one hh' (show h ≤ 2*h by linarith)).trans
         (native_moving_stripe_pointwise n hn i hI).2.2.1
     rw [hMain]
-    exact (add_le_add_left hInv' _).trans_eq (by ring)
+    exact (add_le_add_right hInv' _).trans_eq (by ring)
   refine ⟨hPos,hR4,?_⟩
   intro u w
   by_cases hEq : u=w
@@ -148,13 +148,13 @@ theorem eventually_ordinary_private_supported_calibration {a v : ℝ} (ha : 0<a)
   · by_cases he : canonicalEdge u.val w.val∈G
     · have hr := hRoot r i G hg base (canonicalEdge u.val w.val) (List.mem_toFinset.mpr he)
       have hf : |nativePrefixGradientField n G base u w-q|≤q*(1000*X^3*ζ) := by
-        simpa only [nativePrefixGradientField,if_neg hEq] using hr
+        simpa only [nativePrefixGradientField,ite_eq_right hEq] using hr
       have hA : prefixAdjacency G u w=1 := by simp [prefixAdjacency,hEq,he]
       unfold E
       rw [hA,mul_one]
       rw [show nativePrefixGradientField n G base u w/R-1 =
         (nativePrefixGradientField n G base u w-q)/R+(q/R-1) by ring]
-      refine (abs_add _ _).trans ((add_le_add ?_ hDev).trans hBound)
+      refine (abs_add_le _ _).trans ((add_le_add ?_ hDev).trans hBound)
       rw [abs_div,abs_of_pos hPos]
       have hf' := div_le_div_of_nonneg_right hf hPos.le
       refine hf'.trans ?_

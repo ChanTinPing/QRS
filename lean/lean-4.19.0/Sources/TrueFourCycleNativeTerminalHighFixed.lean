@@ -66,7 +66,7 @@ theorem eventually_native_terminal_high_fixed_physical
   have hp : 0≤p := by unfold p paddedPrefixDensity; positivity
   have heta : 0≤eta := by unfold eta; positivity
   have heta' : eta≤1/10 := by
-    simpa only [show -(a/4)=-a/4 by ring] using hEtaN
+    simpa only [eta, Function.comp_def, show -(a/4)=-a/4 by ring] using! hEtaN
   have hBound := native_four_terminal_overflow_against_prefix T g good steps cap
     hN hm' hδN.1 (show 0≤lowerCommonEll n by unfold lowerCommonEll; positivity) hTracker hCanon hLoss
     k k n e f seen hSeen os (show 0<D by linarith) heta cfg hCap A hA

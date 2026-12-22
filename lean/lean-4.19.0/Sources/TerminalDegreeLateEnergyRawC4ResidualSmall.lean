@@ -58,7 +58,6 @@ theorem rawC4_signed_degree_term_power (A : V→V→Bool) (h0 : ∀ a,A a a=fals
       dsimp [L]
       rw [show ε-γ=-γ+ε by ring,Real.rpow_add hn]
       field_simp
-      ring
 
 def rawC4DegreeTermAtBad {V : Type*} [Fintype V] [DecidableEq V] (tol : ℝ) (A : V→V→Bool) : Bool :=
   let n := (Fintype.card V:ℝ)

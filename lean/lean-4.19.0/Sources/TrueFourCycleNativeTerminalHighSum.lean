@@ -140,11 +140,11 @@ theorem eventually_native_terminal_high_sum {u a : ℝ} (hu : 0<u) (ha : 0<a) (h
     intro x hx
     by_cases hK : keep h
     · have hx' : x∈nativeTerminalHighPairEvent (c4_suffix_catalog_eligible T (host g h))
-          (lab h) j.1 k k 38 j.2 := by simpa only [A,if_pos hK] using hx
+          (lab h) j.1 k k 38 j.2 := by simpa only [A,ite_eq_left hK] using hx
       have hl : legal (key h j) h :=
         ⟨hK,(lab h j.1).property,j.2.1.property,j.2.2.property,hx'.2.1⟩
       refine ⟨(hKeep h hK).1,conf (key h j) h hl,?_,?_⟩
-      · exact dif_pos hl
+      · exact dite_eq_left hl
       · let m := nativeActualFourOverflowHost (c4_suffix_catalog_eligible T (host g h)) (lab h)
           ((lab h).symm ((lab h) j.1)) j.2.1 j.2.2 hx'.2.1
           (fun e he => (hKeep h hK).2.canonical e (List.mem_toFinset.mp he))
@@ -165,7 +165,7 @@ theorem eventually_native_terminal_high_sum {u a : ℝ} (hu : 0<u) (ha : 0<a) (h
         intro h
         exact h.2.2.2.2 ((forwardBadPartner_mem _ _ _).mpr (Or.inl (not_ne_iff.mp hne).symm))
       have hZ (h : PrefixTrace H) : C j h=∅ := by
-        have hNone : cfg j h=none := dif_neg (hEmpty h)
+        have hNone : cfg j h=none := dite_eq_right (hEmpty h)
         ext x
         change (traceGood good 0 g h ∧ ∃ S,cfg j h=some S ∧ actualFourOverflow S (nativeFin2Tape x)) ↔
           x∈(∅ : Set (OfferType (os h)×Bool→ℝ))
@@ -179,7 +179,7 @@ theorem eventually_native_terminal_high_sum {u a : ℝ} (hu : 0<u) (ha : 0<a) (h
       (∑ j : J h,(ν h (A h j)).toReal) =
         if keep h then nativeTerminalHighSum n T (host g h) else 0 := by
     by_cases hK : keep h
-    · simp only [hK,if_true,A]
+    · simp only [hK,ite_true,A]
       exact Fintype.sum_prod_type _
     · simp [hK,A]
   have hCombine : (∑ h∈Q.outcomes,Q.weight h*(if keep h then nativeTerminalHighSum n T (host g h) else 0)) =

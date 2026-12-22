@@ -57,7 +57,7 @@ theorem effective_proxy_signed_integral_cut
           (fun p=>effectiveOperatorMatrix (orderedLinkDyson false (b z) F (fun _=>1) p s)) (C z))
       simpa only [sum_product,Matrix.sum_apply,Q] using hA.symm
     simp_rw [hEach]
-    exact integrable_finset_sum _ (fun p hp=>hI p hp u v)
+    exact integrable_finsetSum _ (fun p hp=>hI p hp u v)
   rw [hDiff] at hSigned
   exact (effective_proxy_total_cut_after_rectangular_head M hM
     (fun p=>effectiveEntryIntegral μ (Q p)) (effectiveEntryIntegral μ G) K o d hK).trans

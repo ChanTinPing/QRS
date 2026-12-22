@@ -38,7 +38,7 @@ theorem off_center_polynomial {n : ℕ} (B : Fin n → Fin n → ℝ) (h : ℝ) 
       (-(h^3))*(if distinctCycle a b c d then offCenterC1 (B a b) (B b c) (B c d) (B d a) else 0)+
       h^4*(if distinctCycle a b c d then (1:ℝ) else 0) := by
     by_cases hD : distinctCycle a b c d
-    · simp only [if_pos hD,cycleWeight,offCenterC3,offCenterC2,offCenterC1]
+    · simp only [ite_eq_left hD,cycleWeight,offCenterC3,offCenterC2,offCenterC1]
       ring
     · simp [hD]
   unfold offCenterCoef3 offCenterCoef2 offCenterCoef1 offCenterCoef0 cycleFold
@@ -56,8 +56,8 @@ theorem off_center_taylor_bound {n : ℕ} (B : Fin n → Fin n → ℝ) (h : ℝ
   let Z := (-(h^3))*offCenterCoef1 B
   let W := h^4*offCenterCoef0 n
   have hSum : |X+Y+Z+W| ≤ |X|+|Y|+|Z|+|W| :=
-    (abs_add_le _ _).trans (add_le_add_right
-      ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)) _)
+    (abs_add_le _ _).trans (add_le_add_left
+      ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) _)
   refine hSum.trans ?_
   simp only [X,Y,Z,W,abs_mul,abs_neg,abs_pow]
   exact add_le_add (add_le_add (add_le_add
@@ -87,10 +87,10 @@ theorem off_center_triple_repeat_identity {n : ℕ} (B : Fin n → Fin n → ℝ
   by_cases h₃ : a=d
   · have h₁ : a ≠ c := fun h => hr (h.symm.trans h₃)
     have h₂ : b ≠ d := fun h => hp (h₃.trans h.symm)
-    simp [distinctCycle,h₁,h₂,h₃,hp,hr,Ne.symm hr,Ne.symm hp]
+    simp [distinctCycle,h₂,h₃,hr,Ne.symm hr]
   by_cases h₁ : a=c <;> by_cases h₂ : b=d <;>
     simp only [distinctCycle,hp,hq,hr,h₁,h₂,h₃,ne_eq,not_true_eq_false,not_false_eq_true,
-      and_true,true_and,false_and,and_false,if_true,if_false] <;> ring
+      and_true,and_false,ite_true,ite_false] <;> ring
 
 theorem off_center_triple_fold_expansion {n : ℕ} (B : Fin n → Fin n → ℝ)
     (hd : ∀ x, B x x=0) :

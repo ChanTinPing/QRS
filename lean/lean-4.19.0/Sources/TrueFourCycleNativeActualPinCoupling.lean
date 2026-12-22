@@ -36,8 +36,8 @@ theorem AnnotatedProgram.completed_marker_has_all_queries [DecidableEq Q] [Decid
     | some z =>
       obtain ⟨r,d⟩ := z
       by_cases he : r=q
-      · simp only [stopWithMarkers,hs,he,if_true,run] at h
-        simp only [stopWithMarkers,hs,he,if_true,queryProgram,Program.run,ih (get q) _ h]
+      · simp only [stopWithMarkers,hs,he,ite_true,run] at h
+        simp only [stopWithMarkers,hs,he,ite_true,queryProgram,Program.run,ih (get q) _ h]
       · simp [stopWithMarkers,hs,he,run] at h
 end Generic
 
@@ -75,7 +75,7 @@ theorem actual_geometry_stopped_tape_coupling_with_old_pins
   let G₀ := U.stopAtMarkerGuard (sequenceGuard good) []
   let kind : Q→K := scopedReplayClockPhysical ban
   let S := G₀.stopWithMarkers kind (fun _=>none)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hU : MeasurableFibers (fun x : Tape Q K ℝ=>U.observedRun (fun q=>x (.inr (kind q)))) :=
     scopedTimedHistory_observable seed ban D Js _ (fun _=>measurable_pi_apply _)
   have hObs := marker_guard_preserves_fibers (sequenceGuard good) _ [] U hU

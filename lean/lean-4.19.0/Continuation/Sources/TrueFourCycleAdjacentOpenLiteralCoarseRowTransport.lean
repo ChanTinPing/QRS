@@ -36,7 +36,7 @@ private theorem adjacent_open_effective_key_occupied_zero {n : ℕ}
     rw [x.val.property.1,x.val.property.2.1]
   unfold nativeOpenWedgeCanonicalEffectiveCell
   dsimp only
-  rw [if_neg fun h=>h.2.1 (hC.symm ▸ hO)]
+  rw [ite_eq_right fun h=>h.2.1 (hC.symm ▸ hO)]
 
 private theorem adjacent_open_effective_key_not_live_spoke_zero {n : ℕ}
     (hist : PrefixTrace (lowerCommonSteps n)) (w : AdjacentWedgeKey n) (rev : Bool)
@@ -85,7 +85,7 @@ private theorem adjacent_open_fixed_dense_right_row {n : ℕ} (F : AdjacentWedge
       if u=v then (∑ a : Fin n,adjacentOpenDenseWedge F v a e) else 0 := by
     by_cases h : u=v <;> simp [h]
   simp_rw [hS] at hFold
-  rw [sum_eq_single v (fun u _ hu=>if_neg hu) (fun h=>False.elim (h (mem_univ _))),if_pos rfl] at hFold
+  rw [sum_eq_single v (fun u _ hu=>ite_eq_right hu) (fun h=>False.elim (h (mem_univ _))),ite_eq_left rfl] at hFold
   exact hFold.symm
 
 private theorem adjacent_open_fixed_dense_oriented_mass {n : ℕ}
@@ -111,15 +111,15 @@ private theorem adjacent_open_fixed_dense_oriented_mass {n : ℕ}
     · by_cases h₂ : edge w.a.val w.c.val∈G.toFinset
       · have hz : A w=0 := by unfold A; rw [adjacent_open_effective_key_occupied_zero hist w h₂,abs_zero]
         simp [P,hz]
-      · rw [if_pos h₁,if_pos (show P w from ⟨h₁.1,h₁.2,h₂⟩)]
-    · rw [if_neg h₁,if_neg (show ¬P w from fun H=>h₁ ⟨H.1,H.2.1⟩)]
+      · rw [ite_eq_left h₁,ite_eq_left (show P w from ⟨h₁.1,h₁.2,h₂⟩)]
+    · rw [ite_eq_right h₁,ite_eq_right (show ¬P w from fun H=>h₁ ⟨H.1,H.2.1⟩)]
   simp_rw [hP]
   have hW : (∑ w : AdjacentWedgeKey n,if P w then A w else 0)=∑ w : W,A w.val := by
     let f (w : AdjacentWedgeKey n) := if P w then A w else 0
     have h := Fintype.sum_subtype_add_sum_subtype P f
     change (∑ w : W,f w.val)+(∑ w : {w // ¬P w},f w.val)=∑ w,f w at h
-    have h1 (w : W) : f w.val=A w.val := if_pos w.property
-    have h0 (w : {w // ¬P w}) : f w.val=0 := if_neg w.property
+    have h1 (w : W) : f w.val=A w.val := ite_eq_left w.property
+    have h0 (w : {w // ¬P w}) : f w.val=0 := ite_eq_right w.property
     simp_rw [h1,h0,Finset.sum_const_zero,add_zero] at h
     exact h.symm
   rw [hW]

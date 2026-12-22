@@ -51,7 +51,7 @@ theorem eventually_portable_degree_cap_before_rows {η a b : ℝ}
     change (degree (physicalCompleteGraph N) v:ℝ)≤(N:ℝ)
     rw [physicalCompleteGraph_degree N v (mem_range.mp hv)]
     exact_mod_cast (Nat.sub_le N 1)
-  have hStep := hDN T (range N) stop m₀ (x^(-a)) H s (by simp [x])
+  have hStep := hDN T (range N) stop m₀ (x^(-a)) H s (by simp)
     (physicalCompleteStateOK_start N).1 hm₀ hm rfl hp (Real.rpow_nonneg hx.le _) le_rfl
     hInit (by
       intro z hstop hH

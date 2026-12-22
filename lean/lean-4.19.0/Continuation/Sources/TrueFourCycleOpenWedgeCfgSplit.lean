@@ -81,7 +81,7 @@ theorem canonical_native_open_wedge_named_cfg_reuses_ordinary
   unfold canonicalNativeOpenWedgeNamedCfg
   rw [hY]
   dsimp only
-  rw [dif_pos hN]
+  rw [dite_eq_left hN]
   exact ⟨Classical.choice hN,rfl⟩
 
 end

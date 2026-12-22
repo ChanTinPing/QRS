@@ -32,7 +32,7 @@ theorem trace_inverse_preserves_seen_physical
       · exact fun hh=>hK (Sum.inr.inj hh).symm
     | some p =>
       by_cases he : p=o
-      · simpa only [traceInversePerm,hs,he,if_true] using ih s h
+      · simpa only [traceInversePerm,hs,he,ite_true] using ih s h
       · simp [traceInversePerm,hs,he]
 
 theorem trace_inverse_fresh_logical_is_its_physical
@@ -80,7 +80,7 @@ theorem trace_inverse_fresh_logical_is_its_physical
             cases hh
       | some p =>
         have hp := hCompat o ho p hs
-        simpa only [traceInversePerm,hs,hp,if_true] using ih s hRetain hTail hq hNew
+        simpa only [traceInversePerm,hs,hp,ite_true] using ih s hRetain hTail hq hNew
 
 theorem first_read_decode_transports_actual_pin
     {A V : Type*} (kind : O→K) (P : Program O V A) (x : Tape O K V)
@@ -98,7 +98,7 @@ theorem first_read_decode_transports_actual_pin
       | ask o cont ih =>
         cases h : s (kind o) with
         | none =>
-          simp only [decode,h,Program.run,traceInversePerm,exchange,Function.comp_def,Equiv.trans_apply]
+          simp only [decode,h,Program.run,traceInversePerm,Function.comp_def,Equiv.trans_apply]
           rw [ih (x (.inr (kind o))) (remember s (kind o) o)]
           rfl
         | some p =>

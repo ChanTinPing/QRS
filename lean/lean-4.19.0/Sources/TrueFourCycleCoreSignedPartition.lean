@@ -75,7 +75,7 @@ theorem signed_core_partition_integral_error
   have h :
       (∫ w,∑ i∈M,signedEventCut (good i w) (f i w) ∂μ) =
         ∑ a∈C,∫ w,∑ i∈M,signedEventCut (owner a i w) (f i w) ∂μ := by
-    rw [←integral_finset_sum C hInt]
+    rw [←integral_finsetSum C hInt]
     exact integral_congr_ae (Filter.Eventually.of_forall
       (fun w=>(signed_core_partition_exact_on_trace M C f good owner hForward hBackward hUnique w).symm))
   rw [h,←Finset.sum_sub_distrib]

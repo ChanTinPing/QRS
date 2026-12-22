@@ -59,7 +59,6 @@ theorem effective_proxy_path_independent_overlap_positive {L k l : ℕ}
         (D⁻¹)^(k+l) := by
       simp only [sub_zero,pow_add (κ^2),inv_pow,pow_add D]
       field_simp [hD.ne',hFac,hFal]
-      ring
     _ = _ := by rw [←hPow];unfold a b;ring
 
 #print axioms effective_proxy_path_independent_overlap_positive

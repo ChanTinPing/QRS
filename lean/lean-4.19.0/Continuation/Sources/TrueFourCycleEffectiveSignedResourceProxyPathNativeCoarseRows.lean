@@ -38,7 +38,7 @@ theorem effective_proxy_native_cone_local_ban_rows
     intro U hU
     obtain ⟨h₀,h₁⟩ := mem_filter.mp hU
     exact mem_filter.mpr ⟨hB h₀,h₁⟩
-  refine (card_le_card hI).trans (open_cone_named_rows_card_le_two v xs hV
+  refine (Finset.card_le_card hI).trans (open_cone_named_rows_card_le_two v xs hV
     (fun j=>(y.tau j).val) y.tauVerts _ _ ?_ e)
   intro U hU hUS
   exact y.namesExhaust U (List.mem_toFinset.mp hU) hUS

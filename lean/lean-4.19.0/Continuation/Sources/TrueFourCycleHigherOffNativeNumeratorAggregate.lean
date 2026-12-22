@@ -47,7 +47,7 @@ theorem higher_off_native_numerator_bin_exact (n : ℕ) (g : Graph)
   intro d _
   by_cases h : distinctCycle a b c d
   · unfold nativeRimHigherOff
-    rw [if_pos h]
+    rw [ite_eq_left h]
     have hU : (Finset.univ.filter (fun S : Finset (Fin 4) => S∈higherOrOppositeRims)) =
         higherOrOppositeRims := by ext S; simp
     conv_lhs => rw [←hU,Finset.sum_filter]

@@ -38,9 +38,9 @@ theorem prefix_adjacent_weighted_passive_controls
       by_cases h : u=v
       · subst v
         unfold signedCenter
-        rw [if_pos rfl,sub_self,sub_zero,abs_of_nonneg (hA0 u u)]
+        rw [ite_eq_left rfl,sub_self,sub_zero,abs_of_nonneg (hA0 u u)]
         exact le_add_of_nonneg_right hp
-      · simpa only [signedCenter,if_neg h,sub_zero,abs_of_nonneg (hA0 u v),abs_of_nonneg hp,E] using
+      · simpa only [signedCenter,ite_eq_right h,sub_zero,abs_of_nonneg (hA0 u v),abs_of_nonneg hp,E] using
           abs_sub (A u v) p
     have h := abs_sub_le (W u v) (signedCenter A p u v) 0
     simp only [sub_zero] at h

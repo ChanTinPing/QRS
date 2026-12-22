@@ -60,7 +60,7 @@ theorem restore_single_diag_left_three {n : ℕ}
     have h1 : edge a.val b.val∉({edge b.val c.val,edge a.val c.val}:Finset Edge) := by simp [hxy,hxz]
     have h2 : edge b.val c.val∉({edge a.val c.val}:Finset Edge) := by simp [hyz]
     unfold E
-    rw [card_insert_of_not_mem h1,card_insert_of_not_mem h2,card_singleton]
+    rw [card_insert_of_notMem h1,card_insert_of_notMem h2,card_singleton]
   exact (eq_of_subset_of_card_le hSub hC).symm
 
 theorem restore_single_diag_right_three {n : ℕ} (a c d : Fin n)

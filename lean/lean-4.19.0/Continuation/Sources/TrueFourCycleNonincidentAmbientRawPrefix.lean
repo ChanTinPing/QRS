@@ -46,7 +46,7 @@ theorem eventually_nonincident_ambient_raw_prefix
   apply nonincident_mixed_mass_of_pointwise
   intro h hh
   cases hK : cfg h with
-  | none => simp [hK]; positivity
+  | none => simp
   | some K =>
     rw [← hK]
     let S : Set (ClockWithout (K.label K.pivot,false)→ℝ) :=
@@ -58,9 +58,8 @@ theorem eventually_nonincident_ambient_raw_prefix
     have hP : ν (K.localFree ⁻¹' S)≤μ S := by
       unfold ν μ
       convert proof_indexed_off_projection_upper K.embed off (K.label K.pivot,false) K.offType S using 1
-      all_goals
-        congr 2
-        exact Subsingleton.elim _ _
+      all_goals congr 2
+      exact Subsingleton.elim _ _
     have hS : {x | good h=true ∧ ∃ J,cfg h=some J ∧
         ¬nativeTerminalClockGate (nativeTerminalDepth n) (J.localTape x)}
         ⊆K.localFree ⁻¹' S := by

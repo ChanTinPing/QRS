@@ -48,7 +48,7 @@ theorem longInjective_physical_clean_count_relative (G : Graph) (u : GraphVertex
       ((m:ℝ)^2+(m:ℝ)*((Finset.univ : Finset (effectivePhysicalSpoke G u)).filter
         (fun v=>offEndpoint u.val v.val.val∈Old)).card)*(A*B)≤U := by
     apply mul_le_mul_of_nonneg_right _ (mul_nonneg hA hB)
-    exact add_le_add_left (mul_le_mul_of_nonneg_left (by exact_mod_cast hCard) (by positivity)) _
+    exact add_le_add_right (mul_le_mul_of_nonneg_left (by exact_mod_cast hCard) (by positivity)) _
   have hLL : (K^(m+1)) (E x) (E z)-U≤C*(h⁻¹)^(m+1) := (sub_le_sub_left hLoss _).trans hL
   have hE (j : ℝ) : |j*(h⁻¹)^(m+1)-1/d| * h^(m+1)=|j-h^(m+1)/d| := by
     conv_lhs => rhs; rw [←abs_of_pos (pow_pos hh (m+1))]
@@ -57,7 +57,6 @@ theorem longInjective_physical_clean_count_relative (G : Graph) (u : GraphVertex
     rw [inv_pow]
     have hN := (pow_pos hh (m+1)).ne'
     field_simp [hd.ne',hN]
-    ring
   rw [←hE]
   have H : |C*(h⁻¹)^(m+1)-1/d|≤ξ/d+U := by
     have hhM := abs_le.mp (hMix (E x) (E z))

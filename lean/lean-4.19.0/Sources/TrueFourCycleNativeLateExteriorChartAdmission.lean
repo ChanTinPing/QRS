@@ -125,7 +125,7 @@ theorem actual_marked_exterior_rejection_admits_decoded_chart
   have hDirty : extraSnapshot P seed seen (old++[mark])≠∅ := by
     simpa only [good,sequenceGuard,List.nil_append,decide_eq_true_eq] using hG
   have hEmpty0 : good [] := by
-    simp [good,P,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [good,P,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hCle : extraSnapshot P seed seen old=∅ :=
     U.markerGuard_all_available_prefixes_good good x [] hEmpty0 List.prefix_rfl
   have hCh₀ := mixedTrace_chronology P q J' seen hSeen

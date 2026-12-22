@@ -190,7 +190,7 @@ theorem actual_clean_single_raw_fiber_signed_collapse
       intro c a ha
       have hn : a.2≠T := fun h=>hHit ⟨c,a,hSub 0 ha,h⟩
       have hn' : phys a.2≠phys T := fun h=>hn (phys.injective h)
-      simp [job,sixScopedPhysicalJob,sixSelectorMode,OrdinalPivotSelector.pick,scopedFullSelector,hn',hn]
+      simp [sixScopedPhysicalJob,sixSelectorMode,OrdinalPivotSelector.pick,scopedFullSelector,hn]
     rw [hAllZero]
     simp [sixSignedScore,hh]
 

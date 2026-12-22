@@ -56,7 +56,7 @@ theorem effective_proxy_short_wheel_union_eventually
         norm_num [hR,hS]
     · rw [effective_proxy_guarded_host_mean_add]
       refine (add_le_add (hR A hA) (hS A hA)).trans_eq ?_
-      rw [Finset.card_insert_of_not_mem hr,Nat.cast_add,Nat.cast_one]
+      rw [Finset.card_insert_of_notMem hr,Nat.cast_add,Nat.cast_one]
       ring
 
 #print axioms effective_proxy_short_wheel_union_eventually

@@ -53,7 +53,7 @@ theorem off_thin_disjoint_dirty_owner_iff
       offThinRepeatedSelect false e N d G base z ↔
       Fork ∧ ¬Common ∧ (if e then Equal else ¬Equal) ∧ offNativeDisjointRepeatQuota e≤loss := by
     unfold offThinRepeatedSelect offThinRepeatedRoster
-    simp only [Bool.false_eq_true,if_false,offNativeMultiDisjointActualRoster]
+    simp only [Bool.false_eq_true,ite_false,offNativeMultiDisjointActualRoster]
     constructor
     · intro hz
       obtain ⟨w,hw,he⟩ := mem_map.mp hz
@@ -73,7 +73,7 @@ theorem off_thin_disjoint_dirty_owner_iff
       (of_decide_eq_true he))⟩
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   change J.sector J.third k (offThinRectangleCutoff L z)=.disjointDirty ↔ _
   rw [off_thin_native_mark_sector_readout J hRoot L,hSelect false,hSelect true]
   let Old := J.third∈U.image S.φ

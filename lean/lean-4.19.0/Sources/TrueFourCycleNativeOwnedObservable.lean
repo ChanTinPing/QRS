@@ -45,8 +45,7 @@ theorem annotatedTimed_observed (get : O→V) (catalog : C→List O) (next : O�
   | zero => rfl
   | succ k ih =>
     simp only [annotatedTimed,observedRun_bind,observedRun_readRecorded,
-      AnnotatedProgram.run_bind,annotatedTimedBatch_observed,
-      annotatedTimedBatch_runs,annotatedTimed_runs,timed,InvocationProgram.ordered,
+      timed,InvocationProgram.ordered,
       List.map_append,List.map_map,Function.comp_def,tagTimedAction]
     rw [annotatedTimedBatch_observed]
     · simp only [annotatedTimedBatch_runs,annotatedTimed_runs]

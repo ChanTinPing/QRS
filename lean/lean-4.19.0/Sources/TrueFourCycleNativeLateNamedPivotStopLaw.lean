@@ -41,7 +41,7 @@ theorem preplanted_late_rejection_physical_effective_probability_eq
     let C : Set (Q→ℝ) := {x | ∃ z,(E.run x).2=.inr z}
     (PriorityClockLaw.clockMeasure clockMeasure) C=(PriorityClockLaw.clockMeasure clockMeasure) A := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro Q K P guard G E A C
   let μ : Measure (Tape Q K ℝ) := PriorityClockLaw.clockMeasure clockMeasure
   obtain ⟨F,hF,hPin⟩ := actual_geometry_tape_coupling_answers_effective_and_old_pins hinit seed seen

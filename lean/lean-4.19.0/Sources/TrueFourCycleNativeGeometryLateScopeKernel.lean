@@ -93,7 +93,7 @@ theorem geometry_stop_fixed_late_scope_kernel [Fintype Root] [Fintype Rep]
         (Measure.pi (fun _ : {o : ScopeKeys g os B ban Rep // ¬read o} => clockMeasure)) := by
   classical
   intro P r read split
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let U := scopedTimedHistory seed ban D Js
   have hRead : MeasurableFibers (P.run : (ScopeKeys g os B ban Rep→ℝ)→_) :=
     (U.stopAtMarkerGuard guard []).readProgram_measurable_from_observed (fun x=>x)

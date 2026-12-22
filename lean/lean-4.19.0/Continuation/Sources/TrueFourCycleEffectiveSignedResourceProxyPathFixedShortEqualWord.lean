@@ -26,7 +26,7 @@ theorem effective_proxy_fixed_short_equal_word_positive {L : ℕ} (hL : 0<L)
     effectiveProxyPositiveMainBill μ ν t t+effectiveProxyIndepOverlapBill μ ν t t≤
       (2*(2*(L:ℝ)+1)*u^L+8)*Real.exp (-u)*(D⁻¹)^L := by
   intro μ t
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hD₀ : 0<D := by linarith
   have hu₀ := hu.1
   let H := 2*Real.exp (-u)*u^L*(D⁻¹)^L
@@ -108,7 +108,7 @@ theorem effective_proxy_fixed_short_equal_word {L : ℕ} (hL : 0<L)
     |effectiveProxyPathCovariance μ ν t t|≤
       (2*(2*(L:ℝ)+1)*u^L+8)*Real.exp (-u)*(D⁻¹)^L := by
   intro μ t
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   exact (effective_proxy_full_covariance_abs μ ν t t).trans
     (effective_proxy_fixed_short_equal_word_positive hL ν hD hu hκ hκL ht hQ)
 

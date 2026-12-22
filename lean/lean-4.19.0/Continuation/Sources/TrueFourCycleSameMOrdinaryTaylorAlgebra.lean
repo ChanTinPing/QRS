@@ -66,10 +66,10 @@ theorem ordinaryC4_pointwise_second (A B S : V → V → ℝ)
     unfold cycleWeight rots4 rotateF ordinaryC4Marked x₁ x₂ x₃ x₄ x₅ x₆ E
     ring
   have hSum : |x₁+x₂+x₃+x₄+x₅+x₆|≤y₁+y₂+y₃+y₄+y₅+y₆ := by
-    exact (abs_add _ _).trans (add_le_add
-      ((abs_add _ _).trans (add_le_add
-        ((abs_add _ _).trans (add_le_add
-          ((abs_add _ _).trans (add_le_add ((abs_add _ _).trans (add_le_add h₁ h₂)) h₃)) h₄)) h₅)) h₆)
+    exact (abs_add_le _ _).trans (add_le_add
+      ((abs_add_le _ _).trans (add_le_add
+        ((abs_add_le _ _).trans (add_le_add
+          ((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add h₁ h₂)) h₃)) h₄)) h₅)) h₆)
   rw [hEq]
   apply hSum.trans_eq
   unfold y₁ y₂ y₃ y₄ y₅ y₆ rots4 rotateF

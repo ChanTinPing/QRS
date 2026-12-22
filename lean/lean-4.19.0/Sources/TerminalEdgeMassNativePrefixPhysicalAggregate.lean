@@ -45,10 +45,9 @@ theorem degree_gate_lifted_physical_force_eq (g : Graph) (T : Finset Offer)
   have heL : e.val≠l.val := fun hh=>H.2.1 (Subtype.ext hh)
   have heR : e.val≠r.val := fun hh=>H.2.2.1 (Subtype.ext hh)
   have hLR : l.val≠r.val := fun hh=>H.2.2.2 (Subtype.ext hh)
-  have hW (i : CutEdge g) : W i.val=(Z i).v a := dif_pos i.property
+  have hW (i : CutEdge g) : W i.val=(Z i).v a := dite_eq_left i.property
   have hU (i : CutEdge g) : U i.val q.val=(Y i q).v a := by
-    dsimp [U,degreeGateLiftCutFace,degreeGateLiftCutEdge]
-    rw [dif_pos i.property,dif_pos q.property]
+    simp [U,degreeGateLiftCutFace,degreeGateLiftCutEdge,i.property,q.property]
   have hK : C.degreeGateChildWeight τ (.ofReal a) e q=degreeGateAttenuation a e.val q.val τ.val := by
     rw [←degree_gate_parameter_weight_value C τ a ha e q,
       degree_gate_physical_weight_is_affine g T hw τ e q hq]
@@ -97,7 +96,7 @@ theorem degree_gate_physical_gated_survival_value_flow (g : Graph) (T : Finset O
     (fun i q=>degree_gate_parameter_clamped_hit_lt_one C τ M hM h S hh hS hCut s i q a)
   exact (H.congr_deriv hEq).congr_of_eventuallyEq (Filter.Eventually.of_forall (fun x=>by
     change W x e=(Z x i).v a
-    exact dif_pos he))
+    exact dite_eq_left he))
 
 #print axioms degree_gate_physical_gated_survival_value_flow
 

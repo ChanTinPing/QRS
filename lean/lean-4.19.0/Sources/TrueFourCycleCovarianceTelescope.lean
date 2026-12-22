@@ -11,13 +11,13 @@ open MeasureTheory Filter Set
 open scoped BigOperators
 noncomputable section
 
-private def falseTape (d : ℕ) : {k : Fin d × Bool // k.2 = false} ≃ Fin d where
+def falseTape (d : ℕ) : {k : Fin d × Bool // k.2 = false} ≃ Fin d where
   toFun k := k.val.1
   invFun k := ⟨(k,false),rfl⟩
   left_inv k := Subtype.ext (Prod.ext rfl k.prop.symm)
   right_inv _ := rfl
 
-private def trueTape (d : ℕ) : {k : Fin d × Bool // ¬k.2 = false} ≃ Fin d where
+def trueTape (d : ℕ) : {k : Fin d × Bool // ¬k.2 = false} ≃ Fin d where
   toFun k := k.val.1
   invFun k := ⟨(k,true),by simp⟩
   left_inv k := Subtype.ext (Prod.ext rfl (Bool.eq_true_of_not_eq_false k.prop).symm)
@@ -56,7 +56,7 @@ theorem rootMean_as_twoTape (d : ℕ) (μ : Measure ℝ) [IsProbabilityMeasure �
     rootMean μ F = ∫ x, F (hybrid x d) ∂(PriorityClockLaw.clockMeasure μ) := by
   have h := (measurePreserving_splitTwoTape μ d).integral_comp
     (splitTwoTape d).measurableEmbedding (fun z => F z.1 * (1:ℝ))
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) μ) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) μ) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   rw [integral_prod_mul F (fun _ : Fin d → ℝ => (1:ℝ))] at h
@@ -70,7 +70,7 @@ theorem mean_product_decoupled (d : ℕ) (μ : Measure ℝ) [IsProbabilityMeasur
       ∫ x, F (hybrid x d) * G (hybrid x 0) ∂(PriorityClockLaw.clockMeasure μ) := by
   have h := (measurePreserving_splitTwoTape μ d).integral_comp
     (splitTwoTape d).measurableEmbedding (fun z => F z.1 * G z.2)
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) μ) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) μ) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   rw [integral_prod_mul F G] at h
@@ -109,18 +109,18 @@ theorem rootCov_eq_pivots {d : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ]
     rootCov μ F G = (1/2:ℝ) * ∑ i : Fin d,
        ∫ x, leftDiff i F x * pivotDiff i G x ∂(PriorityClockLaw.clockMeasure μ) := by
   let ν : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hP (j : ℕ) : Integrable (fun x => F (hybrid x d)*G (hybrid x j)) ν := by
     apply integrate_bounded_real ν
       ((hF.comp (hybrid_measurable d)).mul (hG.comp (hybrid_measurable j))) (A*B)
     intro x
-    rw [abs_mul]
+    simp only [Pi.mul_apply,Function.comp_apply,abs_mul]
     exact mul_le_mul (hf _) (hg _) (abs_nonneg _) hA
   have hD (i : Fin d) : Integrable (fun x => F (hybrid x d) * pivotDiff i G x) ν := by
     apply integrate_bounded_real ν
       ((hF.comp (hybrid_measurable d)).mul (pivotDiff_measurable i hG)) (A*(2*B))
     intro x
-    rw [abs_mul]
+    simp only [Pi.mul_apply,Function.comp_apply,abs_mul]
     exact mul_le_mul (hf _) (pivotDiff_bound hg _ _) (abs_nonneg _) hA
   unfold rootCov
   rw [rootMean_as_twoTape d μ (fun x => F x*G x),mean_product_decoupled d μ F G,
@@ -130,7 +130,7 @@ theorem rootCov_eq_pivots {d : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ]
         ∑ i : Fin d, F (hybrid x d)*pivotDiff i G x := by
     rw [← Finset.mul_sum,sum_pivotDiff,mul_sub]
   simp_rw [he]
-  rw [integral_finset_sum _ (fun i _ => hD i)]
+  rw [integral_finsetSum _ (fun i _ => hD i)]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _

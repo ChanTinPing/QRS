@@ -29,12 +29,12 @@ theorem off_native_fixed_shape_guard_restrict (T : Finset Offer)
   | zero =>
     by_cases h : A i G
     · simp [guardedHostMean,h,hAB _ _ h]
-    · simpa only [guardedHostMean,if_neg h] using hPos 0 i G
+    · simpa only [guardedHostMean,ite_eq_right h] using hPos 0 i G
   | succ k ih =>
     by_cases h : A i G
-    · simp only [guardedHostMean,if_pos h,if_pos (hAB _ _ h)]
+    · simp only [guardedHostMean,ite_eq_left h,ite_eq_left (hAB _ _ h)]
       exact div_le_div_of_nonneg_right (Finset.sum_le_sum (fun t _=>ih _ _)) (Nat.cast_nonneg _)
-    · simpa only [guardedHostMean,if_neg h] using hPos (k+1) i G
+    · simpa only [guardedHostMean,ite_eq_right h] using hPos (k+1) i G
 
 def offNativeFixedMarkedShapeConstant (l r k : ℕ) : ℝ :=
   let u := l+(r-k)
@@ -99,8 +99,6 @@ theorem off_native_actual_fixed_marked_shape_count (l r k : ℕ) (hk : k≤l) :
   refine (off_fresh_short_guarded_host_mono_at_terminal (physicalCompleteOffers N) (t4ActualGood N a)
     _ (fun G=>((degreeGateMarkedSectorImage N (physicalCompleteOffers N) G l r k).card:ℝ))
     0 i (physicalCompleteGraph N) (fun G _=>by
-      change ((degreeGateNativeMarkedSector N d l r k G).card:ℝ) ≤
-        ((degreeGateMarkedSectorImage N (physicalCompleteOffers N) G l r k).card:ℝ)
       exact_mod_cast Finset.card_le_card (degree_gate_native_marked_sector_subset N d l r k G base))).trans ?_
   refine hBound.trans ?_
   change H*((1+2*(N:ℝ)^(-c))*(N:ℝ)^2*p^2*(L:ℝ)^u)≤_

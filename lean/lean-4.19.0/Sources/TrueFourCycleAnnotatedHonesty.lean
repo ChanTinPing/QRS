@@ -69,9 +69,9 @@ theorem stopped_alias_markers_honest [DecidableEq Q] [DecidableEq K]
     | some u =>
       rcases u with ⟨r',d'⟩
       by_cases hR : r'=q'
-      · simp only [stopWithMarkers,hSeen,hR,if_true,run] at h
+      · simp only [stopWithMarkers,hSeen,hR,ite_true,run] at h
         exact ih _ s (hP.2 _) hS h
-      · simp only [stopWithMarkers,hSeen,hR,if_false,run,Sum.inr.injEq,Prod.mk.injEq] at h
+      · simp only [stopWithMarkers,hSeen,hR,ite_false,run,Sum.inr.injEq,Prod.mk.injEq] at h
         obtain ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩ := h
         exact ⟨hS _ _ _ hSeen,hP.1⟩
 

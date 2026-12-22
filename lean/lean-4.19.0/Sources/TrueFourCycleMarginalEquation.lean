@@ -32,7 +32,7 @@ theorem rawResourceMarginal_integral (S : Finset Offer) (g : Graph) (hg : g.Nodu
     pind (e ∈ g) - rawResourceMarginal S g e t =
       ∑ u ∈ S.filter (fun u => e ∈ u.edges), ∫ s in Ioc 0 t, gateEligibilityMean (S.erase u) g u s := by
   let μ : Measure (S → ℝ) := PriorityClockLaw.clockMeasure U₁
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hInt : Integrable (fun x => offSurvival S.toList (rosterClock S x) g e t) μ :=
     integrable_scan_bit _ (measurable_offSurvival_array S g e t)
   have hA (u : Offer) : Integrable (rawAcceptance S g u t) μ :=
@@ -44,13 +44,13 @@ theorem rawResourceMarginal_integral (S : Finset Offer) (g : Graph) (hg : g.Nodu
     apply Finset.sum_congr rfl
     intro u _
     by_cases h : e ∈ u.edges
-    · simp only [h,if_true,true_and,rawAcceptance]
+    · simp only [h,ite_true,true_and,rawAcceptance]
     · simp [h,pind]
   have hh := congrArg (fun K => ∫ x, K x ∂μ) (funext hF)
   dsimp only at hh
   rw [integral_sub (integrable_const _) hInt,integral_const,
     show μ.real Set.univ = 1 by simp,one_smul,
-    integral_finset_sum _ (fun u _ => hA u)] at hh
+    integral_finsetSum _ (fun u _ => hA u)] at hh
   unfold rawResourceMarginal
   rw [hh]
   apply Finset.sum_congr rfl
@@ -80,7 +80,7 @@ private theorem eligibility_unchanged (S : Finset Offer)
         exact h ⟨u,hu'⟩ ⟨hn,ht⟩
       · exact fun H => H.trans hst
     have hp' : rosterClock S x u ≤ t ↔ rosterClock S x u ≤ s := by
-      simpa only [rosterClock,dif_pos hu'] using hp
+      simpa only [rosterClock,dite_eq_left hu'] using hp
     exact congrArg (fun P : Prop => @decide P (Classical.propDecidable P)) (propext hp')
   rw [hF]
 
@@ -90,7 +90,7 @@ change only if a clock opened in the intervening interval. -/
 theorem gateEligibilityMean_lipschitz (S : Finset Offer) (g : Graph) (T : Offer) :
     LipschitzWith (S.card : NNReal) (gateEligibilityMean S g T) := by
   let μ : Measure (S → ℝ) := PriorityClockLaw.clockMeasure U₁
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let F (s : ℝ) (x : S → ℝ) := rawGateEligibility S g T s x
   have hf (s : ℝ) : Integrable (F s) μ := integrable_scan_bit _
     (rawGateEligibility_measurable_at S g T s)
@@ -102,15 +102,15 @@ theorem gateEligibilityMean_lipschitz (S : Finset Offer) (g : Graph) (T : Offer)
         funext x
         by_cases hx : x i ∈ Ioc s t
         · rw [Set.indicator_of_mem (show x ∈ ((fun x => x i) ⁻¹' (Ioc s t)) from hx)]
-          simp only [B,pind,hx,if_true]
-        · rw [Set.indicator_of_not_mem (show x ∉ ((fun x => x i) ⁻¹' (Ioc s t)) from hx)]
-          simp only [B,pind,hx,if_false]
+          simp only [B,pind,hx,ite_true]
+        · rw [Set.indicator_of_notMem (show x ∉ ((fun x => x i) ⁻¹' (Ioc s t)) from hx)]
+          simp only [B,pind,hx,ite_false]
       rw [he]
       exact (integrable_const (1:ℝ)).indicator ((measurable_pi_apply i) measurableSet_Ioc)
     have hPoint (x : S → ℝ) : |F t x - F s x| ≤ ∑ i : S, B i x := by
       by_cases hEx : ∃ i : S, x i ∈ Ioc s t
       · obtain ⟨i,hi⟩ := hEx
-        have hi₁ : B i x = 1 := by simp only [B,pind,hi,if_true]
+        have hi₁ : B i x = 1 := by simp only [B,pind,hi,ite_true]
         have hf₁ : |F t x - F s x| ≤ 1 := by
           unfold F rawGateEligibility pind
           split <;> split <;> norm_num
@@ -130,9 +130,9 @@ theorem gateEligibilityMean_lipschitz (S : Finset Offer) (g : Graph) (T : Offer)
         funext x
         by_cases hx : x i ∈ Ioc s t
         · rw [Set.indicator_of_mem (show x ∈ ((fun x => x i) ⁻¹' (Ioc s t)) from hx)]
-          simp only [B,pind,hx,if_true]
-        · rw [Set.indicator_of_not_mem (show x ∉ ((fun x => x i) ⁻¹' (Ioc s t)) from hx)]
-          simp only [B,pind,hx,if_false]
+          simp only [B,pind,hx,ite_true]
+        · rw [Set.indicator_of_notMem (show x ∉ ((fun x => x i) ⁻¹' (Ioc s t)) from hx)]
+          simp only [B,pind,hx,ite_false]
       rw [he,integral_indicator ((measurable_pi_apply i) measurableSet_Ioc),integral_const]
       simp only [smul_eq_mul,mul_one,Measure.real]
       have req : μ ((fun x : S → ℝ => x i) ⁻¹' Ioc s t) = U₁ (Ioc s t) := by
@@ -144,10 +144,10 @@ theorem gateEligibilityMean_lipschitz (S : Finset Offer) (g : Graph) (T : Offer)
           · intro hx j
             by_cases hj : j = i
             · subst j
-              simpa only [R,if_true] using hx
-            · simp only [R,hj,if_false,Set.mem_univ]
+              simpa only [R,ite_true] using hx
+            · simp only [R,hj,ite_false,Set.mem_univ]
           · intro hx
-            simpa only [R,if_true] using hx i
+            simpa only [R,ite_true] using hx i
         rw [hE,show μ = Measure.pi (fun _ : S => U₁) from rfl,Measure.pi_pi]
         rw [Finset.prod_eq_single i]
         · simp [R]
@@ -165,10 +165,10 @@ theorem gateEligibilityMean_lipschitz (S : Finset Offer) (g : Graph) (T : Offer)
     calc
       |∫ x, F t x - F s x ∂μ| ≤ ∫ x, |F t x - F s x| ∂μ := abs_integral_le_integral_abs
       _ ≤ ∫ x, ∑ i : S, B i x ∂μ := integral_mono ((hf t).sub (hf s)).abs
-        (integrable_finset_sum _ (fun i _ => hb i)) hPoint
-      _ = ∑ i : S, ∫ x, B i x ∂μ := integral_finset_sum _ (fun i _ => hb i)
+        (integrable_finsetSum _ (fun i _ => hb i)) hPoint
+      _ = ∑ i : S, ∫ x, B i x ∂μ := integral_finsetSum _ (fun i _ => hb i)
       _ ≤ ∑ _i : S, (t-s) := Finset.sum_le_sum (fun i _ => hB i)
-      _ = (S.card:ℝ)*(t-s) := by simp [Finset.card_univ,mul_sub]
+      _ = (S.card:ℝ)*(t-s) := by simp [mul_sub]
   apply LipschitzWith.of_dist_le_mul
   intro t s
   rw [Real.dist_eq,Real.dist_eq]
@@ -183,7 +183,7 @@ theorem gateEligibilityMean_lipschitz (S : Finset Offer) (g : Graph) (T : Offer)
 theorem physicalMarginalForcing_continuous (S : Finset Offer) (g : Graph) (e : Edge) :
     Continuous (physicalMarginalForcing S g e) := by
   unfold physicalMarginalForcing
-  exact continuous_finset_sum _ (fun u _ => (gateEligibilityMean_lipschitz (S.erase u) g u).continuous)
+  exact continuous_finsetSum _ (fun u _ => (gateEligibilityMean_lipschitz (S.erase u) g u).continuous)
 
 /-- Exact derivative on the actual continuation clock interval. No
 connectivity or weak independence assumption is made on the disabled
@@ -205,7 +205,7 @@ theorem rawResourceMarginal_hasDerivAt (S : Finset Offer) (g : Graph)
       ∑ v ∈ S.filter (fun v => e ∈ v.edges),
         ∫ s in Ioc 0 u, gateEligibilityMean (S.erase v) g v s := by
     unfold F physicalMarginalForcing
-    apply integral_finset_sum
+    apply integral_finsetSum
     intro v _
     exact ((gateEligibilityMean_lipschitz (S.erase v) g v).continuous.intervalIntegrable 0 u).1
   rw [hi]

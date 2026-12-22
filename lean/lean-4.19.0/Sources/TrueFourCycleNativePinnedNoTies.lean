@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleNativeGeometryStopFibers
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 /-! Pinning measured priorities does not create a tie obstruction.
@@ -16,7 +17,7 @@ noncomputable section
 variable {K J : Type*} [Fintype K] [Fintype J]
 
 theorem physical_pins_ae_injective_completion
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (key : J↪K) (u : J→ℝ) (hu : Function.Injective u) :
     ∀ᵐ z ∂(PriorityClockLaw.clockMeasure μ),Function.Injective (overwritePinned key u z) := by
   classical
@@ -58,13 +59,13 @@ theorem physical_pins_ae_injective_completion
       exact congrArg Subtype.val (hz h)
 
 theorem withDensity_overwrites_bad_pin_ties_irrelevant
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] (w : (J→ℝ)→ℝ≥0∞) :
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (w : (J→ℝ)→ℝ≥0∞) :
     let v := fun u=>if Function.Injective u then w u else ⊤
     (PriorityClockLaw.clockMeasure μ).withDensity v=(PriorityClockLaw.clockMeasure μ).withDensity w := by
   classical
   intro v
   apply withDensity_congr_ae
-  exact (PriorityClockLaw.ae_injective (I:=J) μ).mono (fun u hu=>if_pos hu)
+  exact (PriorityClockLaw.ae_injective (I:=J) μ).mono (fun u hu=>ite_eq_left hu)
 
 end
 end JSP960.TrueFourCycle

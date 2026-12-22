@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveSignedResourceProxyPathShortSpokeTrimWord
+import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -21,12 +22,12 @@ theorem effective_proxy_trim_count_budget {k : ℕ} {δ : ℝ}
   have he : Real.exp (1/2:ℝ)≤2 := by
     have H : (Real.exp (1/2:ℝ))^2=Real.exp 1 := by
       rw [sq,←Real.exp_add,show (1/2:ℝ)+1/2=1 by norm_num]
-    nlinarith [Real.exp_one_lt_d9,Real.exp_pos (1/2:ℝ)]
+    nlinarith [Real.exp_one_lt_three,Real.exp_pos (1/2:ℝ)]
   constructor
   · calc
       _ ≤ (Real.exp δ)^k := pow_le_pow_left₀ (by positivity) (by
         simpa only [add_comm] using Real.add_one_le_exp δ) _
-      _ = Real.exp ((k:ℝ)*δ) := by rw [Real.exp_nat_mul]
+      _ = Real.exp ((k:ℝ)*δ) := by rw [Real.exp_natCast_mul]
       _ ≤ _ := (Real.exp_le_exp.mpr hSmall).trans he
   · have H := mul_le_mul_of_nonneg_left hδ' (show 0≤2*(k:ℝ)*δ by positivity)
     nlinarith only [H,hd]

@@ -116,7 +116,7 @@ theorem actual_geometry_stopped_read_set_unique_type_owner
   intro P U G p hp q hq hSame
   let good := fun xs=>extraSnapshot P seed seen xs=∅
   have hInit : good [] := by
-    simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hClean : good (G.run x).1 := by
     simpa only [List.nil_append] using
       U.markerGuard_all_available_prefixes_good good x [] hInit (show (G.run x).1<+:(G.run x).1 by rfl)

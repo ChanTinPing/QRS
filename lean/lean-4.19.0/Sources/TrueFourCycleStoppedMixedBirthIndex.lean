@@ -41,7 +41,6 @@ theorem stoppedMixedBirth_get
       (firstIntroductions seen (timelineVisits P xs)).get i := by
   obtain ⟨tail,hTail⟩ := stoppedBirths_prefix_mixedBirths P D Js seen hPrefix
   have hEq := congrArg (fun l : List PivotVisit => l[i.val]?) hTail
-  dsimp only at hEq
   have h₁ := (stoppedMixedBirthIndex P D Js seen hPrefix i).isLt
   change i.val < (mixedPhysicalBirths P D seen Js).length at h₁
   rw [List.getElem?_append_left i.isLt,List.getElem?_eq_getElem i.isLt,

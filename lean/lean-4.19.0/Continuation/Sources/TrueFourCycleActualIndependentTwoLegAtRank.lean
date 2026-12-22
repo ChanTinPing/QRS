@@ -51,7 +51,10 @@ theorem two_leg_true_independent_on_matrix
         (fun e=>mean (suffixLaw (physicalCompleteOffers n) (rawProxyHost n h))
           (fun w=>pind (e.val∈suffixTerminal (physicalCompleteOffers n) (rawProxyHost n h) w)))) q := by
   unfold nativeIndependentOnMatrix
-  simp_rw [native_raw_proxy_full_at_one_is_conditional]
+  apply congrArg (fun M => signedCenter M q)
+  apply congrArg (twoSidePhysicalMatrix n (rawProxyHost n h))
+  funext e
+  exact native_raw_proxy_full_at_one_is_conditional n h e.val
 
 private theorem physical_row_data_on_native_guard {n k : ℕ} (hn : 12≤n) {g : Graph}
     (hg : degreeGateStrongPrefix n k nativeC4CutA (lowerCommonSteps n) g)

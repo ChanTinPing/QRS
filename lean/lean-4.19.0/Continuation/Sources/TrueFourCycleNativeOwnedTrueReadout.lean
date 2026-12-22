@@ -31,7 +31,7 @@ private theorem owned_true_brace_swapped_pointwise {d : ℕ} {os : List Offer}
       rw [Equiv.swap_apply_of_ne_of_ne]
       · intro hh; exact he (congrArg Prod.fst hh)
       · intro hh; exact he (congrArg Prod.fst hh)
-  simp only [hybrid,j.isLt,if_true,pointSwap_apply,h]
+  simp only [hybrid,j.isLt,ite_true,pointSwap_apply,h]
 
 set_option maxHeartbeats 11500000 in
 theorem literal_native_raw_mark_eq_capped_brace
@@ -58,7 +58,7 @@ theorem literal_native_raw_mark_eq_capped_brace
       (queryClock phys.symm (Y j)∘P.kind) a=(trueRawSixJob phys p r t x j).get a := by
     change queryClock phys.symm (Y j) a.2.val=_
     unfold queryClock rosterClock
-    rw [dif_pos a.2.property]
+    rw [dite_eq_left a.2.property]
     change Y j (phys a.2)=x (a.2,(sixSelectorMode j).pick phys p a.2)
     have hZ (k : Fin m) (b : Bool) : Z (k,b)=x (phys.symm k,b) := by
       cases b <;> rfl
@@ -72,7 +72,7 @@ theorem literal_native_raw_mark_eq_capped_brace
     all_goals
       have hc (k : ℕ) : (!decide ((phys a.2).val<k))=decide (k≤(phys a.2).val) := by
         simp only [←decide_not,not_lt]
-      simp [Y,hybrid,hZ,i,sixSelectorMode,OrdinalPivotSelector.pick,scopedPrefixSelector,not_lt,decide_not]
+      simp [Y,hybrid,hZ,i,sixSelectorMode,OrdinalPivotSelector.pick,scopedPrefixSelector]
       apply congrArg (fun b : Bool=>x (a.2,b))
       first
       | exact hc ((phys p).val+1)
@@ -111,8 +111,8 @@ theorem actual_high_native_capped_mark_eq_true_on_the_common_raw_gate
         activePassiveBrace A.pivot (F 0) (F 1) (F 2) (braceTape A.label (nativeFin2Tape x)) := by
   classical
   intro os q B A phys r F ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hNo : ∀ᵐ x ∂ν,∀ (j : Fin 3) (e : RealKeys os Bool),x e≠t j :=
     Filter.eventually_all.mpr (fun j=>Filter.eventually_all.mpr (fun e=>
       Measure.ae_eval_ne (fun _ : RealKeys os Bool=>clockMeasure) e (t j)))

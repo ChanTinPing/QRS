@@ -40,7 +40,7 @@ theorem effective_occupied_integrated_transposed_compact
   have hQa : Continuous Q₁ := hD.mul continuous_const
   have hQb : Continuous Q₂ := by
     unfold Q₂ effectiveHeadBudget
-    exact (continuous_finset_sum _ (fun l _=>
+    exact (continuous_finsetSum _ (fun l _=>
       ((continuous_const.mul (hb₁.sub ha₁)).pow l).div_const _)).mul hD
   have h1 : Integrable (fun x=>B*((b₁ x-a₁ x)^k/(k.factorial:ℝ))*Q₁ x) (μ.restrict K) :=
     ((continuous_const.mul (((hb₁.sub ha₁).pow k).div_const _)).mul hQa).continuousOn.integrableOn_compact hK

@@ -36,7 +36,7 @@ theorem late_degree_arbitrary_cut_wedge_rate
     refine H.trans_eq ?_
     change x^3*(C*(x^(-q+2*η)+x^(57*η-1/2))/x)/x^(3/2+δ:ℝ)=C*(x^r₁+x^r₂)
     calc
-      _ = C*(x^(-q+2*η)+x^(57*η-1/2))*(x^2/x^(3/2+δ:ℝ)) := by field_simp [hx.ne']; ring
+      _ = C*(x^(-q+2*η)+x^(57*η-1/2))*(x^2/x^(3/2+δ:ℝ)) := by field_simp [hx.ne']
       _ = _ := by
         rw [←Real.rpow_natCast x 2,←Real.rpow_sub hx]
         dsimp [r₁,r₂]

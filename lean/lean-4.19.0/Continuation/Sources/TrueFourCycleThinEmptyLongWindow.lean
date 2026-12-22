@@ -129,8 +129,8 @@ theorem off_thin_native_empty_long_host_readout (N i d L J : ℕ) (G : Graph) (b
     have hp' := (off_thin_empty_long_lengths_mem J L r l).mpr ⟨by omega,hRect'⟩
     refine mem_biUnion.mpr ⟨(r,l),hp',?_⟩
     change offNativeSwapMarks z∈offNativeTrueLongRootForkRoster N d L r l G base
-    rw [offNativeTrueLongRootForkRoster,if_pos hRect] at hR
-    rw [offNativeTrueLongRootForkRoster,if_pos hRect']
+    rw [offNativeTrueLongRootForkRoster,ite_eq_left hRect] at hR
+    rw [offNativeTrueLongRootForkRoster,ite_eq_left hRect']
     unfold offNativeTrueRootForkAnyLength at hR ⊢
     rw [max_comm r l]
     exact off_thin_empty_root_fork_swap N d (max l r) l r G base z hR
@@ -156,7 +156,7 @@ theorem off_thin_native_empty_long_host_readout (N i d L J : ℕ) (G : Graph) (b
       let f (z : DegreeGateHostMarkedObject) := offShortReleaseActualGradient N base G z.1*
         degreeGateNativeMarkedCoefficient N d G 1 b z
       let T := (liveProposals (physicalCompleteOffers N) G).card
-      rw [offLongRootActualScore,if_pos hi]
+      rw [offLongRootActualScore,ite_eq_left hi]
       have hUnion : (∑ p∈I,∑ z∈R p,f z)=∑ z∈A,f z :=
         (Finset.sum_biUnion hDis).symm
       have hSum : (∑ p∈I,2*(∑ z∈R p,f z)/(T:ℝ))=2*((∑ z∈A,f z)/(T:ℝ)) := by

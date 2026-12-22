@@ -37,11 +37,10 @@ theorem effective_proxy_l1_f_field_derivative {E : Type*} [Fintype E]
     (h : ∀ e,HasDerivAt (fun s=>z s e) (f e) u) :
     HasDerivAt z f u := by
   let A := PiLp.continuousLinearEquiv 2 ℝ (fun _ : E=>ℝ)
-  have H := (hasDerivAt_pi.mpr h).hasFDerivAt
-  have hD := (A.symm : (E→ℝ)→L[ℝ] EuclideanSpace ℝ E).hasFDerivAt.comp u H
-  simpa only [A,Function.comp_def,ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.smulRight_apply,ContinuousLinearMap.one_apply,one_smul,
-    ContinuousLinearEquiv.coe_coe,ContinuousLinearEquiv.symm_apply_apply] using hD.hasDerivAt
+  have H : HasDerivAt (fun s => A (z s)) (A f) u := hasDerivAt_pi.mpr h
+  have hD := (A.symm : (E→ℝ)→L[ℝ] EuclideanSpace ℝ E).hasFDerivAt.comp_hasDerivAt u H
+  simpa only [Function.comp_def,ContinuousLinearEquiv.coe_coe,
+    ContinuousLinearEquiv.symm_apply_apply] using hD
 
 #print axioms effective_proxy_l1_forcing_budget
 #print axioms effective_proxy_l1_f_field_derivative

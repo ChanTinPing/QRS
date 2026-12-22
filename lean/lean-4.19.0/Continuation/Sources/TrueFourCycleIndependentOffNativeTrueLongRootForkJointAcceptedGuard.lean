@@ -62,7 +62,7 @@ theorem off_long_root_joint_accepted_guard_failure :
   have hrank : prob (actualRankLaw T) (fun z=>!B z)≤h N := by
     refine (prob_mono_on _ _ (fun z=>!A z || (A z && !B z)) ?_).trans ?_
     · intro z _ hz
-      cases hAz : A z <;> simp [hAz,hz]
+      cases hAz : A z <;> simp [hz]
     · exact (finite_prob_or_bound (actualRankLaw T) _ _).trans (by
         change prob (actualRankLaw T) (fun z=>!A z)+
           prob (actualRankLaw T) (fun z=>A z && !B z)≤_
@@ -79,7 +79,7 @@ theorem off_long_root_joint_accepted_guard_failure :
     rw [←rank_accepted_prefix_probability T H G (completeInitial_nodup N)]
     simpa [B,W,actualRankGate,decide_not] using hrank
   change prob D _≤ f N+g N+h N
-  refine le_trans ?_ (add_le_add_left hW (f N+g N))
+  refine le_trans ?_ (add_le_add_right hW (f N+g N))
   unfold f g
   change prob D (fun w=>decide (¬traceGood (offLongRootJointGuard r N) 0 G w)) ≤ prob D (fun w=>decide (¬traceGood P 0 G w)) + prob D (fun w=>decide (¬traceGood Q 0 G w)) + prob D (fun w=>decide (¬traceGood W 0 G w))
   unfold prob

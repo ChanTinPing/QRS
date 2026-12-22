@@ -28,8 +28,8 @@ private theorem adjacent_open_physical_pullback_add {n : ℕ} (g : Graph)
       adjacentOpenActualSignedStars g hG hN M w+adjacentOpenActualSignedStars g hG hN N w := by
   by_cases h : w.a∈adjacentLocalLiveNbr g w.v ∧ w.c∈adjacentLocalLiveNbr g w.v ∧ edge w.a.val w.c.val∉g.toFinset
   · have hv : w.v.val∈graphEndpoints g := adjacent_live_anchor_exists h.1
-    simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dif_pos h,dif_pos hv,Matrix.add_apply]
-  · simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dif_neg h,add_zero]
+    simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dite_eq_left h,dite_eq_left hv,Matrix.add_apply]
+  · simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dite_eq_right h,add_zero]
 
 private theorem adjacent_open_actual_horizon_sqrt {D : ℝ} (hD : 0<D) :
     Real.sqrt D*Real.exp (-degreeGateNormHorizon D)≤1 := by
@@ -75,7 +75,7 @@ theorem eventually_adjacent_open_actual_signed_kernel {a v δ : ℝ}
     eventually_ge_atTop (12:ℕ)] with n hShort hBnd hInterior hMain hSplice hCut hLog hn
   intro r hist g hg hGood hHost hTriple D os Γ ε hDeg
   obtain ⟨K,law,hK,hPr,hProb,hLawC,hLaw,hShortG⟩ := hShort r hist hg hGood hHost hTriple
-  letI : ∀ e,IsProbabilityMeasure (law e) := hProb
+  let : ∀ e,IsProbabilityMeasure (law e) := hProb
   obtain ⟨_,_,hGeom⟩ := complete_accepted_geometry hg.1.1.1.2.1
   have hG : ∀ e∈g.toFinset,e.1<e.2 := fun e he=>(hGeom e (List.mem_toFinset.mp he)).1
   have hN : ∀ e∈g.toFinset,e.2<n := fun e he=>(hGeom e (List.mem_toFinset.mp he)).2
@@ -119,7 +119,7 @@ theorem eventually_adjacent_open_actual_signed_kernel {a v δ : ℝ}
     rw [degree_gate_windowClamp_eq hz,←mul_assoc,←Real.exp_add,neg_add_cancel,Real.exp_zero,one_mul]
   refine ⟨K,K',hK,hPr,?_,?_,?_⟩
   · intro w h
-    simp only [K',adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dif_neg h]
+    simp only [K',adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dite_eq_right h]
   · have hErr (u : GraphVertex g) :
         (∑ i : effectivePhysicalSpoke g u,∑ j : effectivePhysicalSpoke g u,
           if adjacentOpenPhysicalMissingPair g u i j then
@@ -132,7 +132,7 @@ theorem eventually_adjacent_open_actual_signed_kernel {a v δ : ℝ}
           (if keep i j then |S i j-(A u+C u) i j| else 0)≤
           (if keep i j then |S i j-H u i j| else 0)+(if keep i j then |P u i j-C u i j| else 0) := by
         by_cases hij : keep i j
-        · simp only [if_pos hij]
+        · simp only [ite_eq_left hij]
           have hEq : H u i j=(A u+P u) i j :=
             adjacent_open_short_boundary_interior_exact n g u hD
               (le_trans (by decide) hCut.1) hG law hLawC θ hθc hPhase hΘ i j hij
@@ -142,7 +142,7 @@ theorem eventually_adjacent_open_actual_signed_kernel {a v δ : ℝ}
             ring
           exact (abs_sub_le (S i j) (H u i j) ((A u+C u) i j)).trans_eq
             (by rw [hDiff])
-        · simp only [if_neg hij,zero_add,le_refl]
+        · simp only [ite_eq_right hij,zero_add,le_refl]
       have hTurn := sum_le_sum (s:= (univ : Finset I)) (fun i _=>
         sum_le_sum (s:= (univ : Finset I)) (fun j _=>hPt i j))
       simp only [sum_add_distrib] at hTurn
@@ -155,10 +155,10 @@ theorem eventually_adjacent_open_actual_signed_kernel {a v δ : ℝ}
           (Fintype.card I:ℝ)*N^(-(B+2)) := by
         by_cases hI : Nonempty I
         · have hC : (1:ℝ)≤Fintype.card I := by
-            letI := hI
+            let := hI
             exact_mod_cast Fintype.card_pos
           exact hT.trans ((le_mul_of_one_le_left (Real.rpow_nonneg hN₀.le _) hC))
-        · letI : IsEmpty I := not_nonempty_iff.mp hI
+        · let : IsEmpty I := not_nonempty_iff.mp hI
           simp
       exact hTurn.trans ((add_le_add hS hTail).trans_eq (by ring))
     have hR := hSplice hist hGood hHost hD hG hN (fun u=>A u+C u) J (W+N^(-(B+2)))

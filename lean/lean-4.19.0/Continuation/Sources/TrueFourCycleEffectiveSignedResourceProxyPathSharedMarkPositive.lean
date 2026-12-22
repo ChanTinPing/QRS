@@ -31,7 +31,7 @@ theorem effective_proxy_path_shared_mark_positive {L : ℕ} (j : Fin L)
       ((κ^2)^(j.val+j.rev.val)*κ/D^L)*
       (Real.exp x*effectiveFactorialLengthWeight (U-x) (V-x) (j.val,j.rev.val)) := by
   intro t s J
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let φ := effectiveLinkPhysicalTime D
   let W := min U V
   let wL := effectiveLeftRimWeight j ν
@@ -61,11 +61,11 @@ theorem effective_proxy_path_shared_mark_positive {L : ℕ} (j : Fin L)
   have hLB (i : Fin j.val) (y : ℝ) : 0≤wL i y ∧ wL i y≤1 := by
     have A := effective_lifetime_tail_bounds (ν (.inl (i.castLE j.isLt.le).succ)) y
     have B := effective_lifetime_tail_bounds (ν (.inr (i.castLE j.isLt.le))) y
-    exact ⟨mul_nonneg A.1 B.1,mul_le_one₀ A.2 B.1 B.2⟩
+    exact ⟨mul_nonneg A.1 B.1,((mul_le_of_le_one_left B.1 A.2).trans B.2)⟩
   have hRB (i : Fin j.rev.val) (y : ℝ) : 0≤wR i y ∧ wR i y≤1 := by
     have A := effective_lifetime_tail_bounds (ν (.inl (i.castLE j.rev.isLt.le).succ.rev)) y
     have B := effective_lifetime_tail_bounds (ν (.inr (i.castLE j.rev.isLt.le).rev)) y
-    exact ⟨mul_nonneg A.1 B.1,mul_le_one₀ A.2 B.1 B.2⟩
+    exact ⟨mul_nonneg A.1 B.1,((mul_le_of_le_one_left B.1 A.2).trans B.2)⟩
   have hP := effective_lifetime_tail_bounds (ν (.inl 0)) t
   have hQ' := effective_lifetime_tail_bounds (ν (.inl (Fin.last L))) s
   have hBf (x : ℝ) : 0≤f x ∧ f x≤1 := by
@@ -74,10 +74,10 @@ theorem effective_proxy_path_shared_mark_positive {L : ℕ} (j : Fin L)
     have hRim := effective_lifetime_tail_bounds (ν (.inr j)) x
     have hL0 := mul_nonneg hP.1 hTL.1
     have hR0 := mul_nonneg hQ'.1 hTR.1
-    have hL1 := mul_le_one₀ hP.2 hTL.1 hTL.2
-    have hR1 := mul_le_one₀ hQ'.2 hTR.1 hTR.2
+    have hL1 := ((mul_le_of_le_one_left hTL.1 hP.2).trans hTL.2)
+    have hR1 := ((mul_le_of_le_one_left hTR.1 hQ'.2).trans hTR.2)
     exact ⟨mul_nonneg (mul_nonneg hRim.1 hL0) hR0,
-      mul_le_one₀ (mul_le_one₀ hRim.2 hL0 hL1) hR0 hR1⟩
+      ((mul_le_of_le_one_left hR0 (((mul_le_of_le_one_left hL0 hRim.2).trans hL1))).trans hR1)⟩
   have hFM : Measurable f :=
     ((effective_offLifetimeTail_measurable _).mul
       (measurable_const.mul (effective_proxy_uniform_arm_param_measurable wL hLMeas t))).mul
@@ -141,7 +141,6 @@ theorem effective_proxy_path_shared_mark_positive {L : ℕ} (j : Fin L)
   have hJ : (j.val.factorial:ℝ)≠0 := by exact_mod_cast (Nat.factorial_ne_zero j.val)
   have hK : (j.rev.val.factorial:ℝ)≠0 := by exact_mod_cast (Nat.factorial_ne_zero j.rev.val)
   field_simp [hD.ne',hJ,hK]
-  ring
 
 #print axioms effective_proxy_path_shared_mark_positive
 end

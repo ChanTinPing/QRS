@@ -46,15 +46,15 @@ theorem effective_left_deadline_congr {L k : ℕ} {marks other : Fin L→ℝ} (t
   cases i with
   | inl i =>
     by_cases h0 : i.val=0
-    · rw [effectiveLeftDeadline,effectiveLeftDeadline,dif_pos h0,dif_pos h0]
+    · rw [effectiveLeftDeadline,effectiveLeftDeadline,dite_eq_left h0,dite_eq_left h0]
     · by_cases hi : i.val≤k
-      · rw [effectiveLeftDeadline,effectiveLeftDeadline,dif_neg h0,dif_neg h0,if_pos hi,if_pos hi]
+      · rw [effectiveLeftDeadline,effectiveLeftDeadline,dite_eq_right h0,dite_eq_right h0,ite_eq_left hi,ite_eq_left hi]
         rw [h _ (by change i.val-1 < k; omega)]
-      · rw [effectiveLeftDeadline,effectiveLeftDeadline,dif_neg h0,dif_neg h0,if_neg hi,if_neg hi]
+      · rw [effectiveLeftDeadline,effectiveLeftDeadline,dite_eq_right h0,dite_eq_right h0,ite_eq_right hi,ite_eq_right hi]
   | inr i =>
     by_cases hi : i.val<k
-    · rw [effectiveLeftDeadline,effectiveLeftDeadline,if_pos hi,if_pos hi,h i hi]
-    · rw [effectiveLeftDeadline,effectiveLeftDeadline,if_neg hi,if_neg hi]
+    · rw [effectiveLeftDeadline,effectiveLeftDeadline,ite_eq_left hi,ite_eq_left hi,h i hi]
+    · rw [effectiveLeftDeadline,effectiveLeftDeadline,ite_eq_right hi,ite_eq_right hi]
 
 def effectiveLeftMarkWeight {L : ℕ} (ν : EffectivePathLifeKey L→Measure ℝ)
     (k : ℕ) (t : ℝ) (marks : Fin L→ℝ) : ℝ :=
@@ -82,7 +82,6 @@ theorem effective_shared_vertex_independent_mark_comparator {L k l : ℕ} (h : k
   · intro x y hXY
     have hRev (i : Fin L) (hi : i.val<l) : x i.rev=y i.rev := by
       apply hXY
-      change ¬ i.rev.val < k
       rw [Fin.val_rev]
       omega
     unfold effectiveRightMarkWeight

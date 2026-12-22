@@ -17,7 +17,7 @@ theorem off_native_true_long_root_actual_atom_clean
     by_contra h
     simp [offNativeTrueLongRootForkRoster,h] at hr
   have hR : r∈offShortTrueRootForkRoster N d (max a b) a b G base := by
-    simpa only [offNativeTrueLongRootForkRoster,if_pos hLong,offNativeTrueRootForkAnyLength] using hr
+    simpa only [offNativeTrueLongRootForkRoster,ite_eq_left hLong,offNativeTrueRootForkAnyLength] using hr
   obtain ⟨x,s,y,z,A,B,_,hRoot,hTraceA,hTraceB,hA,hB,hEndA,hEndB,hND,hFace,_,_,_⟩ :=
     off_native_root_fork_readback_nodup N d (max a b) a b G base hG r hR
   obtain ⟨_,_,_,_,hNe,hDirectA,hDirectB,_⟩ :=

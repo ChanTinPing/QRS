@@ -23,7 +23,7 @@ theorem effective_mixed_grouped_passive_budget {I J : Type*} (anchors : Finset I
   unfold effectiveMixedGroupedAbs
   rw [Finset.mul_sum,←Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun j hj=>?_ 
-  exact (abs_add_le _ _).trans (add_le_add_left
+  exact (abs_add_le _ _).trans (add_le_add_right
     (by rw [abs_mul]; exact mul_le_mul_of_nonneg_right (hb j hj) (abs_nonneg _)) _)
 
 theorem effective_mixed_grouped_normalized_integral {I J : Type*} (anchors : Finset I)
@@ -43,10 +43,10 @@ theorem effective_mixed_grouped_normalized_integral {I J : Type*} (anchors : Fin
   let f := fun s=>effectiveMixedGroupedAbs anchors cores (a s) (c s) (b s)
   have hf : Continuous f := by
     unfold f effectiveMixedGroupedAbs
-    apply continuous_finset_sum _ 
+    apply continuous_finsetSum _
     intro j hj
-    exact ((continuous_finset_sum _ (ha j hj)).add
-      ((hbC j hj).mul (continuous_finset_sum _ (hc j hj)))).abs
+    exact ((continuous_finsetSum _ (ha j hj)).add
+      ((hbC j hj).mul (continuous_finsetSum _ (hc j hj)))).abs
   have h₀ : ∀ v∈Icc 0 U,
       f (effectiveLinkPhysicalTime h v)+2*Real.exp (-U)*(fun _ : ℝ=>(0:ℝ)) (effectiveLinkPhysicalTime h v) ≤
         A*h*Real.exp (-U)*(Real.exp (-v))^2*Real.exp (2*U) := by

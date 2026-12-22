@@ -57,7 +57,7 @@ theorem eventually_native_masked_forward_fixed_off_roster_mass {a : ℝ} (ha : 0
     exact div_nonneg (Real.log_nonneg (by linarith)) (by positivity)
   by_cases hn : n=w.length
   rotate_left
-  · simp only [nativeWordRoster,dif_neg hn,Set.preimage_empty,measure_empty,ENNReal.toReal_zero]
+  · simp only [nativeWordRoster,dite_eq_right hn,Set.preimage_empty,measure_empty,ENNReal.toReal_zero]
     positivity
   subst n
   by_cases hw : Nonempty (NativeForwardWord os label i w)

@@ -31,7 +31,7 @@ theorem nonincident_forward_exponential_le
       field_simp
       ring
     _ = _ := by
-      rw [show (27:ℝ)=((27:ℕ):ℝ) by norm_num,Real.exp_nat_mul,
+      rw [show (27:ℝ)=((27:ℕ):ℝ) by norm_num,Real.exp_natCast_mul,
         Real.exp_log (by positivity)]
 
 theorem nonincident_full_depth_joint_poly

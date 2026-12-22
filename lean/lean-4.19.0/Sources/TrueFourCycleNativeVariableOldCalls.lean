@@ -55,7 +55,7 @@ theorem genuine_clean_old_section_with_variable_call_histories
     PriorityClockLaw.clockMeasure clockMeasure L ≤
       ∏ j, callMass (d j) (k j+1) (t j) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let W := Address Unit g (trimOffers os ban) B'
   let P (j : J) := scanner (catalog∘nextCall) (k j+1) (t j) (catalog (d j))
   let phys (z : Σ _ : J,W) : OfferType os×Rep :=
@@ -157,7 +157,7 @@ theorem genuine_old_pin_section_from_variable_incoming_invocations
     have hPay := actual_timed_positional_captured_prefix p catalog nextCall (k j+1) r cut hRaw hT
     rw [hClock] at hPay
     exact ⟨hD,hCap,hF,hInj,fun a ha=>hSub (hPre (hPay.2 ha)),hPay.1⟩
-  · exact (Finset.prod_le_prod' (fun j _=>hBudget j)).trans (by rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ])
+  · exact (Finset.prod_le_prod (fun j _=>hBudget j)).trans (by rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ])
 
 end
 end JSP960.TrueFourCycle

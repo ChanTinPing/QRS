@@ -242,7 +242,7 @@ theorem eventCount_pairs {α : Type u} {β : Type v}
   | cons x xs ih =>
     simp only [pairs, List.flatMap_cons, eventCount_append, eventCount_map] at *
     rw [ih, eventCount]
-    cases hp : p x <;> simp [hp, Nat.add_mul, eventCount_false]
+    cases hp : p x <;> simp [Nat.add_mul, eventCount_false]
 
 /-- Uniform product samples, filtered to the allowed (visible, hidden)
 entries and pushed to their visible coordinates. -/

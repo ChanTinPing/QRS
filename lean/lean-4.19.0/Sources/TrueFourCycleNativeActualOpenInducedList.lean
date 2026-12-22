@@ -32,9 +32,9 @@ theorem mem_physicalListRims {p : List ℕ} {e : Edge} :
     · exact List.mem_toFinset.mpr (h.subset (by simp))
 
 private theorem ordinaryChain_of_infix_pair
-    {E : Enrollment} {v : ℕ} {p : List ℕ} (h : p.Chain' (ordinaryAnchorLink E v))
+    {E : Enrollment} {v : ℕ} {p : List ℕ} (h : p.IsChain (ordinaryAnchorLink E v))
     {x y : ℕ} (hxy : [x,y]<:+:p) : ordinaryAnchorLink E v x y := by
-  exact (List.chain'_cons.mp (h.infix hxy)).1
+  exact (List.isChain_cons_cons.mp (h.infix hxy)).1
 
 def lift_trimmed_seed_anchored_arm
     {m : ℕ} (L : BirthLog m) (R : ℕ)

@@ -113,7 +113,7 @@ theorem off_native_minimal_ordinary_actual_paid_subset (equal : Bool) (N d Dmax 
     intro x hx y hy hb
     change x∈offExposeEndpoints (degreeGateBirthParent p) at hx
     change y∈offExposeEndpoints (degreeGateBirthParent p) at hy
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,Finset.mem_insert,Finset.mem_singleton] at hx hy
+    simp only [offExposeEndpoints,degreeGateBirthParent,Finset.mem_insert,Finset.mem_singleton] at hx hy
     rcases hx with rfl|rfl <;> rcases hy with rfl|rfl
     · rfl
     · exact False.elim (hR hb)
@@ -133,8 +133,8 @@ theorem off_native_minimal_ordinary_actual_paid_subset (equal : Bool) (N d Dmax 
   have hCase : (if degreeGateWordEnd w.val.1 w.val.2.1.1=degreeGateWordEnd w.val.1 w.val.2.1.2
         then 2 else 1) = offNativeMinimalRepeatQuota equal := by
     cases equal
-    · exact if_neg hEnds
-    · exact if_pos hEnds
+    · exact ite_eq_right hEnds
+    · exact ite_eq_left hEnds
   have hSat : U.card-(U.image C.φ).card=(E∪F).card-((E∪F).image C.φ).card :=
     hDefEq.trans (hLoss.trans hCase).symm
   have hL' : w.val.2.1.1.length=l := hRawL ▸ hL

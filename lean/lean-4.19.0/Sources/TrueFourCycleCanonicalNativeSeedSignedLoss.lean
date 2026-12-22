@@ -65,12 +65,12 @@ theorem native_seed_actual_cut_loss_le_dirty (n : ℕ) (T : Offer)
   intro h hh
   apply mul_le_mul_of_nonneg_left _ ((prefixLaw _ _ _).weight_nonneg h hh)
   by_cases hGood : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h
-  · simpa only [hGood,if_pos,true_and] using native_seed_actual_cut_loss_at_le n
+  · rw [ite_eq_left hGood]
+    simp only [hGood, true_and]
+    exact native_seed_actual_cut_loss_at_le n
       (physicalCompleteOffers n) (host (physicalCompleteGraph n) h) T p.val roots t ht
-  · simpa only [hGood,if_neg,false_and] using (ENNReal.toReal_nonneg :
-      0 ≤ ((PriorityClockLaw.clockMeasure clockMeasure :
-        Measure (OfferType (seedDisabledCatalog (physicalCompleteOffers n)
-          (host (physicalCompleteGraph n) h) T)×Fin 2→ℝ)) {x | False}).toReal)
+  · rw [ite_eq_right hGood]
+    exact ENNReal.toReal_nonneg
 
 theorem eventually_native_seed_actual_signed_loss_all :
     ∀ᶠ n : ℕ in atTop,

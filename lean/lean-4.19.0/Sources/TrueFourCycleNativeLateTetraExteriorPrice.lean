@@ -58,7 +58,7 @@ theorem tetra_ordinary_chart_price_toReal
       (ENNReal.mul_ne_top
         (ENNReal.mul_ne_top (ENNReal.pow_ne_top (hn 4)) (ENNReal.pow_ne_top (hn 16)))
         (ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top) ?_)))
-    simp [ENNReal.inv_ne_top, Nat.factorial_ne_zero]
+    simp [Nat.factorial_ne_zero]
   have hN := ENNReal.toReal_mono hE hx
   have hPhase : (j:ℝ)^m≤(6:ℝ)^20 := by
     exact (pow_le_pow_left₀ (by positivity) (by exact_mod_cast hj) _).trans
@@ -72,7 +72,7 @@ theorem tetra_ordinary_chart_price_toReal
       ((4:ℝ)^A*(16:ℝ)^K*(α^d/(d.factorial:ℝ)))) := by
     simpa only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_inv, ENNReal.toReal_natCast,
       ENNReal.toReal_add (ENNReal.natCast_ne_top _) ENNReal.one_ne_top,ENNReal.toReal_one,
-      ENNReal.toReal_ofReal hα,div_eq_mul_inv] using hN
+      ENNReal.toReal_ofNat,ENNReal.toReal_ofReal hα,div_eq_mul_inv] using hN
   have hMajor : x.toReal≤(6:ℝ)^20*((336*α)^d/(d.factorial:ℝ)) := by
     refine hN'.trans ?_
     rw [mul_pow,show (336:ℝ)=21*16 by norm_num,mul_pow]

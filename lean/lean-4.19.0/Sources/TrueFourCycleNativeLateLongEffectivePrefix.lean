@@ -90,7 +90,7 @@ theorem eventually_native_long_effective_prefix_le_paid_plus_supported_raw :
       (hPhys _ hEnd.1.1.1 hEnd.1.2 (native_c4_wheels_restrict hEnd.1.1.2)).1
     unfold actualNativeLongEffectiveLossAtPrefix longExteriorPrefixMarkerEvent
     dsimp only
-    simp only [g, if_pos hGood]
+    simp only [ite_eq_left hGood]
     cases hc : cfg h with
     | none =>
       simp only [measure_empty,ENNReal.toReal_zero,Finset.sum_const_zero,zero_add]
@@ -105,7 +105,7 @@ theorem eventually_native_long_effective_prefix_le_paid_plus_supported_raw :
         simp only [ok,bareSeed,Bool.and_eq_true,decide_eq_true_eq]
         exact ⟨hGood,hSeed⟩
       rw [hOK]
-      simp only [bit,if_true,one_mul]
+      simp only [bit,ite_true,one_mul]
       let hw : ∀ t∈os.toFinset,Eligible G t := fun t ht=>y.init t (List.mem_toFinset.mp ht)
       have hSub : os.toFinset⊆(suffixCatalog all G).toFinset := by
         intro U hU
@@ -117,7 +117,7 @@ theorem eventually_native_long_effective_prefix_le_paid_plus_supported_raw :
         (fun t ht=>y.init t ((mem_trim_iff _ _ _).mp (List.mem_toFinset.mp ht)).1) hW y.width
   · unfold actualNativeLongEffectiveLossAtPrefix longExteriorPrefixMarkerEvent
     dsimp only
-    simp only [g, if_neg hGood]
+    simp only [ite_eq_right hGood]
     simp only [measure_empty,ENNReal.toReal_zero,Finset.sum_const_zero,zero_add]
     exact mul_nonneg (show 0≤bit (ok h) by cases (ok h) <;> simp [bit]) hCost
 

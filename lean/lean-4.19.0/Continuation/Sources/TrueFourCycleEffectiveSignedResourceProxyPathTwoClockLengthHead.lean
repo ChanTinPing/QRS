@@ -32,7 +32,7 @@ theorem effective_proxy_two_clock_length_head
       (∑ i,∑ j,M i j)*((B+1)*(Real.exp (2*c*(U+V))/(2:ℝ)^(K-2+1))) := by
   intro S μ L Q B
   let G := Icc (0:ℝ) U ×ˢ Icc (0:ℝ) V
-  letI : IsFiniteMeasure μ :=
+  let : IsFiniteMeasure μ :=
     (isFiniteMeasure_restrict (μ:=volume) (s:=G)).mpr
       ((isCompact_Icc.prod isCompact_Icc).measure_lt_top.ne)
   have hDur : ∀ᵐ z ∂μ,|U-z.1|≤U ∧ |V-z.2|≤V ∧ ‖effectiveMatrixCLM (I:=I) (C z)‖≤H := by
@@ -47,7 +47,7 @@ theorem effective_proxy_two_clock_length_head
       ENNReal.toReal_ofReal hV]
   have h := effective_proxy_occupied_dyson_length_head μ M hM false false Prod.fst Prod.snd C F F
     continuous_fst continuous_snd hC hF hF hU hV hc hH hFcap hFcap hDur hK
-  simpa only [hMass,effectiveArmTotal] using h
+  simpa only [S,L,Q,B,hMass,effectiveArmTotal] using h
 
 #print axioms effective_proxy_two_clock_length_head
 end

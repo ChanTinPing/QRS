@@ -94,10 +94,14 @@ theorem off_short_actual_return_selected_local_arms
   let e₂ := degreeGateBirthParent u
   have hL₀ : degreeGateResourceAddress C₀ hs₀ (degreeGateBirthParent J.t) (C₀.live J.t J.ht).1 =
       P.earlier++(P.terminal,P.leftStart)::P.left := by
-    simpa [OffShortRawParts.leftWord,List.append_assoc] using (congrArg Prod.fst J.addrLeft).trans hLeft.symm
+    have h := (congrArg Prod.fst J.addrLeft).trans hLeft.symm
+    rw [OffShortRawParts.leftWord,List.append_assoc] at h
+    exact h
   have hR₀ : degreeGateResourceAddress C₀ hs₀ (degreeGateBirthParent J.u) (C₀.live J.u J.hu).1 =
       P.earlier++(P.terminal,P.rightStart)::P.right := by
-    simpa [OffShortRawParts.rightWord,List.append_assoc] using (congrArg Prod.fst J.addrRight).trans hRight.symm
+    have h := (congrArg Prod.fst J.addrRight).trans hRight.symm
+    rw [OffShortRawParts.rightWord,List.append_assoc] at h
+    exact h
   have hL : degreeGateResourceAddress C hs e₁ (C.live t ht).1=(P.terminal,P.leftStart)::P.left :=
     congrArg Prod.fst hT
   have hR : degreeGateResourceAddress C hs e₂ (C.live u hu).1=(P.terminal,P.rightStart)::P.right :=

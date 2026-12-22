@@ -68,7 +68,7 @@ theorem effective_occupied_wheel_prefix_tail_eventually (r : ℕ) {a : ℝ} (ha 
     simpa using hM
   refine (guardedHostMean_markov_power _ _ _ hf _ _ hP 1 _ _ _ hUp).trans_eq ?_
   rw [pow_one]
-  field_simp [hD.ne',hN0.ne',hL.ne']; ring
+  field_simp [hD.ne',hN0.ne',hL.ne']
 
 #print axioms effective_occupied_wheel_prefix_tail_eventually
 end

@@ -17,8 +17,7 @@ theorem off_fresh_signed_trunk_mass (S : ℝ) (_hS : 0≤S) :
       HasDerivAt (fun t : ℝ=> Real.exp (-2*(S-t))/2)
         (Real.exp (-2*(S-u))) u := by
     have hL : HasDerivAt (fun t : ℝ=> -2*(S-t)) 2 u := by
-      convert ((hasDerivAt_const u (S:ℝ)).sub (hasDerivAt_id u)).const_mul (-2) using 1
-      norm_num
+      convert ((hasDerivAt_const u (S:ℝ)).sub (hasDerivAt_id u)).const_mul (-2) using 1 <;> norm_num
     convert hL.exp.div_const 2 using 1
     ring
   have hC : Continuous (fun u : ℝ=> Real.exp (-2*(S-u))) := by fun_prop

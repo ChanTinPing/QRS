@@ -47,7 +47,7 @@ theorem ordinary_paid_sharp_error_pointwise (n r i : ℕ) (a : ℝ) (base : Offe
     ordinaryNativeGuardedDebit n r a base q₀ i≤B+7296*(n:ℝ)^(-8:ℝ) := by
   have hN : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
   refine (ordinary_native_guarded_debit_le_sharp_plus_failure n r i a base q₀ B _ hSharp hCrude).trans ?_
-  refine (add_le_add_left (mul_le_mul_of_nonneg_left hLost (by positivity)) B).trans_eq ?_
+  refine (add_le_add_right (mul_le_mul_of_nonneg_left hLost (by positivity)) B).trans_eq ?_
   have hEq : (2432*(n:ℝ)^2)*(3*(n:ℝ)^(-10:ℝ))=7296*(n:ℝ)^(-8:ℝ) := by
     calc
       _ = (7296:ℝ)*((n:ℝ)^2*(n:ℝ)^(-10:ℝ)) := by ring
@@ -132,7 +132,7 @@ theorem ordinary_post_quarter_debit_small_of_actual_sharp_bands (r : ℕ) (a : �
       (Bn n) (Bm n) hn hThick hThin (fun i hi=>hCrude r i hi base) (fun i hi=>hLost i hi r a)
     apply (div_le_div_of_nonneg_right H (zero_le_one.trans hD)).trans
     simp only [add_div]
-    exact add_le_add_left (div_le_self (by positivity) hD) _
+    exact add_le_add_right (div_le_self (by positivity) hD) _
 
 #print axioms ordinary_actual_sharp_band_budget_of_power
 #print axioms ordinary_window_debit_paid_sharp_bands

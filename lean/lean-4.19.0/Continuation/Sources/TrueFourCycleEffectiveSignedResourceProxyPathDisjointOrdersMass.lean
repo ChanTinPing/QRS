@@ -2,6 +2,7 @@ module
 
 public import TrueFourCycleEffectiveProbeOrderTail
 public import TrueFourCycleEffectiveDisjointMarks
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -14,7 +15,7 @@ set_option maxHeartbeats 7000000 in
 bank. The reverse prefix is shortened to L-k so it does not reuse
 the single central clock in the k+l=L+1 joint sector. -/
 theorem effective_proxy_disjoint_orders_probability
-    {L k : ℕ} (hk : k≤L) (ν : Measure ℝ) [IsProbabilityMeasure ν] [NoAtoms ν]
+    {L k : ℕ} (hk : k≤L) (ν : Measure ℝ) [IsProbabilityMeasure ν] [NullSingletonClass ν]
     (t s : ℝ) :
     let μ := PriorityClockLaw.clockMeasure (I:=Fin L) ν
     let A := {m : Fin L→ℝ | EffectiveOrderedMarkPrefix m k t}
@@ -22,7 +23,7 @@ theorem effective_proxy_disjoint_orders_probability
     μ (A∩B)≤(k.factorial:ℝ≥0∞)⁻¹*((L-k).factorial:ℝ≥0∞)⁻¹ := by
   classical
   intro μ A B
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let f := A.indicator (fun _=>(1:ℝ))
   let g := B.indicator (fun _=>(1:ℝ))
   have hA : MeasurableSet A := effective_ordered_prefix_measurable k t
@@ -33,7 +34,7 @@ theorem effective_proxy_disjoint_orders_probability
     have h : x∈A ↔ y∈A := effective_mark_order_congr t hxy
     by_cases ha : x∈A
     · simp only [indicator_of_mem ha,indicator_of_mem (h.1 ha)]
-    · simp only [indicator_of_not_mem ha,indicator_of_not_mem (fun hy=>ha (h.2 hy))]
+    · simp only [indicator_of_notMem ha,indicator_of_notMem (fun hy=>ha (h.2 hy))]
   have hg : ∀ x y : Fin L→ℝ, (∀ i,¬i.val<k→x i=y i)→ g x=g y := by
     intro x y hxy
     unfold g
@@ -45,7 +46,7 @@ theorem effective_proxy_disjoint_orders_probability
     have h : x∈B ↔ y∈B := effective_mark_order_congr s hr
     by_cases hb : x∈B
     · simp only [indicator_of_mem hb,indicator_of_mem (h.1 hb)]
-    · simp only [indicator_of_not_mem hb,indicator_of_not_mem (fun hy=>hb (h.2 hy))]
+    · simp only [indicator_of_notMem hb,indicator_of_notMem (fun hy=>hb (h.2 hy))]
   have hJoint := effective_integral_mark_functions_from_disjoint_readsets
     (fun _=>ν) (fun i : Fin L=>i.val<k) f g hf hg
   have he : (fun m=>f m*g m)=(A∩B).indicator (fun _=>(1:ℝ)) := by

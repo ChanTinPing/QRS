@@ -86,7 +86,7 @@ theorem true_bounded_extra_forward_paid_geometry
     · exact h.2
   let pos (i : Fin jobs.length) : Option (Fin ord.length) :=
     if hi : i∉old then some (hFresh i hi).choose else none
-  have hPos (i : Fin jobs.length) (hi : i∉old) : pos i=some ((hFresh i hi).choose) := dif_pos hi
+  have hPos (i : Fin jobs.length) (hi : i∉old) : pos i=some ((hFresh i hi).choose) := dite_eq_left hi
   have hAt (i : Fin jobs.length) (j : Fin ord.length) (he : pos i=some j) :
       ord.get j=visit P (jobs.get i).caller (jobs.get i).offer ∧
       j.val=(firstIntroductions seen (timelineVisits P (forwardPaidCompilation P k (jobs.take i.val)))).length ∧
@@ -98,7 +98,7 @@ theorem true_bounded_extra_forward_paid_geometry
     · have hEq := Option.some.inj ((hPos i hi).symm.trans he)
       exact hEq ▸ (hFresh i hi).choose_spec
     · unfold pos at he
-      rw [dif_neg hi] at he
+      rw [dite_eq_right hi] at he
       cases he
   have hName : Function.Injective f := by
     intro i j he

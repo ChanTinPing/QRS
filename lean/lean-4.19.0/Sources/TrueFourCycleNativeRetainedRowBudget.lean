@@ -34,10 +34,10 @@ theorem retained_side_row_omission_card
     have hQ : ¬∀ v∈range terminal,¬callStem c++[a.2]<+:v := by
       intro h
       exact hn' ⟨ha',decide_eq_true h⟩
-    push_neg at hQ
+    push Not at hQ
     obtain ⟨v,⟨j,hj⟩,hV⟩ := hQ
     have hJ : ∃ j,callStem c++[a.2]<+:terminal j := ⟨j,hj.symm ▸ hV⟩
-    simpa only [continuingGateOffers,Finset.mem_filter,Finset.mem_univ,true_and] using hJ
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hJ⟩
   · intro a ha b hb he
     have ha' := (catalog_mem.mp (List.mem_toFinset.mp (Finset.mem_sdiff.mp ha).1)).1
     have hb' := (catalog_mem.mp (List.mem_toFinset.mp (Finset.mem_sdiff.mp hb).1)).1
@@ -52,7 +52,7 @@ theorem retained_side_row_mass_with_marked_word_budget
     w^(Fintype.card J)*firstRowPassMass c (retainedSideCatalog (range terminal) c) j s≤callMass c (j+1) s := by
   have h := retained_side_row_omission_card c terminal
   have hp := first_row_pass_mass_pays_omitted_factors c _ (retainedSideCatalog_subset _ _) j hCap s w hW
-  exact (mul_le_mul_right' (pow_le_pow_of_le_one (zero_le w) hw h) _).trans hp
+  exact (mul_le_mul_left (pow_le_pow_of_le_one (zero_le : 0 ≤ w) hw h) _).trans hp
 
 end
 end JSP960.TrueFourCycle

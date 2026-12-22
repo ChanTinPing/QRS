@@ -65,7 +65,7 @@ theorem eventually_portable_terminal_guard_from_strips (η a b γ : ℝ) (M j : 
         have hL := Classical.not_not.mp h
         have hZ : ¬extra z.index z.graph := fun hh=>hz ⟨hL,hh⟩
         unfold extra lateDegreePortablePhysicalCap at hZ
-        push_neg at hZ
+        push Not at hZ
         exact hZ
     · exact (t4_trackingHit_stop_mono T ∅ G (fun z=>G z ∨ Q z) P H s (fun _=>Or.inl)).trans hRow
     · have he : (fun z=>G z ∨ P z)=(fun z=>P z ∨ G z) := by funext z; exact propext or_comm

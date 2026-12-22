@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCyclePhysicalPivotCutoff
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 /-! An iid raw array bound uniform over every deterministic or adaptive
@@ -50,7 +51,7 @@ private theorem replica_neighbors_card {d : ℕ} {S : Finset Offer} (label : Fin
 all choices of a slot per type, including a choice depending on the full tape. -/
 def replicaLongWalk {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S) {Q : Type*}
     (l : ℕ) (x : Fin d × Q → ℝ) : Prop :=
-  ∃ ls : List (Fin d × Q), ls.length = l ∧ ls.Chain' (replicaOfferAdj label) ∧
+  ∃ ls : List (Fin d × Q), ls.length = l ∧ ls.IsChain (replicaOfferAdj label) ∧
     ls.Pairwise (fun a b => x b < x a)
 
 theorem rawOfferWalk_le_replicaLongWalk {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
@@ -66,9 +67,9 @@ theorem rawOfferWalk_le_replicaLongWalk {d : ℕ} {S : Finset Offer} (label : Fi
       queryClock label (fun i => x (i,slot i)) T.val = x (key T) := by
     simp [key,queryClock,rosterClock,hMem T.val T.property]
   refine ⟨ls.attach.map key,by simpa only [List.length_map,List.length_attach],?_ ,?_⟩
-  · rw [List.chain'_map]
+  · rw [List.isChain_map]
     simp only [replicaOfferAdj,hkey]
-    rw [← List.attach_map_subtype_val ls,List.chain'_map] at hChain
+    rw [← List.attach_map_subtype_val ls,List.isChain_map] at hChain
     exact hChain
   · rw [List.pairwise_map]
     simp_rw [← htime]
@@ -78,7 +79,7 @@ theorem rawOfferWalk_le_replicaLongWalk {d : ℕ} {S : Finset Offer} (label : Fi
 theorem replicaLongWalk_mass {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
     {Q : Type*} [Fintype Q] [Nonempty Q] (B l : ℕ) (hB : 0 < B) (hl : 0 < l)
     (h : ∀ e : Edge, (incidence S e).card ≤ B)
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] :
     PriorityClockLaw.clockMeasure μ {x : Fin d × Q → ℝ | replicaLongWalk label l x} ≤
       (((d * Fintype.card Q) * (Fintype.card Q * (3*B))^l : ℕ) : ℝ≥0∞) *
         (l.factorial : ℝ≥0∞)⁻¹ := by

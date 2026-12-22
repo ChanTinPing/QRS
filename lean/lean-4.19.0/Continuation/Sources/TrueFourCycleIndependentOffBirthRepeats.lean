@@ -31,10 +31,10 @@ theorem off_birth_repeats_exact {A : Type*} (L : List A) :
     by_cases hx : x∈seen
     · have hx' : insert x seen=seen := Finset.insert_eq_of_mem hx
       rw [hx'] at h
-      simp only [offBirthRepeats,if_pos hx,List.length_cons,hx']
+      simp only [offBirthRepeats,ite_eq_left hx,List.length_cons,hx']
       omega
-    · rw [Finset.card_insert_of_not_mem hx] at h
-      simp only [offBirthRepeats,if_neg hx,zero_add,List.length_cons]
+    · rw [Finset.card_insert_of_notMem hx] at h
+      simp only [offBirthRepeats,ite_eq_right hx,zero_add,List.length_cons]
       omega
 
 end

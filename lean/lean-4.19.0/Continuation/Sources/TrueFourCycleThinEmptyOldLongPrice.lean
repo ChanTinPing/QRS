@@ -35,7 +35,7 @@ theorem off_thin_empty_old_long_original_membership
         z.2.1.1.length+z.2.1.2.length≤J ∧ ¬longInjectiveRawRect L z := by
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos hNative]
+  rw [dite_eq_left hNative]
   constructor
   · intro hz
     obtain ⟨⟨a,b⟩,hw,hz'⟩ := Finset.mem_biUnion.mp hz
@@ -179,7 +179,7 @@ theorem off_thin_empty_old_long_host_abs_price
     exact mul_le_mul_of_nonneg_left (off_long_root_unsigned_clock_envelope J L S hS) (by positivity)
   have hCont : Continuous F := by
     unfold F
-    exact (continuous_finset_sum _ (fun z _=>continuous_const.mul
+    exact (continuous_finsetSum _ (fun z _=>continuous_const.mul
       (longInjective_native_mark_dial_continuous N d G 1 z))).div_const _
   rw [off_thin_empty_old_long_score_exact N d J L G base]
   change |∫ b in (0:ℝ)..1,(1-b)*F b|≤_
@@ -187,7 +187,9 @@ theorem off_thin_empty_old_long_host_abs_price
   unfold P Kroot M offThinEmptyOldClockCharge
   rw [div_div,mul_comm (T.card:ℝ) (2:ℝ)]
   congr 1
-  field_simp [hh.ne',hd₀.ne']
+  dsimp [S, E]
+  have hne : h ≠ 0 := hh.ne'
+  field_simp [hne,hd₀.ne']
   ring
 
 end

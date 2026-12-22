@@ -86,7 +86,7 @@ theorem longInjective_actual_middle_coefficient_upper
   have hEq (y : ↥P→ℝ) : ENNReal.ofReal (F y)=∏ o : ↥O,R o.1 y := by
     apply ENNReal.ofReal_toReal
     apply ne_top_of_le_ne_top ENNReal.one_ne_top
-    apply Finset.prod_le_one'
+    apply Finset.prod_le_one
     intro o _
     unfold R
     split

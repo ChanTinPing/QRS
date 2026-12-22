@@ -59,11 +59,11 @@ theorem actual_named_and_private_paid_cell_factorial
       (β₀*β₁*(ENNReal.ofReal (1+2*D))^((Finset.univ \ (old∪new)).card)) *
         ((ENNReal.ofReal (paidWindowMass D 1))^m * (m.factorial : ℝ≥0∞)⁻¹) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro L N P₀ P₁ split S θ chamber w v oldPin hPin u₀ freshOld hU₀ hFO hOld hOnce horizon hHor hProduct pin E
   have hC : MeasurableSet chamber := by
     have hs : MeasurableSet {x : Fin m→ℝ | StrictMono x} := by
-      simp only [StrictMono,setOf_forall]
+      simp only [StrictMono,ofPred_forall]
       apply MeasurableSet.iInter
       intro i
       apply MeasurableSet.iInter
@@ -73,7 +73,7 @@ theorem actual_named_and_private_paid_cell_factorial
           (measurable_pi_apply i : Measurable (fun x : Fin m→ℝ=>x i)) (measurable_pi_apply j)
       · simp [h]
     have hBox : MeasurableSet {x : Fin m→ℝ | ∀ j,x j∈Icc (0:ℝ) 1} := by
-      rw [setOf_forall]
+      rw [ofPred_forall]
       exact MeasurableSet.iInter (fun j=>measurable_pi_apply j measurableSet_Icc)
     exact S.symm.measurable (hs.inter hBox)
   let allowed : Set (L×(P₁→ℝ)) := (fun z=>(oldPin z.1,z.2))⁻¹'chamber
@@ -94,7 +94,7 @@ theorem actual_named_and_private_paid_cell_factorial
       apply Finset.measurable_prod
       intro j _
       by_cases h : j.val∈new
-      · simpa only [h,if_true] using (weightENN_measurable D).comp (measurable_pi_apply j)
+      · simpa only [h,ite_true,Function.comp_def] using (weightENN_measurable D).comp (measurable_pi_apply j)
       · simp [h]
     rw [←lintegral_const_mul _ hV]
     apply lintegral_mono_ae

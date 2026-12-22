@@ -40,7 +40,7 @@ theorem effective_proxy_rectangular_head_entry
       (effectiveArmHead G false l (b z) s)ᵀ) u v ∂μ) =
     (∑ p∈range k ×ˢ range l,effectiveEntryIntegral μ (Q p)) u v
   simp_rw [hProd,Matrix.sum_apply]
-  exact integral_finset_sum _ (fun p hp=>hI p hp u v)
+  exact integral_finsetSum _ (fun p hp=>hI p hp u v)
 
 #print axioms effective_proxy_rectangular_head_entry
 end

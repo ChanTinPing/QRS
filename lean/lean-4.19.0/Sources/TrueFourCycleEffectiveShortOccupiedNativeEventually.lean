@@ -69,7 +69,7 @@ theorem effective_short_physical_paths_prefix_tail_eventually (r : ℕ) {a : ℝ
     simpa using hM D
   refine (guardedHostMean_markov_power _ _ _ hf _ _ hP 1 _ _ _ hUp).trans_eq ?_
   rw [pow_one]
-  field_simp [hD.ne',hN0.ne',hL.ne']; ring
+  field_simp [hD.ne',hN0.ne',hL.ne']
 
 #print axioms effective_short_physical_paths_prefix_tail_eventually
 end

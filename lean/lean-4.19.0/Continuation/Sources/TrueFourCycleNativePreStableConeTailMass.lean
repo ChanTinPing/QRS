@@ -68,8 +68,8 @@ theorem true_routed_left_clipped_discrepancy_factorial
         (d.factorial:ℝ≥0∞)⁻¹ := by
   classical
   intro I A key cat nxt
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let e : Fin L↪I := ⟨fun j=>.inl (τ j),by
     intro i j he
     exact coneNamedOffer_injective v xs hV (fun j=>(τ j).val) hτ (congrArg Subtype.val (Sum.inl.inj he))⟩

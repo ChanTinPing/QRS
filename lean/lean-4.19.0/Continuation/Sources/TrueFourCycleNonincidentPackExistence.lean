@@ -54,7 +54,8 @@ theorem nonincident_pack_exists {n ℓ b : ℕ} (digits : List NonincidentStepDi
     change decide (∃ j : Fin b,(pos j).val=⟨i,_⟩)=_
     apply Bool.eq_iff_iff.mpr
     rw [decide_eq_true_eq,hImg]
-    simp [S,nonincidentOldPositions,finiteDigitAt]
+    simp only [S,nonincidentOldPositions,Finset.mem_filter,Finset.mem_univ,true_and]
+    rfl
   have hO : (List.ofFn fun i : Fin b=>(c.2.2.1 i).val)=old := by
     apply List.ext_getElem (by simp only [List.length_ofFn,old,hOld])
     intro i hi hj

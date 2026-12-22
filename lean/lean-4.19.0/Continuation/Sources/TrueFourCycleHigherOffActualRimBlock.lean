@@ -18,7 +18,7 @@ private theorem higher_off_anchor_at_extra {m : ℕ} (L : BirthLog m) (e : Edge)
       obtain ⟨⟨i,b⟩,hr⟩ := hx
       exact ((Finset.mem_sdiff.mp h).2 (hr ▸ bornResource_ordinary L i b)).elim
     · rfl
-  rw [higherOffBirthAnchor,dif_pos he,hNone]
+  rw [higherOffBirthAnchor,dite_eq_left he,hNone]
 
 private theorem subset_good_pair {A B : Finset (Fin 4)} (h : A⊆B)
     (hB : B.card≤2 ∧ ¬isOppositeRimPair B) :

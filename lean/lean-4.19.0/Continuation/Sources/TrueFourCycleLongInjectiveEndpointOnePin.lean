@@ -34,8 +34,8 @@ theorem longInjective_endpoint_one_pin (K : Matrix I I ℝ) (m : ℕ)
           apply sum_congr rfl
           intro y _
           by_cases h : y=p
-          · simp only [h,if_true,←Finset.mul_sum,longInjective_endpoint_word_sum]
-          · simp only [h,if_false,Finset.sum_const_zero]
+          · simp only [h,ite_true,←Finset.mul_sum,longInjective_endpoint_word_sum]
+          · simp only [h,ite_false,Finset.sum_const_zero]
         _ = _ := by simp
     · have E := Fintype.sum_equiv (longInjectiveFinHeadTail (I:=I) m)
         (fun f : Fin (m+1)→I=> if f i.succ=p then longInjectiveEndpointWord K (m+1) x z f else 0)

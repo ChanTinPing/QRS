@@ -37,7 +37,7 @@ theorem invocation_below_unmarked_birth_local_job
     exact go early.length early rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro early hk late c o hx hLimit he hUn T hOwn
     have heOrd : e ∈ L.ordinary := by
       obtain ⟨i,b,rfl,_⟩ := hOwn
@@ -75,7 +75,7 @@ theorem invocation_below_unmarked_birth_local_job
     rcases heFace with hPivot | hS | hS
     · have hzFace : L.label i ∈ faceVerts (P.kind p) := by
         rw [hi]
-        simp [BirthLog.birthVertices]
+        simp
       obtain ⟨u,v,a,b,ha,hLabel,hPivot',_⟩ :=
         h.full_birth_before_at P hHost hx hCanon hSeed i (hV.2 hzFace)
       have hU : u.length < k := by

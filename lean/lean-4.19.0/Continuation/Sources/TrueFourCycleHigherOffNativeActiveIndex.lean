@@ -64,14 +64,14 @@ theorem higher_off_selected_actual_fin_replay {Root : Type*}
       native z (higherOffPrivateJob j)=run z (label j).val true := by
     simp [native,run,(higher_off_physical_job_pair_eq roots z j).2]
   refine ⟨?_,?_,?_⟩
-  · simpa only [hShared,hPrivate] using hTwo.1
-  · simpa only [hPrivate,hShared] using hTwo.2
+  · simpa only [hShared,hPrivate] using! hTwo.1
+  · simpa only [hPrivate,hShared] using! hTwo.2
   · intro j hj
     have hne : (label j).val ≠ (label i).val := by
       intro h
       exact hj (label.injective (Subtype.ext h))
     exact ⟨by simpa only [hShared] using hRest _ (label j).property hne false,
-      by simpa only [hPrivate] using hRest _ (label j).property hne true⟩
+      by simpa only [hPrivate] using! hRest _ (label j).property hne true⟩
 
 #print axioms higher_off_selected_actual_fin_replay
 end

@@ -46,7 +46,7 @@ theorem t4_portable_cut_suffix_sandwich {a η : ℝ} (ha : 0<a) (hη : 0<η) (h�
   let Root := {e // e∈F}
   let e (r : Root) : CutEdge G := ⟨r.1,hF r.2⟩
   have hNe : F.Nonempty := Finset.card_pos.mp (by omega)
-  letI : Nonempty Root := ⟨⟨hNe.choose,hNe.choose_spec⟩⟩
+  let : Nonempty Root := ⟨⟨hNe.choose,hNe.choose_spec⟩⟩
   have hIn (t : Offer) (ht : t∈os.toFinset) : t∈T := by
     have hx : t∈liveProposals T G := by simpa [os,suffixCatalog] using ht
     exact (Finset.mem_filter.mp hx).1
@@ -59,7 +59,9 @@ theorem t4_portable_cut_suffix_sandwich {a η : ℝ} (ha : 0<a) (hη : 0<η) (h�
     unfold D actualCodegreeTarget
     rw [←wheel_completeMass_choose,←lowerCommonM₀_matches_completeMass]
     rfl
-  have hC := hc G hq (by simpa only [hDC] using hRow) hW Root d 0 hd
+  have hRow' := hRow
+  rw [← hDC] at hRow'
+  have hC := hc G hq hRow' hW Root d 0 hd
   rw [hDC] at hC
   obtain ⟨hC,fuel,_,hF0,hD0,hRest⟩ := hC
   obtain ⟨hSite,hPriv⟩ := hRest e

@@ -55,7 +55,7 @@ theorem eventually_canonical_native_open_wedge_ordinary_cfg_actual :
   have hw := hC g T vs hv hL hG hV hNo hT hAll t
   unfold canonicalNativeOpenWedgeOrdinaryCfg
   dsimp only
-  rw [if_pos ⟨hL,hv,hV,hG,hNo,hT,hAll⟩,dif_pos hw]
+  rw [ite_eq_left ⟨hL,hv,hV,hG,hNo,hT,hAll⟩,dite_eq_left hw]
   exact ⟨hw.choose,rfl,hw.choose_spec⟩
 
 theorem actual_open_wedge_named_placeholder_exists
@@ -88,7 +88,6 @@ theorem actual_open_wedge_named_placeholder_exists
   rw [hMass,ENNReal.toReal_one] at hS
   have hNon : 0≤benchmark κ 1 := (benchmark_pos (by linarith : 0≤κ) hUnit.1).le
   have hSq := benchmark_sq (by linarith : 0≤κ) hUnit.1
-  unfold JSP960.BookSingleSurvival.OffPathEnvelope.weight at hSq
   simp only [mul_one] at hSq
   have hW : (1+2*κ)⁻¹≤(1:ℝ)/2049 := by
     rw [inv_eq_one_div]
@@ -132,7 +131,7 @@ theorem eventually_canonical_native_open_wedge_named_cfg_actual :
   unfold canonicalNativeOpenWedgeNamedCfg
   rw [hy]
   dsimp only
-  rw [dif_pos hN]
+  rw [dite_eq_left hN]
   exact ⟨(y,Classical.choice hN),rfl,ht⟩
 
 end

@@ -29,7 +29,7 @@ theorem mixed_clock_physical_index_sum
   intro h hh
   rw [←Finset.mul_sum]
   apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
-  letI : IsFiniteMeasure (clock h) := hFin h
+  let : IsFiniteMeasure (clock h) := hFin h
   calc
     _ ≤ ∑ j,(clock h (C (index h j) h)).toReal :=
       Finset.sum_le_sum (fun j _ =>

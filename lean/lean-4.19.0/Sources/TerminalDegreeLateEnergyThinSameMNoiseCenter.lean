@@ -68,8 +68,8 @@ theorem c4_interpolate_signedC4 {V : Type*} [Fintype V] [DecidableEq V] (A : V�
   by_cases h : distinctCycle a b d e
   · have h' := h
     unfold distinctCycle at h'
-    simp only [h,if_pos,cycleWeight,centeredAdjacency,if_neg h'.1,if_neg h'.2.2.2.1,
-      if_neg h'.2.2.2.2.2,if_neg h'.2.2.1.symm]
+    simp only [h,ite_eq_left,cycleWeight,centeredAdjacency,ite_eq_right h'.1,ite_eq_right h'.2.2.2.1,
+      ite_eq_right h'.2.2.2.2.2,ite_eq_right h'.2.2.1.symm]
     exact (c4_interpolate_four_affines x c _ _ _ _).symm
   · simp [h,c4_interpolate_const_zero]
 
@@ -129,8 +129,8 @@ theorem c4_interp_abs_bound (x K : ℝ) (f : ℝ→ℝ) (hx0 : 0≤x) (hx1 : x�
   have sub (x y : ℝ) : |x-y|≤|x|+|y| := by simpa [sub_eq_add_neg,abs_neg] using abs_add_le x (-y)
   unfold c4Interpolate
   apply (add _ _).trans
-  refine (add_le_add_right ((sub _ _).trans (add_le_add_right ((add _ _).trans
-    (add_le_add_right (sub _ _) _)) _)) _).trans ?_
+  refine (add_le_add_left ((sub _ _).trans (add_le_add_left ((add _ _).trans
+    (add_le_add_left (sub _ _) _)) _)) _).trans ?_
   linarith only [a,b,c,d,e]
 
 theorem actual_C4_noise_uniform_center (ε : ℝ) (hε : 0<ε) :
@@ -161,7 +161,8 @@ theorem actual_C4_noise_uniform_center (ε : ℝ) (hε : 0<ε) :
     have hq : 0<(n:ℝ)^(3/2:ℝ) := Real.rpow_pos_of_pos hn0 _
     nlinarith only [H,hp.2.2,mul_pos hε hq]
   refine (show prob (actualRankLaw (physicalCompleteOffers n)) _ ≤ prob (actualRankLaw (physicalCompleteOffers n))
-    (fun r=>decide (∃ i,F i r)) from ?_).trans ((t4_prob_finite_exists _ F).trans ?_)
+    (fun r=>@decide (∃ i,F i r) Fintype.decidableExistsFintype) from ?_).trans
+      ((t4_prob_finite_exists _ F).trans ?_)
   · unfold prob
     apply sum_le_sum
     intro r hr

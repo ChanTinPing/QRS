@@ -37,7 +37,7 @@ theorem timedBatch_prefix_invoke_direct_or_retained_child
         · have hx : (timedBatch run c t ((a,w)::ls)).1.take (n+1)=
               Action.invoke c a :: (((run a w).1.take n)++
                 ((timedBatch run c t ls).1.take (n-(run a w).1.length))) := by
-            simp [timedBatch,hw,hb,List.take_append_eq_append_take]
+            simp [timedBatch,hw,hb,List.take_append]
           rw [hx] at h ⊢
           rcases List.mem_cons.mp h with hD|hRest
           · obtain ⟨rfl,rfl⟩ := Action.invoke.inj hD
@@ -88,7 +88,7 @@ theorem actual_invoked_prefix_ancestors_have_their_original_clocks
     let tail := (timedBatch body r t ls).1.take k
     have hShape : (timed get catalog nextCall (D+1) r t).1.take n=front.take n++tail := by
       change (front++(timedBatch body r t ls).1).take n=_
-      exact List.take_append_eq_append_take
+      exact List.take_append
     have hTail : Action.invoke c o∈tail := by
       rw [hShape] at hI
       rcases List.mem_append.mp hI with hR|hC

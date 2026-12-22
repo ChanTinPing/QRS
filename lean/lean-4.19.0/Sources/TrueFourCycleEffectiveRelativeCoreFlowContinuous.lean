@@ -45,8 +45,8 @@ theorem effective_core_vector_drift_continuous (C D : Catalog (E:=E) (T:=T)) (J 
   intro e
   unfold effectiveCoreVectorDrift
   apply Continuous.sub
-  · exact continuous_finset_sum _ (fun a _=>(hw e a).mul (hZ e))
-  · exact continuous_finset_sum _ (fun a _=>(hw e a).mul
+  · exact continuous_finsetSum _ (fun a _=>(hw e a).mul (hZ e))
+  · exact continuous_finsetSum _ (fun a _=>(hw e a).mul
       (((hV (e,a)).mul (hV (C.left e a,a))).mul (hV (C.right e a,a)) |>.sub (hZ e)))
 
 #print axioms effective_core_vector_drift_continuous

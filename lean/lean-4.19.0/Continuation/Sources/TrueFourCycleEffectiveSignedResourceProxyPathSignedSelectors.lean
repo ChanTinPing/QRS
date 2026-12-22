@@ -80,7 +80,7 @@ theorem effective_proxy_signed_interior_selector
   have h0 : ¬(j.val+1=0∨j.val+1=L) := by omega
   change (if j.val+1=0∨j.val+1=L then L-1<dB else
       j.val+1-1<d ∧ L-(j.val+1)-1<d) ↔ _
-  rw [if_neg h0,mem_product,mem_range,mem_range]
+  rw [ite_eq_right h0,mem_product,mem_range,mem_range]
   omega
 
 theorem effective_proxy_signed_face_selector

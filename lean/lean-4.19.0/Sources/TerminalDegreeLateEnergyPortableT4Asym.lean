@@ -79,7 +79,8 @@ theorem t4_portable_beta_log_limit {a η : ℝ} (ha : 0<a) (hη : 0<η) (hη1 : 
       linarith only [hh]
     have he : t4PortableAlpha η a k n-(k:ℝ)=(k:ℝ)*(2*δ n+b-δ n*b)/((1-δ n)*(1-b)) := by
       change (k:ℝ)*((1+δ n)/(1-δ n))/(1-b)-(k:ℝ)=_
-      field_simp [hD1.ne',hB.ne']
+      have hb : 1-b ≠ 0 := hB.ne'
+      field_simp [hD1.ne', hb]
       ring
     rw [he]
     refine ⟨div_nonneg (by positivity) (by positivity),?_⟩
@@ -90,7 +91,7 @@ theorem t4_portable_beta_log_limit {a η : ℝ} (ha : 0<a) (hη : 0<η) (hη1 : 
         have hh : 2*δ n+b-δ n*b≤2*(δ n+b) := by nlinarith only [hB0,mul_nonneg hn.1 hB0]
         have hh' := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α:=ℝ) k)
         linarith only [hh']
-      _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_left hn.2.2.2 _) (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add_right hn.2.2.2 _) (by positivity)
   have hVal : Tendsto (fun n=>Real.log (t4PortableP η n)*(t4PortableAlpha η a k n-(k:ℝ))) atTop (𝓝 0) := by
     have hA := (hLogPower ha).add ((hLogPower (by norm_num : (0:ℝ)<1/2)).const_mul (9*(k:ℝ)))
     have hW := hA.const_mul (8*(k:ℝ))
@@ -189,7 +190,8 @@ theorem t4_portable_benchmark_correction_limit {η : ℝ} (hη : 0<η) (hη1 : �
   have hh := tendsto_inv_atTop_zero.comp ha
   have h1 : Tendsto (fun _ : ℕ=>(1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
   have he := (h1.sub hh).sqrt
-  simpa only [sub_zero,Real.sqrt_one] using he
+  rw [sub_zero, Real.sqrt_one] at he
+  exact he
 
 theorem t4_portable_terminal_scale_inverse_pow {η : ℝ} (hη : 0<η) (hη1 : η≤1/2) {n : ℕ} (hn : 12≤n) (k : ℕ) :
     ((actualFraction η n*benchmark (actualCodegreeTarget η n) 1)^k)⁻¹ ≤
@@ -237,7 +239,7 @@ theorem t4_portable_errors_tend_zero {a η : ℝ} (ha : 0<a) (hη : 0<η) (hη1 
   have hCast : Tendsto (fun n : ℕ=>(n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have hpow {b : ℝ} (hb : b<0) : Tendsto (fun n : ℕ=>(n:ℝ)^b) atTop (𝓝 0) := by
     have h := (tendsto_rpow_neg_atTop (show 0< -b by linarith)).comp hCast
-    simpa only [neg_neg] using h
+    simpa only [neg_neg, Function.comp_def] using h
   have h1 := (hpow (show -q+η*(k:ℝ)<0 from by
     have h := mul_le_mul_of_nonneg_right hηUp (Nat.cast_nonneg (α:=ℝ) k)
     linarith)).const_mul (3^k:ℝ)
@@ -316,7 +318,7 @@ theorem t4_portable_errors_tend_zero {a η : ℝ} (ha : 0<a) (hη : 0<η) (hη1 
       have hSum : (x^(-q)+p*V)*(Q^k)⁻¹ ≤
           (x^(-q)+(2*x^(η-1/2))*(C*x^(54*η)))*
             (3^k*x^(η*(k:ℝ))) :=
-        mul_le_mul (add_le_add_left hPv _) hInv (by positivity) (by positivity)
+        mul_le_mul (add_le_add_right hPv _) hInv (by positivity) (by positivity)
       have hEq : (x^(-q)+(2*x^(η-1/2))*(C*x^(54*η)))*
             (3^k*x^(η*(k:ℝ))) =
           3^k*x^(-q+η*(k:ℝ))+2*C*3^k*x^(((k:ℝ)+55)*η-1/2) := by
@@ -332,13 +334,13 @@ theorem t4_portable_errors_tend_zero {a η : ℝ} (ha : 0<a) (hη : 0<η) (hη1 
       rw [div_eq_mul_inv]
       have hh := mul_le_mul_of_nonneg_left hI (show 0≤5*x^(-q) by positivity)
       rw [Real.rpow_add hx]
-      convert hh using 1 <;> (dsimp [S,x]; ring)
+      exact hh.trans_eq (by ring)
     · change 0≤5*x^(-q)/p^k
       positivity
     · rw [div_eq_mul_inv]
       have hh := mul_le_mul_of_nonneg_left hPInv (show 0≤5*x^(-q) by positivity)
       rw [Real.rpow_add hx]
-      convert hh using 1 <;> (dsimp [S,x]; ring)
+      convert hh using 1; (dsimp [S,x]; ring)
   exact ⟨tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hB
       (hN.mono (fun _ h=>h.1)) (hN.mono (fun _ h=>h.2.1)),
     tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hB3

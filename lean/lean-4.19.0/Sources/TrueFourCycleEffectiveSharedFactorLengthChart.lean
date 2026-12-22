@@ -1,6 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

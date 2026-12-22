@@ -17,10 +17,10 @@ theorem effective_prior_deadline_of_order {L k : ℕ} (marks : Fin L→ℝ) (t :
     ∃ x, effectiveLeftDeadline marks k t (.inl j.castSucc)=some x ∧ marks j≤x := by
   rw [effective_previous_spoke_deadline_left marks t k j hj.le]
   by_cases hzero : j.val=0
-  · exact ⟨t,dif_pos hzero,(h.1 j hj).le⟩
+  · exact ⟨t,dite_eq_left hzero,(h.1 j hj).le⟩
   · let i : Fin L := ⟨j.val-1,by omega⟩
     have hi : i.val<j.val := by dsimp [i]; omega
-    exact ⟨marks i,dif_neg hzero,(h.2 i j hi hj).le⟩
+    exact ⟨marks i,dite_eq_right hzero,(h.2 i j hi hj).le⟩
 
 theorem effective_shared_factor_prior_deadlines_of_orders {L k l : ℕ}
     (hk : k≤L) (hl : l≤L) (h : k+l=L+1) (marks : Fin L→ℝ) (t s : ℝ)

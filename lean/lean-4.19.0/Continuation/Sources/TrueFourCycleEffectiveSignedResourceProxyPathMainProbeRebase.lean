@@ -60,7 +60,7 @@ theorem effective_proxy_signed_main_integrated_rebase {L : ℕ}
     apply mul_le_mul_of_nonneg_right _ ENNReal.toReal_nonneg
     dsimp only [K]
     have hC' : (S.card:ℝ)≤(C:ℝ) := by exact_mod_cast hC
-    exact add_le_add_right (mul_le_mul_of_nonneg_right
+    exact add_le_add_left (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC' (by norm_num)) hδ)
       (by positivity)) _
   have hG (j : Fin L) : |G a j-G b j|≤K*G b j := by

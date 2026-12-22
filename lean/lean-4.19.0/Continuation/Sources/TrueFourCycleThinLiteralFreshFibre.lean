@@ -62,7 +62,7 @@ theorem off_thin_positive_fresh_root_readback
       degreeGateWordEnd e PL=edge x s ∧ degreeGateWordEnd e PR=edge x t ∧
       (s::U).dropLast++(t::V).reverse=(s::I)++[t] ∧ I.length+1=a+b ∧ F.card=3+k ∧
       let A := (s::I)++[t]
-      A.Chain' (OffThinPhysicalLink G x) ∧
+      A.IsChain (OffThinPhysicalLink G x) ∧
       (∀ (i j : ℕ) (hi : i<A.length) (hj : j<A.length), i<j →
         ¬(i=0 ∧ j=I.length+1) → A[i]≠A[j]) ∧
       (∀ (j : ℕ) (hj : j<A.length), 0<j → j<I.length+1 → A[j]∉F) := by
@@ -125,7 +125,7 @@ theorem off_thin_positive_fresh_root_card_word_fibres
     A.card=∑ P∈W,(offThinNativeFreshWordFibre N d
       (w.1+1+w.2.1) (w.1+1+w.2.2) (w.1+1) (J+1) G base e P.1 P.2).card := by
   intro A W
-  simpa only [Finset.sum_const,nsmul_eq_mul,mul_one] using
+  simpa only [Finset.sum_const,nsmul_eq_mul,mul_one] using!
     off_thin_positive_fresh_root_sum_word_fibres N d J G base e w (fun _=>(1:ℕ))
 
 end

@@ -58,9 +58,9 @@ theorem stopped_marker_alias_next [DecidableEq Q] [DecidableEq K] (kind : Q→K)
     | some z =>
       rcases z with ⟨r',d'⟩
       by_cases hR : r'=q'
-      · simp only [stopWithMarkers,hS,hR,if_true,run] at h ⊢
+      · simp only [stopWithMarkers,hS,hR,ite_true,run] at h ⊢
         exact (List.prefix_cons_inj e').mpr (ih _ _ h)
-      · simp only [stopWithMarkers,hS,hR,if_false,run,Sum.inr.injEq,Prod.mk.injEq] at h ⊢
+      · simp only [stopWithMarkers,hS,hR,ite_false,run,Sum.inr.injEq,Prod.mk.injEq] at h ⊢
         rw [←h.2.2]
         exact ⟨(run get (next (get q'))).1,rfl⟩
 
@@ -92,10 +92,10 @@ theorem stopped_marker_alias_earlier [DecidableEq Q] [DecidableEq K] (kind : Q�
     | some z =>
       rcases z with ⟨r',d'⟩
       by_cases hR : r'=q'
-      · simp only [stopWithMarkers,hS,hR,if_true,run] at h ⊢
+      · simp only [stopWithMarkers,hS,hR,ite_true,run] at h ⊢
         simpa only [List.append_assoc,List.singleton_append] using ih _ s (prior++[e'])
           (fun k q e hh => ⟨(hs k q e hh).1,List.mem_append_left _ (hs k q e hh).2⟩) h
-      · simp only [stopWithMarkers,hS,hR,if_false,run,Sum.inr.injEq,Prod.mk.injEq] at h ⊢
+      · simp only [stopWithMarkers,hS,hR,ite_false,run,Sum.inr.injEq,Prod.mk.injEq] at h ⊢
         obtain ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩ := h
         exact ⟨(hs _ _ _ hS).1,hR,by simpa using (hs _ _ _ hS).2⟩
 

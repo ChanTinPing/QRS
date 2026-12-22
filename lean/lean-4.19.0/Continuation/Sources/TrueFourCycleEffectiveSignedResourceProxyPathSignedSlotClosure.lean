@@ -51,7 +51,7 @@ theorem effective_proxy_signed_slot_closure_rim
   have hMem : edge b a∈g.toFinset := hyx.symm ▸ (r 2).property
   unfold effectiveProxyRimField
   change (if h : b≠a ∧ edge b a∈g.toFinset then P ⟨edge b a,h.2⟩ t else 0)=_
-  rw [dif_pos ⟨hne.symm,hMem⟩]
+  rw [dite_eq_left ⟨hne.symm,hMem⟩]
   exact congrArg (fun e : CutEdge g=>P e t) (Subtype.ext hyx)
 
 #print axioms effective_proxy_signed_slot_closure_rim

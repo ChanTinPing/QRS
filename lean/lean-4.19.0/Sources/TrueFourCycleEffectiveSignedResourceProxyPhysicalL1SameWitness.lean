@@ -27,7 +27,7 @@ theorem effective_proxy_physical_l1_same_witness
       r≤1 ∧ 384/D≤1/2 ∧ P*(36*r+4*δ)+2*P*24*(384/D)≤1/2)
     (hRows : ∀ e : CutEdge g,((edgeHitChoices T e.val).card:ℝ)≤2*D)
     (hFix : ∀ u∈Set.Icc 0 (degreeGateNormHorizon D),
-      ‖exp ℝ ((-u) • physicalTransition g T hw D)‖≤P)
+      ‖exp ((-u) • physicalTransition g T hw D)‖≤P)
     (hα : ∀ e q,Continuous (fun u=>effectiveResourceClampedWeight (physicalCatalog g T hw) K D u e q))
     (hαBand : ∀ u e q,e∈physicalFace g T hw q→
       |effectiveResourceClampedWeight (physicalCatalog g T hw) K D u e q-1|≤δ)
@@ -78,7 +78,7 @@ theorem effective_proxy_physical_l1_same_witness
   let G := fun u=>E.symm (fun e=>∑ q∈Γ.offers e,H u e q)
   have hz : Continuous z := E.symm.continuous.comp hzc
   have hG : Continuous G := E.symm.continuous.comp (continuous_pi fun e=>
-    continuous_finset_sum _ fun q _=>continuous_pi_iff.mp (continuous_pi_iff.mp hHc e) q)
+    continuous_finsetSum _ fun q _=>continuous_pi_iff.mp (continuous_pi_iff.mp hHc e) q)
   have hz0 : z 0=0 := by
     change E.symm (effectiveProxyNativeZ Γ hit (x (effectiveProxyNativeOnPhase D 0)) (effectiveProxyNativeOnPhase D 0))=0
     rw [(effective_proxy_native_phase_init Γ hit x D hD₀ hPriv.paired h0).1,map_zero]
@@ -94,9 +94,7 @@ theorem effective_proxy_physical_l1_same_witness
     unfold r
     have hSQ := Real.sqrt_pos.mpr hD₀
     field_simp [hD₀.ne',hSQ.ne']
-    calc
-      _ = 78*p*D*(Real.sqrt D)^2 := by ring
-      _ = _ := by rw [Real.sq_sqrt hD₀.le]; ring
+    linear_combination (78 * p) * (Real.sq_sqrt hD₀.le)
   have hDer (u : ℝ) (hu : u∈Set.Ioo 0 S) (e : CutEdge g) :
       HasDerivAt (fun v=>z v e) (-(effectiveProxyGateRawIncrement g T hw D α u (Z u) (z u)) e-(G u) e) u := by
     have hu' : u∈Set.Icc 0 S := ⟨hu.1.le,hu.2.le⟩
@@ -125,7 +123,9 @@ theorem effective_proxy_physical_l1_same_witness
     have hM (e : CutEdge g) (q : CutFace T) (_ : q∈Γ.offers e) : 0<M e q := ((hPriv.bounds u hu e).2.2 q).2.2.1
     have HS := effective_proxy_signed_neutral_forcing Γ.offers (Ψ t t) (C₀ t) L M m hD₁ hp hN hu hm hM
       (fun e q _=>(hTimes u hu).2 e q) (hGlob.signed u hu) (hGlob.neutral u hu)
-    simpa only [effectiveResourceL1,G,H,F,effectiveProxyAnalyticOrdinary,hTe u hu] using HS
+    have hEval (f : CutEdge g → ℝ) (e : CutEdge g) : E.symm f e = f e := rfl
+    simpa only [effectiveResourceL1,G,hEval,H,F,effectiveProxyAnalyticOrdinary,hTe u hu,
+      t,L,m,U,V,ψ] using HS
   have hRRow (e : CutEdge g) : (((univ : Finset (CutFace T)).filter (fun q=>e∈R q)).card:ℝ)≤2*D := by
     have HH : ((univ : Finset (CutFace T)).filter (fun q=>e∈R q))=Γ.offers e := by
       ext q

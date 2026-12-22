@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveRelativeCoreFaceWeight
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -23,10 +23,10 @@ theorem effective_core_old_omitted_cap (C : Catalog (E:=E) (T:=T))
   have hq : q≤1/4 := by
     by_cases ha : a∈C.offers e
     · unfold q effectiveRowPresentHit
-      rw [if_pos ha]
+      rw [ite_eq_left ha]
       exact hH a ha
     · unfold q effectiveRowPresentHit
-      rw [if_neg ha]
+      rw [ite_eq_right ha]
       norm_num
   have hDen : 0<1-q := by linarith only [hq]
   have hSurv : C.survive (extendMap K) e t=Real.exp (-s+C.degreeGateNormalLog K h e s) := by

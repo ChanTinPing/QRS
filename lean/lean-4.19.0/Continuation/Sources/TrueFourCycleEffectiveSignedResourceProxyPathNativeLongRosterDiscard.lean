@@ -84,7 +84,7 @@ theorem effective_proxy_native_long_roster_discard (B : ℝ) :
       exact (Real.sqrt_le_sqrt hNN).trans_eq (Real.sqrt_sq (by positivity))
     calc
       _ ≤ 8*(n:ℝ)^2*(2*(n:ℝ)+1) := mul_le_mul_of_nonneg_left
-        (add_le_add_right hS 1) (by positivity)
+        (add_le_add_left hS 1) (by positivity)
       _ ≤ (24:ℝ)*(n:ℝ)^3 := by
         have H := mul_le_mul_of_nonneg_left (show 2*(n:ℝ)+1≤3*(n:ℝ) by linarith)
           (show 0≤8*(n:ℝ)^2 by positivity)

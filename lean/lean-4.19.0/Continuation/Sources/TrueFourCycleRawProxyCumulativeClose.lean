@@ -83,22 +83,24 @@ theorem raw_proxy_cumulative_close (X E E₀ Q W : ℝ→ℝ) (V : ℝ→ℝ→�
   have hOne : (1:ℝ)∈Icc (0:ℝ) 1 := ⟨zero_le_one,le_rfl⟩
   have hRate : (∫ s in (0:ℝ)..1,k s) = 2000000*(D*rawProxyPrimitive (fun t=>Q t^2) 1+1) := by
     unfold k rawProxyPrimitive
-    rw [intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_add ((continuous_const.mul (hQ.pow 2)).intervalIntegrable 0 1)
-        (continuous_const.intervalIntegrable 0 1),
+    have hDQ : Continuous (fun t => D*Q t^2) := continuous_const.mul (hQ.pow 2)
+    have hAdd := intervalIntegral.integral_add (μ := volume) (hDQ.intervalIntegrable 0 1)
+      ((continuous_const : Continuous (fun _ : ℝ => (1:ℝ))).intervalIntegrable 0 1)
+    rw [intervalIntegral.integral_const_mul,hAdd,
       intervalIntegral.integral_const_mul,intervalIntegral.integral_const]
     norm_num
   have hAmount : (∫ s in (0:ℝ)..1, β s) ≤ 180072*(F 1+rawProxyPrimitive E₀ 1) := by
     have hFb := raw_proxy_double_primitive_unit_le E hE hEnon hOne
     have hAt₁ := raw_proxy_primitive_nonneg E₀ hE₀non hOne
     unfold β
-    rw [intervalIntegral.integral_add
-      (((continuous_const.mul hE).add (continuous_const.mul hFc)).intervalIntegrable 0 1)
-      (hE₀.intervalIntegrable 0 1)]
-    rw [intervalIntegral.integral_add
-      ((continuous_const.mul hE).intervalIntegrable 0 1)
-      ((continuous_const.mul hFc).intervalIntegrable 0 1),
-      intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
+    have hE' : Continuous (fun t => 72*E t) := continuous_const.mul hE
+    have hF' : Continuous (fun t => 180000*F t) := continuous_const.mul hFc
+    have hBoth := intervalIntegral.integral_add (μ := volume)
+      ((hE'.add hF').intervalIntegrable 0 1) (hE₀.intervalIntegrable 0 1)
+    have hParts := intervalIntegral.integral_add (μ := volume)
+      (hE'.intervalIntegrable 0 1) (hF'.intervalIntegrable 0 1)
+    simp only [Pi.add_apply] at hBoth hParts
+    rw [hBoth,hParts,intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
     change 72*F 1+180000*rawProxyPrimitive F 1+rawProxyPrimitive E₀ 1≤_
     linarith only [hFb,hAt₁]
   rw [hRate] at hY

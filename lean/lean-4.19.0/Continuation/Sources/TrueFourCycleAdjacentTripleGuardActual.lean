@@ -31,10 +31,10 @@ theorem probability_le_sum_cover
   refine Finset.sum_le_sum (fun w hw=>mul_le_mul_of_nonneg_left ?_ (Q.weight_nonneg w hw))
   have h0 (i : I) : 0≤bit (F i w) := by unfold bit; split <;> norm_num
   cases h : P w
-  · simpa only [h,bit,Bool.false_eq_true,if_false] using Finset.sum_nonneg (fun i _=>h0 i)
+  · simpa only [h,bit,Bool.false_eq_true,ite_false] using Finset.sum_nonneg (fun i _=>h0 i)
   · obtain ⟨i,hi⟩ := hF w h
     have hle := Finset.single_le_sum (s:=Finset.univ) (fun i _=>h0 i) (Finset.mem_univ i)
-    simpa only [h,hi,bit,if_true] using hle
+    simpa only [h,hi,bit,ite_true] using hle
 
 set_option maxHeartbeats 800000 in
 theorem eventually_native_accepted_triple_codegree_tail :
@@ -62,7 +62,7 @@ theorem eventually_native_accepted_triple_codegree_tail :
   let Q := prefixLaw T H g
   have hPos : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
   have hN : 1≤(n:ℝ) := by exact_mod_cast (show 1≤n by omega)
-  have hCap : (cap:ℝ)≤(n:ℝ)^(1/500:ℝ) := by simpa only [cap,Real.rpow_zero,mul_one] using hWide
+  have hCap : (cap:ℝ)≤(n:ℝ)^(1/500:ℝ) := by simpa only [cap,Real.rpow_zero,mul_one] using! hWide
   have hEd := (integer_cut_log_and_edges sharedCutEta_lower_admissible.1.le
     (show sharedCutEta≤(1:ℝ)/2 by norm_num [sharedCutEta]) hn).1
   have hMass : 0<lowerCommonM₀ n-3*(H:ℝ) := (Real.rpow_pos_of_pos hPos _).trans_le hEd

@@ -168,16 +168,16 @@ theorem eventually_actual_native_canonical_cone_cell :
           apply hArg
           by_cases h0 : i=0
           · subst i
-            rw [if_pos rfl]
+            rw [ite_eq_left rfl]
             have hEdge : y.e₀.val = (roots (ρ 0)).val := y.h0.trans hOrder.1.symm
             exact congrArg (fun a : HostEdge G => ({a} : Finset (HostEdge G))) (Subtype.ext hEdge)
-          · rw [if_neg h0]
+          · rw [ite_eq_right h0]
             by_cases h1 : i=1
             · subst i
-              rw [if_pos rfl]
+              rw [ite_eq_left rfl]
               have hEdge : y.e₁.val = (roots (ρ 1)).val := y.h1.trans hOrder.2.1.symm
               exact congrArg (fun a : HostEdge G => ({a} : Finset (HostEdge G))) (Subtype.ext hEdge)
-            · rw [if_neg h1]
+            · rw [ite_eq_right h1]
               have h2 : i=2 := by omega
               subst i
               have hEdge : y.e₂.val = (roots (ρ 2)).val := y.h2.trans hOrder.2.2.symm
@@ -197,7 +197,7 @@ theorem eventually_actual_native_canonical_cone_cell :
         have hSplit := actual_cone_exterior_split_with_named_word y hV.2.1 phys ord
         have hSeed : bareSeed (host g) (fun z=>decide (traceGood (nativeC4Strong n) 0 g z))
             (conePathCore v xs) h=true := by
-          simp [bareSeed,hG',g,G,NativeConeCfg.core_live y]
+          simp [bareSeed,hG',g,NativeConeCfg.core_live y]
         unfold nativeConeCanonicalOwnCell nativeConeCanonicalEffectiveCell nativeConeCanonicalExterior
           nativeConeCanonicalTail actualNativeLongEffectiveLossAtPrefix actualNativeLongNamedEffectiveLossAtPrefix
         dsimp only
@@ -210,8 +210,8 @@ theorem eventually_actual_native_canonical_cone_cell :
             (fun z => decide (traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) z))
             (conePathCore v xs) h = true := hSeed
         dsimp only [τ] at hy hw
-        simp only [if_pos hG',dif_pos hElig',if_pos hCombo,hy,hw,if_pos hSeed']
-        exact hMain.trans (add_le_add_right
+        simp only [ite_eq_left hG',dite_eq_left hElig',ite_eq_left hCombo,hy,hw,ite_eq_left hSeed']
+        exact hMain.trans (add_le_add_left
           (mul_le_mul_of_nonneg_left hSplit (by norm_num)) _)
       · rw [actual_native_cone_own_cell_is_closed_of_invalid _ _ _ _ _ _ _ hV]
         have hE : nativeConeCanonicalEffectiveCell n T v xs roots t h=0 := by
@@ -225,7 +225,7 @@ theorem eventually_actual_native_canonical_cone_cell :
         (OwnedMarkedCore.cone v L xs).valid T (host (physicalCompleteGraph n) h) (roots 0).val) :=
       fun hOk => hBad hOk.1
     simpa only [nativeConeCanonicalOwnCell,nativeConeCanonicalEffectiveCell,
-      if_neg hBad,if_neg hCombo,sub_zero,abs_zero] using hRHS
+      ite_eq_right hBad,ite_eq_right hCombo,sub_zero,abs_zero] using hRHS
 
 end
 end JSP960.TrueFourCycle

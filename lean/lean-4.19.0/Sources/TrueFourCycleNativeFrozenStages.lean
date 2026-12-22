@@ -41,7 +41,7 @@ theorem actual_stages_offer_only (P : Presentation O C g os)
     obtain ⟨a,_,rfl⟩ := List.mem_map.mp hJ
     exact ⟨fun u => x u (a.select u),rfl⟩
   exact ⟨fun J => if hJ : J∈Js.map (fun a=>a.actual P x) then (h J hJ).choose else fun _=>0,
-    fun J hJ => by simp only [dif_pos hJ]; exact (h J hJ).choose_spec⟩
+    fun J hJ => by simp only [dite_eq_left hJ]; exact (h J hJ).choose_spec⟩
 
 theorem finiteTimedHistory_physical_stages (P : Presentation O C g os)
     (core : Finset Offer) (kind : O→OfferType os) (owner : O→HostEdge g)

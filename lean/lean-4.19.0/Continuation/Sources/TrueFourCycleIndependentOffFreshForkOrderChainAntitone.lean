@@ -25,12 +25,12 @@ theorem off_fresh_fork_order_chain_antitone
   dsimp only
   by_cases hkI : i.1<k
   · by_cases hkJ : j.1<k
-    · rw [if_pos hkI,if_pos hkJ]
+    · rw [ite_eq_left hkI,ite_eq_left hkJ]
       exact (hT _ _ hkI hkJ hLt).le
-    · rw [if_pos hkI,if_neg hkJ]
+    · rw [ite_eq_left hkI,ite_eq_right hkJ]
       exact (hCross _ _ hkI (by omega)).le
   · have hkJ : ¬j.1<k := by omega
-    rw [if_neg hkI,if_neg hkJ]
+    rw [ite_eq_right hkI,ite_eq_right hkJ]
     exact (hL _ _ (by omega) (by omega) (by omega)).le
 
 #print axioms off_fresh_fork_order_chain_antitone

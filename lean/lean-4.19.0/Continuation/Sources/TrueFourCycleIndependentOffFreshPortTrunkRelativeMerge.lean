@@ -49,7 +49,7 @@ theorem off_fresh_merge_port_and_trunk_counts {T P Z : Type*}
   have hPay : (trunks.card:ℝ)*((nPorts:ℝ)*β*B)≤((1+α)*A)*((nPorts:ℝ)*β*B) :=
     mul_le_mul_of_nonneg_right hNumber (by positivity)
   rw [show (trunks.card:ℝ)*(nPorts:ℝ)*β*B=(trunks.card:ℝ)*((nPorts:ℝ)*β*B) by ring]
-  refine (add_le_add_right hPay _).trans_eq ?_
+  refine (add_le_add_left hPay _).trans_eq ?_
   ring
 
 #print axioms off_fresh_merge_port_and_trunk_counts

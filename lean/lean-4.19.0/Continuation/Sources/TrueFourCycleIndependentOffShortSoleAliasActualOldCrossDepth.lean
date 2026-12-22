@@ -133,7 +133,6 @@ theorem off_short_old_actual_cross_depth_key
   obtain ⟨K,hK,hLast,hLen⟩ := off_short_old_joined_ends c.s c.t c.y c.L c.R c.endL c.endR
   obtain ⟨K',hK',hLast',hLen'⟩ := off_short_old_joined_ends c'.s c'.t c'.y c'.L c'.R c'.endL c'.endR
   have hQ := congrArg (fun A : Fin ((1+a+b)+1)→Fin N=>List.ofFn (fun i=>(A i).val)) hq
-  dsimp only at hQ
   cases shared with
   | false =>
     have h := c.line

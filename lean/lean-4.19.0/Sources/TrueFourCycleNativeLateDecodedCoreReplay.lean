@@ -51,12 +51,12 @@ theorem first_additional_extra_chart_replays_old_on_its_exact_decoded_core
       oldMarks p⊆(h.birthLog P hHost hCanon hSeed).ordinary :=
     (available_physical_cut_marks_valid P hHost seed seen M p h hCanon hSeed).2
   have hEmpty : (extraSnapshot P seed seen []).card<1 := by
-    simp [extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   obtain ⟨early,late,c,o,hEq,_,H₀,new,_,hJ,hK,F,code,X,hF,_,hDecoder,hCard,hSub⟩ :=
     chronological_capped_geometry_with_exact_active_crossing P hHost seed seen whole H hCanon hN
       hSeed hPos offers sparsity hSparse hInitial 1 oldMarks M.card
       (fun _=>Finset.card_le_card Finset.inter_subset_left) hOrd hEmpty
-      (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hExtra))
+      (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hExtra))
   let L := H₀.birthLog P hHost hCanon hSeed
   let z := visit P c o
   let pivot := edge (z.pivot false) (z.pivot true)
@@ -102,7 +102,7 @@ theorem first_additional_extra_chart_replays_old_on_its_exact_decoded_core
       extraSnapshot P ((F.mapNodes L.visibleShapeNode).decodedScaffold seed ∅)
         (lateDecodedSeen seen (F.mapNodes L.visibleShapeNode)) early=∅ := by
     rw [lateDecodedSeen,hDecodeRows,hDecodeCore]
-    simpa only [preplantRetainedSeen,preplantRetainedPairs,BirthLog.scaffold,Finset.union_empty] using hQ
+    simpa only [preplantRetainedSeen,preplantRetainedPairs,BirthLog.scaffold,Finset.union_empty] using! hQ
   have hj : L.extra.card=0 := by change L.extra.card<1 at hJ; omega
   have hu : new.card=1 := by change L.extra.card+new.card=1 at hK; omega
   change CappedShapeCode n seed.card (L.retainedBirths marks).card L.extra.card new.card

@@ -38,7 +38,7 @@ private theorem effective_proxy_deadline_product_upper
       B^(Fintype.card I)*(∏ i,effectiveDeadlineTail (b i) (d i)) := by
   calc
     _ ≤ ∏ i,B*effectiveDeadlineTail (b i) (d i) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _
         exact ENNReal.toReal_nonneg
       · intro i _
@@ -91,18 +91,18 @@ theorem effective_proxy_coarse_probe_weight_dominance
   constructor
   · unfold effectiveLeftMarkWeight
     split <;> rename_i H
-    · simpa only [if_pos H] using effective_proxy_deadline_product_upper a b hB h d hd
-    · simp only [if_neg H,mul_zero,le_refl]
+    · simpa only [ite_eq_left H] using effective_proxy_deadline_product_upper a b hB h d hd
+    · simp only [mul_zero,le_refl]
   constructor
   · unfold effectiveRightMarkWeight
     split <;> rename_i H
-    · simpa only [if_pos H] using effective_proxy_deadline_product_upper a b hB h e he
-    · simp only [if_neg H,mul_zero,le_refl]
+    · simpa only [ite_eq_left H] using effective_proxy_deadline_product_upper a b hB h e he
+    · simp only [mul_zero,le_refl]
   · unfold effectiveJointMarkWeight
     split <;> rename_i H
-    · simpa only [if_pos H] using
+    · simpa only [ite_eq_left H] using
         effective_proxy_deadline_product_upper a b hB h (fun i=>effectiveDeadlineMerge (d i) (e i)) hde
-    · simp only [if_neg H,mul_zero,le_refl]
+    · simp only [mul_zero,le_refl]
 
 #print axioms effective_proxy_coarse_probe_weight_dominance
 end

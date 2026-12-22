@@ -31,7 +31,7 @@ theorem predictable_scoped_private_read_unpacks
   · cases hc : logicalSeedPort seed ban o with
     | none => simp [predictableScopedReplayClock,ho,hc] at h
     | some f =>
-      simp only [predictableScopedReplayClock,dif_neg ho,hc,Sum.inr.injEq,Prod.mk.injEq] at h
+      simp only [predictableScopedReplayClock,dite_eq_right ho,hc,Sum.inr.injEq,Prod.mk.injEq] at h
       obtain ⟨rfl,rfl⟩ := h
       exact ⟨ho,rfl,rfl⟩
 
@@ -148,7 +148,7 @@ theorem deep_private_cone_fixed_cell_product_kernel [Fintype R] [Fintype Rep]
         (Measure.pi (fun _ : {q : ScopeKeys g os B ban Rep // ¬read q}=>clockMeasure)) := by
   classical
   intro P r read split
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let U := scopedTimedHistory seed ban D Js
   have hRun : MeasurableFibers (P.run : (ScopeKeys g os B ban Rep→ℝ)→_) :=
     (U.stopAtMarkerGuard guard []).readProgram_measurable_from_observed (fun x=>x)

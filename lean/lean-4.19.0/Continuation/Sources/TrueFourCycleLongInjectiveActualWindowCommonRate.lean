@@ -29,7 +29,6 @@ theorem eventually_longInjective_logCut_under_power (K v : ℝ) (hK : 0≤K) (hv
   have hRe : (C+1)*(1/(2*(C+1))*x^v)=x^v/2 := by
     have hC1 : 0<C+1 := by linarith
     field_simp [hC1.ne']
-    ring
   rw [hRe] at H
   change ((⌈C*Real.log x⌉₊:ℕ):ℝ)≤x^v
   refine (Nat.ceil_lt_add_one (mul_nonneg hC hL)).le.trans ?_

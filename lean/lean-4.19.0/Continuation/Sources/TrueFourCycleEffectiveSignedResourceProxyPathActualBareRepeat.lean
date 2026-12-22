@@ -40,7 +40,7 @@ theorem effective_proxy_actual_bare_repeat_bound
     (tendsto_natCast_atTop_atTop (R:=ℝ)))).eventually_le_const hLog
   filter_upwards [hFeat,hRpow,eventually_ge_atTop (1:ℕ)] with N hFeat hRpow hN
   intro g all T hT Γ K J s D hD hg hp hOp u L hLength hLimit A I
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   let δ := (N:ℝ)^(-a)
   let p := 1+δ
   let C := 1+(s:ℝ)*10^s
@@ -62,7 +62,7 @@ theorem effective_proxy_actual_bare_repeat_bound
     calc
       _ ≤ (Real.exp δ)^(L+1) := pow_le_pow_left₀ (by linarith)
         (by unfold p; simpa only [add_comm] using Real.add_one_le_exp δ) _
-      _ = Real.exp (((L+1:ℕ):ℝ)*δ) := by rw [Real.exp_nat_mul]
+      _ = Real.exp (((L+1:ℕ):ℝ)*δ) := by rw [Real.exp_natCast_mul]
       _ ≤ _ := by rw [←Real.exp_log (by norm_num : 0<(2:ℝ))];exact Real.exp_le_exp.mpr hs
   have hA (i j : I) : 0≤A i j := by unfold A effectivePhysicalLink;split <;> positivity
   have hE (i j : I) : |A i j|≤D⁻¹ := by
@@ -77,7 +77,9 @@ theorem effective_proxy_actual_bare_repeat_bound
   have H := effective_proxy_static_repeat_all_payment A s L hLength hD.le hp'
     (inv_nonneg.mpr hD.le) hd hA hRow hCol hE hFlat
   refine H.trans ?_
-  have hEq : D*nV*d*D⁻¹=C := by unfold d;field_simp [hD.ne',hnV.ne']; ring
+  have hEq : D*nV*d*D⁻¹=C := by
+    unfold d
+    field_simp [hD.ne',hnV.ne']
   change ((L:ℝ)+1)^2*((D*nV*d*D⁻¹)*p^(L+1))≤_
   rw [hEq]
   exact mul_le_mul_of_nonneg_left

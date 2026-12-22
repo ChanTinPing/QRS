@@ -47,7 +47,9 @@ theorem off_short_release_step_factor
           Real.rpow_one,Real.sqrt_eq_rpow]
       rw [hPw]
       field_simp [hN.ne', hNs.ne', hm.ne', hh.ne', hHs.ne']
-      linear_combination -(12*C*Real.sqrt N*N^ω*W*R*m*N*h) * (Real.sq_sqrt hh.le)
+      ring_nf
+      rw [Real.sq_sqrt hh.le]
+      ring
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

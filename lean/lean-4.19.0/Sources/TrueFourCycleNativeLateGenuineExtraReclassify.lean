@@ -74,7 +74,7 @@ theorem genuine_preplant_rejection_needs_two_original_extras
     (hFail : extraSnapshot P seed' (seen∪ext) xs≠∅) :
     ∃ e₁∈extraSnapshot P seed seen xs,e₁∉seed' ∧ e₁≠e₀ := by
   rw [actual_preplant_extra_eq_old_sdiff_of_birth_coverage P seen ext xs seed seed' hSeed hKnown hCover] at hFail
-  obtain ⟨e,he⟩ := Finset.nonempty_iff_ne_empty.mpr hFail
+  obtain ⟨e,he⟩ := Finset.ne_empty_iff_nonempty.mp hFail
   obtain ⟨he,hNot⟩ := Finset.mem_sdiff.mp he
   have hne : e≠e₀ := fun h=>hNot (h.symm ▸ hIn)
   exact ⟨e,he,hNot,hne⟩

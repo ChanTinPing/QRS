@@ -20,7 +20,6 @@ theorem longInjective_phase_literal_fork (h : ℝ) (hh : 0<h) (k a b : ℕ) :
   have hS : degreeGateNormHorizon h=h*degreeGatePriorityPrimitive h 1 := by
     unfold degreeGateNormHorizon degreeGatePriorityPrimitive
     field_simp [hh.ne']
-    ring_nf
   rw [hS,longInjectivePhaseTerm,mul_pow]
   rw [show k+1+(a+b)=k+(a+b)+1 by omega,show k+1+a+b=k+(a+b)+1 by omega]
   ring

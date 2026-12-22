@@ -76,7 +76,7 @@ theorem effective_proxy_forecast_actual_private_rows {a v : ℝ}
         H.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hSmall' hm.le)
       have HB : A u w≤2*m := by
         unfold A nativePrefixGradientField
-        rw [if_neg hu]
+        rw [ite_eq_right hu]
         linarith only [H']
       simpa [prefixAdjacency,hu,he] using HB
     · have he' : canonicalEdge (canonicalEdge u.val w.val).1 (canonicalEdge u.val w.val).2∉g := by
@@ -88,7 +88,7 @@ theorem effective_proxy_forecast_actual_private_rows {a v : ℝ}
     · simp [A,nativePrefixGradientField,h]
     have H := late_degree_rootPay_range n base g u w
     unfold A nativePrefixGradientField
-    rw [if_neg h,effective_proxy_forecast_canonical_rootPay n g base hLive]
+    rw [ite_eq_right h,effective_proxy_forecast_canonical_rootPay n g base hLive]
     exact H
   · intro u
     calc

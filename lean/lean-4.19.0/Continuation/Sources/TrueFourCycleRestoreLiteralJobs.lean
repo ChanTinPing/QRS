@@ -53,7 +53,7 @@ theorem restore_rim_initial_extra_zero {O C : Type*} {g : Graph} {os : List Offe
   rw [advance_nil]
   exact sdiff_eq_empty_iff_subset.mpr subset_union_left
 
-private def restoreCappedRimCertificate {n : ℕ} {g : Graph} {os : List Offer}
+def restoreCappedRimCertificate {n : ℕ} {g : Graph} {os : List Offer}
     (seed : Finset Edge) (seen : Finset ℕ) (B K J : ℕ) (fallback : Fin J)
     (x : OfferType os × Fin 1 → ℝ) (D η : ℝ) : Prop :=
   ∃ (u : Fin (2*23*(J*K)+1)) (j : Fin 2)

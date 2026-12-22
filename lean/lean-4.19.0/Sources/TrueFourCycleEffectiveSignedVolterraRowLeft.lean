@@ -19,9 +19,9 @@ theorem effective_signed_row_integral_le (H : ℝ→Matrix I I ℝ) (f : ℝ→�
       (fun j _=>intervalIntegral.abs_integral_le_integral_abs hab)
     _ = ∫ t in a..b,rowAbs (H t) i := by
       unfold rowAbs
-      rw [intervalIntegral.integral_finset_sum (fun j _=>(hH i j).abs.intervalIntegrable _ _)]
+      rw [intervalIntegral.integral_finsetSum (fun j _=>(hH i j).abs.intervalIntegrable _ _)]
     _ ≤ _ := intervalIntegral.integral_mono_on hab
-      ((continuous_finset_sum _ (fun j _=>(hH i j).abs)).intervalIntegrable _ _)
+      ((continuous_finsetSum _ (fun j _=>(hH i j).abs)).intervalIntegrable _ _)
       (hf.intervalIntegrable _ _) h
 
 set_option maxHeartbeats 1900000 in
@@ -42,7 +42,7 @@ theorem effective_nonauto_signed_left_row (F R U : ℝ→Matrix I I ℝ) {a b P 
     apply Continuous.finset_sup'_apply hne
     intro j _
     unfold rowAbs
-    exact continuous_finset_sum _ (fun k _=>(hU j k).abs)
+    exact continuous_finsetSum _ (fun k _=>(hU j k).abs)
   have hSup (s : ℝ) (j : I) : rowAbs (U s) j≤g s := Finset.le_sup' _ (Finset.mem_univ _)
   have hg0 (s : ℝ) : 0≤g s := (Finset.sum_nonneg (fun _ _=>abs_nonneg _)).trans (hSup s i)
   refine (hSup t i).trans (effective_signed_volterra_scalar g hg hab (mul_nonneg hP hδ) ?_ t ht)

@@ -3,7 +3,7 @@ module
 -- Source-only: unrestricted free-endpoint signed mass, with no occupied closing letter.
 public import TrueFourCycleEffectiveAnchorEntrySum
 public import TrueFourCycleEffectiveSignedPrefixSpokeCentre
-public import Mathlib.Analysis.SpecialFunctions.Integrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

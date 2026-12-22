@@ -49,10 +49,13 @@ theorem longInjective_actual_selected_deep_uniform (N q : ℕ) (G : Graph)
     apply List.map_congr_left
     intro z hz
     have h := degree_gate_physical_mark_coeff_exact N d G e τ 1 a.toReal z hz
-    simp only [Bool.and_eq_true_iff,decide_eq_true_eq,DegreeGateDeepMark,Keep]
+    simp only [Bool.and_eq_true_iff,Keep,decide_eq_true_eq]
     split
-    · exact h.symm
-    · rfl
+    · rename_i hdeep
+      erw [ite_eq_left hdeep]
+      exact h.symm
+    · rename_i hdeep
+      erw [ite_eq_right hdeep]
   change |2* (List.map _ (degreeGatePhysicalRootMarks N d G e τ)).sum|≤E d
   rw [hEq]
   exact H

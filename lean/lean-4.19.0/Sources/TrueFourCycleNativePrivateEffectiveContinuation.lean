@@ -29,11 +29,11 @@ theorem earliestLogicalFace_along_private_child
   have hO : (nextCall o).history.back=o.2::o.1.history.back := History.push_back_of_lt _ _ hB
   change ((match (ordinaryPrivateTail ban (nextCall o).history.back).getLast? with
     | none => T.val | some U => U.val) = _)
-  rw [hO,ordinaryPrivateTail,dif_neg ho]
+  rw [hO,ordinaryPrivateTail,dite_eq_right ho]
   unfold earliestLogicalFace
   cases hW : ordinaryPrivateTail ban o.1.history.back with
   | nil =>
-    simp only [hW,List.getLast?_singleton,List.getLast?_nil]
+    simp only [List.getLast?_singleton,List.getLast?_nil]
     rfl
   | cons a as =>
     rw [List.getLast?_cons_cons]

@@ -113,8 +113,9 @@ theorem canonical_actual_mixed_decoded_pairs
         obtain rfl := List.mem_singleton.mp hc
         exact hDepth src hSrc)
     have hJobNd : (mixedJobTrace P k src).Nodup := by
+      change (timed src.get catalog nextCall k src.root src.cutoff).1.Nodup
       cases hYes : (timed src.get catalog nextCall k src.root src.cutoff).2 <;>
-        simpa [timedBook,hYes,mixedJobTrace] using hJobNd'
+        simpa [timedBook,hYes] using hJobNd'
     refine ⟨a,ev,hBsub.nodup hJobNd,?_,⟨ty j,hParBan,hRoot.symm ▸ hPar⟩,?_,?_,?_⟩
     · simpa only [shapeRequestFocus,L.canonical_spoke_recovery j false (hOrient j),
         L.canonical_spoke_recovery j true (hOrient j)] using hFocus

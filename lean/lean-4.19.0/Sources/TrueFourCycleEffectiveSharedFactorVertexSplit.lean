@@ -29,7 +29,7 @@ def effectiveFactorVertexEquiv {L : ℕ} (j : Fin L) : EffectiveFactorVertexKey 
     cases i with
     | inl i =>
       have hi : i.val≤j.val := Nat.le_of_lt_succ i.isLt
-      exact dif_pos hi
+      exact dite_eq_left hi
     | inr i =>
       let a : Fin (L+1) := ⟨i.val,i.isLt.trans_le (Nat.succ_le_succ j.rev.isLt.le)⟩
       have h : ¬a.rev.val≤j.val := by
@@ -39,7 +39,7 @@ def effectiveFactorVertexEquiv {L : ℕ} (j : Fin L) : EffectiveFactorVertexKey 
         dsimp [a]
         omega
       change effectivePathVertexToFactor j a.rev=.inr i
-      simp only [effectivePathVertexToFactor,dif_neg h,Fin.rev_rev]
+      simp only [effectivePathVertexToFactor,dite_eq_right h,Fin.rev_rev]
       rfl
   right_inv i := by
     unfold effectivePathVertexToFactor

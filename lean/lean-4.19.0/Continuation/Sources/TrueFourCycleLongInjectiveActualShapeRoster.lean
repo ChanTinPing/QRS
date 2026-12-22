@@ -24,7 +24,7 @@ theorem longInjective_actual_shape_type_read
     (hz : z∈longInjectiveOrderedCell N d k B L J a b G base τ e hS) :
     z.2.2=τ := by
   by_cases h : L<a∨L<b
-  · rw [longInjectiveOrderedCell,if_pos h] at hz
+  · rw [longInjectiveOrderedCell,ite_eq_left h] at hz
     exact (off_short_literal_ordered_union_read N d k B J J G base τ e hS he z
       (mem_filter.mp hz).1).2.1
   · simp [longInjectiveOrderedCell,h] at hz

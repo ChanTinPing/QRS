@@ -85,8 +85,8 @@ theorem eventually_true_low_forward_square {a : ℝ} (ha : 0<a)
     apply mul_nonneg (sq_nonneg _)
     unfold timeBudget
     exact div_nonneg (Real.log_nonneg (by linarith)) (by positivity)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   refine bounded_forward_charged_second_moment ν os.toFinset pivot row (2*k) (38*ξ) 9 hr
     f charge _ hCard ?_ (1+2*D) (β*timeBudget D) (by linarith) hS ?_
   · intro p r hx

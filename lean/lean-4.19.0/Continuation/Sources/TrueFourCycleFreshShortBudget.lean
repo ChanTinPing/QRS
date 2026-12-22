@@ -35,8 +35,7 @@ theorem off_fresh_short_grid_scale {n h d P J z q : ℝ}
     _ ≤ _ * (Real.sqrt h)⁻¹ := mul_le_mul_of_nonneg_left hq hcoef
     _ = _ := by
       field_simp [hn.ne',hh.ne',hd.ne',hs.ne']
-      rw [mul_assoc (n*d*h) (Real.sqrt h) (Real.sqrt h), Real.mul_self_sqrt hh.le]
-      ring
+      rw [Real.sq_sqrt hh.le]
 
 end
 end JSP960.TrueFourCycle

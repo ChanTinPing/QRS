@@ -24,7 +24,7 @@ theorem restore_master_named_mark_exact {A : Type*} {off : Offer→Bool} {os : L
   by_cases h : T∈os.toFinset
   · rw [physicalTapeExtend_apply os (restoreMasterPhysical z) (⟨T,h⟩ : OfferType os)]
     unfold restoreNamedMark restoreMasterPhysical
-    rw [dif_pos ⟨h,hT⟩]
+    rw [dite_eq_left ⟨h,hT⟩]
     have hBox : (restoreLiteralSplit off os).symm (⟨T,h⟩ : OfferType os) =
         .inl ⟨⟨T,h⟩,hT⟩ := by apply (restoreLiteralSplit off os).injective; simp; rfl
     exact congrArg (Sum.elim z.1 (fun e=>z.2 (.inr e))) hBox
@@ -131,7 +131,7 @@ theorem restore_actual_one_diagonal_packed_ae {n J : ℕ}
         · change physicalTapeExtend os (restoreMasterPhysical z) A ≠ life i
           rw [restore_master_named_mark_exact z A hA]
           unfold restoreNamedMark
-          rw [dif_pos (show A∈os.toFinset ∧ off A=true from ⟨ha,hA⟩)]
+          rw [dite_eq_left (show A∈os.toFinset ∧ off A=true from ⟨ha,hA⟩)]
           exact hn.1 ⟨⟨A,ha⟩,hA⟩ i
         · have hRaw : prio A=0 := by simp [prio,physicalTapeExtend,ha]
           rw [hRaw]

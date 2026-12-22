@@ -79,7 +79,7 @@ theorem off_native_true_root_clean_atom_inputs
   let m : DegreeGateWordOffer := (V,τ)
   let n : DegreeGateWordOffer := (W,τ)
   have hNo := List.nodup_cons.mp hND
-  have hD := List.nodup_append.mp hNo.2
+  have hD := List.nodup_append'.mp hNo.2
   have hDis := List.disjoint_iff_ne.mp hD.2.2
   have hNDA : (s::A).Nodup := List.nodup_cons.mpr ⟨fun h=>hNo.1 (List.mem_append_left _ h),hD.1⟩
   have hNDB : (s::B).Nodup := List.nodup_cons.mpr ⟨fun h=>hNo.1 (List.mem_append_right _ h),hD.2.1⟩

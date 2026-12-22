@@ -63,7 +63,7 @@ theorem effective_proxy_ordinary_analytic_derivative (Γ : Catalog (E:=E) (T:=T)
       filter_upwards [hTn] with v hv
       simp only [g,F,effectiveProxyAnalyticOrdinary,hv]
     apply hf.hasDerivAt_iff.mpr
-    simpa only [if_pos hq,F,effectiveProxyAnalyticOrdinary,Z,hT,t,M,effectiveProxyNativeG] using hp.2 e q
+    simpa only [ite_eq_left hq,F,effectiveProxyAnalyticOrdinary,Z,hT,t,M,effectiveProxyNativeG] using hp.2 e q
 
 #print axioms effective_proxy_ordinary_analytic_derivative
 end

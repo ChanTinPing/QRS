@@ -1,12 +1,15 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set intervalIntegral
 noncomputable section
-set_option linter.unnecessarySeqFocus false
 set_option maxHeartbeats 600000 in
 theorem effective_mixed_signed_vertex_scalar {a b U : ℝ}
     (ha : 0≤a) (hb : 0≤b) (hau : a≤U) :
@@ -39,8 +42,11 @@ theorem effective_mixed_signed_factor_scalar {m U : ℝ} (hm : m≤U) :
 theorem effective_mixed_unsigned_factor_scalar (a b m : ℝ) :
     (∫ x in (0:ℝ)..m,Real.exp (a+b-x)) ≤ Real.exp (a+b) := by
   have hD (x : ℝ) : HasDerivAt (fun y=> -Real.exp (a+b-y)) (Real.exp (a+b-x)) x := by
-    have H := (((hasDerivAt_const x (a+b)).sub (hasDerivAt_id x)).exp).neg
-    convert H using 1 <;> simp
+    have hLinear : HasDerivAt (fun y : ℝ => a+b-y) (-1) x := by
+      change HasDerivAt ((fun _ : ℝ => a+b) - id) _ x
+      simpa using (hasDerivAt_const x (a+b)).sub (hasDerivAt_id x)
+    change HasDerivAt (-(fun y : ℝ => Real.exp (a+b-y))) _ x
+    simpa using hLinear.exp.neg
   have hI : IntervalIntegrable (fun x=>Real.exp (a+b-x)) volume 0 m :=
     (Real.continuous_exp.comp (continuous_const.sub continuous_id)).intervalIntegrable _ _
   rw [integral_eq_sub_of_hasDerivAt (fun x _=>hD x) hI]

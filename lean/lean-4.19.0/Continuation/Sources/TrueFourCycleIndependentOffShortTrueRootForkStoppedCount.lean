@@ -92,7 +92,7 @@ theorem off_short_true_root_fork_live_bank_injection
       (∑ q∈offShortAliasFixedLiveWheelBank N (1+a+b) false,
         hostSeedIndicator (offShortAliasFixedSeed N (1+a+b) false q) G)=(K.card:ℝ) := by
     unfold K
-    simp only [Finset.card_eq_sum_ones,Nat.cast_sum,Nat.cast_one,Finset.sum_filter]
+    simp only [Finset.card_eq_sum_ones,Nat.cast_sum,Finset.sum_filter]
     apply Finset.sum_congr rfl
     intro q _
     unfold hostSeedIndicator

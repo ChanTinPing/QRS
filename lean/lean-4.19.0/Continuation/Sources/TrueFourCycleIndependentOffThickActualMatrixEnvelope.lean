@@ -98,7 +98,7 @@ theorem off_thick_actual_matrix_envelope {a : ℝ} (ha : 0<a) (haη : a/4≤2*sh
     · subst v
       simp [W,offThickNominalMatrix,signedCenter,nativePrefixGradientField,A,prefixAdjacency,mul_nonneg hD hp']
     · have h : W u v-signedCenter A p u v=(M u v-A u v)-(c-p) := by
-        simp only [W,offThickNominalMatrix,signedCenter,if_neg hEq,M,c]
+        simp only [W,offThickNominalMatrix,signedCenter,ite_eq_right hEq,M,c]
         ring
       rw [h]
       have ht := abs_add_le (M u v-A u v) (-(c-p))
@@ -120,7 +120,7 @@ theorem off_thick_actual_matrix_envelope {a : ℝ} (ha : 0<a) (haη : a/4≤2*sh
         |(degree G u.val:ℝ)/p-((N:ℝ)-1)| * p := by
       calc
         _ = |((degree G u.val:ℝ)/p-((N:ℝ)-1))*p| :=
-          congrArg abs (by field_simp [hp.ne']; ring)
+          congrArg abs (by simp only [sub_mul, div_mul_cancel₀ _ (show p ≠ 0 from hp.ne')])
         _ = _ := by rw [abs_mul,abs_of_pos hp]
     rw [H']
     refine H.trans ?_
@@ -129,7 +129,7 @@ theorem off_thick_actual_matrix_envelope {a : ℝ} (ha : 0<a) (haη : a/4≤2*sh
     calc
       _ ≤ (longInjectiveDegreeThreshold N i+1)*p :=
         mul_le_mul_of_nonneg_right (by linarith) hp.le
-      _ = _ := by field_simp [hN0.ne']; ring
+      _ = _ := by field_simp [hN0.ne']
   obtain ⟨hNo,_,hGeo⟩ := complete_accepted_geometry hg.1.1.1.1.2.1
   have hCanon : Canonical G := fun e he=>(hGeo e he).1
   have hFinite : ∀ e∈G,e.2<N := fun e he=>(hGeo e he).2
@@ -179,14 +179,14 @@ theorem off_thick_actual_matrix_envelope {a : ℝ} (ha : 0<a) (haη : a/4≤2*sh
         unfold canonicalEdge
         rw [min_comm v.val u.val,max_comm v.val u.val]
       simp only [W,offThickNominalMatrix,signedCenter,nativePrefixGradientField,
-        if_neg h,if_neg (Ne.symm h),hC]
+        ite_eq_right h,ite_eq_right (Ne.symm h),hC]
   have hZero (u : Fin N) : W u u=0 := by
     simp [W,offThickNominalMatrix,signedCenter,nativePrefixGradientField]
   have hAbs (u v : Fin N) : |W u v|≤2*(A u v+p) := by
     have hE : |signedCenter A p u v|≤A u v+p := by
       by_cases he : u=v
       · simp [signedCenter,he,A,prefixAdjacency,hp']
-      · rw [signedCenter,if_neg he]
+      · rw [signedCenter,ite_eq_right he]
         have hA : 0≤A u v := by unfold A prefixAdjacency; split <;> norm_num
         simp only [sub_zero]
         simpa only [sub_eq_add_neg,abs_neg,abs_of_nonneg hA,abs_of_nonneg hp'] using abs_add_le (A u v) (-p)

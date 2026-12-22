@@ -51,7 +51,7 @@ def nativeTetraBaseSlots (T : Offer) : Fin 3≃{e // e∈faceEdges T} := by
   · intro e
     have hh : e.val=(T.a,T.b)∨e.val=(T.a,T.c)∨e.val=(T.b,T.c) := by
       simpa only [faceEdges,Offer.edges,List.toFinset_cons,List.toFinset_nil,Finset.mem_insert,
-        Finset.not_mem_empty,or_false,false_or,or_left_comm,or_assoc,or_comm] using e.property
+        Finset.notMem_empty,or_false,false_or,or_left_comm,or_assoc,or_comm] using e.property
     rcases hh with ha|hb|hc
     · exact ⟨2,Subtype.ext ha.symm⟩
     · exact ⟨1,Subtype.ext hb.symm⟩
@@ -71,7 +71,7 @@ theorem native_tetra_original_root_perm_exact {T : Offer}
 
 def nativeTetraCanonicalVertices {n : ℕ} (T : Offer) (z : Fin n)
     (hz : z.val∉faceVerts T) (hT : ∀ a∈faceVerts T,a<n) : TetraNativeV n :=
-  ⟨insert z.val (faceVerts T),by rw [Finset.card_insert_of_not_mem hz,faceVerts_card],
+  ⟨insert z.val (faceVerts T),by rw [Finset.card_insert_of_notMem hz,faceVerts_card],
     fun a ha=>by
       rcases Finset.mem_insert.mp ha with rfl|ha
       · exact z.isLt

@@ -32,9 +32,9 @@ theorem effective_tetra_native_life_on_timezero {g : Graph} {os : List Offer} {B
     · obtain ⟨a,_,h⟩ := Finset.mem_image.mp h
       rw [←h]
       exact (hf a).1
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   change P (effectivePortLifeOnBlock (os:=os) (B:=B) ban e d ⁻¹' Ioi 0)=1
-  haveI : IsProbabilityMeasure P := by unfold P; infer_instance
+  have : IsProbabilityMeasure P := by unfold P; infer_instance
   have hM : P (effectivePortLifeOnBlock (os:=os) (B:=B) ban e d ⁻¹' Ioi 0)=P univ :=
     (ae_iff_measure_eq (measurable_effective_port_life_on_block ban e d
       measurableSet_Ioi).nullMeasurableSet).mp hE

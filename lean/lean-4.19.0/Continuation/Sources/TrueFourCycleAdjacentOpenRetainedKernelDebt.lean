@@ -48,7 +48,7 @@ theorem adjacent_open_exact_retained_kernel_debt
       (∑ L∈S,∑ x : I L,if Function.Injective x.val ∧ adjacentEndpointProperChord x
         then P L x else 0)+
       (∑ L∈S,∑ x : I L,|C L x|) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro I ν μ F V J H C hT hCov
   let B (L : ℕ) := ∑ x : AdjacentAnchoredPhysicalWord g u D L a b,
     F L (adjacentAnchoredPhysicalToEndpoint x)
@@ -64,7 +64,7 @@ theorem adjacent_open_exact_retained_kernel_debt
     adjacent_open_physical_word_discard g u hD hG law t s (P L) (hP L) (hCov L hL)
   have hExact (L : ℕ) (hL : L∈S) (w : I L) :
       F L w=H L w-C L w := by
-    letI : ∀ j,IsProbabilityMeasure (ν L w j) := by
+    let : ∀ j,IsProbabilityMeasure (ν L w j) := by
       intro i
       cases i
       · exact inferInstance

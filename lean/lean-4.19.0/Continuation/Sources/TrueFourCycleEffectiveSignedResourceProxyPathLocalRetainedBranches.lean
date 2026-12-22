@@ -61,7 +61,7 @@ theorem effective_proxy_native_retained_local_branches {a v : ℝ}
     effective_proxy_mixed_actual_phase_scale,native_terminal_integer_bounds,
     eventually_ge_atTop (12:ℕ)] with n hActive hNeutral hRow hBand hScale hNum hn
   intro r h g all T D os Γ hGood hg hHost K hK law hLI hLaw U hU V hV L hL t s c' P q i
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   have hD : 1≤D := hNum.1
   have hD₀ : 0<D := zero_lt_one.trans_le hD
   have hDeq : D=sharedBFLD n (lowerCommonSteps n) := by

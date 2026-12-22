@@ -18,7 +18,7 @@ theorem off_fresh_actual_ancestor_vertices_tops
     degreeGateBirthVertices L.toFinset = insert 0 (insert 1 ((L.map Offer.c).toFinset)) := by
   generalize hk : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : e=(0,1)
     · subst e
       simp [degreeGateAncestralBirths,degreeGateBirthVertices]
@@ -36,15 +36,15 @@ theorem off_fresh_actual_ancestor_vertices_tops
         hV (Finset.mem_biUnion.mpr ⟨p,hP,by simp [p,degreeGateBirthParent]⟩)
       have hb : t.b∈degreeGateBirthVertices L.toFinset :=
         hV (Finset.mem_biUnion.mpr ⟨p,hP,by simp [p,degreeGateBirthParent]⟩)
-      rw [degreeGateAncestralBirths,dif_neg h]
+      rw [degreeGateAncestralBirths,dite_eq_right h]
       change degreeGateBirthVertices (L++[t]).toFinset =
         insert 0 (insert 1 (((L++[t]).map Offer.c).toFinset))
       have hApp : (L++[t]).toFinset=insert t L.toFinset := by
         ext u
-        simp [or_comm]
+        simp
       rw [hApp,off_fresh_birth_vertices_insert _ _ ha hb,hRec]
       ext x
-      simp [or_comm,or_left_comm,or_assoc]
+      simp [or_left_comm]
 
 #print axioms off_fresh_actual_ancestor_vertices_tops
 end

@@ -13,7 +13,7 @@ theorem longInjective_matrix_entry_norm {I : Type*} [Fintype I] [DecidableEq I]
     (A : Matrix I I ℝ) (i j : I) : |A i j|≤‖effectiveMatrixCLM A‖ := by
   rw [←effective_euclidean_matrix_entry A i j,←Real.norm_eq_abs]
   exact (PiLp.norm_apply_le _ _).trans
-    (by simpa only [EuclideanSpace.norm_single,norm_one,mul_one] using
+    (by simpa only [PiLp.norm_single,norm_one,mul_one] using
       (effectiveMatrixCLM A).le_opNorm (EuclideanSpace.single j (1:ℝ)))
 
 theorem longInjective_physical_residual_power

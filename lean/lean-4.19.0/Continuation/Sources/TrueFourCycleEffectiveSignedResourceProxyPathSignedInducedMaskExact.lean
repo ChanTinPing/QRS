@@ -43,13 +43,13 @@ theorem effective_proxy_signed_induced_mask_exact
     intro w _
     by_cases hI : effectiveProxyWordInduced u hSort w.val
     · by_cases hR : ∀ j : Fin L,A (w.val j.castSucc) (w.val j.succ)≠0
-      · rw [if_pos ⟨hR,hClose,hI⟩,if_pos hI]
+      · rw [ite_eq_left ⟨hR,hClose,hI⟩,ite_eq_left hI]
       · have hMiss : ∃ j : Fin L,A (w.val j.castSucc) (w.val j.succ)=0 := by
-          push_neg at hR
+          push Not at hR
           exact hR
         have hF := hZero w.val hMiss
         simp only [hF,ite_self]
-    · simp only [hI,and_false,if_false]
+    · simp only [hI,and_false,ite_false]
 
 #print axioms effective_proxy_signed_induced_mask_exact
 end

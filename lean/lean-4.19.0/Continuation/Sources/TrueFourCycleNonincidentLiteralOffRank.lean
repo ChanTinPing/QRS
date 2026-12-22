@@ -27,8 +27,8 @@ theorem off_one_fill_coordinate_eq {I : Type*} (off : I) (x : ClockWithout off�
   classical
   funext j
   cases j with
-  | inl u => simp [Function.comp_def,clockWithoutSumEquiv,fillOffClock,offClockOne,u.property]
-  | inr u => simp [Function.comp_def,clockWithoutSumEquiv,fillOffClock,offClockOne]
+  | inl u => simp [clockWithoutSumEquiv,fillOffClock,offClockOne,u.property]
+  | inr u => simp [clockWithoutSumEquiv,fillOffClock,offClockOne]
 
 /-- Exact physical index specialization. No independence of the bad event
 from the OFF coordinate is assumed, only rank-invariance for the rare tail. -/
@@ -79,7 +79,7 @@ theorem literal_off_one_rare_mass {I : Type*} [Fintype I] (off : I)
       _ = μ (toMeasurable μ Bad) :=
         hSpread.measure_preimage (measurableSet_toMeasurable _ _).nullMeasurableSet
       _ = _ := measure_toMeasurable Bad
-  exact hMass.trans (mul_le_mul_of_nonneg_left hLe (zero_le _))
+  exact hMass.trans (mul_le_mul_of_nonneg_left hLe zero_le)
 
 #print axioms literal_off_one_rare_mass
 end

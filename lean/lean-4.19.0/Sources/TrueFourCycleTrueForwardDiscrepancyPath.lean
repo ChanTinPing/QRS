@@ -72,7 +72,7 @@ theorem common_active_delete_two_live_resources (G : Finset E × Finset E)
         (acceptRight G.2 T=true ∧ T.faces\{e}⊆G.2)) := by
   obtain ⟨e,he,hD⟩ := common_acceptance_diff_reads_a_different_edge G T hSame hAct
   have h2 : (T.faces\{e}).card=2 := by
-    rw [Finset.card_sdiff (Finset.singleton_subset_iff.mpr he),hSize,Finset.card_singleton]
+    rw [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr he),hSize,Finset.card_singleton]
   refine ⟨e,he,hD,h2,?_⟩
   cases hL : acceptLeft G.1 T
   · have hR : acceptRight G.2 T=true := by

@@ -34,6 +34,7 @@ theorem effective_proxy_phase_integral_majorant
     rw [max_eq_right ht0', show 2*(Real.log (1+2*D*t)/2) = Real.log (1+2*D*t) by ring,
       Real.exp_log hLog]
     field_simp [hD.ne']
+    ring
   have huC : Continuous u := by
     unfold u
     have hP : Continuous (fun t : ℝ=>1+2*D*max 0 t) := by fun_prop

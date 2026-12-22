@@ -1,13 +1,81 @@
 module
 
 public import TerminalEdgeMassNativePrefixHitTimeNorm
-public import TerminalEdgeMassNativePrefixHitAggregation
 @[expose] public section
 
 namespace JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open Finset MeasureTheory intervalIntegral JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open scoped Classical BigOperators
 noncomputable section
+
+theorem degree_gate_hit_aggregate_frob {ι : Type*} (G : Graph) (T : Finset Offer)
+    (hT : ∀ q ∈ T, Eligible G q) (U : Finset ι) (b : Edge → ℝ) (W : Offer → ℝ)
+    (A : Edge → Offer → ι → ℝ) (h d B : ℝ) (hh : 0 < h) (hd : 0 ≤ d) (hB : 0 ≤ B)
+    (hRow : ∀ e ∈ G.toFinset, degreeGateIncDegree T e ≤ d)
+    (hW : ∀ e ∈ G.toFinset, ∀ q ∈ T, |b e * W q| ≤ B) :
+    (∑ e ∈ G.toFinset, ∑ τ ∈ U, ((b e / h) *
+      (∑ q ∈ T.filter (fun q => e ∈ q.edges), W q * (∑ f ∈ q.edges.toFinset, A f q τ)))^2) ≤
+      (9 * d * B^2 / h^2) * (∑ q ∈ T, ∑ f ∈ q.edges.toFinset, ∑ τ ∈ U, (A f q τ)^2) := by
+  classical
+  let C (e : Edge) (q : Offer) := if e ∈ q.edges then (b e * W q) / h else 0
+  let F (q : Offer) (τ : ι) := ∑ f ∈ q.edges.toFinset, A f q τ
+  have hEntry (e : Edge) (he : e ∈ G.toFinset) (q : Offer) (hq : q ∈ T) :
+      |(b e * W q) / h| ≤ B / h := by
+    rw [abs_div, abs_of_pos hh]
+    exact div_le_div_of_nonneg_right (hW e he q hq) hh.le
+  have hR (e : Edge) (he : e ∈ G.toFinset) :
+      (∑ q ∈ T, |C e q|) ≤ d * (B / h) := by
+    calc
+      _ = ∑ q ∈ T.filter (fun q => e ∈ q.edges), |(b e * W q) / h| := by
+        simp only [C, apply_ite abs, abs_zero, sum_filter]
+      _ ≤ ∑ q ∈ T.filter (fun q => e ∈ q.edges), B / h :=
+        sum_le_sum fun q hq => hEntry e he q (mem_filter.mp hq).1
+      _ = degreeGateIncDegree T e * (B / h) := by
+        rw [degreeGateIncDegree, sum_const, nsmul_eq_mul]
+      _ ≤ _ := mul_le_mul_of_nonneg_right (hRow e he) (div_nonneg hB hh.le)
+  have hCol (q : Offer) (hq : q ∈ T) :
+      (∑ e ∈ G.toFinset, |C e q|) ≤ 3 * (B / h) := by
+    have hEdges : G.toFinset.filter (fun e => e ∈ q.edges) = q.edges.toFinset := by
+      ext e
+      simp only [mem_filter, List.mem_toFinset]
+      exact ⟨And.right, fun he => ⟨eligible_iff_edges.mp (hT q hq) e he, he⟩⟩
+    calc
+      _ = ∑ e ∈ G.toFinset.filter (fun e => e ∈ q.edges), |(b e * W q) / h| := by
+        simp only [C, apply_ite abs, abs_zero, sum_filter]
+      _ ≤ ∑ e ∈ G.toFinset.filter (fun e => e ∈ q.edges), B / h :=
+        sum_le_sum fun e he => hEntry e (mem_filter.mp he).1 q hq
+      _ = _ := by
+        simp only [hEdges, sum_const, nsmul_eq_mul, degree_gate_offer_card, Nat.cast_ofNat]
+  have hInner (q : Offer) (τ : ι) :
+      (F q τ)^2 ≤ 3 * (∑ f ∈ q.edges.toFinset, (A f q τ)^2) := by
+    have hc := sum_mul_sq_le_sq_mul_sq q.edges.toFinset (fun _ => (1 : ℝ)) (fun f => A f q τ)
+    simpa only [F, one_mul, one_pow, sum_const, nsmul_eq_mul, mul_one,
+      degree_gate_offer_card, Nat.cast_ofNat] using hc
+  have hF :
+      (∑ q ∈ T, ∑ τ ∈ U, (F q τ)^2) ≤
+        3 * (∑ q ∈ T, ∑ f ∈ q.edges.toFinset, ∑ τ ∈ U, (A f q τ)^2) := by
+    calc
+      _ ≤ ∑ q ∈ T, ∑ τ ∈ U, 3 * (∑ f ∈ q.edges.toFinset, (A f q τ)^2) :=
+        sum_le_sum fun q _ => sum_le_sum fun τ _ => hInner q τ
+      _ = _ := by
+        simp only [← mul_sum]
+        congr 1
+        exact sum_congr rfl fun _ _ => sum_comm
+  have hRead (e : Edge) (τ : ι) :
+      (b e / h) * (∑ q ∈ T.filter (fun q => e ∈ q.edges), W q * F q τ) =
+        ∑ q ∈ T, C e q * F q τ := by
+    rw [mul_sum]
+    simp only [C, ite_mul, zero_mul, ← sum_filter]
+    refine sum_congr rfl fun q _ => ?_
+    ring
+  calc
+    _ = ∑ e ∈ G.toFinset, ∑ τ ∈ U, (∑ q ∈ T, C e q * F q τ)^2 := by
+      simp only [← hRead, F]
+    _ ≤ (d * (B / h) * (3 * (B / h))) * (∑ q ∈ T, ∑ τ ∈ U, (F q τ)^2) :=
+      degree_gate_frobenius_schur G.toFinset T U C F _ _ (by positivity) hR hCol
+    _ ≤ _ := (mul_le_mul_of_nonneg_left hF (by positivity)).trans_eq (by
+      rw [show 9 * d * B^2 / h^2 = 9 * d * (B / h)^2 by rw [div_pow, mul_div_assoc]]
+      ring)
 
 theorem degree_gate_hit_residual_closure (G : Graph) (T : Finset Offer)
     (hT : ∀ q∈T,Eligible G q) (s h d B L P E₀ : ℝ)

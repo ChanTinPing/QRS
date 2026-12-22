@@ -38,7 +38,7 @@ theorem higher_off_series_beta_bound {X d : ℝ} (C : ℕ)
     (1+2*d)^(4*C) ≤ Real.exp ((1/1000000:ℝ)*X) := by
   have hC' : (C:ℝ)≤46 := by exact_mod_cast hC
   have hA : 0≤Real.log (1+2*d) := Real.log_nonneg (by linarith)
-  rw [← Real.exp_log (by positivity : 0<1+2*d), ← Real.exp_nat_mul]
+  rw [← Real.exp_log (by positivity : 0<1+2*d), ← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   push_cast
   nlinarith [mul_nonneg (sub_nonneg.mpr hC') hA]

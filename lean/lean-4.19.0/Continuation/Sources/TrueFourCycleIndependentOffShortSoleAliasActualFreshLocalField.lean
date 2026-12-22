@@ -44,7 +44,7 @@ theorem off_short_fresh_actual_local_field_split
   rw [←mul_assoc,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro a _
-  simp only [Nat.cast_sum,Finset.mul_sum]
+  simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro shared _
   rw [neg_eq_neg_one_mul,mul_pow]

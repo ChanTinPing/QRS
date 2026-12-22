@@ -54,9 +54,11 @@ theorem word_only_old_bit_at_index
   | cons a tail ih =>
       refine Fin.cases ?_ (fun j=>?_ ) i
       · change decide ((visit P a.caller a.offer).third∈seen)=true ↔ _
-        simp [forwardOldJobs,forwardPaidCompilation]
+        simp only [forwardOldJobs,Finset.mem_filter,Finset.mem_univ,true_and]
+        simp [forwardPaidCompilation]
       · have hh := ih (insert (visit P a.caller a.offer).third seen) j
-        simpa [word_only_exact_visits,wordOldBits,forwardOldJobs,List.take_succ_cons,
+        simp only [forwardOldJobs,Finset.mem_filter,Finset.mem_univ,true_and] at hh ⊢
+        simpa [word_only_exact_visits,wordOldBits,List.take_succ_cons,
            forwardPaidCompilation,forwardPaidBlock,advance_append,timed] using hh
 
 end

@@ -97,7 +97,7 @@ theorem effective_proxy_native_neutral_fixed_mixed {a v c : ℝ}
       intro hh
       have hh' := hRi (Subtype.ext (hx'.symm.trans (hh.trans hy')))
       have hn := congrArg Fin.val hh'
-      simp only [Fin.val_zero,Fin.val_succ] at hn
+      simp only [Fin.val_zero] at hn
       omega
     let P := EffectiveProxyOccupiedWordFibre (D:=D) k u x y hSort
     let ν (p : P) := effectiveLabelPathLifetimes p.val (fun e=>law e.val) (effectiveProxyFullRimLaw g u law)

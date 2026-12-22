@@ -42,7 +42,7 @@ theorem eventually_restore_literal_packet_with_full_coverage :
   intro w hw hF
   have h : traceGood (nativeC4Strong n) 0 g w ∧ restoreRimSeed (host g w) a b c d=F := ⟨hw,hF⟩
   unfold cfg
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   refine ⟨_,rfl,?_⟩
   exact restore_packet_of_host_covers_all a b c d T (host g w) F h.2 _ _ _ _ _
 

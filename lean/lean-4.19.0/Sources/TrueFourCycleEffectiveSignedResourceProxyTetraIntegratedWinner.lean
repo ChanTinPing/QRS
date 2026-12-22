@@ -51,7 +51,8 @@ theorem effective_proxy_tetra_integrated_winner
   calc
     _ = ∫ x in (0:ℝ)..t, M x*(1-Z x) := by
       simp_rw [mul_sub,mul_one]
-      rw [intervalIntegral.integral_sub (hMc.intervalIntegrable _ _) ((hMc.mul hZc).intervalIntegrable _ _)]
+      rw [intervalIntegral.integral_sub (g := fun x => M x * Z x)
+        (hMc.intervalIntegrable _ _) ((hMc.mul hZc).intervalIntegrable _ _)]
     _ ≤ ∫ x in (0:ℝ)..t, M x*(F₁ x+F₂ x) :=
       intervalIntegral.integral_mono_on ht ((hMc.mul (continuous_const.sub hZc)).intervalIntegrable _ _)
         ((hMc.mul (hF₁.add hF₂)).intervalIntegrable _ _)

@@ -23,7 +23,7 @@ theorem raw_marginal_on_ambient (S K : Finset Offer) (hKS : K⊆S)
   have hM := clock_marginal_embedding clockMeasure j
   let f := fun x : K→ℝ=>offSurvival K.toList (rosterClock K x) g e t
   have hMeas : Measurable f := measurable_offSurvival_array K g e t
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have ha : ∀ᵐ x : S→ℝ ∂μ, f (x ∘ j)=offSurvival K.toList (rosterClock S x) g e t := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=S) clockMeasure] with x hi
     unfold f offSurvival
@@ -33,11 +33,11 @@ theorem raw_marginal_on_ambient (S K : Finset Offer) (hKS : K⊆S)
       · intro A hA B hB he
         have ha := Finset.mem_toList.mp hA
         have hb := Finset.mem_toList.mp hB
-        simp only [rosterClock,dif_pos ha,dif_pos hb,Function.comp_apply] at he
+        simp only [rosterClock,dite_eq_left ha,dite_eq_left hb,Function.comp_apply] at he
         exact congrArg Subtype.val (hi he)
       · intro T hT
         have ht := Finset.mem_toList.mp hT
-        simp only [rosterClock,dif_pos ht,dif_pos (hKS ht),Function.comp_apply,j]
+        simp only [rosterClock,dite_eq_left ht,dite_eq_left (hKS ht),Function.comp_apply,j]
         rfl
     rw [hEq]
   calc
@@ -66,8 +66,8 @@ theorem direct_actual_two_incident_residual (S : Finset Offer) (A B : Offer)
   rw [hK] at hRA
   rw [← hRA, ← actual_single_gate_residual (S.erase A) B hBA g hg heB ht]
   let μ : Measure (S→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let F (J : Finset Offer) (x : S→ℝ) := offSurvival J.toList (rosterClock S x) g e t
   have hi (J : Finset Offer) : Integrable (F J) μ :=
     integrable_scan_bit μ (measurable_scan_two_lists J.toList (rosterClock S)
@@ -86,14 +86,14 @@ theorem direct_actual_two_incident_residual (S : Finset Offer) (A B : Offer)
   rw [← integral_add ((hi K).sub (hi (S.erase B))) ((hi K).sub (hi (S.erase A)))]
   apply integral_mono_ae ((hi K).sub (hi S))
     (((hi K).sub (hi (S.erase B))).add ((hi K).sub (hi (S.erase A))))
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   filter_upwards [PriorityClockLaw.ae_injective (I:=S) clockMeasure] with x hx
   let p := rosterClock S x
   have hI : Set.InjOn p {U | U∈S.toList} := by
     intro U hU V hV h
     have hu := Finset.mem_toList.mp hU
     have hv := Finset.mem_toList.mp hV
-    simp only [p,rosterClock,dif_pos hu,dif_pos hv] at h
+    simp only [p,rosterClock,dite_eq_left hu,dite_eq_left hv] at h
     exact congrArg Subtype.val (hx h)
   have reorder (J : Finset Offer) (keep : Offer→Bool)
       (hJ : ∀ U,U∈J↔U∈S ∧ keep U=true) :

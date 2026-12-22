@@ -68,13 +68,13 @@ theorem actual_named_and_private_paid_cell_factorial_with_unit_box_old_density
   let f := fun x=>if x∈box then freshOld x else 0
   have hBox : MeasurableSet box := by
     change MeasurableSet {x : P₀→ℝ | ∀ j,x j∈Icc (0:ℝ) 1}
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact MeasurableSet.iInter (fun j=>measurable_pi_apply j measurableSet_Icc)
   have hu : Measurable u := hu₀.ite hBox measurable_const
   have hf : Measurable f := hFresh.ite hBox measurable_const
   have hUF (x : P₀→ℝ) : u x*f x≤w x := by
     by_cases h : x∈box
-    · simpa only [u,f,h,if_true] using hDom x h
+    · simpa only [u,f,h,ite_true] using hDom x h
     · simp [u,f,h]
   have hBoxOf (y : L) (t : P₁→ℝ) (ht : (oldPin y,t)∈chamber) : oldPin y∈box := by
     intro j
@@ -83,7 +83,7 @@ theorem actual_named_and_private_paid_cell_factorial_with_unit_box_old_density
     simpa [S,MeasurableEquiv.piEquivPiSubtypeProd,j.property] using h
   exact actual_named_and_private_paid_cell_factorial old new hDis D hD β₀ β₁ G hG read accept a fuel hCap
     key oldPin hPin u f hu hf hOld hUF horizon hHor (fun y t ht=>by
-      simpa only [f,if_pos (hBoxOf y t ht)] using hProd y t ht)
+      simpa only [f,ite_eq_left (hBoxOf y t ht)] using hProd y t ht)
 
 end
 end JSP960.TrueFourCycle

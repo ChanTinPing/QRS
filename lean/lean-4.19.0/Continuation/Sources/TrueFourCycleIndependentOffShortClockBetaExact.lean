@@ -17,19 +17,19 @@ private theorem shortDP_cont (m : ℕ) : Continuous (shortDP m) := by
 
 private theorem shortDP_succ_deriv (m : ℕ) (x : ℝ) :
     HasDerivAt (shortDP (m+1)) (shortDP m x) x := by
-  unfold shortDP
-  convert (((hasDerivAt_id x).pow (m+1)).div_const ((m+1).factorial:ℝ)) using 1
-  simp only [id_eq, Nat.add_sub_cancel, Nat.factorial_succ, Nat.cast_mul]
-  have h₁ : ((m+1:ℕ):ℝ) ≠ 0 := by positivity
-  have h₂ : (m.factorial:ℝ) ≠ 0 := by positivity
-  field_simp
-  ring
+  have h := ((hasDerivAt_id x).pow (m+1)).div_const ((m+1).factorial:ℝ)
+  change HasDerivAt (shortDP (m+1))
+    ((m+1:ℕ)*x^(m+1-1)*1/((m+1).factorial:ℝ)) x at h
+  rw [Nat.add_sub_cancel,mul_one,Nat.factorial_succ,Nat.cast_mul,
+    mul_div_mul_left _ _ (by positivity : ((m+1:ℕ):ℝ) ≠ 0)] at h
+  exact h
 
 private theorem shortDP_back (k : ℕ) (S x : ℝ) :
     HasDerivAt (fun u=>-shortDP (k+1) (S-u)) (shortDP k (S-x)) x := by
   have h := ((shortDP_succ_deriv k (S-x)).comp x ((hasDerivAt_const x S).sub
     (hasDerivAt_id x))).neg
-  simpa only [Function.comp_def,zero_sub,mul_neg,mul_one,neg_neg] using h
+  simp only [Function.comp_def,zero_sub,mul_neg,mul_one,neg_neg] at h
+  exact h
 
 /-- Exact beta convolution of the two clock divided powers, also at
 zero horizon. There is no upper bound or lost combinatorial factor. -/

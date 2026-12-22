@@ -130,7 +130,7 @@ theorem actual_marked_tetra_exterior_rejection_is_covered_by_finite_chart
   have hOldClean : extraSnapshot P seed seen old=∅ := by
     let U := scopedCatalogueAnswerHistory catalog seed ban q Js
     have hNil : good [] := by
-      simp [good,P,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+      simp [good,P,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
     exact U.markerGuard_all_available_prefixes_good good x [] hNil List.prefix_rfl
   have hCore := decoded_clean_chart_scaffold_from_exact_old_rows _ M F hRows'
   refine ⟨b,s,flag,code',j,F,M,X,z,w.take (l-1),Y,l,?_,?_,hLen,hCode',hSize,hXG,hj,hM,

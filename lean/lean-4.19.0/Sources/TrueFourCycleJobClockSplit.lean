@@ -16,7 +16,8 @@ def labelledClockStep {J : ℕ} (job : X → Fin J) (clock : X → V) (x y : X) 
   job x < job y ∨ job x = job y ∧ clock y < clock x
 
 theorem labelledClockStep_trans {J : ℕ} (job : X → Fin J) (clock : X → V) :
-    Transitive (labelledClockStep job clock) := by
+    ∀ ⦃a b c⦄, labelledClockStep job clock a b →
+      labelledClockStep job clock b c → labelledClockStep job clock a c := by
   rintro a b c (hab | ⟨hab,hx⟩) (hbc | ⟨hbc,hy⟩)
   · exact Or.inl (hab.trans hbc)
   · exact Or.inl (hbc ▸ hab)
@@ -28,10 +29,10 @@ def clockJobPiece {J : ℕ} (job : X → Fin J) (p : List X) (j : Fin J) : List 
 
 theorem actual_job_split_strict_order {J : ℕ} (job : X → Fin J)
     (clock : X → V) (p : List X)
-    (h : p.Chain' (labelledClockStep job clock)) :
+    (h : p.IsChain (labelledClockStep job clock)) :
     ∀ j, (clockJobPiece job p j).Pairwise (fun a b => clock b < clock a) := by
-  letI : IsTrans X (labelledClockStep job clock) := ⟨fun _ _ _ h₁ h₂ => labelledClockStep_trans job clock h₁ h₂⟩
-  have hBig := List.chain'_iff_pairwise.mp h
+  let : IsTrans X (labelledClockStep job clock) := ⟨fun _ _ _ h₁ h₂ => labelledClockStep_trans job clock h₁ h₂⟩
+  have hBig := List.isChain_iff_pairwise.mp h
   intro j
   have hSmall := hBig.sublist (List.filter_sublist (l:=p) (p:=fun x => decide (job x = j)))
   apply hSmall.imp_of_mem
@@ -45,14 +46,14 @@ theorem actual_job_split_strict_order {J : ℕ} (job : X → Fin J)
 
 theorem true_birth_chain_mixed_clock_split {J : ℕ} (job : X → Fin J) (clock : X → V)
     (p : List X)
-    (hJobs : p.Chain' (fun a b => job a ≤ job b))
-    (hLocal : p.Chain' (fun a b => job a = job b → clock b < clock a)) :
+    (hJobs : p.IsChain (fun a b => job a ≤ job b))
+    (hLocal : p.IsChain (fun a b => job a = job b → clock b < clock a)) :
     ∀ j, (clockJobPiece job p j).Pairwise (fun a b => clock b < clock a) := by
   apply actual_job_split_strict_order
-  apply List.chain'_iff_get.mpr
+  apply List.isChain_iff_getElem.mpr
   intro i hi
-  have hJ := List.chain'_iff_get.mp hJobs i hi
-  have hC := List.chain'_iff_get.mp hLocal i hi
+  have hJ := List.isChain_iff_getElem.mp hJobs i hi
+  have hC := List.isChain_iff_getElem.mp hLocal i hi
   rcases lt_or_eq_of_le hJ with hlt | heq
   · exact Or.inl hlt
   · exact Or.inr ⟨heq,hC heq⟩

@@ -18,13 +18,13 @@ theorem restore_homogeneous_mark_abs_window (D c t s : ℝ) (hD : 0<D)
   have hQ := restore_benchmark_unit_bounded D 1 hD zero_le_one
   have hV (i : Fin 4) : v i∈Icc (0:ℝ) 1 := by
     by_cases h : i∈l
-    · simpa only [v,if_pos h] using (show Q∈Icc (0:ℝ) 1 from ⟨hQ.1.le,hQ.2⟩)
+    · simpa only [v,ite_eq_left h] using (show Q∈Icc (0:ℝ) 1 from ⟨hQ.1.le,hQ.2⟩)
     · simp [v,h]
   have hC (u : ℝ) (hu : u∈Icc (0:ℝ) 1) : |C u|≤3 := by
     obtain ⟨h₀,h₁⟩ := restore_benchmark_unit_bounded D u hD hu.1
     have hQ2 : Q^2≤1 := by simpa using pow_le_pow_left₀ hQ.1.le hQ.2 2
     have hU2 : (benchmark D u)^2≤1 := by simpa using pow_le_pow_left₀ h₀.le h₁ 2
-    refine (abs_add _ _).trans ?_
+    refine (abs_add_le _ _).trans ?_
     rw [show -(Q^2)*benchmark D u=-(Q^2*benchmark D u) by ring,abs_neg,abs_of_nonneg (by positivity),
       abs_of_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hc.1) hQ.1.le) (sq_nonneg _))]
     have hA : Q^2*benchmark D u≤1 := (mul_le_mul hQ2 h₁ h₀.le (by norm_num)).trans_eq (by norm_num)
@@ -37,20 +37,20 @@ theorem restore_homogeneous_mark_abs_window (D c t s : ℝ) (hD : 0<D)
       |if on then C u*((v i-c)*(v j-c)) else 0|≤3 := by
     cases on
     · norm_num
-    · simp only [if_true,abs_mul (C u) ((v i-c)*(v j-c))]
+    · simp only [ite_true,abs_mul (C u) ((v i-c)*(v j-c))]
       exact (mul_le_mul (hC u hu) (restore_centered_pair_abs_le c _ _ hc (hV i) (hV j))
         (abs_nonneg _) (by norm_num)).trans_eq (by norm_num)
   have hJoint : |if onL && onR then Q^4*benchmark D (max t s) else 0|≤1 := by
     by_cases h : onL && onR
     · have hM := restore_benchmark_unit_bounded D (max t s) hD (ht.1.trans (le_max_left _ _))
-      rw [if_pos h,abs_of_nonneg (mul_nonneg (pow_nonneg hQ.1.le _) hM.1.le)]
+      rw [ite_eq_left h,abs_of_nonneg (mul_nonneg (pow_nonneg hQ.1.le _) hM.1.le)]
       exact (mul_le_mul (by simpa using pow_le_pow_left₀ hQ.1.le hQ.2 4) hM.2 hM.1.le
         (by norm_num)).trans_eq (by norm_num)
     · simp [h]
   change |(if onL then C t*((v 2-c)*(v 3-c)) else 0)+
     (if onR then C s*((v 0-c)*(v 1-c)) else 0)+
     (if onL && onR then Q^4*benchmark D (max t s) else 0)|≤7
-  exact (abs_add _ _).trans ((add_le_add ((abs_add _ _).trans
+  exact (abs_add_le _ _).trans ((add_le_add ((abs_add_le _ _).trans
     (add_le_add (hS 2 3 t ht onL) (hS 0 1 s hs onR))) hJoint).trans_eq (by norm_num))
 
 set_option maxHeartbeats 1150000 in
@@ -104,7 +104,7 @@ theorem restore_packed_mark_averaged_calibration {X : Type*} [MeasurableSpace X]
     have hL := hBQ.comp hu
     have hR := hBQ.comp hv
     have hZ := hBQ.comp (hu.max hv)
-    cases onL <;> cases onR <;> simp only [Bool.true_and,Bool.false_and,Bool.false_eq_true,if_true,if_false] <;> fun_prop
+    cases onL <;> cases onR <;> simp only [Bool.true_and,Bool.false_and,Bool.false_eq_true,ite_true,ite_false] <;> fun_prop
   have hQi : Integrable Q μ := by
     refine (integrable_const (7:ℝ)).mono' hQm.aestronglyMeasurable ?_
     filter_upwards [τ] with x hx

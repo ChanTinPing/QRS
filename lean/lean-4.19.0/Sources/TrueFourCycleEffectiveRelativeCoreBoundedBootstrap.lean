@@ -16,7 +16,7 @@ theorem effective_core_fixed_relative_bootstrap_bounded_sup {V : Type*}
     (hGate : max (4*B) (2*(P*S*C)*(G+8*B))<τ)
     (hz0 : z 0=0) (hy0 : y 0=0)
     (hz : Continuous z) (hy : Continuous y) (hy₀ : ∀ s∈Icc 0 S,0≤y s)
-    (hOp : ∀ s∈Icc 0 S,‖NormedSpace.exp ℝ (s • A)‖≤P)
+    (hOp : ∀ s∈Icc 0 S,‖NormedSpace.exp (s • A)‖≤P)
     (hDeriv : ∀ t∈Icc 0 S,effectiveCoreRelativeStop z y τ t →
         ContinuousOn F (Icc 0 t) ∧ ∀ s∈Ioo 0 t,HasDerivAt z (A (z s)+F s) s)
     (hErr : ∀ t∈Icc 0 S,effectiveCoreRelativeStop z y τ t →

@@ -18,7 +18,7 @@ theorem effective_tetra_live_role_permute (p : Equiv.Perm (Fin 3))
   have hL (m : Fin 3→ℝ) (d : TetraPortKey→ℝ) (j : Fin 3) :
       liveGate tetraGreedyResources m d j ↔
       m j<d (.inl j) ∧ ∀ k : Fin 3,k≠j→m j<d (.inr k) := by
-    simp [liveGate,tetraGreedyResources,Finset.forall_mem_insert,Finset.forall_mem_map]
+    simp [liveGate,tetraGreedyResources]
   rw [hL,hL]
   change (_ ∧ (∀ j : Fin 3,j≠i→mark (p i)<life (.inr (p j)))) ↔
     (_ ∧ (∀ j : Fin 3,j≠p i→mark (p i)<life (.inr j)))

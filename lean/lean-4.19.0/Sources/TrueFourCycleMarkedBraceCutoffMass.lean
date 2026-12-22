@@ -49,7 +49,7 @@ theorem activePassiveBrace_short_support_failure_mass {d : ℕ} {S : Finset Offe
                 (hybrid x (i.val+1)) (hybrid x i.val)))} ≤
       ((d * 2 * (6*B)^cutoff : ℕ) : ℝ≥0∞) * (cutoff.factorial : ℝ≥0∞)⁻¹ := by
   let μ := BookPrivateCavity.clockMeasure
-  letI : NoAtoms μ := by unfold μ BookPrivateCavity.clockMeasure; infer_instance
+  let : NullSingletonClass μ := by unfold μ BookPrivateCavity.clockMeasure; infer_instance
   have H := Filter.eventually_all.mpr (fun i : Fin d =>
     ae_activePassiveBrace_has_two_paths_at label g hg hinit hF a b c i capacity cutoff
       t₁ t₂ t₃ h₁ h₂ h₃)

@@ -59,8 +59,7 @@ theorem effective_proxy_boundary_spoke_positive {k : ℕ}
     have X := effective_proxy_uniform_arm_unit w hW hB a t
     have hPA := mul_nonneg hP.1 X.1
     exact ⟨mul_nonneg (mul_nonneg H.1 R.1) hPA,
-      mul_le_one₀ (mul_le_one₀ (H.2.2.trans M.2) R.1 R.2) hPA
-        (mul_le_one₀ hP.2 X.1 X.2)⟩
+      ((mul_le_of_le_one_left hPA (((mul_le_of_le_one_left R.1 (H.2.2.trans M.2)).trans R.2))).trans (((mul_le_of_le_one_left X.1 hP.2).trans X.2)))⟩
   have hAI : IntervalIntegrable A volume 0 t := by
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht0]
     exact (integrable_const (1:ℝ)).mono' hMeas.aestronglyMeasurable
@@ -95,7 +94,6 @@ theorem effective_proxy_boundary_spoke_positive {k : ℕ}
     _ = (P*offLifetimeTail m s)*((κ^2)^k*κ/(D^k*D))*
       ((Real.exp (-x)*Real.exp (2*x))*((U-x)^k/(k.factorial:ℝ))) := by
         field_simp [hD.ne',hk]
-        ring
     _ = _ := by rw [hE]
 
 #print axioms effective_proxy_boundary_spoke_positive

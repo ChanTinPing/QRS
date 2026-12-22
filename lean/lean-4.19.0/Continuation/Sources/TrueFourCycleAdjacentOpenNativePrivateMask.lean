@@ -26,11 +26,11 @@ theorem adjacent_open_native_private_entry_envelope {n : ℕ}
   · by_cases hG : edge x.val y.val∈g
     · have hF : canonicalEdge x.val y.val∈g.toFinset := List.mem_toFinset.mpr hG
       have hLive : x≠y ∧ canonicalEdge x.val y.val∈g.toFinset := ⟨hxy,hF⟩
-      rw [if_pos hG]
-      simp only [signedCenter,hxy,if_false,sub_zero,adjacentNativePrivateAdjacency,dif_pos hLive]
+      rw [ite_eq_left hG]
+      simp only [signedCenter,hxy,ite_false,sub_zero,adjacentNativePrivateAdjacency,dite_eq_left hLive]
       refine (abs_sub _ _).trans ?_
       rw [abs_of_nonneg hc,add_comm c]
-      exact add_le_add_right (hm ⟨_,hF⟩) _
+      exact add_le_add_left (hm ⟨_,hF⟩) _
     · have hF : canonicalEdge x.val y.val∉g.toFinset := fun h=>hG (List.mem_toFinset.mp h)
       simp [signedCenter,adjacentNativePrivateAdjacency,hF,hxy,hG,abs_of_nonneg hc]
 

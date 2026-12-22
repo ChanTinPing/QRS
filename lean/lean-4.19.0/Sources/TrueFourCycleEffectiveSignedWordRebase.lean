@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveSignedWordRelative
+import Mathlib.Tactic.Linarith
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

@@ -20,8 +20,8 @@ theorem effective_proxy_bounded_integrable_rectangle
     IntervalIntegrable (fun x=>∫ y in (0:ℝ)..b,F x y) volume 0 a := by
   let μ : Measure ℝ := volume.restrict (Ioc 0 a)
   let ν : Measure ℝ := volume.restrict (Ioc 0 b)
-  letI : IsFiniteMeasure μ := ⟨by simp [μ,Measure.restrict_apply,Real.volume_Ioc]⟩
-  letI : IsFiniteMeasure ν := ⟨by simp [ν,Measure.restrict_apply,Real.volume_Ioc]⟩
+  let : IsFiniteMeasure μ := ⟨by simp [μ,Measure.restrict_apply,Real.volume_Ioc]⟩
+  let : IsFiniteMeasure ν := ⟨by simp [ν,Measure.restrict_apply,Real.volume_Ioc]⟩
   constructor
   · intro x _
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hb]

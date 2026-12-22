@@ -66,7 +66,7 @@ theorem native_prefix_gradient_bound {a v : ℝ}
     apply (abs_add_le _ _).trans
     rw [abs_of_nonneg hp.le]
     calc
-      _ ≤ 2*(N:ℝ)^(-canonicalBFLError)*((N:ℝ)*p)+p := add_le_add_right hB p
+      _ ≤ 2*(N:ℝ)^(-canonicalBFLError)*((N:ℝ)*p)+p := add_le_add_left hB p
       _ ≤ ε*(N:ℝ)*p := by
         have H : (1/(N:ℝ))*(N:ℝ)*p=p := by field_simp
         dsimp [ε]
@@ -91,7 +91,7 @@ theorem native_prefix_gradient_bound {a v : ℝ}
         simp [M,prefixAdjacency,hxy,he,sub_div,hR.ne']]
       rw [abs_div,abs_of_pos hR]
       apply (div_le_iff₀ hR).2
-      rw [show prefixAdjacency g x y=1 from if_pos ⟨hxy,he⟩,mul_one]
+      rw [show prefixAdjacency g x y=1 from ite_eq_left ⟨hxy,he⟩,mul_one]
       exact hPay'.trans ((mul_le_mul_of_nonneg_left hδ hR.le).trans_eq (mul_comm _ _))
     · have he' : canonicalEdge (canonicalEdge x.val y.val).1 (canonicalEdge x.val y.val).2∉g := by
         simpa [canonicalEdge] using he

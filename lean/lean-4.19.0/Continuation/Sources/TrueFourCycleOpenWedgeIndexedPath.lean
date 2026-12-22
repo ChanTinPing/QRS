@@ -29,7 +29,7 @@ theorem physical_open_list_eq_indexed_wedge_cone
     (hLen : 3≤p.length) (hN : p.Nodup) (hv : v∉p)
     (hr : p.head?=some r) (hs : p.getLast?=some s)
     (hSp : ∀ x∈p,edge v x∈G) (hClose : edge r s∈G)
-    (hChain : p.Chain' (fun x y=>edge x y∈G))
+    (hChain : p.IsChain (fun x y=>edge x y∈G))
     (hSize : (within (insert v p.toFinset) G).card=2*p.length) :
     ∃ (L : ℕ) (xs : Fin (L+1)↪ℕ),
       2≤L ∧ L+1=p.length ∧ (∀ i,v≠xs i) ∧ xs 0=r ∧ xs (Fin.last L)=s ∧
@@ -81,7 +81,7 @@ theorem physical_open_list_eq_indexed_wedge_cone
       · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hRi
         have hPair : [xs i.castSucc,xs i.succ]<:+:p := by
           exact wedge_adjacent_getElem_infix (show i.val+1<p.length by have := i.isLt; omega)
-        have hEdge := (List.chain'_cons.mp (hChain.infix hPair)).1
+        have hEdge := (List.isChain_cons_cons.mp (hChain.infix hPair)).1
         exact enrolled_pair_in_within hEdge
           (Finset.mem_insert_of_mem (List.mem_toFinset.mpr (hM i.castSucc)))
           (Finset.mem_insert_of_mem (List.mem_toFinset.mpr (hM i.succ)))

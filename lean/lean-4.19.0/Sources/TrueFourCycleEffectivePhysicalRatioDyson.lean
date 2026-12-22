@@ -22,8 +22,8 @@ theorem effective_physical_rim_ratio_continuous (g : Graph) (u : GraphVertex g)
     (θ : CutEdge g→ℝ→ℝ) (hθ : ∀ e,Continuous (θ e)) (i j : effectivePhysicalSpoke g u) :
     Continuous (fun t=>effectivePhysicalRimRatio g u θ t i j) := by
   by_cases h : edge (offEndpoint u.1 i.1.1) (offEndpoint u.1 j.1.1)∈g.toFinset
-  · simpa only [effectivePhysicalRimRatio,dif_pos h] using hθ ⟨_,h⟩
-  · simp only [effectivePhysicalRimRatio,dif_neg h]
+  · simpa only [effectivePhysicalRimRatio,dite_eq_left h] using hθ ⟨_,h⟩
+  · simp only [effectivePhysicalRimRatio,dite_eq_right h]
     exact continuous_const
 
 theorem effective_physical_rim_ratio_close (g : Graph) (u : GraphVertex g)
@@ -31,8 +31,8 @@ theorem effective_physical_rim_ratio_close (g : Graph) (u : GraphVertex g)
     (t : ℝ) (i j : effectivePhysicalSpoke g u) :
     |effectivePhysicalRimRatio g u θ t i j-1|≤ε := by
   by_cases h : edge (offEndpoint u.1 i.1.1) (offEndpoint u.1 j.1.1)∈g.toFinset
-  · simpa only [effectivePhysicalRimRatio,dif_pos h] using hθ ⟨_,h⟩ t
-  · simp only [effectivePhysicalRimRatio,dif_neg h,sub_self,abs_zero]
+  · simpa only [effectivePhysicalRimRatio,dite_eq_left h] using hθ ⟨_,h⟩ t
+  · simp only [effectivePhysicalRimRatio,dite_eq_right h,sub_self,abs_zero]
     exact hε
 
 theorem effective_physical_ratio_dyson

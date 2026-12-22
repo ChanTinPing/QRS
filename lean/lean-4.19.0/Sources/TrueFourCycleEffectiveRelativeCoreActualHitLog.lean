@@ -61,7 +61,7 @@ theorem effective_core_actual_old_hit_log {a v : ℝ}
       exact ⟨le_rfl,zero_lt_one⟩
     · exact Set.Ioo_subset_Ico_self (degree_gate_normal_time_interval h s hh ⟨hpos,hs.2⟩)
   have hs' : s∈Set.Icc 0 s := ⟨hs.1,le_rfl⟩
-  letI : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by simp⟩
+  let : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by simp⟩
   have hPlainAt (b : ℝ≥0∞) (hb : b=0) [Fact (b≤1)] :
       Tendsto (C.degreeGateDepthMap τ b) atTop (𝓝 K) := by
     subst b

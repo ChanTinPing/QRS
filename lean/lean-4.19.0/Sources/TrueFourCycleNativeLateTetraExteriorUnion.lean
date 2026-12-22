@@ -24,7 +24,7 @@ theorem accepted_prefix_marked_mass_le_finite_deck_sum
   classical
   have hS (h : H) (hh : h∈Q.outcomes) (u : I h) :
       (μ h (event h u)).toReal≤∑ j : J,(μ h (slice j h u)).toReal := by
-    letI : IsFiniteMeasure (μ h) := hμ h
+    let : IsFiniteMeasure (μ h) := hμ h
     have hTiny : ∑ j : J,μ h (slice j h u) ≠⊤ :=
       ENNReal.sum_ne_top.mpr (fun j _=>measure_ne_top (μ h) (slice j h u))
     have h₀ : μ h (event h u) ≤ μ h (⋃ j : J,slice j h u) := measure_mono (hCover h hh u)

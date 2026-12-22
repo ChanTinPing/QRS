@@ -16,7 +16,7 @@ noncomputable section
 local instance (P : Prop) : Decidable P := Classical.propDecidable P
 
 local instance c4Sym2Fintype (n : ℕ) : Fintype (Sym2 (Fin n)) :=
-  Fintype.ofSurjective Sym2.mk (fun q => Sym2.ind (fun a b => ⟨(a,b),rfl⟩) q)
+  Fintype.ofSurjective (fun p : Fin n × Fin n => Sym2.mk p.1 p.2) (fun q => Sym2.ind (fun a b => ⟨(a,b),rfl⟩) q)
 
 def c4PhaseSite (n : ℕ) (g : Graph) : Sym2 (Fin n) → Bool :=
   Sym2.lift ⟨fun a b => decide (adjacent g a.val b.val),by
@@ -30,7 +30,7 @@ theorem c4_phase_host_monotone (n : ℕ) (g k : Graph) (h : ∀ e ∈ g,e∈k) :
     c4PhaseHost n g ⊆ c4PhaseHost n k := by
   intro e he
   induction e using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     have hG : adjacent g a.val b.val := by
       have hp := (Finset.mem_filter.mp he).2
       change decide (adjacent g a.val b.val)=true at hp
@@ -57,7 +57,7 @@ theorem c4_phase_output_measurable (n d : ℕ) (g : Graph) (label : Fin d → Of
     fun x ij => decide (x ij.1 ≤ x ij.2)
   have hcmp : MeasurableFibers cmp := by
     intro v
-    simp only [cmp,funext_iff,Set.setOf_forall]
+    simp only [cmp,funext_iff,Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro ij
     cases h : v ij
@@ -93,7 +93,7 @@ theorem c4_phase_repivot_measurable (n d : ℕ) (g : Graph) (label : Fin d → O
   have hP : MeasurableFibers (fun x : RawTwoTape d =>
       (c4PhaseOutput n d g label (hybrid x d), c4PhaseOutput n d g label (hybrid (pointSwap i x) d))) := by
     intro y
-    simp only [Prod.ext_iff,Set.setOf_and]
+    simp only [Prod.ext_iff,Set.ofPred_and]
     exact (h₁ y.1).inter (h₂ y.2)
   intro U _
   exact hP.event (fun q => c4PhaseEditSize q.1 q.2∈U)
@@ -116,7 +116,7 @@ theorem actual_suffix_c4_variance_from_cascade
   classical
   intro R K F
   let ν : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   obtain ⟨A,hA⟩ := Finite.bddAbove_range (fun G : Finset (Sym2 (Fin n)) =>
     |signedC4 (centeredAdjacency (terminalEdgeMask G) p)|)
   have hBound (x : Fin d → ℝ) : |F x|≤A := hA ⟨c4PhaseOutput n d g label x,rfl⟩

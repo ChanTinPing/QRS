@@ -44,7 +44,7 @@ theorem ordinary_guarded_host_le_sharp_plus_failure
       (if traceGood O 0 G w then f (host G w) else 0)≤
         B+C*bit (loss w) := by
     by_cases hO : traceGood O 0 G w
-    · rw [if_pos hO]
+    · rw [ite_eq_left hO]
       by_cases hS : traceGood S 0 G w
       · have hAt : S i (host G w) := by
           simpa only [Nat.zero_add] using native_c4_trace_endpoint S w hS
@@ -62,7 +62,7 @@ theorem ordinary_guarded_host_le_sharp_plus_failure
         change _≤B+C*1
         rw [mul_one]
         exact hD.trans (le_add_of_nonneg_left hB)
-    · rw [if_neg hO]
+    · rw [ite_eq_right hO]
       have hZ : loss w=false := by simp [loss,hO]
       simpa [hZ,bit] using hB
   unfold mean prob
@@ -192,7 +192,7 @@ theorem eventually_ordinary_actual_thick_absolute_compensator {a v : ℝ}
       (offThickActualDebitPrice n i v) (2432*(n:ℝ)^2)
       (ordinary_thick_actual_price_nonnegative n i v) hLocal (hCrude r i hiH base)
     unfold ordinaryNativeGuardedAbsoluteDrift
-    exact h.trans ((add_le_add_left (mul_le_mul_of_nonneg_left hLoss (by positivity)) _).trans_eq
+    exact h.trans ((add_le_add_right (mul_le_mul_of_nonneg_left hLoss (by positivity)) _).trans_eq
       (congrArg (fun x=>offThickActualDebitPrice n i v+x) hCorrection))
   have hCardNat : (ordinaryThickBand n).card≤lowerCommonSteps n := by
     rw [ordinaryThickBand,Nat.card_Ico]

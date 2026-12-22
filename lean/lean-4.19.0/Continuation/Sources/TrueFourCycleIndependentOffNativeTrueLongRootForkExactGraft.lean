@@ -48,7 +48,7 @@ theorem off_native_true_long_root_exact_clean_graft
     (List.nodup_cons.mp hND).2 (List.nodup_cons.mp hND).1 hMin hy hz hyz hStars hRim hSeam hLd hRd
   have hClean := off_native_true_root_raw_graft_is_clean N d A.length B.length G base
     (edge x s,(V,W),τ) hRaw x s A B rfl hV hW hND hNest
-  refine ⟨(edge x s,(V,W),τ),⟨by simpa only [offNativeTrueLongRootForkRoster,if_pos hLong] using hClean,
+  refine ⟨(edge x s,(V,W),τ),⟨by simpa only [offNativeTrueLongRootForkRoster,ite_eq_left hLong] using hClean,
     rfl,hV,hW,hτ⟩,?_⟩
   intro r h
   obtain ⟨_,he,hVR,hWR,hMark⟩ := h

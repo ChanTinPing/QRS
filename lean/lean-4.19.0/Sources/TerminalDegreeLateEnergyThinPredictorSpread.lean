@@ -168,7 +168,9 @@ theorem degree_aux_portable_logsize_relative {a c cutoff : ℝ} (hc0 : 0≤cutof
   have hCert := degree_aux_portable_cut_relative hc0 hc1 N h hN hh a (good N) (hGood N) F hF hmass hm4 ha1
     (by simpa [degreeAuxPortableEps,div_eq_mul_inv] using heps)
     (by simpa [degreeAuxB,degreeAuxBeta,div_eq_mul_inv] using hbeta) (by
-      have ht := herr.trans (by simpa only [one_div] using hOne)
+      have ht := herr.trans (by
+        simp only [one_div] at hOne
+        exact hOne)
       simpa [degreeAuxPortableErr,degreeAuxPortableEps,degreeAuxB,degreeAuxBeta,div_eq_mul_inv] using ht)
   have hE : Real.log (N:ℝ)*degreeAuxPortableErr cutoff N a (F.card:ℝ) m ≤ 1/x := by
     simpa [degreeAuxPortableErr,degreeAuxPortableEps,degreeAuxB,degreeAuxBeta,div_eq_mul_inv] using herr

@@ -53,13 +53,13 @@ theorem ordinary_thick_step_rescale (x w Z U Y D L : ℝ)
       |U-(1-x)^4*Z|≤D+6*x^2*Y := by
     have hS : U-(1-x)^4*Z=(U-(1-4*x)*Z)+((1-4*x)-(1-x)^4)*Z := by ring
     rw [hS]
-    refine (abs_add _ _).trans (add_le_add hU ?_)
+    refine (abs_add_le _ _).trans (add_le_add hU ?_)
     rw [abs_mul]
     exact mul_le_mul hExact hZ (abs_nonneg _) (by positivity)
   have hJump : |U-(1-x)^4*Z|≤L+4*x*Y := by
     have hS : U-(1-x)^4*Z=(U-Z)+(1-(1-x)^4)*Z := by ring
     rw [hS]
-    refine (abs_add _ _).trans (add_le_add hV ?_)
+    refine (abs_add_le _ _).trans (add_le_add hV ?_)
     rw [abs_mul,abs_of_nonneg hPos]
     exact mul_le_mul hDiff hZ (abs_nonneg _) (by linarith [hx.1])
   have hId : |w'*U-w*Z|=w'*|U-(1-x)^4*Z| := by

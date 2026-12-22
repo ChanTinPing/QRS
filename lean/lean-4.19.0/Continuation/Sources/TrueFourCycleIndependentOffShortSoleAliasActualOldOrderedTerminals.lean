@@ -59,7 +59,7 @@ theorem off_short_old_ordered_formal_terminals
     exact congrArg (fun i : ℕ=>({x,i}:Finset ℕ)) he
   have hXB : C.φ x≠C.φ b := by
     have hAB := off_short_old_distinct_expose_paints C t ht
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,
+    simp only [offExposeEndpoints,degreeGateBirthParent,
       Finset.mem_insert,Finset.mem_singleton] at hxL
     rcases hxL with rfl|rfl
     · simpa [b,offShortFormalOther,degreeGateBirthParent] using hAB

@@ -53,7 +53,7 @@ theorem effective_log_squared_prefix_spread_numeric {A a b : ℝ}
   have hLoss : spreadLoss cap (x^b) (x^(-a)) ≤ e x := by
     unfold spreadLoss e
     have h := div_le_div_of_nonneg_right hCap (show 0 ≤ 2*x^b by positivity)
-    refine add_le_add_left (h.trans_eq ?_) _
+    refine add_le_add_right (h.trans_eq ?_) _
     ring
   have hRec : 3/m ≤ 12/x := by
     calc

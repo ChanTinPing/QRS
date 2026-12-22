@@ -46,7 +46,7 @@ theorem effective_proxy_measured_positive_mark_data
     ring
   calc
     _ = (Real.exp (2*z) * Real.exp (-z)) * effectiveNativeRimMatrix g u D θ z a b := by
-      field_simp [hD.ne']; ring
+      field_simp [hD.ne']
     _ = _ := by rw [hExp]
 
 #print axioms effective_proxy_measured_positive_mark_data

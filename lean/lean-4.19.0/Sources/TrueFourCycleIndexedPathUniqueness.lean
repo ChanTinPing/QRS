@@ -31,7 +31,7 @@ theorem indexed_path_of_same_adjacency
     (hX _ _).mp (by rw [←hP,←hP]; exact hY i)
   have hAll (k : ℕ) : ∀ hk : k<L+1, (p ⟨k,hk⟩).val=k := by
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro hk
       cases k with
       | zero => exact congrArg Fin.val hPos0

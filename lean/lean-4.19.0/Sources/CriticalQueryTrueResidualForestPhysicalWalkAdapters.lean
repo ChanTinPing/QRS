@@ -21,8 +21,8 @@ theorem forest_actual_degree (G : SimpleGraph V) [DecidableRel G.Adj] (x : V) :
       intro y _
       unfold forestAdjMatrix
       by_cases h : G.Adj x y
-      · rw [if_pos h,if_pos h]
-      · rw [if_neg h,if_neg h]
+      · rw [ite_eq_left h,ite_eq_left h]
+      · rw [ite_eq_right h,ite_eq_right h]
     _ = _ := by rw [sum_const,nsmul_eq_mul,mul_one]
 
 omit [DecidableEq V] in
@@ -92,9 +92,9 @@ theorem forest_actual_walk_stationary (G : SimpleGraph V) [DecidableRel G.Adj] [
   have hSym (x y : V) : A x y=A y x := by
     unfold A forestAdjMatrix
     by_cases h : G.Adj x y
-    · rw [if_pos h, if_pos h.symm]
+    · rw [ite_eq_left h, ite_eq_left h.symm]
     · have h' : ¬G.Adj y x := fun h'=>h h'.symm
-      rw [if_neg h,if_neg h']
+      rw [ite_eq_right h,ite_eq_right h']
   refine ⟨fun y=>forest_host_stationary_exact univ A (fun x _ y _=>hSym x y)
     (fun x _=>(hPos x).ne') y (mem_univ y),fun x=>div_pos (hPos x) hZ,
     forest_host_stationary_sum univ A hZ.ne',?_,hd,?_⟩

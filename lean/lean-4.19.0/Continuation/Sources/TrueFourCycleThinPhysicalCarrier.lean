@@ -54,7 +54,7 @@ theorem off_thin_mapped_spoke_tape_iff
     let U := label s::L
     offThinReachedCode R∈offFreshSimpleEndpointRoster (offFreshSpokePhysicalLink G u)
       R.length s t (offThinSpokeBans G u hs B) ↔
-      U.Chain' (OffThinPhysicalLink G u.val) ∧ L.getLast?.getD (label s)=label t ∧
+      U.IsChain (OffThinPhysicalLink G u.val) ∧ L.getLast?.getD (label s)=label t ∧
       (∀ (i j : ℕ) (hi : i<U.length) (hj : j<U.length), i<j →
         ¬(i=0 ∧ j=L.length) → U[i]≠U[j]) ∧
       (∀ (j : ℕ) (hj : j<U.length), 0<j → j<L.length → U[j]∉B) := by
@@ -62,10 +62,10 @@ theorem off_thin_mapped_spoke_tape_iff
   obtain hinj := off_thin_spoke_label_injective G u hs
   refine (off_thin_simple_endpoint_iff_list (offFreshSpokePhysicalLink G u)
     s t (offThinSpokeBans G u hs B) R).trans ?_
-  have hAdj : U.Chain' (OffThinPhysicalLink G u.val) ↔
-      (s::R).Chain' (offFreshSpokePhysicalLink G u) := by
-    change ((s::R).map label).Chain' _ ↔ _
-    rw [List.chain'_map]
+  have hAdj : U.IsChain (OffThinPhysicalLink G u.val) ↔
+      (s::R).IsChain (offFreshSpokePhysicalLink G u) := by
+    change ((s::R).map label).IsChain _ ↔ _
+    rw [List.isChain_map]
     exact ⟨fun h=>h.imp (fun v w h=> (off_thin_spoke_link_label G u hs v w).mpr h),
       fun h=>h.imp (fun v w h=> (off_thin_spoke_link_label G u hs v w).mp h)⟩
   have hEnd : L.getLast?.getD (label s)=label (R.getLast?.getD s) := by
@@ -97,14 +97,14 @@ theorem off_thin_mapped_spoke_tape_iff
 
 
 theorem off_thin_chain_actual_neighbors (G : Graph) (x : ℕ) (U : List ℕ)
-    (hLen : 1<U.length) (hChain : U.Chain' (OffThinPhysicalLink G x)) :
+    (hLen : 1<U.length) (hChain : U.IsChain (OffThinPhysicalLink G x)) :
     ∀ v∈U, v≠x ∧ edge x v∈G.toFinset := by
   intro v hv
   obtain ⟨i,hi,rfl⟩ := List.mem_iff_getElem.mp hv
   by_cases hNext : i+1<U.length
-  · have h := List.chain'_iff_get.mp hChain i (by omega)
+  · have h := List.isChain_iff_getElem.mp hChain i (by omega)
     exact ⟨h.1.symm,h.2.2.2.1⟩
-  · have h := List.chain'_iff_get.mp hChain (i-1) (by omega)
+  · have h := List.isChain_iff_getElem.mp hChain (i-1) (by omega)
     have hEq : i-1+1=i := by omega
     simpa only [List.get_eq_getElem,hEq] using And.intro h.2.1.symm h.2.2.2.2.1
 
@@ -171,7 +171,7 @@ theorem off_thin_physical_rim_list_mem_iff (G : Graph) (u : GraphVertex G)
     let label := offThinSpokeLabel G u hs
     let U := label s::L
     L∈offThinPhysicalRimListRoster G u hs m s t B ↔
-      U.Chain' (OffThinPhysicalLink G u.val) ∧ L.getLast?.getD (label s)=label t ∧
+      U.IsChain (OffThinPhysicalLink G u.val) ∧ L.getLast?.getD (label s)=label t ∧
       (∀ (i j : ℕ) (hi : i<U.length) (hj : j<U.length), i<j →
         ¬(i=0 ∧ j=L.length) → U[i]≠U[j]) ∧
       (∀ (j : ℕ) (hj : j<U.length), 0<j → j<L.length → U[j]∉B) := by

@@ -60,9 +60,9 @@ theorem restore_literal_raw_clock_integrable {n : ℕ} (v : HigherOffTuple n)
     Integrable (restoreClockScore (suffixCatalog all g)
       (restoreLiteralOrderScore g b v.1 v.2.1 v.2.2.1 v.2.2.2))
       (PriorityClockLaw.clockMeasure clockMeasure) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   unfold restoreClockScore PriorityClockLaw.clockMeasure
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro r _
   exact (integrable_const _).indicator (PriorityClockLaw.measurable_chamber r)
 

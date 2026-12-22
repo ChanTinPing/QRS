@@ -31,7 +31,7 @@ theorem earliestDeadly_cut (get : O → ℝ) (kills : O → Bool)
   | cons o os ih =>
     cases hk : kills o
     · simp [earliestDeadly,hk,ih]
-    · simp [earliestDeadly,hk,ih,le_min_iff,not_lt,and_assoc,and_left_comm]
+    · simp [earliestDeadly,hk,ih,le_min_iff,not_lt,and_left_comm]
 
 theorem earliestDeadly_clock (get : O → ℝ) (kills : O → Bool)
     (sentinel : ℝ) (os : List O) :
@@ -46,10 +46,10 @@ theorem earliestDeadly_clock (get : O → ℝ) (kills : O → Bool)
       · exact Or.inl hi
       · exact Or.inr ⟨z,List.mem_cons_of_mem _ hz,he⟩
     cases hk : kills o
-    · simpa only [earliestDeadly,hk,Bool.false_eq_true,if_false] using ht
+    · simpa only [earliestDeadly,hk,Bool.false_eq_true,ite_false] using ht
     · rcases le_total (get o) (earliestDeadly get kills sentinel os) with he|he
       · exact Or.inr ⟨o,by simp,by simp [earliestDeadly,hk,min_eq_left he]⟩
-      · simpa only [earliestDeadly,hk,if_true,min_eq_right he] using ht
+      · simpa only [earliestDeadly,hk,ite_true,min_eq_right he] using ht
 
 def eagerOccurrenceDeath (children : O → List O) (get : O → ℝ)
     (sentinel : ℝ) (os : List O) : ℕ → ℝ
@@ -134,7 +134,7 @@ theorem joint_shape_private_lifetime_law
   have he : {x : J → X | ∀ j,t j≤shapePrivateLifetime F B k sentinel (q j) (x j)} =
     Set.univ.pi (fun j => {x : X | ((shapeReplayScanner F B k (t j) (q j)).run x).2 = true}) := by
     ext x
-    simp only [Set.mem_setOf_eq,Set.mem_pi,Set.mem_univ,true_implies]
+    simp only [Set.mem_ofPred_eq,Set.mem_pi,Set.mem_univ,true_implies]
     exact forall_congr' (fun j => (shape_private_lifetime_cut F B k sentinel (t j) (q j) (x j) (h j)).symm)
   rw [he,Measure.pi_pi]
   exact Finset.prod_congr rfl fun j _ => shapeReplay_probability_eq_callMass F B k (t j) (q j)

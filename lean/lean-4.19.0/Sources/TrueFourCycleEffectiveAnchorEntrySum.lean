@@ -49,7 +49,7 @@ theorem effective_anchor_entry_sum_integral (μ : Measure X) (A C B : X→Matrix
       (p*q)*(∫ x,w x ∂μ) := by
   let F := fun x=>A x*C x*B x
   have hcol (j : I) : Integrable (fun x=>columnAbs (F x) j) μ :=
-    integrable_finset_sum _ (fun i _ => (hInt i j).abs)
+    integrable_finsetSum _ (fun i _ => (hInt i j).abs)
   rw [effective_abs_sum_as_columns]
   calc
     _ ≤ ∑ j,∫ x,columnAbs (F x) j ∂μ :=
@@ -57,11 +57,11 @@ theorem effective_anchor_entry_sum_integral (μ : Measure X) (A C B : X→Matrix
         (fun i=>hInt i j) (Filter.Eventually.of_forall (fun _=>le_rfl)))
     _ = ∫ x,effectiveEntryAbsSum (F x) ∂μ := by
       simp_rw [effective_abs_sum_as_columns]
-      exact (integral_finset_sum Finset.univ (fun j _=>hcol j)).symm
+      exact (integral_finsetSum Finset.univ (fun j _=>hcol j)).symm
     _ ≤ ∫ x,(p*q)*w x ∂μ := by
       refine integral_mono_ae ?_ (hw.const_mul _) ?_
       · simp_rw [effective_abs_sum_as_columns]
-        exact integrable_finset_sum _ (fun j _=>hcol j)
+        exact integrable_finsetSum _ (fun j _=>hcol j)
       · filter_upwards [hBound] with x hx
         exact (effective_anchor_entry_sum_product _ _ _ hp hx.1 hx.2.1).trans
           (mul_le_mul_of_nonneg_left hx.2.2 (mul_nonneg hp hq))

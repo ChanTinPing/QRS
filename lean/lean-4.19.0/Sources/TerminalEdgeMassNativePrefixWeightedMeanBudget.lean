@@ -50,7 +50,7 @@ theorem degree_gate_weighted_sum_error_budget (G : Graph) (T : Finset Offer)
         rw [abs_mul]; exact mul_le_mul (hD' e he) (hv e he).2.2 (abs_nonneg _) hδ
       exact (sum_le_sum E).trans_eq (by simp [mul_assoc])
     rw [hZeq]
-    exact (abs_add _ _).trans ((add_le_add hz hApp).trans_eq (by ring))
+    exact (abs_add_le _ _).trans ((add_le_add hz hApp).trans_eq (by ring))
   have hC : |C|≤3*(T.card:ℝ)*B^2 := by
     dsimp [C]
     refine (abs_sum_le_sum_abs _ _).trans ?_
@@ -75,8 +75,8 @@ theorem degree_gate_weighted_sum_error_budget (G : Graph) (T : Finset Offer)
   rw [←abs_of_pos hh,←abs_div] at q1 q2 q3
   rw [hp _ 2 (by norm_num)]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
-  have H := (abs_add (3*((U-Z)/h)+(V+Z)/h+2*(Z/h)) (C/h)).trans
-    (add_le_add ((abs_add _ _).trans (add_le_add ((abs_add _ _).trans
+  have H := (abs_add_le (3*((U-Z)/h)+(V+Z)/h+2*(Z/h)) (C/h)).trans
+    (add_le_add ((abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans
       (add_le_add (by simpa only [hp _ 3 (by norm_num)] using mul_le_mul_of_nonneg_left q1 (by norm_num : (0:ℝ)≤3)) q2))
       (by simpa only [hp _ 2 (by norm_num)] using mul_le_mul_of_nonneg_left hZ' (by norm_num : (0:ℝ)≤2)))) q3)
   refine H.trans_eq ?_

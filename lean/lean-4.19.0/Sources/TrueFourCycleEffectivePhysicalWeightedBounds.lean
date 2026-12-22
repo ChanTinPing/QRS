@@ -21,7 +21,7 @@ theorem effective_weighted_link_entry_abs {I : Type*} (B : Matrix I I ℝ) (x y 
     calc
       _ = |1+(x i j*y i j-1)| := by congr 1; ring
       _ ≤ |(1:ℝ)|+|x i j*y i j-1| := abs_add_le _ _
-      _ ≤ _ := by simpa only [abs_one] using add_le_add_left hxy 1
+      _ ≤ _ := by simpa only [abs_one] using add_le_add_right hxy 1
   rw [effectiveWeightedLink, mul_assoc,abs_mul,abs_of_nonneg hB,mul_comm (B i j)]
   exact mul_le_mul_of_nonneg_right hh hB
 

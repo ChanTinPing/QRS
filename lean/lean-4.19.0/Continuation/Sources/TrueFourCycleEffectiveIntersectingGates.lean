@@ -4,7 +4,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Data.Fintype.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 @[expose] public section
 
 /-! A finite family of pairwise-intersecting gates subject to

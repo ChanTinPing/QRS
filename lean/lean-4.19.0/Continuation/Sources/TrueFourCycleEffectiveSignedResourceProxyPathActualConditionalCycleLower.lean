@@ -71,7 +71,8 @@ theorem effective_proxy_actual_conditional_cycle_lower
   have hEq : W+E=Matrix.of (signedCenter B q) :=
     by
       ext i j
-      simp only [W,E,Matrix.add_apply,Matrix.sub_apply,Matrix.of_apply,signedCenter]
+      change signedCenter A q i j + (B i j - A i j) = signedCenter B q i j
+      simp only [signedCenter]
       ring
   have hAS (u v : Fin n) : A u v=A v u := by
     have hEdge : canonicalEdge u.val v.val=canonicalEdge v.val u.val := by
@@ -79,7 +80,7 @@ theorem effective_proxy_actual_conditional_cycle_lower
     unfold A nativePrefixGradientField
     by_cases huv : u=v
     · simp [huv]
-    · rw [if_neg huv,if_neg (Ne.symm huv),hEdge]
+    · rw [ite_eq_right huv,ite_eq_right (Ne.symm huv),hEdge]
   have hBS (u v : Fin n) : B u v=B v u := by
     unfold B effectiveProxyActualConditionalMatrix
     have hEdge : canonicalEdge u.val v.val=canonicalEdge v.val u.val := by
@@ -93,13 +94,14 @@ theorem effective_proxy_actual_conditional_cycle_lower
   have hES (u v : Fin n) : E u v=E v u := by unfold E; simp only [Matrix.sub_apply,hAS u v,hBS u v]
   have hWz (u : Fin n) : W u u=0 := by unfold W; simp [signedCenter,hAz]
   have hEz (u : Fin n) : E u u=0 := by unfold E; simp only [Matrix.sub_apply,hAz,hBz,sub_zero]
+  have hDelta : E = effectiveProxyLiveScalarMatrix (rawProxyHost n h) δ :=
+    effective_proxy_actual_marginal_matrix_delta n h base τ K hK
   have hEL : (∑ i,∑ j,|E i j|)=2*(∑ e,|δ e|) := by
-    unfold E
-    rw [effective_proxy_actual_marginal_matrix_delta n h base τ K hK]
+    rw [hDelta]
     exact effective_proxy_live_scalar_matrix_sum _ δ abs abs_zero hSort hBound
   have hE₂ : (∑ i,effectiveProxyRowSquare (E i))=2*(∑ e,(δ e)^2) := by
-    unfold E effectiveProxyRowSquare
-    rw [effective_proxy_actual_marginal_matrix_delta n h base τ K hK]
+    unfold effectiveProxyRowSquare
+    rw [hDelta]
     exact effective_proxy_live_scalar_matrix_sum _ δ (fun x=>x^2) (by norm_num) hSort hBound
   have hGrad :
       |∑ i,∑ j,signedGradient W i j*E i j|≤2*G*(∑ e,|δ e|) := by

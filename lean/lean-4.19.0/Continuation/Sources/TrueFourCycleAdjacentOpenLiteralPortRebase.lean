@@ -28,7 +28,7 @@ theorem adjacent_open_cone_live_ban_card
     obtain ⟨j,hj⟩ := (OpenWedgeNativeConeCfg.ban_iff_named y U
       (List.mem_toFinset.mp (hSub hU))).mp hU
     exact mem_image.mpr ⟨j,mem_univ _,hj⟩
-  exact (card_le_card hB).trans (by
+  exact (Finset.card_le_card hB).trans (by
     simpa only [R,card_univ,Fintype.card_fin] using
       (Finset.card_image_le (s:=(univ : Finset (Fin L))) (f:=fun i=>(y.tau i).val)))
 

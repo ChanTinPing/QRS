@@ -25,7 +25,7 @@ theorem effective_tetra_read_moment
   have hK : MeasurableSet K := MeasurableSet.biInter (Finset.countable_toSet J) hA
   have hEq : (⋂ i∈J,(A i\B i)) = K\(⋃ i∈J,K∩B i) := by
     ext ω
-    simp only [K,mem_iInter,mem_diff,mem_iUnion,mem_inter_iff]
+    simp only [K,mem_iInter,mem_sdiff,mem_iUnion,mem_inter_iff]
     constructor
     · intro H
       exact ⟨fun i hi=>(H i hi).1,fun ⟨i,hi,_,h⟩=>(H i hi).2 h⟩
@@ -42,12 +42,12 @@ theorem effective_tetra_read_moment
     exact h.1
   have hSum : μ.real (⋃ i∈J,K∩B i) = ∑ i∈J,μ.real (K∩B i) :=
     measureReal_biUnion_finset hD' (fun i hi=>hK.inter (hB i hi))
-  rw [hEq,measureReal_diff hSub hMeas,hSum]
+  rw [hEq,measureReal_sdiff hSub hMeas,hSum]
   have hScale (i : I) (hi : i∈J) : μ.real K*μJ.real (B i)=μ.real (K∩B i) := by
     unfold μJ Measure.real
-    rw [Measure.smul_apply,smul_eq_mul,Measure.restrict_apply (hB i hi),
+    rw [smul_apply,smul_eq_mul,Measure.restrict_apply (hB i hi),
       ENNReal.toReal_mul,ENNReal.toReal_inv,←mul_assoc,
-      mul_inv_cancel₀ (ENNReal.toReal_pos hK0 (measure_ne_top _ _)).ne',one_mul,inter_comm]
+      mul_inv_cancel₀ (ENNReal.toReal_pos hK0 (measure_ne_top _ _)).ne',one_mul,Set.inter_comm]
   rw [mul_sub,mul_one,Finset.mul_sum]
   congr 1
   exact (Finset.sum_congr rfl hScale).symm

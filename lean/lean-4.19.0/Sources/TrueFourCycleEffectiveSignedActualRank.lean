@@ -33,7 +33,7 @@ def effectiveActualSignedOperatorGood (N : ℕ) (v : ℝ) (g : Graph) : Prop :=
           (effectivePhysicalRimRatio g u θ t))
       let E := effectiveOrderedEvolution right α W β
       effectiveTwoMarginals E (2*X) ∧
-        effectiveTwoMarginals (E-NormedSpace.exp ℝ ((-(β-α)) • B)) (12000*X^5*ζ*(β-α))
+        effectiveTwoMarginals (E-NormedSpace.exp ((-(β-α)) • B)) (12000*X^5*ζ*(β-α))
 
 set_option maxHeartbeats 1800000 in
 theorem effective_actual_rank_signed_operator_good {a c v : ℝ}

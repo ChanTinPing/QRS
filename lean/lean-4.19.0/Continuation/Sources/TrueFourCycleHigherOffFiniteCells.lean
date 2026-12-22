@@ -56,12 +56,12 @@ theorem higher_off_passive_product_bound {W : Type*}
   rw [Finset.abs_prod]
   calc
     _ ≤ ∏ i ∈ Sᶜ, if i∉live then p else 1 := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _
         exact abs_nonneg _
       · intro i _
         by_cases hi : i∈live
-        · rw [if_neg (not_not.mpr hi)]
+        · rw [ite_eq_right (not_not.mpr hi)]
           exact abs_le.mpr ⟨by linarith only [(hM i).1,hp.2],
             by linarith only [(hM i).2,hp.1]⟩
         · have hz : suffixMarginal D x i=0 := by
@@ -84,7 +84,7 @@ theorem higher_off_fold_cell_price {W : Type*}
   apply sum_le_sum
   intro S hS
   by_cases hSub : S⊆live
-  · simp only [if_pos hSub,suffixPartitionContribution,abs_mul]
+  · simp only [ite_eq_left hSub,suffixPartitionContribution,abs_mul]
     have h := hDebt S hS hSub
     exact mul_le_mul h (higher_off_passive_product_bound D x S live p hp hM hAbsent)
       (abs_nonneg _) ((abs_nonneg _).trans h)

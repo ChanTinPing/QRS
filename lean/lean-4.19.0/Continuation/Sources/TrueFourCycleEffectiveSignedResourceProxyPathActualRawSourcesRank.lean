@@ -81,20 +81,20 @@ theorem effective_proxy_actual_raw_sources_rank {v : ℝ} (hv : 0<v)
     effective_proxy_signed_actual_from_common ha hThin hv hvε] with n hField hWhole hHost hCommon hSigned
   intro r ξ h g all ht4 hGood hG hGate T D os Γ c W P Z A B
   have hEnd : nativeC4Strong n (lowerCommonSteps n) g := by
+    change nativeC4Strong n (lowerCommonSteps n) (host (physicalCompleteGraph n) h)
     simpa only [zero_add] using native_c4_trace_endpoint (nativeC4Strong n) h hGood
   have hBase : NativeTerminalEndpoint n nativeC4CutA all g :=
     (hHost _ hEnd.1.1.1 hEnd.1.2 (native_c4_wheels_restrict hEnd.1.1.2)).1
   obtain ⟨hW,hK₄,hChord⟩ := effective_proxy_signed_rank_extract ht4 hGate
   have hWheel (k : ℕ) (hk : k<S₀) := hW k (lt_of_lt_of_le hk (le_max_left S₀ W₀))
   obtain ⟨K,law,hK,hPriv,hLawInst,hCont,hLaw,_,hOp,_⟩:=hField r g hG
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLawInst
   refine ⟨K,law,hK,hPriv,hLawInst,hCont,hLaw,
-    hWhole r h hG hGood hBase hBase J S₀ K hK hPriv hOp hWheel hK₄ law hLaw,?_⟩
+    @hWhole r h hG hGood hBase hBase J S₀ K hK hPriv hOp hWheel hK₄ law hLawInst hLaw,?_⟩
   intro U hU t H Y X L
-  have hMass := hCommon r g hG hBase J K hK hPriv hOp hW hChord.le law hCont hLaw U hU
+  have hMass := @hCommon r g hG hBase J K hK hPriv hOp hW hChord.le law hLawInst hCont hLaw U hU
   have hh : (1:ℝ)+v+v=1+2*v := by ring
   rw [hh] at hMass
-  have hB := hSigned r h hG hGood hBase hBase J S₀ K hK hPriv hOp hWheel hK₄ law hLaw U hU H hMass
+  have hB := @hSigned r h hG hGood hBase hBase J S₀ K hK hPriv hOp hWheel hK₄ law hLawInst hLaw U hU H hMass
   have hX : X=P*Z*(n:ℝ)^v*(n:ℝ)*D := by unfold X Y; ring
   rw [hX]
   exact hB

@@ -43,7 +43,7 @@ private def offNativeMinimalDisjointSideAbsMass (extra equal : Bool) (N d U : �
   offNativeMinimalDisjointAbsMassOn N d U G b (fun S u k a=>
     offNativeMinimalDisjointSideRoster extra equal N d (k+a) (k+(u-k-a)) k S base)
 
-private def offNativeMinimalDisjointWidth (extra : Bool) (L N i : ℕ) : ℝ :=
+def offNativeMinimalDisjointWidth (extra : Bool) (L N i : ℕ) : ℝ :=
   if extra then offNativeMinimalTwoExtraWidth L N i
   else 64*((offShortReleaseCutoff L N:ℝ)+2)^9*offNativeNestedLeftStoppedWidth L N i
 
@@ -207,17 +207,17 @@ theorem off_native_minimal_disjoint_selected_joint_annealed (extra equal : Bool)
   let F := fun G b=>offNativeMinimalDisjointDialOn N d U G base b R
   have hCont (G : Graph) : Continuous (F G) := by
     unfold F offNativeMinimalDisjointDialOn
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro u _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro a _
     let A := R G u k a
     change Continuous (fun dial => offNativeRetainedDialScore N d G A (offShortReleaseActualGradient N base G) dial)
-    simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-      ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-        (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1))
+    simp only [offNativeRetainedDialScore,mul_div_assoc]
+    exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+      (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1)
   exact off_native_guarded_integrated_cost_bound (physicalCompleteOffers N) (offLongRootJointGuard r N)
     F hCont i 0 (physicalCompleteGraph N) _ (hD d hd U hU R hR)
 

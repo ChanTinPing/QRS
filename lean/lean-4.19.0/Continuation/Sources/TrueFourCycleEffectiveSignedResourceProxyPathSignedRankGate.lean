@@ -32,7 +32,7 @@ theorem effective_proxy_signed_rank_bad_small (s : ℕ) {a v : ℝ} (ha : 0<a) (
   have hT : Tendsto (fun n : ℕ=>(n:ℝ)^(-3/20:ℝ)) atTop (𝓝 0) := by
     have h := ((tendsto_rpow_neg_atTop (by norm_num : 0<(3/20:ℝ))).comp
       (tendsto_natCast_atTop_atTop (R:=ℝ)))
-    simpa only [neg_div] using h
+    simpa only [neg_div, Function.comp_def] using h
   have hC : Tendsto (fun n : ℕ=>prob (actualRankLaw (physicalCompleteOffers n))
       (fun r=>decide (effectiveProxySignedRankChordBad n a r))) atTop (𝓝 0) := by
     apply squeeze_zero' _ _ hT

@@ -36,21 +36,21 @@ theorem higher_off_all_selector_failure_in_walk {os : List Offer}
     (r : OfferType os×Fin W→ℝ) (k : ℕ) (pick : Offer→Fin W)
     (h : rawOfferWalkWithin os.toFinset (rawReplicaPriority os r pick) k) :
     ∃ ls : List (OfferType os×Fin W),
-      ls.length=k ∧ ls.Chain' higherOffReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a) := by
+      ls.length=k ∧ ls.IsChain higherOffReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a) := by
   obtain ⟨ls,hLen,hMem,hChain,hTime⟩ := h
   let key (q : {T // T∈ls}) : OfferType os×Fin W :=
     (⟨q.val,hMem q.val q.property⟩,pick q.val)
   let C := ls.attach.map key
   have hC : C.map (fun t => t.1.val) = ls := by simp [C,key,List.map_map,Function.comp_def]
   refine ⟨C,by simpa only [List.length_map] using (congrArg List.length hC).trans hLen,?_,?_⟩
-  · rw [←hC,List.chain'_map] at hChain
+  · rw [←hC,List.isChain_map] at hChain
     exact hChain
   · rw [List.pairwise_map]
     rw [←List.attach_map_subtype_val ls,List.pairwise_map] at hTime
     apply hTime.imp
     intro a b hab
-    simpa only [key,rawReplicaPriority,dif_pos (hMem _ a.property),
-      dif_pos (hMem _ b.property)] using hab
+    simpa only [key,rawReplicaPriority,dite_eq_left (hMem _ a.property),
+      dite_eq_left (hMem _ b.property)] using hab
 
 def higherOffTerminalClockGate {os : List Offer} {W : ℕ} (k : ℕ)
     (r : OfferType os×Fin W→ℝ) : Prop :=
@@ -64,11 +64,11 @@ theorem higher_off_terminal_clock_gate_failure
     (ν {r | ¬higherOffTerminalClockGate k r}).toReal ≤
       ((os.toFinset.card:ℝ)*W)*(3*(row:ℝ)*W)^k/(k.factorial:ℝ) := by
   intro ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let A : Set (OfferType os×Fin W→ℝ) := {r | ¬Function.Injective r ∨ ¬(∀ q,r q∈Icc (0:ℝ) 1)}
   let F : Set (OfferType os×Fin W→ℝ) := {r | ∃ ls : List (OfferType os×Fin W),
-      ls.length=k ∧ ls.Chain' higherOffReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a)}
+      ls.length=k ∧ ls.IsChain higherOffReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a)}
   have hA : ν A=0 := by
     have hAE : ∀ᵐ r ∂ν,r∉A := by
       filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os×Fin W) clockMeasure,
@@ -83,7 +83,7 @@ theorem higher_off_terminal_clock_gate_failure
       · right
         have hR : ¬(∀ pick : Offer→Fin W,¬rawOfferWalkWithin os.toFinset
           (rawReplicaPriority os r pick) k) := fun h => hr ⟨hi,hu,h⟩
-        push_neg at hR
+        push Not at hR
         obtain ⟨pick,hP⟩ := hR
         exact higher_off_all_selector_failure_in_walk r k pick hP
       · exact Or.inl (Or.inr hu)

@@ -61,7 +61,7 @@ theorem eventually_direct_nuisance_price :
   by_cases hp : traceGood (nativeC4Strong n) 0 G h ∧ within roots (host G h).toFinset=S
   · let g := host G h
     let os := nativeNonincidentMask (suffixCatalog T g) roots z
-    rw [if_pos hp]
+    rw [ite_eq_left hp]
     by_cases hLive : Eligible g z
     · have hE : e∈g.toFinset := by
         have hT := he
@@ -78,12 +78,12 @@ theorem eventually_direct_nuisance_price :
         congr 2
         exact Subsingleton.elim _ _
       have hAE₀ := (native_nonincident_ambient_physical_scan_ae K s hs).mono (fun x hx =>
-        propext (show nativeCutoffDiscrepant K.label K.pivot (K.localTape x) s K.e ↔
+        (show nativeCutoffDiscrepant K.label K.pivot (K.localTape x) s K.e ↔
           K.physicalDiff s x from hx).symm)
       have hAE : {x | K.physicalDiff s x} =ᶠ[ae (PriorityClockLaw.clockMeasure clockMeasure)]
           {x | nativeCutoffDiscrepant K.label K.pivot (K.localTape x) s K.e} := by
         change ∀ᵐ x ∂(PriorityClockLaw.clockMeasure clockMeasure),
-          K.physicalDiff s x = nativeCutoffDiscrepant K.label K.pivot (K.localTape x) s K.e
+          K.physicalDiff s x ↔ nativeCutoffDiscrepant K.label K.pivot (K.localTape x) s K.e
         convert hAE₀ using 1
         congr 2
         exact Subsingleton.elim _ _
@@ -97,7 +97,7 @@ theorem eventually_direct_nuisance_price :
       refine ENNReal.toReal_mono ?_ (measure_mono ?_)
       · change (PriorityClockLaw.clockMeasure clockMeasure) _ ≠ ⊤
         unfold PriorityClockLaw.clockMeasure
-        letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+        let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
         exact measure_ne_top _ _
       · exact fun x hx => ⟨hp.1, hLive, hE, hF, hSeed, hx⟩
     · have hAbsent : z∉os := by
@@ -121,7 +121,7 @@ theorem eventually_direct_nuisance_price :
         simp [differsOn]
       rw [hEmpty, measure_empty, ENNReal.toReal_zero]
       exact ENNReal.toReal_nonneg
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     exact ENNReal.toReal_nonneg
 
 end

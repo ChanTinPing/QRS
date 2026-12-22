@@ -20,7 +20,7 @@ theorem effective_finite_tape_marginal_integral
       ∂Measure.pi (fun i : big => μ i.val)) =
       ∫ y : small → ℝ, f y ∂Measure.pi (fun i : small => μ i.val) := by
   let p : big → Prop := fun i => i.val ∈ small
-  haveI : DecidablePred p := fun i => inferInstanceAs (Decidable (i.val ∈ small))
+  let : DecidablePred p := fun i => inferInstanceAs (Decidable (i.val ∈ small))
   let e := MeasurableEquiv.piEquivPiSubtypeProd (fun _ : big => ℝ) p
   let c : small ≃ Subtype p :=
     { toFun := fun i => ⟨⟨i.val,h i.property⟩,i.property⟩
@@ -67,7 +67,7 @@ theorem effective_path_full_tape_disjoint_covariance
       ∀ i ∈ D, extendEffectiveKeyRead Z x i =
         extendEffectiveKeyRead D (fun j : D => x ⟨j.val,hD j.property⟩) i := by
     intro i hi
-    simp only [extendEffectiveKeyRead,dif_pos hi,dif_pos (hD hi)]
+    simp only [extendEffectiveKeyRead,dite_eq_left hi,dite_eq_left (hD hi)]
   have left (x : Z → ℝ) : effectiveLeftTerm L k s (extendEffectiveKeyRead Z x) =
       effectiveLeftTerm L k s (extendEffectiveKeyRead A (fun j : A => x ⟨j.val,hL j.property⟩)) :=
     effectiveLeftTerm_determined s (transfer hL x)

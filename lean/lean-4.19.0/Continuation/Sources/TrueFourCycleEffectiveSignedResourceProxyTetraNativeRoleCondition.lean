@@ -27,7 +27,7 @@ theorem effective_tetra_native_conditional_role_eq
     ΩJ.real (effectiveTetraNativeWinnerEvent τ (p i)) =
       ΩJ'.real (effectiveTetraNativeWinnerEvent (τ ∘ p) i) := by
   intro μ' M Ω Ω' E E' ΩJ ΩJ'
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let G := Prod.map (fun x : Fin 3→ℝ=>x ∘ p) (fun x : TetraPortKey→ℝ=>x ∘ effectiveTetraPermute p)
   have hMPmark : MeasurePreserving (fun x : Fin 3→ℝ=>x ∘ p) M M :=
     (PriorityClockLaw.exchangeable clockMeasure p).symm
@@ -53,7 +53,7 @@ theorem effective_tetra_native_conditional_role_eq
       (J.map p.symm.toEmbedding) (τ ∘ p)).symm,
       show E = _ from (effective_tetra_native_seed_box_eq J τ).symm]
     ext w
-    simp only [Set.mem_preimage,mem_iInter,effectiveTetraNativeSeedEvent,mem_setOf_eq]
+    simp only [Set.mem_preimage,mem_iInter,effectiveTetraNativeSeedEvent,mem_ofPred_eq]
     change (∀ j∈J.map p.symm.toEmbedding,τ (p j)<w.2 (.inl (p j))) ↔ _
     constructor
     · intro H j hj
@@ -71,7 +71,7 @@ theorem effective_tetra_native_conditional_role_eq
       Ω (effectiveTetraNativeWinnerEvent τ (p i)∩E) := by
     rw [←hMP.map_eq,Measure.map_apply hMP.measurable (hB'.inter hSE'),preimage_inter,hBpre,hE']
   unfold ΩJ ΩJ' Measure.real
-  rw [Measure.smul_apply,Measure.smul_apply,Measure.restrict_apply hB,
+  rw [smul_apply,smul_apply,Measure.restrict_apply hB,
     Measure.restrict_apply hB',hEpay,hBpay]
 
 #print axioms effective_tetra_native_conditional_role_eq

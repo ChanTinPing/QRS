@@ -24,7 +24,7 @@ theorem off_native_fork_not_nested
     offNativeNested S hs t u ht hu=false ↔
       t∉degreeGateAncestralBirths S hs (degreeGateBirthParent u) (S.live u hu).1 ∧
       u∉degreeGateAncestralBirths S hs (degreeGateBirthParent t) (S.live t ht).1 := by
-  simp [offNativeNested, not_or]
+  simp [offNativeNested]
 
 def offOriginalMarkedSector
     (S : DegreeGateCoverChart) (hs : DegreeGateTreeChart S)

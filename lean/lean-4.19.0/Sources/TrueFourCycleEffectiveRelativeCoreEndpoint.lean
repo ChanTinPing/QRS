@@ -27,7 +27,8 @@ theorem effective_core_relative_continuous_endpoint (f g : ℝ→ℝ)
     exact mul_le_mul_of_nonneg_right hb (abs_nonneg _)
   have HC : IsClosed {s | |f (t s)-g (t s)|≤ε*|g (t s)|} :=
     isClosed_le ((hf.comp ht).sub (hg.comp ht)).abs (continuous_const.mul (hg.comp ht).abs)
-  have hClose := closure_minimal H HC
+  have hClose : closure (Set.Ico 0 R) ⊆ {s | |f (t s)-g (t s)|≤ε*|g (t s)|} :=
+    closure_minimal (by intro s hs; exact H s hs) HC
   rw [closure_Ico hR.ne] at hClose
   have Hend := hClose (show R∈Set.Icc 0 R from ⟨hR.le,le_rfl⟩)
   change |f (t R)-g (t R)|≤ε*|g (t R)| at Hend

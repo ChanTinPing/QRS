@@ -18,7 +18,7 @@ theorem effective_proxy_positive_boundary_phase_sum (S : Finset ℕ)
   let f := fun x=>Real.exp x*(∑ p∈S,(U-x)^p/(p.factorial:ℝ))
   have hf : Continuous f := by
     unfold f
-    refine Real.continuous_exp.mul (continuous_finset_sum _ fun p _=>?_)
+    refine Real.continuous_exp.mul (continuous_finsetSum _ fun p _=>?_)
     fun_prop
   have h (x : ℝ) (hx : x∈Icc (0:ℝ) U) : f x≤Real.exp U := by
     have H : (∑ p∈S,(U-x)^p/(p.factorial:ℝ))≤Real.exp (U-x) := by

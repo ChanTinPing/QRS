@@ -57,7 +57,7 @@ theorem off_fresh_positive_ancestor_has_synthetic_birth
       t∈degreeGateAncestralBirths S hs e he := by
   generalize hk : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases hRoot : e=(0,1)
     · subst e
       rw [degree_gate_resource_address_root] at hq
@@ -72,10 +72,10 @@ theorem off_fresh_positive_ancestor_has_synthetic_birth
       rcases off_fresh_strict_cone_snoc _ _ _ _ hq with hP|hLast
       · obtain ⟨u,hu,hU,hA,hB⟩ := ih p.2 (hp.2.trans_le hk.le) p hp.1 hP rfl
         exact ⟨u,hu,hU,hA,by
-          rw [degreeGateAncestralBirths,dif_neg hRoot]
+          rw [degreeGateAncestralBirths,dite_eq_right hRoot]
           exact List.mem_append_left _ hB⟩
       · exact ⟨t,ht.1,(congrArg Prod.snd hLast).symm,(congrArg Prod.fst hLast).symm,by
-          rw [degreeGateAncestralBirths,dif_neg hRoot]
+          rw [degreeGateAncestralBirths,dite_eq_right hRoot]
           exact List.mem_append_right _ (by simp [t])⟩
 
 #print axioms off_fresh_positive_ancestor_has_synthetic_birth

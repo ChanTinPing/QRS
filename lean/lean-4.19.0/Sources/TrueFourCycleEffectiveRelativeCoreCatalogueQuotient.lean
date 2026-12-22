@@ -35,7 +35,6 @@ theorem effective_core_catalogue_parent_stop (C D : Catalog (E:=E) (T:=T))
     change 1+(D.survive J' e t/(1-d)/(C.survive J e t/(1-c))-1)=_
     field_simp [hc,hd,hm]
     ring_nf
-    simp
   have hStop := effective_core_parent_denominator_of_relative_stop (hz.trans hx) hZ hOld hNew hQuot
   exact ⟨hStop,effective_core_parent_abs_of_stopped (by linarith only [hx]) hz hStop hQuot⟩
 

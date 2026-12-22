@@ -30,13 +30,13 @@ theorem effective_proxy_missing_rim_physical_independent
   have hAB : ¬(A≠B ∧ edge A B∈g.toFinset) := by
     intro hab
     have hz : effectivePhysicalLink g u D (x j.castSucc) (x j.succ)=D⁻¹ :=
-      if_pos hab
+      ite_eq_left hab
     exact inv_ne_zero hD (hz.symm.trans hm)
   have hν : ∀ z≥0,offLifetimeTail (ν (.inr j)) z=0 := by
     intro z hz
     change offLifetimeTail (if h : A≠B ∧ edge A B∈g.toFinset
       then law ⟨edge A B,h.2⟩ else effectiveProxyAbsentRimLaw) z=0
-    rw [dif_neg hAB]
+    rw [dite_eq_right hAB]
     exact effective_proxy_absent_rim_law_zero hz
   have hμj : ∀ᵐ m ∂Measure.pi μ,0 ≤ m j := by
     filter_upwards [hμ] with m hm
@@ -48,7 +48,7 @@ theorem effective_proxy_missing_rim_physical_independent
   apply sum_eq_zero
   intro l _
   by_cases h : L+1≤k.val+l.val
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have H := effective_proxy_missing_rim_probe_probabilities (k:=k.val) (l:=l.val)
       μ ν j hν hμj t s
     by_cases hJ : j.val<k.val
@@ -56,7 +56,7 @@ theorem effective_proxy_missing_rim_physical_independent
     · have hr := Fin.val_rev j
       have hj := j.isLt
       rw [H.2.1 (by omega),mul_zero]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
 
 #print axioms effective_proxy_missing_rim_physical_independent
 end

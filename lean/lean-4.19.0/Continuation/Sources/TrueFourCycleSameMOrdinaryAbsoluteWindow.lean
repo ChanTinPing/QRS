@@ -43,8 +43,8 @@ private theorem ordinary_native_guarded_abs_window_eq_range
         i 0 (physicalCompleteGraph n) =
       if A≤ i then ordinaryNativeGuardedAbsoluteDrift n r a base q₀ i else 0 := by
     by_cases hi : A≤ i
-    · simp only [if_pos hi,ordinaryNativeGuardedAbsoluteDrift]
-    · simp only [if_neg hi,ordinary_guarded_zero_score]
+    · simp only [ite_eq_left hi,ordinaryNativeGuardedAbsoluteDrift]
+    · simp only [ite_eq_right hi,ordinary_guarded_zero_score]
   unfold ordinaryNativeAbsoluteWindowCompensator
   simp_rw [hPoint]
   rw [←Finset.sum_filter]
@@ -130,7 +130,7 @@ theorem eventually_ordinary_actual_window_signed_of_absolute_compensator {a v : 
       split
       · exact le_rfl
       · exact hJ i
-    · exact (sum_le_sum_of_subset_of_nonneg (Finset.range_subset.mpr hKH) (fun i _ _=>hJ i)).trans
+    · exact (sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hKH) (fun i _ _=>hJ i)).trans
         (ordinary_actual_cumulative_cost n hn v).2
   have hCost :
       (∑ i∈range K,guardedHostMean T guard (fun S=>if A≤ i then c i S+b i else 0) i 0 G)≤
@@ -144,14 +144,14 @@ theorem eventually_ordinary_actual_window_signed_of_absolute_compensator {a v : 
         change guardedHostMean T guard (fun S=>if A≤ i then c i S+b i else 0) i 0 G≤
           guardedHostMean T guard (fun S=>if A≤ i then c i S else 0) i 0 G+b i
         by_cases hi : A≤ i
-        · simp only [if_pos hi,degree_gate_guarded_mean_add]
-          exact add_le_add_left (degree_gate_guarded_mean_const_le T guard (b i) (hB i) i 0 G) _
-        · simp only [if_neg hi]
+        · simp only [ite_eq_left hi,degree_gate_guarded_mean_add]
+          exact add_le_add_right (degree_gate_guarded_mean_const_le T guard (b i) (hB i) i 0 G) _
+        · simp only [ite_eq_right hi]
           exact le_add_of_nonneg_right (hB i)
-      _ ≤ _ := add_le_add_left
-        ((sum_le_sum_of_subset_of_nonneg (Finset.range_subset.mpr hKH) (fun i _ _=>hB i)).trans
+      _ ≤ _ := add_le_add_right
+        ((sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hKH) (fun i _ _=>hB i)).trans
           (ordinary_actual_cumulative_cost n hn v).1) _
-  exact hProb.trans (add_le_add_left (add_le_add (div_le_div_of_nonneg_right hBracket (sq_nonneg u))
+  exact hProb.trans (add_le_add_right (add_le_add (div_le_div_of_nonneg_right hBracket (sq_nonneg u))
     (div_le_div_of_nonneg_right hCost hu.le)) _)
 
 

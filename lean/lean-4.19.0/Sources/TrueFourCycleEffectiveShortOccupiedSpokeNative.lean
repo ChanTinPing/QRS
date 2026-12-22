@@ -18,7 +18,7 @@ theorem effective_native_rim_entry_absolute (g : Graph) (u : GraphVertex g)
     |effectiveNativeRimMatrix g u h θ t x y|≤(2:ℝ)/h := by
   have hR : |effectivePhysicalRimRatio g u θ t x y|≤2 := by
     by_cases he : edge (offEndpoint u.1 x.1.1) (offEndpoint u.1 y.1.1) ∈ g.toFinset
-    · simp only [effectivePhysicalRimRatio,dif_pos he]
+    · simp only [effectivePhysicalRimRatio,dite_eq_left he]
       exact abs_le.mpr ⟨by linarith [(hθ ⟨_,he⟩).1],(hθ ⟨_,he⟩).2⟩
     · simp [effectivePhysicalRimRatio,he]
   unfold effectiveNativeRimMatrix

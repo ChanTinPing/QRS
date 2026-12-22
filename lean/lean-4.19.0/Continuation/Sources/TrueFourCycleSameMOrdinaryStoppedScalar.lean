@@ -57,12 +57,12 @@ theorem ordinary_trace_innovation_energy (T : Finset Offer) (active : ℕ → Gr
           (h:=k+1) i G z (⟨u,w⟩ : PrefixTrace (k+1)))^2
       change mean (compoundLaw (liveChoice T G) (fun u => prefixLaw T k (advance G u)))
         (fun x => F x.1 x.2) = _
-      rw [compound_mean _ _ F, liveChoice_mean, if_pos hA.2]
-      simp only [degreeGateInnovationEnergy,if_pos hA]
+      rw [compound_mean _ _ F, liveChoice_mean, ite_eq_left hA.2]
+      simp only [degreeGateInnovationEnergy,ite_eq_left hA]
       apply congrArg (fun s : ℝ => s / ((liveProposals T G).card : ℝ))
       apply Finset.sum_congr rfl
       intro u _
-      simp only [F,ordinaryStoppedScalar,if_pos hA,advance]
+      simp only [F,ordinaryStoppedScalar,ite_eq_left hA,advance]
       have H := ih (i+1) (removeOffer G u) (z+(f i G u-ordinaryLiveMean T f i G))
       rw [H]
       apply congrArg (degreeGateInnovationEnergy T active (fun l S u (_ : Unit) => f l S u)
@@ -71,7 +71,7 @@ theorem ordinary_trace_innovation_energy (T : Finset Offer) (active : ℕ → Gr
       change z+(f i G u-ordinaryLiveMean T f i G) =
         z+f i G u-ordinaryLiveMean T f i G
       ring
-    · simp only [ordinaryStoppedScalar,degreeGateInnovationEnergy,if_neg hA]
+    · simp only [ordinaryStoppedScalar,degreeGateInnovationEnergy,ite_eq_right hA]
       rw [ordinary_prefix_mean_const]
       simp [degreeGateVectorSq]
 
@@ -91,14 +91,14 @@ theorem ordinary_trace_predictable_cost (T : Finset Offer) (active : ℕ → Gra
           (h:=k+1) i G z (⟨u,w⟩ : PrefixTrace (k+1))
       change mean (compoundLaw (liveChoice T G) (fun u => prefixLaw T k (advance G u)))
         (fun x => F x.1 x.2) = _
-      rw [compound_mean _ _ F,liveChoice_mean,if_pos hA.2]
-      simp only [F,ordinaryStoppedScalar,if_pos hA,advance,ih,degreeGateBracketTotal]
+      rw [compound_mean _ _ F,liveChoice_mean,ite_eq_left hA.2]
+      simp only [F,ordinaryStoppedScalar,ite_eq_left hA,advance,ih,degreeGateBracketTotal]
       have hCard : (0 : ℝ) < (liveProposals T G).card := by
         exact_mod_cast Finset.card_pos.mpr hA.2
       rw [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,add_div]
       field_simp [hCard.ne']
       ring
-    · simp only [ordinaryStoppedScalar,degreeGateBracketTotal,if_neg hA,add_zero]
+    · simp only [ordinaryStoppedScalar,degreeGateBracketTotal,ite_eq_right hA,add_zero]
       exact ordinary_prefix_mean_const T _ G z
 
 theorem ordinary_generic_prefix_rank_prob (T : Finset Offer) (k : ℕ)
@@ -151,7 +151,7 @@ theorem ordinary_trace_scalar_drift_lower (T : Finset Offer) (active : ℕ → G
         (b+c i G) hh.2
       have hIdx : i+1+k=i+(k+1) := by omega
       rw [hIdx] at H
-      simp only [ordinaryStoppedScalar,if_pos hh.1,host,advance]
+      simp only [ordinaryStoppedScalar,ite_eq_left hh.1,host,advance]
       dsimp only [m] at hC H
       linarith only [hC,H]
 

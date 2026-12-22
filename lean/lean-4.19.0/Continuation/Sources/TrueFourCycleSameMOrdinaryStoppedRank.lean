@@ -24,11 +24,11 @@ theorem ordinary_stopped_trace_nonnegative (T : Finset Offer) (active : ℕ → 
     obtain ⟨u,w⟩ := w
     by_cases hA : active i G ∧ (liveProposals T G).Nonempty
     · cases u with
-      | none => simpa only [ordinaryStoppedScalar,if_pos hA] using hz
+      | none => simpa only [ordinaryStoppedScalar,ite_eq_left hA] using hz
       | some u =>
-        simpa only [ordinaryStoppedScalar,if_pos hA] using
+        simpa only [ordinaryStoppedScalar,ite_eq_left hA] using
           ih (i+1) (removeOffer G u) (z+f i G u) (add_nonneg hz (hf i G u)) w
-    · simpa only [ordinaryStoppedScalar,if_neg hA] using hz
+    · simpa only [ordinaryStoppedScalar,ite_eq_right hA] using hz
 
 theorem ordinary_finite_lower_tail_ledger {X : Type*} (Q : OutcomeLaw X)
     (P : X → Bool) (M C : X → ℝ) (hC : ∀ x,0≤C x) {a : ℝ} (ha : 0<a)
@@ -44,11 +44,11 @@ theorem ordinary_finite_lower_tail_ledger {X : Type*} (Q : OutcomeLaw X)
       apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg x hx)
       cases hb : P x with
       | false =>
-        simpa only [hb,bit,if_false] using
-          add_nonneg (div_nonneg (sq_nonneg (M x)) (sq_nonneg a))
-            (div_nonneg (hC x) ha.le)
+        change (0:ℝ)≤(M x)^2/a^2+C x/a
+        exact add_nonneg (div_nonneg (sq_nonneg (M x)) (sq_nonneg a))
+          (div_nonneg (hC x) ha.le)
       | true =>
-        simp only [hb,bit,if_true]
+        simp only [bit,ite_true]
         rcases hSplit x hb with h | h
         · have hB : (1:ℝ)≤(M x)^2/a^2 := by
             apply (le_div_iff₀ (sq_pos_of_pos ha)).mpr

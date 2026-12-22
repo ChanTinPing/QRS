@@ -66,9 +66,8 @@ theorem adjacent_open_private_occupied_numeric {N D p c β D₀ D₂ : ℝ}
   have hOne : c^2*D₀≤2*p := by
     refine (mul_le_mul_of_nonneg_left h₀ (sq_nonneg c)).trans ?_
     refine (mul_le_mul_of_nonneg_right hc₂ (by positivity : 0≤2*N*p)).trans_eq ?_
-    rw [←hSn]
-    field_simp [hn.ne']
-    ring
+    rw [div_pow,hSn]
+    field_simp
   have hTwo : 2*c*β*D₂≤8*p := by
     rw [mul_assoc 2 c β]
     refine (mul_le_mul_of_nonneg_left h₂ (mul_nonneg (by norm_num) (mul_nonneg hc.1 hβ.1))).trans ?_
@@ -80,12 +79,11 @@ theorem adjacent_open_private_occupied_numeric {N D p c β D₀ D₂ : ℝ}
     field_simp [hn.ne',hd.ne']
     ring_nf
     rw [hSd]
-    ring
   have hThree : β^2*20≤80/D := by
     refine (mul_le_mul_of_nonneg_right hb₂ (by norm_num : (0:ℝ)≤20)).trans_eq ?_
-    rw [←hSd]
-    field_simp [hd.ne']
-    ring
+    rw [div_pow,hSd]
+    field_simp
+    norm_num
   linarith only [hOne,hTwo,hThree]
 
 #print axioms adjacent_open_private_occupied_numeric

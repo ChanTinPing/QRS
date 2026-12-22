@@ -96,7 +96,7 @@ theorem genuine_preplant_after_first_contact_later_failure_pays_two_extras
     (h.prefix P) hCanon hSeed M).2.2.2 later
   change extraSnapshot P s (seen∪ext) (pre++later)=extraSnapshot P seed seen (pre++later) \ s at hG
   rw [hG] at hNew
-  obtain ⟨u,hu⟩ := Finset.nonempty_iff_ne_empty.mpr hNew
+  obtain ⟨u,hu⟩ := Finset.ne_empty_iff_nonempty.mp hNew
   obtain ⟨hu₁,hu₂⟩ := Finset.mem_sdiff.mp hu
   exact Finset.one_lt_card.mpr ⟨u,hu₁,e,hAll,fun hEq=>hu₂ (hEq.symm ▸ Finset.mem_union_right _ he)⟩
 

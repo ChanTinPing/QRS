@@ -33,10 +33,10 @@ private theorem opened_whole_rank_on_unit_chamber {os : List Offer} (hO : os.Nod
     refine ⟨And.left,fun hT=>⟨hT,?_⟩⟩
     exact by simpa only [p,←physicalTapeExtend_apply os x] using hU ⟨T,List.mem_toFinset.mpr hT⟩)
   let R (a b : Offer) := p a<p b ∨ a=b
-  letI : IsAntisymm Offer R := ⟨by
+  let : Std.Antisymm R := ⟨by
     intro A B h k
     exact h.elim (fun hAB=>k.elim (fun hBA=>(lt_asymm hAB hBA).elim) Eq.symm) id⟩
-  apply List.eq_of_perm_of_sorted (r:=R) hP
+  refine List.Perm.eq_of_pairwise' (r:=R) ?_ ?_ hP
   · exact (openedOrder_sorted hO p hI 1).imp Or.inl
   · exact (rankList_strictly_ordered hC).imp Or.inl
 
@@ -60,7 +60,7 @@ theorem rawResourceMarginal_eq_rank_filtered (T : Finset Offer) (g : Graph)
   have hS : K.toFinset⊆os.toFinset :=
     fun _ h=>List.mem_toFinset.mpr (List.mem_of_mem_filter (List.mem_toFinset.mp h))
   rw [raw_marginal_on_ambient os.toFinset K.toFinset hS g e 1]
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hEq : ∀ᵐ x ∂μ,
       offSurvival K.toFinset.toList (rosterClock os.toFinset x) g e 1 =
         A.indicator (fun _=>1) x := by
@@ -95,7 +95,7 @@ theorem rawResourceMarginal_eq_rank_filtered (T : Finset Offer) (g : Graph)
     · have hh : x∈A := hMem.mpr (by simp [P,hz])
       simp [hz,pind,Set.indicator_of_mem hh]
     · have hh : x∉A := fun hy=>hz (of_decide_eq_true (hMem.mp hy))
-      simp [hz,pind,Set.indicator_of_not_mem hh]
+      simp [hz,pind,Set.indicator_of_notMem hh]
   refine (integral_congr_ae hEq).trans ?_
   rw [integral_indicator hA]
   simp only [integral_const,Measure.real,Measure.restrict_apply_univ,smul_eq_mul,mul_one]

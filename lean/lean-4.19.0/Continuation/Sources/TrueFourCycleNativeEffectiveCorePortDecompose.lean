@@ -44,7 +44,7 @@ theorem routed_core_offered_at_port_exact
   obtain ⟨f,hf,_,hF,hUniq⟩ := effective_first_owner_is_the_true_focus
     (fun U hU=>hinit U (List.mem_toFinset.mp hU)) c hSup T hc
   have ef : e=f := hUniq e he hT
-  exact ⟨hc,by rw [realRoutedCoreAddress,dif_pos hOff,hF,ef]⟩
+  exact ⟨hc,by rw [realRoutedCoreAddress,dite_eq_left hOff,hF,ef]⟩
 
 set_option maxHeartbeats 8300000 in
 theorem routed_core_bit_eq_named_and_outside_children

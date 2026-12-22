@@ -43,7 +43,7 @@ theorem effective_proxy_signed_actual_independent_cost {a c v : ℝ}
   classical
   filter_upwards [effective_proxy_actual_bare_full_bound ha hc,eventually_ge_atTop (1:ℕ)] with n hF hn
   intro g all T hTI Γ K J s D hD hHost hPr hOp k hLen hShort U hU κ hκ hPower law hLI hLaw t hSort X
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   have hD₀ : 0<D := zero_lt_one.trans_le hD
   let C := 1+(s:ℝ)*10^s
   have hC : 1≤C := le_add_of_nonneg_right (by positivity)

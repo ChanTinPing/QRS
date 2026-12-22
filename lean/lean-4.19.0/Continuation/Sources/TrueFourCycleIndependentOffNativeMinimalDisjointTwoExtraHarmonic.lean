@@ -33,7 +33,7 @@ theorem off_native_minimal_two_extra_actual_harmonic (L : ℕ) :
     have hC : 0≤offShortReleaseGradientBound N i := by unfold offShortReleaseGradientBound bflSignedWeight; positivity
     have hD : 0≤offShortReleaseLiveFloor N i := by
       change 0≤(lowerCommonM₀ N-3*(i:ℝ))*wheelCutDensity N (lowerCommonM₀ N) i/6
-      positivity
+      exact div_nonneg (mul_nonneg hm.le hH.le) (by norm_num)
     apply mul_nonneg (div_nonneg (mul_nonneg (by norm_num) hC) hD)
     unfold offNativeTwoExtraBandWidth
     split

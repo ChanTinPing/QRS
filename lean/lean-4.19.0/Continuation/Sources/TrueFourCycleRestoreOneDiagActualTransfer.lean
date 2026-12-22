@@ -103,8 +103,8 @@ theorem restore_actual_one_diag_cell_integral_transfer {n J : ℕ} (v : HigherOf
   have hB : ∀ᵐ w ∂W,|f w|≤2*b^((Finset.univ\higherOffCellLive v F).card) :=
     Filter.Eventually.of_forall
       (restore_packed_independent_score_missing_bound v all g R.edges T U b hb F R.seed_exact)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure W := by unfold W; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure W := by unfold W; infer_instance
   have hW : Integrable f W := by
     refine (integrable_const (2*b^((Finset.univ\higherOffCellLive v F).card))).mono' hM.aestronglyMeasurable ?_
     simpa only [Real.norm_eq_abs] using hB

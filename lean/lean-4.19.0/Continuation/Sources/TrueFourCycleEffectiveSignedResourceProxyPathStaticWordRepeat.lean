@@ -17,7 +17,7 @@ private theorem effective_proxy_repeat_at_zero (A : Matrix I I ℝ)
           (Fin.cons (α:=fun _ : Fin (L+1) => I) u y) (Fin.last L)=v then effectiveProxyStaticWordWeight A u y else 0 := by
   rw [effectiveWalkRepeatPair]
   by_cases h : u=b
-  · rw [if_pos h,effective_proxy_static_word_one_pin _ _ _ hj]
+  · rw [ite_eq_left h,effective_proxy_static_word_one_pin _ _ _ hj]
     simp only [h,true_and]
   · simp [h]
 
@@ -35,11 +35,12 @@ theorem effective_proxy_static_word_two_pins (A : Matrix I I ℝ)
   | zero =>
     have hi : i=0 := by omega
     subst i
-    simpa only [Nat.zero_add,Fin.cons_zero] using effective_proxy_repeat_at_zero A 0 j (by omega) b u v
+    simpa only [Nat.zero_add,Fin.mk_zero,Fin.cons_zero] using
+      effective_proxy_repeat_at_zero A 0 j (by omega) b u v
   | succ L ih =>
     cases i with
     | zero =>
-      simpa only [Nat.zero_add,Fin.cons_zero] using
+      simpa only [Nat.zero_add,Fin.mk_zero,Fin.cons_zero] using
         effective_proxy_repeat_at_zero A (L+1) j (by omega) b u v
     | succ i =>
       rw [List.replicate_succ,effectiveWalkRepeatPair,effective_proxy_word_sum_cons]

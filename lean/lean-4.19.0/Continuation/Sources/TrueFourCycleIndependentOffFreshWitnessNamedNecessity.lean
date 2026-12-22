@@ -23,8 +23,12 @@ theorem off_fresh_one_spine_terminal_failure
     cases W with
     | nil =>
       have h' : degreeGateCandidateFailure T d e C s t := h
-      simpa [degreeGateFiniteConeFailure,degreeGateGlobalCandidateFailure,
-        degreeGateIncoming,degreeGatePrependCandidate,degreeGateWordEnd] using h'
+      have hComp : C ∘ degreeGatePrependCandidate [] = C := by
+        funext z
+        cases z
+        rfl
+      simpa [degreeGateFiniteConeFailure, degreeGateGlobalCandidateFailure,
+        degreeGateIncoming, degreeGateWordEnd, hComp] using h'
     | cons x W =>
       obtain ⟨u,v⟩ := x
       change 0<C ([],u) ∧ C ([],u)≤s ∧ _ ∧ _ at h
@@ -37,7 +41,6 @@ theorem off_fresh_one_spine_terminal_failure
       have hE : degreeGateWordEnd e ((u,v)::W)=degreeGateWordEnd v W :=
         degree_gate_word_end_append e [(u,v)] W
       unfold degreeGateFiniteConeFailure degreeGateGlobalCandidateFailure at *
-      simp only [Prod.fst,Prod.snd] at *
       rw [hDepth,hE]
       change degreeGateCandidateFailure T (d-W.length-1) (degreeGateWordEnd v W)
         (C∘degreeGatePrependCandidate ((u,v)::W))

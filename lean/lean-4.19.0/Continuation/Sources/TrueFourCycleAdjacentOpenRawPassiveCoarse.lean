@@ -43,8 +43,8 @@ theorem adjacent_open_raw_passive_coarse_l1 {n : ℕ}
       let q := if rev then adjacentOpenSwap n w else w
       change (if adjacentOpenKeepFourth G d q then |K q| else 0) ≤ |K q|
       by_cases he : adjacentOpenKeepFourth G d q
-      · rw [if_pos he]
-      · rw [if_neg he]
+      · rw [ite_eq_left he]
+      · rw [ite_eq_right he]
         exact abs_nonneg _
     · exact le_rfl
   have hTarget (rev : Bool) (v c d : Fin n) (hv : c∈H v) :
@@ -61,10 +61,10 @@ theorem adjacent_open_raw_passive_coarse_l1 {n : ℕ}
         if adjacentOpenKeepFourth G d q then |K q| else 0
       by_cases he : adjacentOpenKeepFourth G d q
       · by_cases ha : edge d.val w.a.val∈G
-        · rw [if_pos ⟨he,ha⟩,if_pos he]
-        · rw [if_neg (fun h=>ha h.2),if_pos he]
+        · rw [ite_eq_left ⟨he,ha⟩,ite_eq_left he]
+        · rw [ite_eq_right (fun h=>ha h.2),ite_eq_left he]
           exact abs_nonneg _
-      · rw [if_neg (fun h=>he h.1),if_neg he]
+      · rw [ite_eq_right (fun h=>he h.1),ite_eq_right he]
     · exact le_rfl
   have h := adjacent_open_passive_two_row_to_l1 G H hSym K L Z D R R 1
     hD hR hR zero_le_one (fun i j=>(hL i j).trans (hE i j))

@@ -28,7 +28,7 @@ theorem tetra_native_named_roster_card (n : ℕ) (V : TetraNativeV n) :
   have hd (T : Offer) (hT : T∈A) : ∃ z,V.val\faceVerts T={z} := by
     have hs := (Finset.mem_filter.mp hT).2
     have hC : (V.val\faceVerts T).card=1 := by
-      rw [Finset.card_sdiff hs,faceVerts_card,V.property.1]
+      rw [Finset.card_sdiff_of_subset hs,faceVerts_card,V.property.1]
     exact Finset.card_eq_one.mp hC
   choose v hv using hd
   have h := Finset.card_le_card_of_injOn (s:=A) (t:=V.val)
@@ -37,14 +37,14 @@ theorem tetra_native_named_roster_card (n : ℕ) (V : TetraNativeV n) :
   · intro T hT
     change T∈A at hT
     dsimp only
-    rw [dif_pos hT]
+    rw [dite_eq_left hT]
     have hh : v T hT∈V.val\faceVerts T := by rw [hv T hT]; simp
     exact (Finset.mem_sdiff.mp hh).1
   · intro T hT U hU hEq
     change T∈A at hT
     change U∈A at hU
     dsimp only at hEq
-    rw [dif_pos hT,dif_pos hU] at hEq
+    rw [dite_eq_left hT,dite_eq_left hU] at hEq
     have hD : V.val\faceVerts T=V.val\faceVerts U := by
       rw [hv T hT,hv U hU,hEq]
     have hS := (Finset.mem_filter.mp hT).2
@@ -134,7 +134,7 @@ theorem eventually_native_tetra_effective_actual_roster :
   have he (i : Fin n) (p : T i) : step i (e i p)=cfg i p := by
     unfold step
     let hh : ∃ q,e i q=e i p := ⟨p,rfl⟩
-    rw [dif_pos hh,(e i).injective (Classical.choose_spec hh)]
+    rw [dite_eq_left hh,(e i).injective (Classical.choose_spec hh)]
   refine le_trans ?_ (h V step)
   apply Finset.sum_le_sum
   intro i _

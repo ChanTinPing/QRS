@@ -94,15 +94,15 @@ theorem eventually_adjacent_open_native_omit_long_absolute (B : ℝ) :
       rw [x.val.property.1,x.val.property.2.1]
     unfold C nativeOpenWedgeCanonicalEffectiveCell
     dsimp only
-    rw [if_neg fun h=>h.2.1 (hC.symm ▸ hO)]
+    rw [ite_eq_right fun h=>h.2.1 (hC.symm ▸ hO)]
   have hL1 (w : AdjacentWedgeKey n) (L : ℕ) (hL : L∈F) :
       |(∑ x,C w L x)|≤
         if edge w.a.val w.c.val∉G.toFinset then
           ∑ x : {x : ValidAnchoredInitialLink n L w.v.val w.a.val w.c.val //
             adjacentLiteralOpenCellLive G w.v.val x.val.val},|C w L x.val| else 0 := by
     by_cases hO : edge w.a.val w.c.val∈G.toFinset
-    · rw [if_neg (not_not_intro hO),sum_eq_zero (fun x _=>hZero w L x hO),abs_zero]
-    · rw [if_pos hO]
+    · rw [ite_eq_right (not_not_intro hO),sum_eq_zero (fun x _=>hZero w L x hO),abs_zero]
+    · rw [ite_eq_left hO]
       have hEq := adjacent_open_canonical_sum_live_subtype w hist (hF L hL).1
       dsimp only at hEq
       change |(∑ x : ValidAnchoredInitialLink n L w.v.val w.a.val w.c.val,nativeOpenWedgeCanonicalEffectiveCell n w.triangle w.v.val x.val.val
@@ -119,8 +119,8 @@ theorem eventually_adjacent_open_native_omit_long_absolute (B : ℝ) :
           adjacentLiteralOpenCellLive G w.v.val x.val.val},|C w L x.val|
     let W (w : AdjacentWedgeKey n) := if P w then V w else 0
     have H := Fintype.sum_subtype_add_sum_subtype P W
-    have hPos (w : {w // P w}) : W w.val=V w.val := if_pos w.property
-    have hNeg (w : {w // ¬P w}) : W w.val=0 := if_neg w.property
+    have hPos (w : {w // P w}) : W w.val=V w.val := ite_eq_left w.property
+    have hNeg (w : {w // ¬P w}) : W w.val=0 := ite_eq_right w.property
     simp_rw [hPos,hNeg,sum_const_zero,add_zero] at H
     change (∑ w,W w)=_
     rw [←H]

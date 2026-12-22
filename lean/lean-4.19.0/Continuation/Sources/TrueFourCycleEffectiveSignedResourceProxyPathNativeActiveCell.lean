@@ -44,11 +44,10 @@ theorem effective_proxy_native_active_cell_exact
   have hy' : canonicalNativeLongOrdinaryCfg n T L v xs
       (nativeConeCanonicalHorizons roots ![t,s,s] v xs) h=some y := by
     simpa only [hR] using hy
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ i,IsProbabilityMeasure (ν i) := fun i=>by
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ i,IsProbabilityMeasure (ν i) := fun i=>by
     unfold ν nativeEffectivePortLifeLaw PriorityClockLaw.clockMeasure
-    exact isProbabilityMeasure_map
-      (measurable_effective_port_life_on_block ban (nativePathPort (NativeConeCfg.spoke y) (NativeConeCfg.rim y) i) _).aemeasurable
+    infer_instance
   rw [effective_proxy_native_canonical_cone_readout n T v xs roots ![t,s,s] h
     hGood hT hValid hLen y hy',hyt]
   let ρ := nativeEffectivePortLifeLaw (os:=os) (B:=2*q) ban (q/2-1) y.e₂

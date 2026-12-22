@@ -45,7 +45,7 @@ theorem off_fresh_short_backward_forbidden_capped
     (M : ℕ) (s : OffFreshBackwardState G) :
     (offFreshShortBackwardForbidden G T hw M s).card≤2*M := by
   by_cases h : s.2.card≤M
-  · rw [offFreshShortBackwardForbidden,if_pos h]
+  · rw [offFreshShortBackwardForbidden,ite_eq_left h]
     refine (off_fresh_short_backward_forbidden_row_card G T hw s.1 _ s.2 ?_).trans
       (Nat.mul_le_mul_left 2 h)
     exact fun τ hτ=>(Finset.mem_filter.mp hτ).2
@@ -99,7 +99,12 @@ theorem off_fresh_short_native_backward_tag_payment
     _ = (2*(M:ℝ)*(2*(1+δ))^(k-1))*D^(k-1) := by rw [mul_pow]; ring
     _ = _ := by
       rw [show D^k=D^(k-1)*D by rw [←pow_succ,←hk]]
-      field_simp [hD.ne']; ring
+      have hCancel : (2 * (M : ℝ) / D) * D = 2 * (M : ℝ) :=
+        div_mul_cancel₀ _ (show D ≠ 0 from hD.ne')
+      calc
+        _ = ((2 * (M : ℝ) / D) * D) * (2 * (1 + δ)) ^ (k - 1) * D ^ (k - 1) := by
+          rw [hCancel]
+        _ = _ := by ring
 
 end
 end JSP960.TrueFourCycle

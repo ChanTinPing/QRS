@@ -22,15 +22,15 @@ private theorem off_chamber_weighted_sum {I : Type*} [Fintype I] [DecidableEq I]
       ∂(PriorityClockLaw.clockMeasure (I:=I) clockMeasure)) =
       ∑ r,(d.factorial:ℝ)⁻¹*G r := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let μ : Measure (I→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let W (r : Fin d≃I) := (PriorityClockLaw.chamber r).indicator (fun _=>G r)
   have hI (r : Fin d≃I) : Integrable (W r) μ :=
     (integrable_const _).indicator (PriorityClockLaw.measurable_chamber r)
   change (∫ x, ∑ r,W r x ∂μ) = _
-  rw [integral_finset_sum _ (fun r _ => hI r)]
+  rw [integral_finsetSum _ (fun r _ => hI r)]
   apply Finset.sum_congr rfl
   intro r _
   unfold W
@@ -74,8 +74,8 @@ theorem masked_functional_original_suffix_rank
   let μ := offerClock os
   let G (r : Fin d ≃ I) := F (scan g ((rankList r).filter keep)).1
   let W (r : Fin d ≃ I) := (PriorityClockLaw.chamber r).indicator (fun _ => G r)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hAE : (fun x => F (scan g (openedOrder K.toList (rosterClock K (x ∘ inc)) 1)).1)
       =ᵐ[μ] fun x => ∑ r, W r x := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=I) clockMeasure,
@@ -90,7 +90,7 @@ theorem masked_functional_original_suffix_rank
     rw [Finset.sum_eq_single r]
     · exact Set.indicator_of_mem hr _
     · intro e _ he
-      exact Set.indicator_of_not_mem (fun he' => he (PriorityClockLaw.chamber_unique he' hr)) _
+      exact Set.indicator_of_notMem (fun he' => he (PriorityClockLaw.chamber_unique he' hr)) _
     · intro h
       exact (h (Finset.mem_univ _)).elim
   change (∫ x, F (scan g (openedOrder K.toList (rosterClock K (x ∘ inc)) 1)).1 ∂μ) =

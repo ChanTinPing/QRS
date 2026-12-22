@@ -27,7 +27,7 @@ theorem old_singleton_private_entrance_really_reads_incident_offcore_type
   obtain ⟨c,o,hc,ho,hPort,hW⟩ := h
   rw [private_read_word_eq] at hW
   have hL := congrArg List.length hW
-  simp only [List.length_append,List.length_singleton,Nat.add_right_cancel_iff] at hL
+  simp only [List.length_append,List.length_singleton] at hL
   have hEmpty : privateCallWord ban o.1=[] := List.length_eq_zero_iff.mp (by omega)
   have hTail : ordinaryPrivateTail ban o.1.history.back=[] := by
     have hh := congrArg List.reverse hEmpty

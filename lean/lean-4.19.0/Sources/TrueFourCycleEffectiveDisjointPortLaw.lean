@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Data.Fintype.BigOperators
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -19,9 +20,7 @@ theorem effective_lifetime_map_of_independent_ports {I : Type*} [Fintype I]
     Measure.map (fun x i=>f i (x i)) (Measure.pi μ) =
       Measure.pi (fun i=>Measure.map (f i) (μ i)) := by
   let F (x : ∀ i,X i) (i : I) := f i (x i)
-  have hFM : Measurable F := measurable_pi_lambda _ (fun i=>(hf i).comp (measurable_pi_apply i))
-  letI (i : I) : IsProbabilityMeasure (Measure.map (f i) (μ i)) :=
-    isProbabilityMeasure_map (hf i).aemeasurable
+  have hFM : Measurable F := Measurable.of_eval (fun i=>(hf i).comp (measurable_pi_apply i))
   symm
   refine Measure.pi_eq ?_
   intro s hs

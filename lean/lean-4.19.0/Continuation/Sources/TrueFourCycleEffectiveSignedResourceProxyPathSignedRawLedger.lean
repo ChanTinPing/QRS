@@ -30,10 +30,10 @@ theorem effective_proxy_signed_raw_ledger
     have h₁ : |R q i|≤|C q i|+|R q i-C q i| := by
       have H := abs_add_le (C q i) (R q i-C q i)
       rwa [show C q i+(R q i-C q i)=R q i by ring] at H
-    have h₂ := (abs_add_le (R q i) (F q i)).trans (add_le_add_right h₁ _)
+    have h₂ := (abs_add_le (R q i) (F q i)).trans (add_le_add_left h₁ _)
     have H := abs_add_le (R q i+F q i) (X q i-(R q i+F q i))
     rw [show R q i+F q i+(X q i-(R q i+F q i))=X q i by ring] at H
-    exact H.trans (add_le_add_right h₂ _)
+    exact H.trans (add_le_add_left h₂ _)
   calc
     _ ≤ ∑ q,∑ i,(|C q i|+|R q i-C q i|+|F q i|+|X q i-(R q i+F q i)|) :=
       sum_le_sum fun q _=>sum_le_sum fun i _=>hPt q i

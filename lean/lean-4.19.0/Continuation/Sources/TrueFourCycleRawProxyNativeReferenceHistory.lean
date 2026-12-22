@@ -64,7 +64,8 @@ theorem raw_proxy_cyclic_sibling_product (G : Graph) (S : Finset Offer)
     fun H=>(raw_proxy_cyclic_ne i).2.2 ((raw_proxy_physical_incidence_injective G S hS j) H)
   calc
     _ = ∏ a∈(physicalFace G S hS j).erase (f i),O a := by
-      rw [hCut.1,Finset.prod_insert (by simpa using hCut.2),Finset.prod_singleton]
+      have hNe : Γ.left (f i) j ≠ Γ.right (f i) j := hCut.2
+      rw [hCut.1,Finset.prod_insert (fun h=>hNe (Finset.mem_singleton.mp h)),Finset.prod_singleton]
     _ = _ := by rw [hPair,Finset.prod_insert (by simpa using hCyc),Finset.prod_singleton]
 
 /-- Discharge the Boolean history mask on its generic incidence before
@@ -78,7 +79,7 @@ private theorem raw_proxy_ref_history_on_incidence {E T : Type*} [Fintype E] [Fi
     HasDerivAt (fun u => (x u).2 e q) (O (l e q) q * O (r e q) q) t := by
   intro O
   have h' := (raw_proxy_ref_equation_slots row l r P K Ψ C x t h).2 e q
-  simpa only [if_pos he] using h'
+  simpa only [ite_eq_left he] using h'
 
 set_option maxHeartbeats 600000 in
 theorem native_raw_proxy_reference_history_integral (n : ℕ) (h : PrefixTrace (lowerCommonSteps n))

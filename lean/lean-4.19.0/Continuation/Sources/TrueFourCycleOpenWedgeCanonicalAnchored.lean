@@ -56,7 +56,6 @@ theorem eventually_native_canonical_anchored_open_wedge_transfer (W : ℝ) :
     unfold agg
     split
     next hThree =>
-      simp only [if_pos hThree]
       calc
         _≤∑ y : V L,∑ h∈Q.outcomes,Q.weight h*((1/2:ℝ)*loss L y h+cost L y h) :=
           Finset.sum_le_sum (fun y _=>Finset.sum_le_sum (fun h hh=>
@@ -67,7 +66,7 @@ theorem eventually_native_canonical_anchored_open_wedge_transfer (W : ℝ) :
                 (by simpa only [conePathClosure,y.val.property.1,y.val.property.2.1] using h2)
                 ht) (Q.weight_nonneg h hh)))
         _=_ := by simp only [mul_add,Finset.sum_add_distrib,Finset.mul_sum,mul_left_comm]
-    next hNot => simp only [if_neg hNot,mul_zero,zero_add,le_refl]
+    next hNot => simp only [mul_zero,zero_add,le_refl]
   have hTail : (∑ L∈S,agg cost L)≤5*(n:ℝ)^(-W) := by
     have hh := hDepth v a c cost (fun L _ _ y h=>by
       have hp := native_open_wedge_canonical_tail_nonneg n v y.val.val h
@@ -77,10 +76,10 @@ theorem eventually_native_canonical_anchored_open_wedge_transfer (W : ℝ) :
         ∑ h∈Q.outcomes,Q.weight h*|cost L y h| else 0)=agg cost L := by
       unfold agg
       by_cases h : 2≤L
-      · simp only [if_pos h]
+      · simp only [ite_eq_left h]
         exact Finset.sum_congr rfl (fun y _=>Finset.sum_congr rfl (fun x _=>by
           rw [abs_of_nonneg (show 0≤cost L y x from native_open_wedge_canonical_tail_nonneg n v y.val.val x)]))
-      · simp only [if_neg h]
+      · simp only [ite_eq_right h]
     exact (Finset.sum_congr rfl (fun L _=>(hpt L).symm)).le.trans hh
   have hExt : (∑ L∈S,agg loss L)≤2*((n:ℝ)^(-7/4:ℝ)+(n:ℝ)^(-W)) := by
     let oc (k : Fin (2*q)) (y : V (k.val+1)) :=
@@ -100,8 +99,8 @@ theorem eventually_native_canonical_anchored_open_wedge_transfer (W : ℝ) :
           (nativeOpenWedgeFullOrdinaryPrefixMass n T (k.val+1) v y.val.val (oc k y)+
           nativeOpenWedgeFullNamedPrefixMass n T (k.val+1) v y.val.val (nc k y)) else 0) := by
       by_cases hk : 2≤k.val+1
-      · simp only [if_pos hk,Finset.sum_add_distrib]
-      · simp only [if_neg hk,zero_add]
+      · simp only [ite_eq_left hk,Finset.sum_add_distrib]
+      · simp only [ite_eq_right hk,zero_add]
     rw [Finset.sum_congr rfl (fun k _=>hJoin k)] at hx
     have hR (k : Fin (2*q)) : (if 2≤k.val+1 then ∑ y : V (k.val+1),
           (nativeOpenWedgeFullOrdinaryPrefixMass n T (k.val+1) v y.val.val (oc k y)+
@@ -109,13 +108,13 @@ theorem eventually_native_canonical_anchored_open_wedge_transfer (W : ℝ) :
         else 0)=agg loss (k.val+1) := by
       unfold agg
       by_cases hk : 2≤k.val+1
-      · simp only [if_pos hk]
+      · simp only [ite_eq_left hk]
         apply Finset.sum_congr rfl
         intro y _
         unfold nativeOpenWedgeFullOrdinaryPrefixMass nativeOpenWedgeFullNamedPrefixMass
         simp only [oc,nc,loss,nativeOpenWedgeCanonicalExterior,←Finset.sum_add_distrib,←mul_add]
         rfl
-      · simp only [if_neg hk]
+      · simp only [ite_eq_right hk]
     rw [Finset.sum_congr rfl (fun k _=>hR k),Fin.sum_univ_eq_sum_range
       (fun i=>agg loss (i+1))] at hx
     unfold S

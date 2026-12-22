@@ -108,7 +108,7 @@ theorem longInjective_actual_arm_read_of_old_endpoint
       · rw [edge_of_le h]
       · rw [edge_comm u x,edge_of_le h]
         ext v
-        simp [or_comm,or_left_comm,or_assoc]
+        simp [or_left_comm]
     change longInjectiveArmRead u x (y::longInjectiveRawBirths f W) ((τ,f)::W)
     subst f
     exact ⟨hFace,rfl,ih y (some τ) hTail hEnd' hOld'⟩

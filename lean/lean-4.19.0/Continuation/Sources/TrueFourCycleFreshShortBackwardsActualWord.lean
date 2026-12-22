@@ -28,7 +28,7 @@ theorem off_fresh_short_backward_native_bad_move_mem
     (hChild : b.2 ∈ physicalFace G T hw b.1) (hne : b.2≠s.1)
     (hCap : s.2.card≤M) (hBad : degreeGateThird s.1.val b.1.val∈s.2) :
     b∈offFreshShortBackwardForbidden G T hw M s := by
-  rw [offFreshShortBackwardForbidden,if_pos hCap]
+  rw [offFreshShortBackwardForbidden,ite_eq_left hCap]
   apply Finset.mem_sigma.mpr
   exact ⟨Finset.mem_filter.mpr
     ⟨Finset.mem_filter.mpr ⟨Finset.mem_attach _ _,hFocus⟩,hBad⟩,

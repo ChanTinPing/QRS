@@ -22,7 +22,7 @@ theorem actual_static_path_L2_finite_cap_portable
   classical
   have hL0 : 0<L := hL
   let U := PositivePathVertex L
-  letI : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
+  let : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
   let a : PositivePathVertex L := .inl false
   
   let E := orientedPositivePathEdges a
@@ -44,7 +44,7 @@ theorem actual_static_path_L2_finite_cap_portable
   have hbpow : (b^(2*L+1))^2≤1 := pow_le_one₀ (by positivity) (pow_le_one₀ hb hble)
   have hTerm := ((hn.const_div_atTop (2*((L:ℝ)+3)^2)).add
     (((tendsto_rpow_neg_atTop (by norm_num : 0<(1/2:ℝ))).comp hn).const_mul (C*2)))
-  simp only [mul_zero,add_zero,neg_div] at hTerm
+  simp only [mul_zero,add_zero] at hTerm
   have hMain : Tendsto (fun i=>finiteWeightedMean (P i) (fun G=>(X i G/(n i)^(5/2:ℝ)-b^(2*L+1))^2)) atTop (𝓝 0) := by
     apply t4_nonnegative_eventual_budget_zero
       (fun i=>sum_nonneg (fun G _=>mul_nonneg (actualPhysicalStaticMass_nonneg _ G) (sq_nonneg _))) hTerm
@@ -103,7 +103,7 @@ theorem actual_static_chord_L2_finite_cap_portable
   classical
   have hL0 : 0<L := by omega
   let U := PositiveChordVertex L
-  letI : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
+  let : Fintype (@ExactPositiveOverlapChart U U) := Fintype.ofFinite _
   let a : PositivePathVertex L := .inl false
   let a' : PositiveChordVertex L := .inl a
   let E := orientedPositiveChordEdges a'
@@ -127,7 +127,7 @@ theorem actual_static_chord_L2_finite_cap_portable
   have hbpow : (b^(2*L+3))^2≤1 := pow_le_one₀ (by positivity) (pow_le_one₀ hb hble)
   have hTerm := ((hn.const_div_atTop (2*((L:ℝ)+4)^2)).add
     (((tendsto_rpow_neg_atTop (by norm_num : 0<(1/2:ℝ))).comp hn).const_mul (C*2)))
-  simp only [mul_zero,add_zero,neg_div] at hTerm
+  simp only [mul_zero,add_zero] at hTerm
   have hMain : Tendsto (fun i=>finiteWeightedMean (P i) (fun G=>(X i G/(n i)^(5/2:ℝ)-b^(2*L+3))^2)) atTop (𝓝 0) := by
     apply t4_nonnegative_eventual_budget_zero
       (fun i=>sum_nonneg (fun G _=>mul_nonneg (actualPhysicalStaticMass_nonneg _ G) (sq_nonneg _))) hTerm

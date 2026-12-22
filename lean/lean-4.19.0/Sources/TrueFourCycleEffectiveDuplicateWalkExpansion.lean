@@ -43,7 +43,7 @@ theorem effective_duplicate_product_walk_expansion
     unfold wage
     rw [effective_target_cons]
     by_cases hz : effectiveWalkTarget w z=v
-    · rw [if_pos hz,if_pos hz,Fin.prod_univ_succ]
+    · rw [ite_eq_left hz,ite_eq_left hz,Fin.prod_univ_succ]
       rfl
     · simp [hz]
 

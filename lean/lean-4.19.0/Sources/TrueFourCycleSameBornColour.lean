@@ -66,7 +66,7 @@ theorem actual_two_same_born_colour_other_seeds_passive
   rcases hf with rfl | rfl | rfl
   · have self : registryAncestor L (edge x y) (edge x y) :=
       ⟨Finset.mem_union_right _ hX,(Finset.mem_sdiff.mp hX).1,
-        Finset.not_mem_empty _,Relation.ReflTransGen.refl⟩
+        Finset.notMem_empty _,Relation.ReflTransGen.refl⟩
     have heq := registryAncestor_unique L hReg self
     exact (Finset.mem_sdiff.mp hX).2 (heq ▸ Finset.mem_union_left _ a.property)
   · exact ha (Subtype.ext (registryAncestor_unique L hReg

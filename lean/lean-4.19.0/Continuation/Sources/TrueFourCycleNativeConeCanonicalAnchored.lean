@@ -52,15 +52,14 @@ theorem eventually_native_canonical_anchored_cone_transfer (W : ℝ) :
     have hLq : L≤2*q := by have := Finset.mem_range.mp hL; omega
     unfold agg
     split
-    next hThree =>
-      simp only [if_pos hThree]
+    next _ =>
       calc
         _≤∑ y : V L,∑ h∈Q.outcomes,Q.weight h*((1/2:ℝ)*loss L y h+cost L y h) :=
           Finset.sum_le_sum (fun y _=>Finset.sum_le_sum (fun h hh=>
             mul_le_mul_of_nonneg_left
               (hCell T L v y.val.val roots t h hRoot ht hLq) (Q.weight_nonneg h hh)))
         _=_ := by simp only [mul_add,Finset.sum_add_distrib,Finset.mul_sum,mul_left_comm]
-    next hNot => simp only [if_neg hNot,mul_zero,zero_add,le_refl]
+    next hNot => simp only [mul_zero,zero_add,le_refl]
   have hTail : (∑ L∈S,agg cost L)≤5*(n:ℝ)^(-W) := by
     have hh := hDepth v a c cost (fun L _ _ y h=>by
       have hp := native_cone_canonical_tail_nonneg n v y.val.val h

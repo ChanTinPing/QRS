@@ -13,7 +13,7 @@ noncomputable section
 
 theorem off_fresh_short_real_link_chain_wheel {N r u : ℕ} (G : Graph)
     (L : List (Fin N)) (hLen : L.length=r+3) (hN : L.Nodup)
-    (hChain : L.Chain' (fun a b => offFreshPhysicalLink G u a.val b.val))
+    (hChain : L.IsChain (fun a b => offFreshPhysicalLink G u a.val b.val))
     (hClose : offFreshPhysicalLink G u
       (L.get (Fin.cast hLen.symm (Fin.last (r+2)))).val
       (L.get (Fin.cast hLen.symm 0)).val) :
@@ -22,8 +22,8 @@ theorem off_fresh_short_real_link_chain_wheel {N r u : ℕ} (G : Graph)
         wheelRequired W⊆G.toFinset ∧ (wheelRequired W).card=2*(r+3) := by
   have hGet (i : ℕ) (hi : i<L.length) :
       (L.get ⟨i,hi⟩).val ≠ u ∧ edge u (L.get ⟨i,hi⟩).val∈G.toFinset := by
-    by_cases hj : i<L.length-1
-    · obtain ⟨_,ha,_,hs,_,_⟩ := List.chain'_iff_get.mp hChain i hj
+    by_cases hj : i + 1 < L.length
+    · obtain ⟨_,ha,_,hs,_,_⟩ := List.isChain_iff_getElem.mp hChain i hj
       exact ⟨ha,hs⟩
     · have heq : i=r+2 := by omega
       have hEq : (⟨i,hi⟩ : Fin L.length) = Fin.cast hLen.symm (Fin.last (r+2)) :=
@@ -40,14 +40,14 @@ theorem off_fresh_short_real_link_chain_wheel {N r u : ℕ} (G : Graph)
     rw [←hi]
     exact (hGet i.val i.isLt).2
   · intro i hi
-    exact (List.chain'_iff_get.mp hChain i.val (by omega)).2.2.2.2.2
+    exact (List.isChain_iff_getElem.mp hChain i.val (by omega)).2.2.2.2.2
   · exact hClose.2.2.2.2.2
 
 /-- Same-start arms end with the one repeated starting label. Cut that
 final copy and use the true final arm step as the closing link. -/
 theorem off_fresh_short_real_same_start_closure {N r u : ℕ} (G : Graph)
     (L : List (Fin N)) (hLen : L.length=r+3) (hN : L.Nodup)
-    (hClosed : (L++[L.get (Fin.cast hLen.symm 0)]).Chain'
+    (hClosed : (L++[L.get (Fin.cast hLen.symm 0)]).IsChain
       (fun a b => offFreshPhysicalLink G u a.val b.val)) :
     ∃ W : WheelEmbedding N r u,
       (∀ i, W.rim i=L.get (Fin.cast hLen.symm i)) ∧
@@ -61,7 +61,7 @@ theorem off_fresh_short_real_same_start_closure {N r u : ℕ} (G : Graph)
       omega
     change some (L.get ⟨L.length-1,by omega⟩)=_
     rw [hFin]
-  have ha := List.chain'_append.mp hClosed
+  have ha := List.isChain_append.mp hClosed
   apply off_fresh_short_real_link_chain_wheel G L hLen hN ha.1
   exact ha.2.2 _ (by rw [hLast]; simp) _ (by simp)
 
@@ -69,7 +69,7 @@ theorem off_fresh_short_real_same_start_closure {N r u : ℕ} (G : Graph)
 wheel closes with the existing parent rim, not a newly sampled edge. -/
 theorem off_fresh_short_real_distinct_start_closure {N r u : ℕ} (G : Graph)
     (L : List (Fin N)) (hLen : L.length=r+3) (hN : L.Nodup)
-    (hChain : L.Chain' (fun a b => offFreshPhysicalLink G u a.val b.val))
+    (hChain : L.IsChain (fun a b => offFreshPhysicalLink G u a.val b.val))
     (x y : Fin N)
     (hHead : L.get (Fin.cast hLen.symm 0)=x)
     (hLast : L.get (Fin.cast hLen.symm (Fin.last (r+2)))=y)

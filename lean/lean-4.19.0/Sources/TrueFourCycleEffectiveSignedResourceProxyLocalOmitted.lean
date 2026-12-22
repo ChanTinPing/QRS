@@ -48,7 +48,7 @@ theorem effective_proxy_local_history_rate {M₁ M₂ w z₁ z₂ Z₁ Z₂ X Y 
     exact (mul_le_of_le_one_right (abs_nonneg _) (hZ.trans hρ)).trans H1
   have H : |(1+Z₁)*(1+Z₂)-1|≤3*(X+Y) := by
     rw [show (1+Z₁)*(1+Z₂)-1=Z₁+Z₂+Z₁*Z₂ by ring]
-    have H := (abs_add_le (Z₁+Z₂) (Z₁*Z₂)).trans (add_le_add_right (abs_add_le Z₁ Z₂) _)
+    have H := (abs_add_le (Z₁+Z₂) (Z₁*Z₂)).trans (add_le_add_left (abs_add_le Z₁ Z₂) _)
     linarith
   rw [abs_mul]
   exact (mul_le_mul hW H (abs_nonneg _) (by positivity)).trans_eq (by ring)

@@ -31,7 +31,7 @@ theorem native_open_wedge_owner_eq_cfg_score
       conePathCore v xs := hV.2.2.2.2.1
   have hT : faceVerts T=nativeConeOriginalSeen_open_wedge v xs := hV.2.2.1
   unfold nativeOpenWedgeCellRawScore
-  rw [if_pos hV,hS,hT]
+  rw [ite_eq_left hV,hS,hT]
   unfold originalOwnedRawCore nativePhysicalConeOwned_open_wedge
   rfl
 

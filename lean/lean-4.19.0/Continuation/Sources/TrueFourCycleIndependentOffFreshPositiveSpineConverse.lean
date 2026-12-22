@@ -28,7 +28,7 @@ theorem off_fresh_positive_spine_of_order
           degreeGatePrependCandidate [(t,r)] (degreeGateAncestorAt W i) := by
       rw [degreeGateAncestorAt,degreeGateAncestorAt]
       rfl
-    haveI : NeZero ((t,r)::W).length := ⟨by simp⟩
+    have : NeZero ((t,r)::W).length := ⟨by simp⟩
     have hZ : degreeGateAncestorAt ((t,r)::W) 0=([],t) := by
       simp [degreeGateAncestorAt]
     have hP := hPos 0
@@ -36,7 +36,7 @@ theorem off_fresh_positive_spine_of_order
     rw [hZ] at hP hU
     refine ⟨hP,hU,ih (C∘degreeGatePrependCandidate [(t,r)]) (C ([],t)) ?_ ?_ ?_⟩
     · intro i
-      simpa only [hA] using hPos i.succ
+      simpa only [hA, Function.comp_apply] using hPos i.succ
     · intro i
       have hI : (0 : Fin ((t,r)::W).length) ≤ i.succ := Nat.zero_le _
       simpa only [hA,hZ,Function.comp_apply] using hMono hI

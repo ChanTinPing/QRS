@@ -76,7 +76,7 @@ theorem first_row_pass_mass_pays_omitted_factors (c : Call R g os B)
   have hSA : S⊆A := fun a ha=>List.mem_toFinset.mpr (hRow (List.mem_toFinset.mp ha))
   rw [first_row_pass_mass_exact c row hRow j hCap s,full_factors c j hCap s]
   rw [←Finset.prod_const]
-  exact (mul_le_mul_right' (Finset.prod_le_prod' hW) _).trans_eq (Finset.prod_sdiff hSA)
+  exact (mul_le_mul_left (Finset.prod_le_prod hW) _).trans_eq (Finset.prod_sdiff hSA)
 
 end
 end JSP960.TrueFourCycle

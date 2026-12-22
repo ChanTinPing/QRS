@@ -60,7 +60,7 @@ theorem restore_both_diagonal_six_power {n : ℕ} (v : HigherOffTuple n) (F : Fi
   have hNot : E (1:Fin 6)∉insert (E 4) W := fun hh=>
     (mem_insert.mp hh).elim hAB (hN _ (Or.inl rfl))
   have hC := card_le_card hSub
-  rw [card_insert_of_not_mem hNot,card_insert_of_not_mem (hN _ (Or.inr rfl)),card_map] at hC
+  rw [card_insert_of_notMem hNot,card_insert_of_notMem (hN _ (Or.inr rfl)),card_map] at hC
   change 6≤F.card+(univ\V).card
   have hEq : univ\V=Vᶜ := rfl
   rw [hEq,card_compl,Fintype.card_fin]

@@ -96,7 +96,7 @@ theorem eventually_restore_actual_cell_choose :
         cfg w=some R ∧ faceVerts U={a.val,b.val,c.val} ∧ faceVerts V={a.val,c.val,d.val} ∧
         ref w=packed w R U V ∧ |raw w-ref w|≤bound w R := by
     unfold ref
-    rw [dif_pos hw]
+    rw [dite_eq_left hw]
     exact (hSelect w hw).choose_spec
   refine ⟨ref,?_,?_⟩
   · intro w hw

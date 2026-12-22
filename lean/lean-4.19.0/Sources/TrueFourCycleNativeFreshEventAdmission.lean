@@ -40,7 +40,7 @@ theorem fresh_retained_event_is_unchanged_by_filling_unread
     unfold rawFailed
     rw [branch_congr (a i) (fuel i) (hCap i) _ _ (fun q hq=>hW _ (hFreeSide i q hq))]
   change fill∈retainedGateEvent a fuel pin rPin rSide slot F ↔ _
-  simp only [retainedGateEvent,mem_setOf_eq,Function.comp_apply,hTime,hA,hB]
+  simp only [retainedGateEvent,mem_ofPred_eq,Function.comp_apply,hTime,hA,hB]
 
 theorem retained_tagged_gates_from_actual_positive_rows
     (row : I→List (Address R g os B))

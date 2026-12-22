@@ -105,10 +105,10 @@ theorem longInjective_original_empty_long_exact
       have H := longInjective_raw_rect_native_empty L z ((longInjective_common_count_zero_iff _ _).mp h0)
       by_contra hBad
       exact hRect (H.mpr (by omega))
-    exact ⟨hm,by simpa only [offNativeTrueLongRootForkRoster,if_pos hOut] using hRoot⟩
+    exact ⟨hm,by simpa only [offNativeTrueLongRootForkRoster,ite_eq_left hOut] using hRoot⟩
   · rintro ⟨hm,hRoot⟩
     by_cases hOut : L<z.2.1.1.length ∨ L<z.2.1.2.length
-    · rw [offNativeTrueLongRootForkRoster,if_pos hOut] at hRoot
+    · rw [offNativeTrueLongRootForkRoster,ite_eq_left hOut] at hRoot
       obtain ⟨hz,h0⟩ := (longInjective_original_fullZero_empty_iff N d G base e τ he z).mpr ⟨hm,hRoot⟩
       exact ⟨hz,h0,by
         intro H

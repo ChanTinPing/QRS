@@ -36,7 +36,7 @@ theorem effective_proxy_positive_duplicate_series (s : Finset ℕ) {a : ℝ}
         rw [pow_succ]
         ring
       rw [hh]
-      exact (add_le_add_left (mul_le_mul_of_nonneg_left ih ha) _).trans
+      exact (add_le_add_right (mul_le_mul_of_nonneg_left ih ha) _).trans
         (by nlinarith only [mul_le_mul_of_nonneg_left ha' (show 0≤2*a by positivity)])
   exact ((sum_le_sum fun k _=>hA k).trans
     (sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _=>by positivity))).trans (H _)

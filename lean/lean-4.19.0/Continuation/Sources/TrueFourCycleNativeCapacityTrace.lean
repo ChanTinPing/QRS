@@ -52,7 +52,7 @@ theorem lower_capacity_next (b : ℕ) (hb : b≤B) (z : Address Root g os B) :
     | succ b =>
       simp only [List.take_succ_cons,List.take_take,Nat.min_eq_left (Nat.le_succ b)]
   unfold lowerCapacityCall lowerCapacityAddress nextCall History.push
-  simp only [Call.mk.injEq,History.mk.injEq, and_self, and_true]
+  simp only [Call.mk.injEq,History.mk.injEq, and_true]
   exact ⟨rfl,hL,rfl⟩
 
 set_option maxHeartbeats 7500000 in
@@ -85,7 +85,7 @@ theorem raw_timed_project_capacity (b : ℕ) (hb : b≤B)
         by_cases ht : u<t
         · cases hbit : (a z u).2 <;>
             simp [timedBatch,ht,hC z u,hbit,iZ,M,f,lowerCapacityAction]
-        · simpa only [List.map_cons,timedBatch,ht,if_false] using iZ
+        · simpa only [List.map_cons,timedBatch,ht,ite_false] using iZ
     have hOrd := ordered_map_with_preserved_catalogue_clocks get get' f (catalog c) (fun _ _=>rfl)
     change (ordered get (catalog c)).map (fun p=>(f p.1,p.2)) =
       ordered get' ((catalog c).map (lowerCapacityAddress b)) at hOrd

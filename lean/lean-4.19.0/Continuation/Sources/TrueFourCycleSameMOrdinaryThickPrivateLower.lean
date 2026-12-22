@@ -32,7 +32,7 @@ theorem ordinary_thick_gradient_repeat (A : V→V→ℝ)
     exact mul_le_mul (hEntry j i) (hEntry i j) (abs_nonneg _) ht
   have hAbs : |signedSquare A i i+signedSquare A j j-A j i*A i j|≤2*D+t^2 := by
     refine (abs_sub _ _).trans ((add_le_add
-      ((abs_add _ _).trans (add_le_add (hSq i) (hSq j))) hSign).trans_eq ?_)
+      ((abs_add_le _ _).trans (add_le_add (hSq i) (hSq j))) hSign).trans_eq ?_)
     ring
   exact mul_le_mul (hEntry i j) hAbs (abs_nonneg _) ht
 
@@ -94,7 +94,7 @@ theorem ordinary_thick_supported_tangent (A E : V→V→ℝ) (U : V→Finset V)
     simp only [←sum_add_distrib]
     exact sum_congr rfl (fun i _=>sum_congr rfl (fun v _=>by ring))
   rw [hEq]
-  exact (abs_add _ _).trans (add_le_add hGram hRepeat)
+  exact (abs_add_le _ _).trans (add_le_add hGram hRepeat)
 
 theorem ordinary_thick_weighted_lower_from_gram (A E : Matrix V V ℝ) (U : V→Finset V)
     (hSym : ∀ i j,A i j=A j i) (hSymE : ∀ i j,E i j=E j i)

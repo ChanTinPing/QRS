@@ -23,8 +23,8 @@ theorem effective_proxy_occupied_native_length_shift
     apply sum_congr rfl
     intro L _
     by_cases h : 3≤L
-    · rw [if_pos h]
-    · rw [if_neg h,hZero L (by omega)]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h,hZero L (by omega)]
   rw [hFiltered]
   apply sum_bij (fun L _=>L-2)
   · intro L hL
@@ -59,7 +59,7 @@ theorem effective_proxy_occupied_native_branch_length_shift
   intro v _
   apply sum_eq_zero
   intro xs _
-  exact if_neg (fun h=>Nat.not_lt_of_ge h.1.1 hL)
+  exact ite_eq_right (fun h=>Nat.not_lt_of_ge h.1.1 hL)
 
 #print axioms effective_proxy_occupied_native_branch_length_shift
 end

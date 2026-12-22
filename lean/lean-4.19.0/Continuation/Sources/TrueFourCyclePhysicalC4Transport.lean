@@ -39,7 +39,7 @@ theorem physical_c4_transport
     by_cases huv : u=v
     · subst v
       simp [B,signedCenter,two_side_physical_matrix_diag]
-    · simp only [B,signedCenter,if_neg huv,sub_zero]
+    · simp only [B,signedCenter,ite_eq_right huv,sub_zero]
       ring
   have hSym (u v : Fin n) : B u v=B v u := by
     by_cases h : u=v

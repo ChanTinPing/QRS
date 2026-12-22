@@ -76,7 +76,7 @@ theorem scopedTimedHistory_physical_is_original
   simp only [Function.comp_apply,scopedStageClock,predictableScopedReplayClock_physical]
   change x (o.2,J.select o.2.val) =
     if ho : o.2.val∈os.toFinset then x (⟨o.2.val,ho⟩,J.select o.2.val) else 0
-  rw [dif_pos o.2.property]
+  rw [dite_eq_left o.2.property]
 
 def isScopedCatalogRead (seed : Finset Edge) (ban : Finset Offer)
     (q : ScopeKeys g os B ban Rep) (e : Action (Call Root g os B) (Address Root g os B)) : Prop :=
@@ -135,7 +135,7 @@ theorem scopedTimedHistory_geometry_signed_transport
       ∫ x : Tape Q K ℝ,score (S.run (fun q=>x (.inl q))) ∂PriorityClockLaw.clockMeasure clockMeasure := by
   classical
   intro Q K S
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let P := scopedTimedHistory seed ban D Js
   have hL : MeasurableFibers (fun x : Tape Q K ℝ=>P.observedRun (fun q=>x (.inl q))) :=
     scopedTimedHistory_observable seed ban D Js _ (fun _=>measurable_pi_apply _)

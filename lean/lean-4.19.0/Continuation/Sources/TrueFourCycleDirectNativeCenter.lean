@@ -55,7 +55,7 @@ theorem eventually_direct_center_chart (c : ℝ) (hc : 0≤c) :
   have hβ2 : β^2=(1+2*D)⁻¹ := by
     dsimp [β]
     rw [benchmark_sq hD.le (by norm_num : (0:ℝ)≤1)]
-    simp [JSP960.BookSingleSurvival.OffPathEnvelope.weight]
+    simp
   have hInv_anti {u v : ℝ} (hu : 0<u) (huv : u≤v) : v⁻¹≤u⁻¹ :=
     inv_anti₀ hu huv
   have hSlowβ : β≤N^(-(1:ℝ)/10000000000) := by

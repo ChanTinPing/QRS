@@ -29,7 +29,7 @@ theorem higher_off_forecast_band_of_bad_mass {W : Type*} (D : OutcomeLaw W)
     intro w hw
     cases h : good w
     · have hW := (hBound w hw).2
-      simp [h,bit]
+      simp [bit]
       linarith only [hW,hU]
     · simpa [h,bit] using (hWindow w hw h).2
   have hLower : L*(1-prob D (fun w=> !good w))≤mean D x := by

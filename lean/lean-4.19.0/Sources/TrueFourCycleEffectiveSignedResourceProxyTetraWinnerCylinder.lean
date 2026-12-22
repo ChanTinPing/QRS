@@ -41,10 +41,10 @@ theorem effective_proxy_tetra_winner_cylinder
     · exact MeasurableSet.empty
   have hL : μ.real A=L := by
     unfold μ A L effectiveTetraEarlierLeft
-    split <;> simp [measureReal_prod_prod,offLifetimeTail,Measure.real]
+    split <;> simp [offLifetimeTail,Measure.real]
   have hR : μ.real B=R := by
     unfold μ B R effectiveTetraEarlierRight
-    split <;> simp [measureReal_prod_prod,offLifetimeTail,Measure.real]
+    split <;> simp [offLifetimeTail,Measure.real]
   have hK : μ.real (A∩B)=K := by
     by_cases hy : y<x <;> by_cases hz : z<x
     · have hI : A∩B=(Ioi y) ×ˢ ((Ioi z) ×ˢ Ioi (max y z)) := by
@@ -52,7 +52,7 @@ theorem effective_proxy_tetra_winner_cylinder
         simp [A,B,effectiveTetraEarlierLeft,effectiveTetraEarlierRight,hy,hz,max_lt_iff]
         tauto
       rw [hI]
-      simp [μ,K,hy,hz,measureReal_prod_prod,offLifetimeTail,Measure.real]
+      simp [μ,K,hy,hz,offLifetimeTail,Measure.real]
       ring
     · simp [B,K,effectiveTetraEarlierRight,hy,hz]
     · simp [A,K,effectiveTetraEarlierLeft,hy,hz]

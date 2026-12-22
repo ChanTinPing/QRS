@@ -19,13 +19,13 @@ theorem restore_killed_mon_prod (K J : Finset I) (v : I→ℝ) :
   · obtain ⟨i,hi⟩ := h
     have hJ := (mem_inter.mp hi).1
     have hK := (mem_inter.mp hi).2
-    rw [if_pos ⟨i,hi⟩]
+    rw [ite_eq_left ⟨i,hi⟩]
     exact prod_eq_zero hJ (by simp [restoreKillMask,hK])
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply prod_congr rfl
     intro i hi
     have hK : i∉K := fun hm=>h ⟨i,mem_inter.mpr ⟨hi,hm⟩⟩
-    exact if_neg hK
+    exact ite_eq_right hK
 
 /-- A killed pair's signed restoration difference has no constant
     monomial and no term missing a changed slot. The exact sign of every
@@ -40,7 +40,7 @@ theorem restore_centered_killed_monomials (K : Finset I) (q : ℝ) (v : I→ℝ)
   intro J _
   rw [restore_killed_mon_prod]
   simp only [prod_const]
-  by_cases h : (J∩K).Nonempty <;> simp only [h,if_true,if_false,zero_mul] <;> ring
+  by_cases h : (J∩K).Nonempty <;> simp only [h,ite_true,ite_false,zero_mul] <;> ring
 
 /-- A set of lifetime threshold tests combines by resourcewise max.
     The theorem is valid on the same physical or private array. -/

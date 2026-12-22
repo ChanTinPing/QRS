@@ -36,7 +36,7 @@ theorem effective_proxy_static_repeat_all_payment
     constructor
     · intro h
       unfold Function.Injective at h
-      push_neg at h
+      push Not at h
       obtain ⟨i,j,he,hn⟩ := h
       have range_pair (i j : Fin (L+1)) (hij : i.val<j.val) (he : path x i=path x j) :
           ∃ ab∈effectiveRepeatPositionRoster L,eq ab x := by
@@ -78,8 +78,8 @@ theorem effective_proxy_static_repeat_all_payment
       refine le_trans (le_of_eq ?_) (hPair ab hab)
       refine sum_congr rfl fun x _ => ?_
       by_cases hx : eq ab x
-      · rw [if_pos hx,if_pos hx]
-      · rw [if_neg hx,if_neg hx])
+      · rw [ite_eq_left hx,ite_eq_left hx]
+      · rw [ite_eq_right hx,ite_eq_right hx])
   rw [Fintype.sum_prod_type] at H
   simp only [←hEq,w,path,Nat.cast_add,Nat.cast_one] at H
   exact H

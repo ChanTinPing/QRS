@@ -53,7 +53,7 @@ theorem effective_empty_left_spoke_integrand_packed {p : ℕ}
     rw [effective_last_clock_data_value,effective_reverse_clock_value]
     simp
   have hy (i : Fin (p+1)) (hi : i.val<p) : effectiveCompleteMarkPrefix y i=m i.rev := by
-    rw [effectiveCompleteMarkPrefix,dif_pos hi]
+    rw [effectiveCompleteMarkPrefix,dite_eq_left hi]
     change (effectiveLastClockData p (effectiveReverseClockData (p+1) m)).1 ⟨i.val,hi⟩=_
     rw [effective_last_clock_data_left,effective_reverse_clock_value]
     rfl

@@ -14,11 +14,11 @@ theorem effective_tm_closed (P : ℝ) :
   have hR (i : I) : IsClosed {F : EffectiveEucEnd I | rowAbs (effectiveOperatorMatrix F) i≤P} := by
     apply isClosed_le _ continuous_const
     unfold rowAbs
-    exact continuous_finset_sum _ (fun j _=>((effectiveOpEntryCLM i j).continuous).abs)
+    exact continuous_finsetSum _ (fun j _=>((effectiveOpEntryCLM i j).continuous).abs)
   have hC (j : I) : IsClosed {F : EffectiveEucEnd I | columnAbs (effectiveOperatorMatrix F) j≤P} := by
     apply isClosed_le _ continuous_const
     unfold columnAbs
-    exact continuous_finset_sum _ (fun i _=>((effectiveOpEntryCLM i j).continuous).abs)
+    exact continuous_finsetSum _ (fun i _=>((effectiveOpEntryCLM i j).continuous).abs)
   rw [show {F : EffectiveEucEnd I | effectiveTwoMarginals F P} =
     (⋂ i,{F : EffectiveEucEnd I | rowAbs (effectiveOperatorMatrix F) i≤P}) ∩
     (⋂ j,{F : EffectiveEucEnd I | columnAbs (effectiveOperatorMatrix F) j≤P}) by

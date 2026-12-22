@@ -25,7 +25,8 @@ theorem off_native_anchor_oriented_step_locked
   have hPair : r=edge x g ∨ r=edge s g := by
     change r∈τ.edges.toFinset.erase (degreeGateOrderedState (x,s)) at hr
     rw [degree_gate_ordered_pair_children (x,s) τ he] at hr
-    simpa only [mem_insert,mem_singleton] using hr
+    simp only [mem_insert,mem_singleton] at hr
+    exact hr
   have hFirst : r=edge x g := by
     rcases hPair with hh|hh
     · exact hh
@@ -64,7 +65,7 @@ theorem off_native_anchor_oriented_arm_locked
       have hAllowed : degreeGateAllowedWord T (edge x y) (some τ) W := by
         rw [←hR]
         exact hW.2.2.2.2.2
-      simp only [degreeGateOrientedWords,hStep,degreeGateOrientedNext,if_true,List.map_cons]
+      simp only [degreeGateOrientedWords,hStep,degreeGateOrientedNext,ite_true,List.map_cons]
       rw [ih y W (some τ) hTail hNo' hAllowed]
 
 end

@@ -13,7 +13,7 @@ theorem off_native_word_last_append (p : Option Offer) (P Q : DegreeGateWord) :
     degreeGateWordLast p (P++Q)=degreeGateWordLast (degreeGateWordLast p P) Q := by
   unfold degreeGateWordLast
   rw [List.getLast?_append]
-  cases h : Q.getLast? <;> simp [h]
+  cases Q.getLast? <;> simp
 
 /-- Local suffix admission retains the actual previous triangle. -/
 theorem off_native_allowed_word_glue (T : Finset Offer) (e : Edge) (p : Option Offer)

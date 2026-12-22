@@ -141,8 +141,8 @@ theorem actual_short_cone_pivots_compare_effective [Fintype Root]
   intro W P ν ρ
   let I := EffectiveScopedBase g os B ban
   let bad := nativeEffectiveConeDepthBad (os:=os) (B:=B) ban (d+1) sp ri clos
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
   let pack := nativeEffectiveConePortPack (B:=B) ban d τ sp ri clos
   have hpack := native_effective_cone_port_pack_preserves (B:=B) ban d τ sp ri clos hτi
     (native_path_port_injective v xs hV sp ri hSp hRi)
@@ -174,7 +174,7 @@ theorem actual_short_cone_pivots_compare_effective [Fintype Root]
   have bh' : ∀ x,H' x∈Icc (0:ℝ) 1 := by
     intro x; unfold H' pathBoolWeight; split <;> simp
   have hBundle {a b : ℝ} (ha : a∈Icc (0:ℝ) 1) (hb : b∈Icc (0:ℝ) 1) : a*b∈Icc (0:ℝ) 1 :=
-    ⟨mul_nonneg ha.1 hb.1,mul_le_one₀ ha.2 hb.1 hb.2⟩
+    ⟨mul_nonneg ha.1 hb.1,((mul_le_of_le_one_left hb.1 ha.2).trans hb.2)⟩
   have hMis := effective_bounded_covariance_mismatch P F (fun x=>G x*H x)
     F' (fun x=>G' x*H' x) hf (hg.mul hh) hf' (hg'.mul hh') bf
       (fun x=>hBundle (bg x) (bh x)) bf' (fun x=>hBundle (bg' x) (bh' x))

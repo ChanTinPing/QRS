@@ -48,9 +48,9 @@ theorem restore_actual_cell_clean_score_error {n J : ℕ} (v : HigherOffTuple n)
         4*b^m*((μ {y | restorePaidExcess a c d e all g F J D η R y}).toReal+
           (μ {y | ¬higherOffTerminalClockGate k y}).toReal) := by
   intro a c d e off os ext k I P μ ν f m ref hI hB hClean
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
-  letI : IsProbabilityMeasure ν := by unfold ν restoreMasterLaw PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν restoreMasterLaw PriorityClockLaw.clockMeasure; infer_instance
   let X := OfferType ext×Fin 1→ℝ
   let gate : Set X := {y | higherOffTerminalClockGate k y}
   let excess : Set X := {y | 1≤(extraSnapshot P (restoreRimSeed g a c d e)
@@ -84,7 +84,7 @@ theorem restore_actual_cell_clean_score_error {n J : ℕ} (v : HigherOffTuple n)
   rw [hfEq]
   refine (restore_coupled_one_bank_error μ ν restoreMasterExterior hBank A B
     (hG.inter hE) hG.compl f ref hf hI b hb.1 m (hRaw.and hB) hClean').trans ?_
-  exact mul_le_mul_of_nonneg_left (add_le_add_right
+  exact mul_le_mul_of_nonneg_left (add_le_add_left
     (ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono hAsub)) _)
     (mul_nonneg (by norm_num) (pow_nonneg hb.1 m))
 

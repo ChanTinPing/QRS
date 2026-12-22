@@ -31,7 +31,9 @@ theorem expand_old_fresh_labels_roundtrip (x : List (Sum ℕ ℕ)) :
   induction x with
   | nil => rfl
   | cons a xs ih =>
-    cases a <;> simp [expandOldFreshLabels,isOldDigit,asOldDigit,asFreshDigit,ih]
+    cases a with
+    | inl x => exact congrArg (fun t => Sum.inl x :: t) ih
+    | inr x => exact congrArg (fun t => Sum.inr x :: t) ih
 
 theorem old_and_fresh_sizes (x : List (Sum ℕ ℕ)) :
     (x.filterMap asFreshDigit).length=x.length-(x.filterMap asOldDigit).length := by

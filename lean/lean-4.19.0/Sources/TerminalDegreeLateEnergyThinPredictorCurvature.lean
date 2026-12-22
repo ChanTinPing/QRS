@@ -37,7 +37,7 @@ theorem degree_gate_native_host_row_bound_portable (N : ℕ) (a cutoff : ℝ) (w
       linarith only [hUpper,hL]
     exact_mod_cast h
   · have hEmpty : ((liveProposals (physicalCompleteOffers N) G).filter fun t=>e∈t.edges)=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro t ht
       obtain ⟨ht,hE⟩ := mem_filter.mp ht
       have hLive := (mem_filter.mp ht).2
@@ -56,7 +56,7 @@ theorem degree_gate_common_finite_row_depth_portable (N i : ℕ) (a cutoff : ℝ
   intro G hg t ht j hj r Z hZ u hu
   have hIn : G∈X := mem_filter.mpr ⟨degree_gate_bounded_host_graph_mem N i G hg.1.2.1,hg⟩
   have hLe : depth G≤j := (Finset.le_sup (f:=depth) hIn).trans hj
-  have hQ : (hEach G hg).choose≤j := by simpa only [depth,dif_pos hg] using hLe
+  have hQ : (hEach G hg).choose≤j := by simpa only [depth,dite_eq_left hg] using hLe
   exact (hEach G hg).choose_spec t ht j hQ r Z hZ u hu
 
 
@@ -195,7 +195,7 @@ theorem degree_gate_host_actual_repeated_inventory_mean_portable {a c cutoff : �
             ((liveProposals A G).filter fun t=>canonicalEdge FF.1.1 FF.1.2∈t.edges) := by
           intro y hy
           exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hy).1,(Finset.mem_filter.mp hy).2.1⟩
-        exact (card_le_card sub).trans (hR FF.1.1 FF.1.2)) hQ
+        exact (Finset.card_le_card sub).trans (hR FF.1.1 FF.1.2)) hQ
     dsimp [F,B]
     have H : ((degreeGateHostActualRepeatedInventory N s A Q P₀ x P S ends G).card:ℝ) ≤
         (R G).card*((L:ℝ)^(Q.count .fresh+1)*(s+2)) := by exact_mod_cast hC
@@ -223,7 +223,6 @@ theorem degree_gate_host_actual_injective_inventory_mean_portable {a c cutoff : 
     (fun G => ((degreeGateHostInjectiveInventory N s (physicalCompleteOffers N) P x ends G).card:ℝ))
     (fun G => ((degreeGatePaidPrefixRoster (N:=N) (s:=s) P x G).card:ℝ))
     h 0 (physicalCompleteGraph N) (fun G _ => ?_)).trans (hM h hh s P x hx hX hAbsent hSize)
-  dsimp only
   exact_mod_cast degree_gate_host_injective_inventory_le N s (physicalCompleteOffers N) P x ends G
 
 
@@ -611,7 +610,7 @@ theorem degree_gate_prefix_limiting_absolute_portable {a c cutoff : ℝ} (hc0 : 
       2*degreeGateNativeLongMiddleAbs N d q J G 1 b.toReal)+E d G)
     i 0 G₀ (fun G _=>degree_gate_physical_curv_abs_partition N d q J G 1 b.toReal hd)
   rw [degree_gate_guarded_mean_add,degree_gate_guarded_mean_add] at hPart
-  exact hPart.trans (add_le_add_right (add_le_add (hMain d hd) (hMid d)) _)
+  exact hPart.trans (add_le_add_left (add_le_add (hMain d hd) (hMid d)) _)
 
 
 theorem degree_gate_actual_prefix_curvature_abs_portable {a c cutoff : ℝ} (hc0 : 0≤cutoff) (hc1 : cutoff≤1/2) (wheel : ℕ)
@@ -646,7 +645,7 @@ theorem degree_gate_actual_prefix_curvature_abs_portable {a c cutoff : ℝ} (hc0
     nlinarith only [hCeil,hLog,sq_nonneg (Real.log (N:ℝ)-1)]
   have hp : (N:ℝ)*p^2 ≤ L := (degree_gate_density_physical_prefix N i).symm ▸ hLH
   let w := ENNReal.ofReal b
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
   have hw : w.toReal=b := ENNReal.toReal_ofReal hb.1
   have hRow (G : Graph) (hg : lateDegreePortableGuard cutoff a wheel N i G) : ∃ q,DegreeGatePhysicalRowCal N q G w D H :=
     hCal i hi G hg w

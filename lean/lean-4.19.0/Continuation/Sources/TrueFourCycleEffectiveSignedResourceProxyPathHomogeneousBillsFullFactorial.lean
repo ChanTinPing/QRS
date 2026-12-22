@@ -43,9 +43,9 @@ theorem effective_proxy_homogeneous_positive_bills_full_factorial
   intro μ ν V
   let P := (Measure.pi μ).prod (Measure.pi ν)
   let w := paidWindowMass D 1
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
-  letI : ∀ i,IsProbabilityMeasure (ν i) := fun _=>by unfold ν;infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
+  let : ∀ i,IsProbabilityMeasure (ν i) := fun _=>by unfold ν;infer_instance
   have hw : 0≤w ∧ w≤1 := by
     unfold w paidWindowMass
     have h₁ : 0<(1+2*D*1:ℝ) := by positivity

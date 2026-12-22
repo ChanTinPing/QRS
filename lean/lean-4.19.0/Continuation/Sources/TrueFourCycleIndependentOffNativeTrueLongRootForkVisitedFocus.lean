@@ -60,7 +60,7 @@ theorem off_native_clean_root_visited_focus
         · exact Or.inr (mem_insert_self _ _)
       · have hEnd : degreeGateWordEnd (edge x s) ((q,edge x y)::P)=
             degreeGateWordEnd (edge x y) P := by
-          simpa using degree_gate_word_end_append (edge x s) [(q,edge x y)] P
+          exact degree_gate_word_end_append (edge x s) [(q,edge x y)] P
         rw [hEnd]
         rcases ih y W P hTail (List.nodup_cons.mp hND).2 (fun h=>hx (List.mem_cons_of_mem _ h)) hP with h|h
         · obtain ⟨u,hu,he⟩ := h

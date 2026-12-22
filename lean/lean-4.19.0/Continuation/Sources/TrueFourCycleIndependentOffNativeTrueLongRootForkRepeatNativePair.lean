@@ -90,8 +90,6 @@ theorem off_long_root_native_repeat_pair_bound
   have hc := c.isLt
   apply off_native_root_closed_collision_pay (fun k=>(P^k)) s (j+1) b.val c.val K h d C
     hh hd hC hbc (by omega) (by omega) hLong hNonneg _ hEntry hMixed
-  change (∑ y : I,(P^b.val) s y*(P^(j+1-c.val)) y s) =
-    (P^(b.val+(j+1-c.val))) s s
   rw [pow_add,Matrix.mul_apply]
 
 end

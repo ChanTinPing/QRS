@@ -41,13 +41,13 @@ theorem restore_private_tagged_marked_port_tape
   let μ : Measure (A→ℝ) := Measure.pi (fun _ : A=>clockMeasure)
   let law (j : J) := nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d (e j)
   let death (j : J) := effectivePortLifeOnBlock (os:=os) (B:=B) ban (e j) d
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ; infer_instance
   have hB := restore_tagged_banks_preserve (g:=g) (os:=trimOffers os ban) (B:=B) (R:=J) clockMeasure
   have hD (j : J) : Measurable (death j) := measurable_effective_port_life_on_block ban (e j) d
   have hL : MeasurePreserving (fun f : J→A→ℝ=>fun j=>death j (f j))
       (Measure.pi fun _ : J=>μ) (Measure.pi law) :=
-    ⟨measurable_pi_lambda _ (fun j=>(hD j).comp (measurable_pi_apply j)),
+    ⟨Measurable.of_eval (fun j=>(hD j).comp (measurable_pi_apply j)),
       effective_lifetime_map_of_independent_ports (fun _ : J=>μ) death hD⟩
   exact (MeasurePreserving.id _).prod (hL.comp hB)
 

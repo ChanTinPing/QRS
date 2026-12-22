@@ -82,7 +82,7 @@ theorem effective_proxy_coarse_positive_bills_dominance
     apply sum_le_sum
     intro l _
     by_cases hk : L+1≤k.val+l.val
-    · simp only [if_pos hk]
+    · simp only [ite_eq_left hk]
       have hC : 0≤C := by unfold C; positivity
       have hQ := mul_le_mul (hL k.val) (hR l.val) ENNReal.toReal_nonneg
         (mul_nonneg hC ENNReal.toReal_nonneg)

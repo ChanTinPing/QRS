@@ -49,8 +49,8 @@ theorem nonincident_canonical_fiber_mass
     hWitness (fun c h x hx=>by simp [ok,hx.2.1,hx.2.2.1]) (by
       intro c h hh _
       by_cases hs : seed.card+2*(ℓ-b)+1≤(S c).card
-      · simp only [if_pos hs]
-        letI := hν h
+      · simp only [ite_eq_left hs]
+        let := hν h
         apply (ENNReal.toReal_mono (measure_ne_top _ _)
           (measure_mono (show C' c h⊆F c h from fun _ hx=>hx.1))).trans
         apply (hPay c h hh).trans
@@ -58,14 +58,13 @@ theorem nonincident_canonical_fiber_mass
         apply div_le_div_of_nonneg_right _ (by positivity)
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         exact pow_le_pow_right₀ hC ((mem_forwardOmissionChoices _ _ _).mp c.2.property)
-      · have he : C' c h=∅ := Set.eq_empty_iff_forall_not_mem.mpr
+      · have he : C' c h=∅ := Set.eq_empty_iff_forall_notMem.mpr
           (fun x hx=>hs hx.2.2.2)
         simp [hs,he])
   have hCard := nonincident_paid_code_count n ℓ b d
   calc
     _ ≤ ∑ _w : K,p^(seed.card+2*(ℓ-b)+1)*U := by
       refine hPart.trans (Finset.sum_le_sum fun c _=>?_)
-      dsimp only
       split_ifs with hs
       · exact mul_le_mul_of_nonneg_right
           ((hSpread c).trans (pow_le_pow_of_le_one hp hp1 hs)) hU
@@ -89,13 +88,13 @@ theorem nonincident_cover_mass_three_cases
   have hm : mixedClockMass Q ν bad≤mixedClockMass Q ν union := by
     unfold mixedClockMass
     exact Finset.sum_le_sum fun h hh=>mul_le_mul_of_nonneg_left (by
-      letI := hν h
+      let := hν h
       exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (hCover h hh)))
       (Q.weight_nonneg h hh)
   refine hm.trans ((mixedClockMass_union_le Q ν hν rawFail _).trans ?_)
   rw [add_assoc]
-  exact add_le_add_left ((mixedClockMass_union_le Q ν hν overflow _).trans
-    (add_le_add_left (mixedClockMass_finite_iUnion_le Q ν hν goodShape) _)) _
+  exact add_le_add_right ((mixedClockMass_union_le Q ν hν overflow _).trans
+    (add_le_add_right (mixedClockMass_finite_iUnion_le Q ν hν goodShape) _)) _
 
 end
 end JSP960.TrueFourCycle

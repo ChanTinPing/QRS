@@ -111,8 +111,9 @@ theorem canonical_preplanted_stopped_mixed_decoded_pairs
         obtain rfl := List.mem_singleton.mp hc
         exact hDepth src hSrc)
     have hJobNd : (mixedJobTrace P k src).Nodup := by
+      change (timed src.get catalog nextCall k src.root src.cutoff).1.Nodup
       cases hYes : (timed src.get catalog nextCall k src.root src.cutoff).2 <;>
-        simpa [timedBook,hYes,mixedJobTrace] using hJobNd'
+        simp [timedBook, hYes] at hJobNd' <;> exact hJobNd'
     refine ⟨a,ev,hBsub.nodup hJobNd,?_,⟨ty j,hParBan,hRoot.symm ▸ hPar⟩,?_,?_,?_⟩
     · simpa only [shapeRequestFocus,L.canonical_spoke_recovery j false (hOrient j),
         L.canonical_spoke_recovery j true (hOrient j)] using hFocus
@@ -147,7 +148,9 @@ theorem canonical_preplanted_stopped_mixed_decoded_pairs
       shapeReplayScanner G B k (t q) q.val := by
     unfold reducedAssay shapeReplayScanner reducedRoot
     rw [requestHostFocus_eq q.val (A q).root ((A q).focusEq.trans (hA q).2.1)]
-  exact ⟨job,(fun q => (hA q).2.2.2.2.2.2.2),by simpa only [hEach,t] using hh⟩
+  refine ⟨job, (fun q => (hA q).2.2.2.2.2.2.2), ?_⟩
+  simp only [hEach, t] at hh
+  exact hh
 
 end
 end JSP960.TrueFourCycle

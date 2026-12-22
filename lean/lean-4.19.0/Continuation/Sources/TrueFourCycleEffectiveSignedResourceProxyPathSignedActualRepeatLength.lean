@@ -47,7 +47,7 @@ theorem effective_proxy_signed_actual_repeat_length {a c : ℝ} (ha : 0<a) (hc :
   classical
   filter_upwards [effective_proxy_actual_bare_repeat_bound ha hc] with n hBare
   intro g all T hTI Γ K J s D hD hHost hPr hOp L hL hSL hCut U hU κ hκ hPower law hLawI hLaw A B t F H
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLawI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLawI
   have hD₀ : 0<D := zero_lt_one.trans_le hD
   have hH : 0≤H := by
     unfold H

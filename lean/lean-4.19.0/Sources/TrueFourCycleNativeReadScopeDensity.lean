@@ -56,7 +56,7 @@ theorem actual_stopped_read_pin_density_from_physical_sections
     change ρ (π⁻¹'(S∩H))=_
     exact hπ.measure_preimage (hS.inter hH).nullMeasurableSet
   let q : (O→ℝ)→(J→ℝ) := fun x j=>x (pin j)
-  have hq : Measurable q := measurable_pi_lambda _ (fun _=>measurable_pi_apply _)
+  have hq : Measurable q := Measurable.of_eval (fun _=>measurable_pi_apply _)
   change Measure.map (q∘π) (ρ.restrict R)≤_ at hBound
   rw [←Measure.map_map hq hπ.measurable,hProj] at hBound
   have hEq := stopped_read_scope_pin_marginal_eq P read accept hRun μ pin hPin

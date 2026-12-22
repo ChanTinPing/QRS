@@ -60,7 +60,7 @@ theorem longInjective_fixed_frame_seam_word {N k : ℕ} {G : Graph} {e : CutEdge
     rw [List.append_assoc,longInjective_link_append_exact]
     exact ⟨hWA,longInjective_link_bridge_reverse G _ _ P.2 hWB hRim⟩
   · simp [W,longInjectiveSeamVertices,hA,hB,Nat.add_assoc]
-  · apply List.nodup_append.mpr
+  · apply List.nodup_append'.mpr
     exact ⟨hSafe.1,List.nodup_reverse.mpr hSafe.2.1,
       fun z h₁ h₂=>hSafe.2.2.2.2 h₁ (List.mem_reverse.mp h₂)⟩
   · intro z hz
@@ -69,7 +69,7 @@ theorem longInjective_fixed_frame_seam_word {N k : ℕ} {G : Graph} {e : CutEdge
     · exact hSafe.2.2.2.1 z (List.mem_reverse.mp h)
   · intro z hz
     simp only [W,longInjectiveSeamVertices,List.mem_cons,List.mem_append,List.mem_reverse,
-      List.mem_singleton,List.not_mem_nil,or_false] at hz
+      List.not_mem_nil,or_false] at hz
     rcases hz with h|⟨h|h⟩|h
     · exact hLA z (List.mem_cons.mpr (Or.inl h))
     · exact hLA z (List.mem_cons.mpr (Or.inr h))

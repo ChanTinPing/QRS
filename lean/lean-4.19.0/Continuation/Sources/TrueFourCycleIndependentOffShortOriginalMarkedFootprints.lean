@@ -39,9 +39,13 @@ theorem off_short_original_native_marked_footprints
   have hBoth : ∀ i,DegreeGateSharedIndex z.2.1.1 z.2.1.2 i↔i<k+1 := by
     simpa only [hLeft,hRight] using hCut
   have hWA : DegreeGateWordOfferOK T z.1 d z.2.1.1 z.2.2 := by
-    simpa only [hRoot,hLeft,hType] using (degree_gate_direct_roster_spec T d e none m.1 m.2).mp hmR
+    have h := (degree_gate_direct_roster_spec T d e none m.1 m.2).mp hmR
+    rw [hRoot,hLeft,hType] at h
+    exact h
   have hVA : DegreeGateWordOfferOK T z.1 d z.2.1.2 z.2.2 := by
-    simpa only [hRoot,hRight,←ht,hType] using (degree_gate_direct_roster_spec T d e none n.1 n.2).mp hnR
+    have h := (degree_gate_direct_roster_spec T d e none n.1 n.2).mp hnR
+    rw [hRoot,hRight,←ht,hType] at h
+    exact h
   have hNe : z.2.1.1≠z.2.1.2 := by
     intro h
     exact hn (Prod.ext (hLeft.trans (h.trans hRight.symm)) ht)
@@ -56,7 +60,8 @@ theorem off_short_original_native_marked_footprints
   obtain ⟨P,hLen,hW,hV,Q⟩ := off_short_reroot_native_pair T z.1 d k base z.2.2
     z.2.1.1 z.2.1.2 ((hBoth k).mpr (by omega)) hWA hVA hNe hEndSort
   have hCutP : offShortOriginalAdmitted T z.1 d k z.2.2 P.leftWord P.rightWord := by
-    simpa only [hW,hV] using And.intro hWA (And.intro hVA hBoth)
+    rw [hW,hV]
+    exact ⟨hWA,hVA,hBoth⟩
   have hA := (off_short_exact_pair_admission_iff T z.1 d z.2.2 P).mp (by
     simpa only [offShortOriginalAdmitted,hLen] using hCutP)
   -- The chosen full chart is J; Q gives the two already rerooted local

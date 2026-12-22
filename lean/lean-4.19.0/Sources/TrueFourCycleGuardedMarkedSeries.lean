@@ -62,8 +62,8 @@ theorem guarded_padded_prefix_marked_clock_series
     positivity
   have hs (C : Finset Edge) (hC : C.card ≤ seed.card+j+2*M) :
       prob prefixes (fun h => guard h && decide (C ⊆ (host h).toFinset)) ≤ 1*p^C.card := by
-    simpa only [one_mul,bareSeed,host,prefixes,guard,p] using
-      (prefix_induced_spread_padded T g good cap steps hn hm hδ he hTracker hCanon hSmall
+    rw [one_mul]
+    exact (prefix_induced_spread_padded T g good cap steps hn hm hδ he hTracker hCanon hSmall
         C (hC.trans hCap))
   simpa only [mul_assoc,one_mul] using
     decoded_absolute_marked_clock_series prefixes host os target guard seed seen B D n j c J W M

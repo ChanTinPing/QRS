@@ -17,7 +17,7 @@ theorem effective_ordered_dyson_summable
     (right : Bool) (a : ℝ) (F : ℝ→A) (hF : Continuous F)
     {C : ℝ} (hC : 0≤C) (hFb : ∀ t, ‖F t‖≤C) (t : ℝ) :
     Summable (fun j=>orderedLinkDyson right a F (fun _=>1) j t) := by
-  refine Summable.of_norm_bounded (fun j=>‖(1:A)‖*((C*|t-a|)^j/(j.factorial:ℝ)))
+  refine Summable.of_norm_bounded (g := fun j=>‖(1:A)‖*((C*|t-a|)^j/(j.factorial:ℝ)))
     ((Real.summable_pow_div_factorial (C*|t-a|)).mul_left _) ?_
   intro j
   simpa only [mul_pow, mul_div_assoc, mul_assoc] using effective_ordered_dyson_factorial right a F
@@ -32,7 +32,12 @@ theorem effective_ordered_dyson_succ_deriv
   let g := orderedLinkDyson right a F f j
   have hg := orderedLinkDyson_continuous right a F f hF hf j
   let V := fun s=>if right then -(g s*F s) else -(F s*g s)
-  have hV : Continuous V := by cases right <;> simp [V,g,hF,hg,Continuous.mul,Continuous.neg]
+  have hV : Continuous V := by
+    cases right
+    · change Continuous (-(F * g))
+      exact (hF.mul hg).neg
+    · change Continuous (-(g * F))
+      exact (hg.mul hF).neg
   exact integral_hasDerivAt_right (hV.intervalIntegrable a t)
     hV.stronglyMeasurable.stronglyMeasurableAtFilter hV.continuousAt
 
@@ -106,16 +111,16 @@ theorem effective_ordered_evolution_deriv
     (show IsOpen U from isOpen_Ioo) (show IsPreconnected U from (convex_Ioo _ _).isPreconnected)
     (fun k s _=>hD k s) hDb ha (hS a) ht
   have hDS : Summable (fun j=>D j t) :=
-    Summable.of_norm_bounded u hu (fun j => hDb j t ht)
+    Summable.of_norm_bounded hu (fun j => hDb j t ht)
   have hSumD : (∑' j,D j t)=
       (if right then -(effectiveOrderedEvolution right a F t*F t)
        else -(F t*effectiveOrderedEvolution right a F t)) := by
     rw [hDS.tsum_eq_zero_add]
     simp only [D,zero_add,effectiveOrderedEvolution]
     cases right
-    · simp only [Bool.false_eq_true,if_false,tsum_neg]
+    · simp only [Bool.false_eq_true,ite_false,tsum_neg]
       rw [(hS t).tsum_mul_left]
-    · simp only [if_true,tsum_neg]
+    · simp only [ite_true,tsum_neg]
       rw [(hS t).tsum_mul_right]
   rw [← hSumD]
   exact hDer

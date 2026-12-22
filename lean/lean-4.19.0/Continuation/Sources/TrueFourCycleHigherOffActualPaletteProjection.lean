@@ -78,7 +78,7 @@ theorem higher_off_actual_low_rim_palette_adjacent {m : ℕ} (L : BirthLog m)
       have hh := higher_off_nonroot_extra_actual_rim_block L root hInit i j hRank hE' hNR
       simpa [B,hEq] using hh
   · have hEmpty : B=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro i hi
       obtain ⟨U,hAd,hBirth,_,_⟩ := (Finset.mem_filter.mp hi).2
       obtain ⟨e,_,hMem⟩ := exceptional_has_extra hAd hBirth

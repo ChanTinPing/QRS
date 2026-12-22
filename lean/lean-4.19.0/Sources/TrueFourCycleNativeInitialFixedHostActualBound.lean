@@ -32,18 +32,18 @@ theorem finite_clock_cover_with_only_one_decoded_mark
     exact mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj⟩,hJ⟩⟩
   calc
     _ ≤ ∑ i,∑ j∈T i,(μ (C j)).toReal := Finset.sum_le_sum (fun i _=>
-      (measureReal_mono (hI i)).trans (measureReal_biUnion_finset_le _ _))
+      (measureReal_mono (hI i) (measure_ne_top μ _)).trans (measureReal_biUnion_finset_le _ _))
     _ ≤ _ := by
       simp only [T,Finset.sum_filter]
       rw [Finset.sum_comm]
       apply Finset.sum_le_sum
       intro j _
-      cases he : key j with
-      | none => simp [he]
+      cases key j with
+      | none => simp
       | some i =>
         rw [Finset.sum_eq_single i]
-        · simp [he]
-        · intro b _ hn; simp [he,Ne.symm hn]
+        · simp
+        · intro b _ hn; simp [Ne.symm hn]
         · simp
 
 set_option maxHeartbeats 6200000 in
@@ -90,17 +90,17 @@ theorem fixed_host_actual_stopped_initial_brace_mass_sum
   let Q := ScopeKeys g os B ban Bool→ℝ
   let I := Fin d
   let Code (k : Fin (q+1)) := EffectiveInitialMarkedCodes g os B ban v vs k.val
-  letI (j : Fin L) :
+  let (j : Fin L) :
       Fintype (optionalNamedSite (actualDirectionalHostTags (g:=g) v vs j)) := Fintype.ofFinite _
-  letI : Fintype (namedLinePortfolio (actualDirectionalHostTags (g:=g) v vs)) :=
+  let : Fintype (namedLinePortfolio (actualDirectionalHostTags (g:=g) v vs)) :=
     inferInstanceAs (Fintype (∀ j : Fin L,optionalNamedSite (actualDirectionalHostTags (g:=g) v vs j)))
-  letI (k : Fin (q+1)) : Fintype (Code k) := by
+  let (k : Fin (q+1)) : Fintype (Code k) := by
     unfold Code EffectiveInitialMarkedCodes
     infer_instance
   let idx := Σ k : Fin (q+1),Code k
   let μ : Measure Q := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let mp (z : idx) := (decodeInitialPivotType ban v vs z.1.val τ z.2).map num
   let cover (z : idx) : Set Q :=
     match mp z with

@@ -129,7 +129,8 @@ theorem decoded_pre_crossing_forest_supplies_exact_induced_old_core
   unfold G
   rw [L.visible_label_set A F hF,L.decodedScaffold_eq A F ∅ hF]
   have hh := actual_retained_ancestry_preplants_induced L A hClean
-  simpa only [preplantRetainedSeen,preplantRetainedPairs,BirthLog.scaffold,Finset.union_empty] using hh
+  simpa only [preplantRetainedSeen,preplantRetainedPairs,BirthLog.scaffold,
+    BirthLog.selectedBirthResources,Finset.union_empty] using hh
 
 end
 end JSP960.TrueFourCycle

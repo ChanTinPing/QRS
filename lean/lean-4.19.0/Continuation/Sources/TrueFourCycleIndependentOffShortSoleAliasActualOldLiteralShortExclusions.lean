@@ -43,7 +43,9 @@ theorem off_short_old_actual_distinct_length
       have hT : t=y := by simpa using hY₂
       exact hne (hS.trans hT.symm)
     | cons v R =>
-      have hRnil : R=[] := List.length_eq_zero_iff.mp (by simp at hShort; omega)
+      have hRnil : R=[] := List.length_eq_zero_iff.mp (by
+        change 0 + (R.length + 1) < 2 at hShort
+        omega)
       subst R
       have hV : v=y := by simpa using hY₂
       have hBlen : B.length=1 := hRB.symm

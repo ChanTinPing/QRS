@@ -22,9 +22,9 @@ theorem ordinary_signed_gradient_symm {V : Type*} [Fintype V] [DecidableEq V]
       (u≠j ∧ u≠i ∧ v≠j ∧ v≠i ∧ u≠v) := by
     exact ⟨fun ⟨a,b,c,d,e⟩=>⟨d,c,b,a,Ne.symm e⟩,fun ⟨a,b,c,d,e⟩=>⟨d,c,b,a,Ne.symm e⟩⟩
   by_cases hx : v≠i ∧ v≠j ∧ u≠i ∧ u≠j ∧ v≠u
-  · rw [if_pos hx, if_pos (h.mp hx),hA i v,hA v u,hA u j]
+  · rw [ite_eq_left hx, ite_eq_left (h.mp hx),hA i v,hA v u,hA u j]
     ring
-  · rw [if_neg hx,if_neg (mt h.mpr hx)]
+  · rw [ite_eq_right hx,ite_eq_right (mt h.mpr hx)]
 
 def ordinaryPhysicalGradient (n : ℕ) (base : Offer) (q₀ : ℝ) (G : Graph) (e : Edge) : ℝ :=
   if h : e.1<n ∧ e.2<n then
@@ -37,7 +37,7 @@ theorem ordinary_centered_private_symm (n : ℕ) (base : Offer) (q₀ : ℝ) (G 
   by_cases h : i=j
   · subst j
     rfl
-  · simp only [signedCenter,if_neg h,if_neg (Ne.symm h),ordinary_native_private_symm n base G i j]
+  · simp only [signedCenter,ite_eq_right h,ite_eq_right (Ne.symm h),ordinary_native_private_symm n base G i j]
 
 theorem ordinary_physical_gradient_entry (n : ℕ) (base : Offer) (q₀ : ℝ) (G : Graph) (i j : Fin n) :
     ordinaryPhysicalGradient n base q₀ G (canonicalEdge i.val j.val) =
@@ -46,9 +46,9 @@ theorem ordinary_physical_gradient_entry (n : ℕ) (base : Offer) (q₀ : ℝ) (
   have hSym : ordinaryPrivateGradient n base q₀ G j i=ordinaryPrivateGradient n base q₀ G i j :=
     ordinary_signed_gradient_symm _ (ordinary_centered_private_symm n base q₀ G) j i
   by_cases h : i.val≤j.val
-  · simp only [canonicalEdge,min_eq_left h,max_eq_right h,dif_pos (show i.val < n ∧ j.val < n from ⟨i.isLt,j.isLt⟩)]
+  · simp only [canonicalEdge,min_eq_left h,max_eq_right h,dite_eq_left (show i.val < n ∧ j.val < n from ⟨i.isLt,j.isLt⟩)]
   · have h' : j.val ≤ i.val := le_of_not_ge h
-    simpa only [canonicalEdge,min_eq_right h',max_eq_left h',dif_pos (show j.val < n ∧ i.val < n from ⟨j.isLt,i.isLt⟩)] using hSym
+    simpa only [canonicalEdge,min_eq_right h',max_eq_left h',dite_eq_left (show j.val < n ∧ i.val < n from ⟨j.isLt,i.isLt⟩)] using hSym
 
 theorem ordinary_private_linear_physical_sum (n : ℕ) (base : Offer) (q₀ : ℝ)
     (G : Graph) (hG : ∀ e∈G,e.1<e.2 ∧ e.2<n) (t : Offer) :
@@ -66,12 +66,12 @@ theorem ordinary_private_linear_physical_sum (n : ℕ) (base : Offer) (q₀ : �
       simp [ordinaryPrivateFieldJump,nativePrefixGradientField]
     · by_cases he : canonicalEdge i.val j.val∈G
       · have hLive : i≠j ∧ canonicalEdge i.val j.val∈G := ⟨h,he⟩
-        simp only [if_pos hLive,f,F,ordinary_physical_gradient_entry,ordinaryPrivateFieldJump,
-          nativePrefixGradientField,if_neg h]
+        simp only [ite_eq_left hLive,f,F,ordinary_physical_gradient_entry,ordinaryPrivateFieldJump,
+          nativePrefixGradientField,ite_eq_right h]
       · have hAfter : canonicalEdge i.val j.val∉removeOffer G t := fun hh=>he (mem_of_mem_remove hh)
         unfold ordinaryPrivateFieldJump
         rw [ordinary_native_private_vanish n base _ i j hAfter,ordinary_native_private_vanish n base G i j he,sub_zero,mul_zero]
-        simp only [he,and_false,if_false]
+        simp only [he,and_false,ite_false]
   unfold ordinaryPrivateLinearJump
   simp_rw [hRead]
   exact ordinary_unordered_physical_edge_sum n G hG f

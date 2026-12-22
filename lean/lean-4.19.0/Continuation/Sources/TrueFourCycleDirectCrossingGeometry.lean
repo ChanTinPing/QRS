@@ -33,8 +33,8 @@ theorem direct_crossing_face_certificate (n : ℕ) (Z : Offer) (y x : ℕ)
   have hyx : y≠x := fun he=>hy (he ▸ hx)
   have hcard : roots.card=4 := by
     have hEq : roots=insert y (faceVerts Z) := by
-      ext w; simp [roots,or_comm]
-    rw [hEq,Finset.card_insert_of_not_mem hy,faceVerts_card]
+      ext w; simp [roots]
+    rw [hEq,Finset.card_insert_of_notMem hy,faceVerts_card]
   have hEnd : y=e.1∨y=e.2 := by
     rcases le_total y x with h|h
     · simp [e,edge_of_le h]
@@ -59,22 +59,22 @@ theorem direct_crossing_face_certificate (n : ℕ) (Z : Offer) (y x : ℕ)
     calc
       _ = ({e.1,e.2}:Finset ℕ)∪{f.1,f.2} := by
         ext w
-        simp [or_comm,or_left_comm,or_assoc]
+        simp [or_left_comm]
       _ = roots := by
         dsimp only [roots]
         rw [hE',hFV,←hSet]
         ext w
-        simp [or_comm,or_left_comm,or_assoc]
+        simp [or_comm,or_left_comm]
   have hh : x=Z.a∨x=Z.b∨x=Z.c := by simpa [faceVerts] using hx
   rcases hh with rfl|rfl|rfl
   · exact build Z.b Z.c (by simp [faceVerts]) (by simp [faceVerts])
       (by have H := Z.bc; omega) rfl
   · exact build Z.a Z.c (by simp [faceVerts]) (by simp [faceVerts])
       (by have H := Z.ab; have H' := Z.bc; omega)
-      (by ext w; simp [faceVerts,or_comm,or_left_comm,or_assoc])
+      (by ext w; simp [faceVerts,or_left_comm])
   · exact build Z.a Z.b (by simp [faceVerts]) (by simp [faceVerts])
       (by have H := Z.ab; omega)
-      (by ext w; simp [faceVerts,or_comm,or_left_comm,or_assoc])
+      (by ext w; simp [faceVerts,or_comm,or_left_comm])
 
 end
 end JSP960.TrueFourCycle

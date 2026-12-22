@@ -28,10 +28,10 @@ theorem off_fresh_bounded_rim_nodup (N : ℕ) (L : List ℕ) (h : ∀ v∈L, v<N
 
 theorem off_fresh_bounded_rim_physical_chain (N : ℕ) (G : Graph) (u : ℕ)
     (L : List ℕ) (h : ∀ v∈L, v<N)
-    (hChain : L.Chain' (offFreshPhysicalLink G u)) :
-    (offFreshBoundedRim N L h).Chain'
+    (hChain : L.IsChain (offFreshPhysicalLink G u)) :
+    (offFreshBoundedRim N L h).IsChain
       (fun a b => offFreshPhysicalLink G u a.val b.val) := by
-  apply (List.chain'_map (R:=offFreshPhysicalLink G u) Fin.val).mp
+  apply (List.isChain_map (R:=offFreshPhysicalLink G u) Fin.val).mp
   rwa [off_fresh_bounded_rim_readback]
 
 /-- Physical label bounds are inherited from the actual host edges,

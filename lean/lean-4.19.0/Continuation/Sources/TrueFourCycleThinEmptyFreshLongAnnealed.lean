@@ -48,7 +48,7 @@ theorem off_thin_empty_fresh_long_host_price
     exact hNe (Prod.ext (hL.symm.trans hL') (hR.symm.trans hR'))
   have hCont : Continuous F := by
     unfold F
-    exact (continuous_finset_sum _ (fun z _=>continuous_const.mul
+    exact (continuous_finsetSum _ (fun z _=>continuous_const.mul
       (longInjective_native_mark_dial_continuous N d G 1 z))).div_const _
   have hBound (b : ℝ) (hb : b∈Icc (0:ℝ) 1) : |F b|≤X := by
     have hFiber (p : ℕ×ℕ) : (∑ z∈A p,g z.1*v b z)=

@@ -27,7 +27,7 @@ theorem degree_gate_aggregate_survival_derivative (R : Finset Edge) (T : Finset 
           (Real.exp (degreeGateAmbientFaceLog (Z s) q)/degreeGateFaceDenom Y q)) s := by
   have hEach (e : Edge) (he : e∈R) :=
     (((hasDerivAt_id s).neg).add (hZ e he)).exp
-  have hRaw := HasDerivAt.sum (u:=R) hEach
+  have hRaw := HasDerivAt.fun_sum (u:=R) hEach
   apply hRaw.congr_deriv
   let F (q : Offer) := Real.exp (degreeGateAmbientFaceLog (Z s) q)/degreeGateFaceDenom Y q
   change (∑ e∈R,Real.exp (-s+Z s e)*(-1+(1-(∑ q∈T.filter (fun q=>e∈q.edges),

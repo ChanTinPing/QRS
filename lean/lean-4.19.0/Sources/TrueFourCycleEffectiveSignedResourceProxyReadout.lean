@@ -60,7 +60,7 @@ theorem effective_proxy_omitted_clipped_cap_lip (m : ℝ→I→ℝ) (J P K : ℝ
     have hLR : (1-ρ)*m t e≤(1+ρ)*m t e := mul_le_mul_of_nonneg_right (by linarith) hm
     obtain ⟨hL,hR⟩ := effective_proxy_clip_bounds (x:=V.1 e) hLR
     have hPos : 0≤effectiveProxyMovingRoot m ρ t V e := (mul_nonneg (sub_nonneg.mpr hρ₁) hm).trans hL
-    exact (abs_add_le _ _).trans (by rw [abs_of_nonneg hPos]; exact (add_le_add_right hR _).trans hNum)
+    exact (abs_add_le _ _).trans (by rw [abs_of_nonneg hPos]; exact (add_le_add_left hR _).trans hNum)
   have hD (V : EffectiveProxyState I T) : 1/2≤1-effectiveProxyMovingHistory J ρ t V e q-K t e q := by
     obtain ⟨_,hR⟩ := effective_proxy_clip_bounds (x:=V.2 e q)
       (show J t e q-ρ≤J t e q+ρ by linarith)

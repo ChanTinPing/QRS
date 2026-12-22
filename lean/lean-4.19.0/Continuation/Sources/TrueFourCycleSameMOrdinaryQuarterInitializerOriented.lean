@@ -99,7 +99,7 @@ theorem eventually_ordinary_quarter_private_initial_oriented_tail {a v : ℝ} (h
     rw [←Real.rpow_mul_natCast hN0.le,←Real.rpow_add hN0]
     exact Real.rpow_le_rpow_of_exponent_le hN (by norm_num)
   have hPow' : (n:ℝ)^(5/4:ℝ)≤(n:ℝ)^(7/5:ℝ) := Real.rpow_le_rpow_of_exponent_le hN (by norm_num)
-  have hRaw' := hRaw.trans (add_le_add_left
+  have hRaw' := hRaw.trans (add_le_add_right
     (div_le_div_of_nonneg_right (show 1073741824*(P^3*(n:ℝ)^(11/8:ℝ)+(n:ℝ)^(5/4:ℝ))≤
       2147483648*(n:ℝ)^(7/5:ℝ) by linarith only [hPow,hPow']) hu.le) _)
   have hl : prob (actualRankLaw T) loss≤3*(n:ℝ)^(-(1:ℝ)) := hGuard A hA r a

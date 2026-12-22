@@ -31,16 +31,16 @@ theorem longInjective_actual_frame_price
   let E := (longInjective_fixed_frame_equiv F d a b hLong ha hb).trans
     (longInjective_native_clean_matrix_equiv F d a b h hh hLong ha hb hS hN u hu x z hx hz)
   let fin : Fintype {P : List ℕ×List ℕ // F.Paths a b P} := Fintype.ofEquiv _ E.symm
-  letI := fin
+  let := fin
   refine ⟨fin,?_⟩
   rw [Fintype.card_congr E]
   have H := longInjective_physical_clean_count_relative G u hS h Deg hh hDeg (a+b) q hq x z F.old
     A B ξ hA hB hξ (hShort u) (hLongMix u) (hMix u)
   refine H.trans ?_
   have hOld : (F.old.card:ℝ)≤(k+3:ℕ) := by exact_mod_cast longInjective_frame_old_size F
-  refine mul_le_mul_of_nonneg_right (add_le_add_left ?_ _) (by positivity)
+  refine mul_le_mul_of_nonneg_right (add_le_add_right ?_ _) (by positivity)
   exact mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right (add_le_add_left (mul_le_mul_of_nonneg_left hOld (by positivity)) _)
+    (mul_le_mul_of_nonneg_right (add_le_add_right (mul_le_mul_of_nonneg_left hOld (by positivity)) _)
       (mul_nonneg hA hB)) hDeg.le
 
 end

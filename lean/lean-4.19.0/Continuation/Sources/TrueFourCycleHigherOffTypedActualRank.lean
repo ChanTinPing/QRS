@@ -31,7 +31,7 @@ theorem higher_off_typed_actual_rank_centered_moment {n s : ℕ}
       ∂(PriorityClockLaw.clockMeasure clockMeasure)) =
     suffixCenteredMoment (suffixLaw T g) (nativeRimOffReadout T g a b c d) S := by
   intro os keep K rim f
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hf (i) : Measurable (f i) := measurable_offSurvival_array K g _ 1
   have h01 (i z) : 0≤f i z ∧ f i z≤1 := by
     unfold f offSurvival pind

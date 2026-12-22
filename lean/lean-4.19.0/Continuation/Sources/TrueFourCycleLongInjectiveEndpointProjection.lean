@@ -32,7 +32,7 @@ theorem longInjective_endpoint_positive_constant
   induction m generalizing x with
   | zero =>
     have h := hStep 0
-    simpa [longInjectiveEndpointWord] using h
+    simpa [longInjectiveEndpointWord] using! h
   | succ m hm =>
     have hSnoc : Fin.snoc (α:=fun _ : Fin (m+1+1)=>I) u z=Fin.cons (α:=fun _ : Fin (m+1+1)=>I) (u 0) (Fin.snoc (α:=fun _ : Fin (m+1)=>I) (Fin.tail u) z) := by
       rw [Fin.cons_snoc_eq_snoc_cons,Fin.cons_self_tail]
@@ -44,7 +44,7 @@ theorem longInjective_endpoint_positive_constant
         K ((Fin.cons (α:=fun _ : Fin (m+1)=>I) (u 0) (Fin.tail u)) i) ((Fin.snoc (α:=fun _ : Fin (m+1)=>I) (Fin.tail u) z) i)=c := by
       intro i
       have h := hStep i.succ
-      simp only [hSnoc, Fin.cons_succ, Fin.cons_self_tail] at h
+      simp only [hSnoc, Fin.cons_succ] at h
       simpa only [Fin.cons_self_tail] using h
     change K x (u 0) * longInjectiveEndpointWord K m (u 0) z (Fin.tail u)=_
     rw [h₀,hm _ _ ht,pow_succ' c (m+1)]

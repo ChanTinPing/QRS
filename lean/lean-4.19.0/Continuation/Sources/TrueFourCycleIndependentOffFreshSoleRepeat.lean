@@ -28,7 +28,8 @@ against it stays fresh after the one redundant formal copy is erased. -/
 theorem off_fresh_sole_pair_image_delete {F V : Type*} {paint : F→V} {U : Set F} {b c : F}
     (h : OffFreshSolePair paint U b c) :
     paint '' (U\{c}) = paint '' U := by
-  apply Set.Subset.antisymm (Set.image_mono (fun _ hz=>hz.1))
+  have hSubset : U \ {c} ⊆ U := fun _ hz => hz.1
+  apply Set.Subset.antisymm (Set.image_mono hSubset)
   rintro v ⟨x,hU,rfl⟩
   by_cases hx : x=c
   · subst x

@@ -62,7 +62,7 @@ theorem nativeForward_phase_order_perm {d : ℕ} {os : List Offer}
     apply (List.perm_ext_iff_of_nodup (List.Nodup.map (Subtype.val_injective.comp label.injective)
       (List.nodup_finRange d)) hN).mpr
     intro T
-    simp only [base,List.mem_map,List.mem_finRange,true_and]
+    simp only [List.mem_map,List.mem_finRange,true_and]
     exact ⟨fun ⟨j,hj⟩ => hj ▸ List.mem_toFinset.mp (label j).property,
       fun h => ⟨label.symm ⟨T,List.mem_toFinset.mpr h⟩,congrArg Subtype.val (label.apply_symm_apply _)⟩⟩
   exact ((List.mergeSort_perm _ _).map lab).trans hbase

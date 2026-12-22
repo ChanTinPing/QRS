@@ -15,13 +15,13 @@ private theorem native_triangle_of_three {x y z : ℕ} (hxy : x≠y) (hxz : x≠
     rcases lt_or_gt_of_ne hxz with hxz|hzx <;>
     rcases lt_or_gt_of_ne hyz with hyz|hzy
   · exact ⟨⟨x,y,z,hxy,hyz⟩,rfl⟩
-  · exact ⟨⟨x,z,y,hxz,hzy⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨x,z,y,hxz,hzy⟩,by ext a; simp [or_comm]⟩
   · omega
-  · exact ⟨⟨z,x,y,hzx,hxy⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
-  · exact ⟨⟨y,x,z,hyx,hxz⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨z,x,y,hzx,hxy⟩,by ext a; simp [or_comm,or_left_comm]⟩
+  · exact ⟨⟨y,x,z,hyx,hxz⟩,by ext a; simp [or_left_comm]⟩
   · omega
-  · exact ⟨⟨y,z,x,hyz,hzx⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
-  · exact ⟨⟨z,y,x,hzy,hyx⟩,by ext a; simp [or_comm,or_left_comm,or_assoc]⟩
+  · exact ⟨⟨y,z,x,hyz,hzx⟩,by ext a; simp [or_comm,or_left_comm]⟩
+  · exact ⟨⟨z,y,x,hzy,hyx⟩,by ext a; simp [or_comm,or_left_comm]⟩
 
 def physicalOrdinaryRim (a b c d : ℕ) : Finset Edge :=
   {edge a b,edge b c,edge c d,edge d a}
@@ -47,11 +47,11 @@ theorem actual_ordinary_rim_supplies_nonincident_cell
   have hR₁ : faceVerts A∪{b}=R := by
     rw [hF₁]
     ext x
-    simp [R,or_left_comm,or_assoc,or_comm]
+    simp [R,or_left_comm,or_comm]
   have hR₂ : faceVerts B∪{a}=R := by
     rw [hF₂]
     ext x
-    simp [R,or_left_comm,or_assoc,or_comm]
+    simp [R,or_left_comm,or_comm]
   have hIn₁ : faceVerts A⊆R := by rw [←hR₁]; exact Finset.subset_union_left
   have hIn₂ : faceVerts B⊆R := by rw [←hR₂]; exact Finset.subset_union_left
   have hAll : R⊆Finset.range n := by
@@ -73,11 +73,11 @@ theorem actual_ordinary_rim_supplies_nonincident_cell
     have hS : ({e.1,e.2,f.1,f.2}:Finset ℕ)=R := by
       calc
         _ = ({e.1,e.2}:Finset ℕ)∪{f.1,f.2} := by
-          ext x; simp [or_assoc,or_comm,or_left_comm]
+          ext x; simp [or_left_comm]
         _ = R := by
           dsimp [e,f]
           rw [pairEnds a b,pairEnds c d]
-          ext x; simp [R,or_assoc,or_comm,or_left_comm]
+          ext x; simp [R,or_left_comm]
     rw [hS]
     simp [R,hab,hac,had,hbc,hbd,hcd]
   have hE₁ : b=e.1∨b=e.2 := by
@@ -106,11 +106,11 @@ theorem actual_ordinary_rim_supplies_nonincident_cell
   have hc₂ : edge b d∈faceEdges B := edge_mem_faceEdges_iff.mpr
     ⟨by simp [hF₂],by simp [hF₂],hbd⟩
   have hcR₁ : edge a c∉physicalOrdinaryRim a b c d := by
-    simp [physicalOrdinaryRim,edge_eq_iff,hab,hac,had,hbc,hbd,hcd,
-      hab.symm,hac.symm,had.symm,hbc.symm,hbd.symm,hcd.symm]
+    simp [physicalOrdinaryRim,edge_eq_iff,hab,hac,had,hcd,
+      hac.symm,hbc.symm]
   have hcR₂ : edge b d∉physicalOrdinaryRim a b c d := by
-    simp [physicalOrdinaryRim,edge_eq_iff,hab,hac,had,hbc,hbd,hcd,
-      hab.symm,hac.symm,had.symm,hbc.symm,hbd.symm,hcd.symm]
+    simp [physicalOrdinaryRim,edge_eq_iff,hbc,hbd,
+      hab.symm,had.symm,hbd.symm,hcd.symm]
   have hCard : (physicalOrdinaryRim a b c d).card≤4 := by
     unfold physicalOrdinaryRim
     have h₁ := Finset.card_insert_le (edge a b) ({edge b c,edge c d,edge d a}:Finset Edge)

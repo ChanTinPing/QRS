@@ -85,7 +85,7 @@ theorem higher_off_accepted_prefix_rate_from_cells
       change ε*c*(n:ℝ)^(3/2:ℝ)≤|F w|
       nlinarith only [hL,hh,hAbs])
   apply hMark.trans
-  apply add_le_add_left
+  apply add_le_add_right
   calc
     _ ≤ (K*(n:ℝ)^(121/100:ℝ))/t := div_le_div_of_nonneg_right hPaid ht.le
     _ = _ := by

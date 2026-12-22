@@ -31,7 +31,7 @@ theorem opened_order_variable_measurable_fibers
     | .inr ij => decide (get x (key ij.1)≤get x (key ij.2))
   have hTape : MeasurableFibers tape := by
     intro v
-    simp only [funext_iff,Set.setOf_forall]
+    simp only [funext_iff,Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro j
     cases j with
@@ -47,7 +47,7 @@ theorem opened_order_variable_measurable_fibers
     (fun j=>v (.inl j))).mergeSort (fun i j=>v (.inr (i,j)))).map key
   have hEq (x : Ω) : out (tape x)=openedOrder os (get x) (s x) := by
     have hList : (List.finRange os.length).map key=os := by
-      exact List.finRange_map_get os
+      exact List.map_get_finRange os
     have hTrans : (((List.finRange os.length).filter
         (fun j=>decide (get x (key j)≤s x))).map key) =
       os.filter (fun T=>decide (get x T≤s x)) := by
@@ -68,17 +68,17 @@ theorem native_cutoff_survival_profile_measurable
         {x : OfferType full→ℝ | e∈(scan g (openedOrder roster (forwardNamedPrio x) s)).1}).toReal) := by
   classical
   let μ : Measure (OfferType full→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let Ω := ℝ×(OfferType full→ℝ)
   let get : Ω→Offer→ℝ := fun x=>forwardNamedPrio x.2
   have hGet T : Measurable fun x=>get x T := by
     by_cases h : T∈full.toFinset
-    · simpa [get,forwardNamedPrio,h] using
+    · simpa [get,forwardNamedPrio,h] using!
         (measurable_pi_apply (⟨T,h⟩:OfferType full)).comp measurable_snd
     · simp [get,forwardNamedPrio,h]
   have hE := (opened_order_variable_measurable_fibers roster get hGet
     Prod.fst measurable_fst).event (fun l=>e∈(scan g l).1)
-  simpa [μ,get,Function.comp_def] using (measurable_measure_prodMk_left (ν:=μ) hE).ennreal_toReal
+  simpa [μ,get,Function.comp_def] using! (measurable_measure_prodMk_left (ν:=μ) hE).ennreal_toReal
 
 theorem native_nonincident_cell_profile_measurable {n L : ℕ}
     (C : NativeNonincidentRimCell n L) (h : PrefixTrace (lowerCommonSteps n)) :
@@ -124,7 +124,7 @@ theorem native_nonincident_cell_profile_integrable {n L : ℕ}
   let μ : Measure (OfferType os→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
   let A : Set (OfferType os→ℝ) := {x | C.e∈(scan g (openedOrder os (forwardNamedPrio x) s)).1}
   let B : Set (OfferType os→ℝ) := {x | C.e∈(scan g (openedOrder off (forwardNamedPrio x) s)).1}
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have bound (U : Set (OfferType os→ℝ)) : 0≤(μ U).toReal ∧ (μ U).toReal≤1 := by
     refine ⟨ENNReal.toReal_nonneg,?_⟩
     have h := ENNReal.toReal_mono (measure_ne_top μ univ)
@@ -149,10 +149,10 @@ theorem annealed_integrate_native_cutoff
     fun h hh=>(hI h hh).const_mul _
   calc
     _ = ∫ s,∑ h∈Q.outcomes,Q.weight h*f h s ∂clockMeasure := by
-      rw [integral_finset_sum Q.outcomes hInt]
+      rw [integral_finsetSum Q.outcomes hInt]
       simp_rw [integral_const_mul]
     _ ≤ ∫ _s : ℝ,B ∂clockMeasure := by
-      apply integral_mono_ae (integrable_finset_sum Q.outcomes hInt) (integrable_const B)
+      apply integral_mono_ae (integrable_finsetSum Q.outcomes hInt) (integrable_const B)
       have h : ∀ᵐ s ∂clockMeasure,s∈Ioc (0:ℝ) 1 := by
         unfold clockMeasure
         exact ae_restrict_mem measurableSet_Ioc
@@ -250,7 +250,7 @@ theorem native_nonincident_integrated_group_small
   have hid (h : PrefixTrace (lowerCommonSteps n)) :
       (if good h then d n h else 0)=∫ s,(if good h then F h s else 0) ∂clockMeasure := by
     by_cases hGood : good h
-    · simp only [hGood,if_true]
+    · simp only [hGood,ite_true]
       exact max_eq_right (integral_nonneg (f:=F h) (μ:=clockMeasure) (hn h))
     · simp [hGood]
   change (∑ h∈Q.outcomes,Q.weight h*(if good h then d n h else 0)) ≤ _
@@ -258,8 +258,8 @@ theorem native_nonincident_integrated_group_small
   apply annealed_integrate_native_cutoff Q (fun h s=>if good h then F h s else 0)
   · intro h _
     by_cases hGood : good h
-    · simp only [hGood,if_true,F]
-      apply integrable_finset_sum
+    · simp only [hGood,ite_true,F]
+      apply integrable_finsetSum
       exact fun C _=>(native_nonincident_cell_profile_integrable C h).const_mul _
     · simp [hGood]
   · intro s hs

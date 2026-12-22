@@ -2,7 +2,7 @@ module
 
 -- UNVERIFIED source draft; the component providers are from the serial overlay.
 public import TrueFourCycleNativeConePortPack
-public import Mathlib.MeasureTheory.Measure.Dirac
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 @[expose] public section
 
 /-! The virtual closing resource has no physical proposal row.
@@ -39,8 +39,8 @@ theorem unused_native_port_life_eq_two (ban : Finset Offer) (e : HostEdge g) (d 
 theorem unused_native_port_law_eq_dirac_two (ban : Finset Offer) (e : HostEdge g) (d : ℕ)
     (hNever : ∀ U∈os,e.val∉U.edges) :
     nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d e=Measure.dirac (2:ℝ) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure
       (I:=Address Unit g (trimOffers os ban) B) clockMeasure) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance

@@ -60,7 +60,7 @@ theorem tagged_private_word_prefix_coincides_exactly
     subst j
     refine ⟨rfl,?_⟩
     unfold taggedPrivateSharedLength
-    rw [if_pos hTag]
+    rw [ite_eq_left hTag]
     exact (private_prefix_equal_iff_le _ _ hA hB).mp hWord
   · rintro ⟨rfl,h⟩
     have hTag : a.1=b.1 := by
@@ -68,10 +68,10 @@ theorem tagged_private_word_prefix_coincides_exactly
       · exact hNe
       · exfalso
         unfold taggedPrivateSharedLength at h
-        rw [if_neg hNe] at h
+        rw [ite_eq_right hNe] at h
         omega
     exact Prod.ext hTag ((private_prefix_equal_iff_le _ _ hA hB).mpr
-      (by unfold taggedPrivateSharedLength at h; rwa [if_pos hTag] at h))
+      (by unfold taggedPrivateSharedLength at h; rwa [ite_eq_left hTag] at h))
 
 theorem tagged_private_overlap_matrix_code {K : Type*} [Fintype K] (D : ℕ)
     (W : K→R×List A) (hLen : ∀ i,(W i).2.length≤D) :
@@ -91,7 +91,7 @@ theorem tagged_private_overlap_matrix_code {K : Type*} [Fintype K] (D : ℕ)
 theorem tagged_private_overlap_matrix_count {K : Type*} [Fintype K] [DecidableEq K] (D : ℕ) :
     Fintype.card (K×K→Fin (D+1))=(D+1)^(Fintype.card K)^2 := by
   classical
-  simp [Fintype.card_fun,pow_two]
+  simp [pow_two]
 
 end
 end JSP960.TrueFourCycle

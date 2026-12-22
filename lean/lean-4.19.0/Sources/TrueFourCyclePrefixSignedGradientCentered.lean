@@ -29,7 +29,7 @@ theorem signedSquare_centered_exact (A : V→V→ℝ) (p : ℝ) {u v : V}
       ring
     by_cases hy : x=u
     · subst x
-      simp [signedCenter,huv,huv.symm]
+      simp [signedCenter,huv]
       ring
     simp [signedCenter,hx,hy,Ne.symm hy]
     ring
@@ -57,9 +57,9 @@ theorem signedSquare_centered_offdiag (A : V→V→ℝ) (p : ℝ) {u v : V}
   calc
     _ ≤ |D - p*R - p*S| + |2*p*A u v| := abs_add_le _ _
     _ ≤ (|D - p*R| + |p*S|) + |2*p*A u v| :=
-      add_le_add_right (abs_sub _ _) _
+      add_le_add_left (abs_sub _ _) _
     _ ≤ ((|D| + |p*R|) + |p*S|) + |2*p*A u v| :=
-      add_le_add_right (add_le_add_right (abs_sub _ _) _) _
+      add_le_add_left (add_le_add_left (abs_sub _ _) _) _
     _ ≤ _ := by
       rw [abs_mul p,abs_mul p,abs_mul (2*p),abs_of_nonneg hp,abs_of_nonneg (by positivity : 0≤2*p)]
       have hR := mul_le_mul_of_nonneg_left h1 hp

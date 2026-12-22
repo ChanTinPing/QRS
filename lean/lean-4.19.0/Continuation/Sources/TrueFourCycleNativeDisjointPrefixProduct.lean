@@ -19,11 +19,11 @@ def nativePrefixFill {K : Type*} (A : Set K) (z : A→ℝ) : K→ℝ := by
 theorem native_prefix_fill_measurable {K : Type*} (A : Set K) :
     Measurable (nativePrefixFill A) := by
   classical
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   by_cases hi : i∈A
-  · simpa only [nativePrefixFill,dif_pos hi] using (measurable_pi_apply (⟨i,hi⟩ : A))
-  · simpa only [nativePrefixFill,dif_neg hi] using
+  · simpa only [nativePrefixFill,dite_eq_left hi] using (measurable_pi_apply (⟨i,hi⟩ : A))
+  · simpa only [nativePrefixFill,dite_eq_right hi] using
       (measurable_const : Measurable (fun _ : A→ℝ => (2:ℝ)))
 
 theorem native_clipped_prefix_is_restrict_then_fill {K : Type*} (A : Set K) (x : K→ℝ) :
@@ -68,12 +68,12 @@ theorem native_clipped_prefix_integral_product
       (∫ x,F (clippedNativePrefixTape A x) ∂μ)*(∫ x,G (clippedNativePrefixTape B x) ∂μ) := by
   classical
   intro μ
-  letI : Fintype A := Fintype.ofFinite A
-  letI : Fintype B := Fintype.ofFinite B
+  let : Fintype A := Fintype.ofFinite A
+  let : Fintype B := Fintype.ofFinite B
   let P : Measure (A→ℝ) := PriorityClockLaw.clockMeasure ν
   let Q : Measure (B→ℝ) := PriorityClockLaw.clockMeasure ν
-  letI : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
-  letI : IsProbabilityMeasure Q := by unfold Q PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure Q := by unfold Q PriorityClockLaw.clockMeasure; infer_instance
   let f (z : A→ℝ) := F (nativePrefixFill A z)
   let g (z : B→ℝ) := G (nativePrefixFill B z)
   have hf := hF.comp (native_prefix_fill_measurable A)
@@ -82,7 +82,7 @@ theorem native_clipped_prefix_integral_product
   have hg' : Measurable (fun z : (A→ℝ)×(B→ℝ)=>g z.2) := hg.comp measurable_snd
   have hM := native_two_disjoint_finite_prefixes_have_product A B hAB ν
   simp_rw [native_clipped_prefix_is_restrict_then_fill]
-  rw [effective_integral_under_measure_preserving hM _ (hf'.mul hg'),
+  rw [effective_integral_under_measure_preserving hM (fun z => f z.1 * g z.2) (hf'.mul hg'),
     effective_integral_under_measure_preserving hM _ hf',
     effective_integral_under_measure_preserving hM _ hg']
   rw [integral_prod_mul]

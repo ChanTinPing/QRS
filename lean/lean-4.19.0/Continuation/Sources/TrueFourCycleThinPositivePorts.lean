@@ -41,9 +41,9 @@ theorem off_thin_positive_port_roster_card (u v w : ℕ)
     simp [huv]
   have h₅ : (w,v,u)∉({(w,v,v)}:Finset (ℕ×ℕ×ℕ)) := by simp [huv]
   unfold offThinPositivePortRoster
-  rw [Finset.card_insert_of_not_mem h₁,Finset.card_insert_of_not_mem h₂,
-    Finset.card_insert_of_not_mem h₃,Finset.card_insert_of_not_mem h₄,
-    Finset.card_insert_of_not_mem h₅,Finset.card_singleton]
+  rw [Finset.card_insert_of_notMem h₁,Finset.card_insert_of_notMem h₂,
+    Finset.card_insert_of_notMem h₃,Finset.card_insert_of_notMem h₄,
+    Finset.card_insert_of_notMem h₅,Finset.card_singleton]
 
 /-- The child choices are the literal edges of the actual live σ.
 The common offer contributes exactly six anchor and ordered-exit
@@ -67,14 +67,14 @@ theorem off_thin_actual_positive_port_card (σ : Offer) (e : Edge) (he : e∈σ.
     have hv : ({e.1,e.2,w}:Finset ℕ)={e.1,e.2} := by
       ext n
       simp [←eq,or_comm]
-    rw [faceVerts_card,hv,Finset.card_insert_of_not_mem (by simpa using h₁),Finset.card_singleton] at H
+    rw [faceVerts_card,hv,Finset.card_insert_of_notMem (by simpa using h₁),Finset.card_singleton] at H
     omega
   have h₃ : e.2≠w := by
     intro eq
     have H := congrArg Finset.card hF
     have hv : ({e.1,e.2,w}:Finset ℕ)={e.1,e.2} := by
       simp [←eq]
-    rw [faceVerts_card,hv,Finset.card_insert_of_not_mem (by simpa using h₁),Finset.card_singleton] at H
+    rw [faceVerts_card,hv,Finset.card_insert_of_notMem (by simpa using h₁),Finset.card_singleton] at H
     omega
   have heSort : e.1≤e.2 := by
     simp only [Offer.edges,List.mem_cons,List.not_mem_nil,or_false] at he

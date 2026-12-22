@@ -30,7 +30,7 @@ theorem signedGradient_formula (W : V → V → ℝ) (u v : V)
     · simp [ha,hb]
     · simp [ha,hb]
     · simp [ha,hb]
-    · rw [if_neg ha, if_neg hb, if_neg (fun c : a = v ∧ b = u => ha c.1)]
+    · rw [ite_eq_right ha, ite_eq_right hb, ite_eq_right (fun c : a = v ∧ b = u => ha c.1)]
       by_cases h1 : a = u
       · simp [f,h1,hd]
       by_cases h2 : b = v
@@ -52,7 +52,7 @@ theorem signedGradient_formula (W : V → V → ℝ) (u v : V)
     simp [f,signedSquare,mul_sum,mul_assoc]
   have h3 : (∑ a, ∑ b, if b = u then f a b else 0) =
       W u v * signedSquare W u u := by
-    simp only [sum_ite_eq', mem_univ, if_true, signedSquare, mul_sum]
+    simp only [sum_ite_eq', mem_univ, ite_true, signedSquare, mul_sum]
     apply sum_congr rfl
     intro a _
     dsimp [f]
@@ -84,14 +84,14 @@ theorem signedGradient_bound (W : V → V → ℝ) (u v : V)
         rw [abs_mul]
         by_cases ha : a = v
         · subst a
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           have H := mul_le_mul (hEntry u v) (hDiag v) (abs_nonneg _) hB
           linarith [mul_nonneg (abs_nonneg (W u v)) hL]
-        · rw [if_neg ha,add_zero]
+        · rw [ite_eq_right ha,add_zero]
           exact mul_le_mul_of_nonneg_left (hOff a ha) (abs_nonneg _)
       _ ≤ _ := by
         rw [sum_add_distrib,← sum_mul]
-        simpa using add_le_add_right (mul_le_mul_of_nonneg_right hRow hL) (B*Q)
+        simpa using add_le_add_left (mul_le_mul_of_nonneg_right hRow hL) (B*Q)
   have hProd : |W v u * W u v| ≤ B^2 := by
     rw [abs_mul,pow_two]
     exact mul_le_mul (hEntry v u) (hEntry u v) (abs_nonneg _) hB

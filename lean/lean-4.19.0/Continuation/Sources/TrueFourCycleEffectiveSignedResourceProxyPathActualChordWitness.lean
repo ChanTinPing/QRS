@@ -16,12 +16,12 @@ private theorem effective_proxy_cone_core_cycle_rim {k : ℕ} (v : ℕ)
   by_cases h : i.val+1<k+3
   · let j : Fin (k+2) := ⟨i.val,by omega⟩
     have hi : j.castSucc=i := Fin.ext rfl
-    have hr : rimNext i=j.succ := by unfold rimNext; rw [dif_pos h]; rfl
+    have hr : rimNext i=j.succ := by unfold rimNext; rw [dite_eq_left h]; rfl
     rw [hr,←hi]
     exact mem_insert_of_mem (mem_union_right _
       (mem_image.mpr ⟨j,mem_univ _,rfl⟩))
   · have hi : i=Fin.last (k+2) := Fin.ext (by have := i.isLt; simp; omega)
-    have hr : rimNext i=(0:Fin (k+3)) := by unfold rimNext; rw [dif_neg h]; rfl
+    have hr : rimNext i=(0:Fin (k+3)) := by unfold rimNext; rw [dite_eq_right h]; rfl
     rw [hr,hi,edge_comm]
     exact mem_insert_self _ _
 
@@ -43,7 +43,7 @@ theorem effective_proxy_actual_noninduced_closed_word_chord
   have hS : ¬within (conePathVertices v xs) g.toFinset⊆conePathCore v xs :=
     fun hs=>hBad ⟨z.2.val.injective,hs⟩
   change ¬ (∀ e∈within (conePathVertices v xs) g.toFinset,e∈conePathCore v xs) at hS
-  push_neg at hS
+  push Not at hS
   obtain ⟨e,he,hn⟩ := hS
   obtain ⟨hG,ha,hb⟩ := mem_filter.mp he
   have hlt := hSort e hG

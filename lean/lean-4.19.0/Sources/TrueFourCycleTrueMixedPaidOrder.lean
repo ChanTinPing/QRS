@@ -77,8 +77,8 @@ theorem actual_mixed_repair_birth_pair_order
   have hIntro := (H.invoked_legal P hHost).first_legal
   have hRank (i₀ : Fin (mixedPhysicalBirths P k seen Js).length) (b₀ : Bool) :
       L.resourceRank (bornResource L i₀ b₀) = i₀.val+1 := by
-    rw [bornResource,L.resourceRank_edge,max_eq_left (L.older i₀ b₀).le]
-    exact hIntro.rank_of_get i₀
+    change L.resourceRank (L.bornEdge i₀ b₀) = _
+    exact (L.resourceRank_born i₀ b₀).trans (hIntro.rank_of_get i₀)
   have hF := (L.asResourceForest.chainForest (L.repairMarks offers)).depth_strict _ hS.2.1 _ hS.2.2
   change L.resourceRank e < L.resourceRank f at hF
   dsimp only [e,f] at hF

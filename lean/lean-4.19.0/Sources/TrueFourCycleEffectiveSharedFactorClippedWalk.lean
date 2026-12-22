@@ -76,8 +76,8 @@ theorem effective_shared_factor_fixed_total_signed_clipped {L : ℕ} (j : Fin L)
     have hEq : E x y = {z : ℝ | z<t ∧ z<s}.indicator (fun z=>((-1:ℝ)^(L+1)*B)*term x y z) := by
       funext z
       by_cases hz : z<t ∧ z<s
-      · exact (if_pos hz).trans (indicator_of_mem (show z∈{z : ℝ | z<t ∧ z<s} from hz) (fun z : ℝ=>((-1:ℝ)^(L+1)*B)*term x y z)).symm
-      · exact (if_neg hz).trans (indicator_of_not_mem (show z∉{z : ℝ | z<t ∧ z<s} from hz) (fun z : ℝ=>((-1:ℝ)^(L+1)*B)*term x y z)).symm
+      · exact (ite_eq_left hz).trans (indicator_of_mem (show z∈{z : ℝ | z<t ∧ z<s} from hz) (fun z : ℝ=>((-1:ℝ)^(L+1)*B)*term x y z)).symm
+      · exact (ite_eq_right hz).trans (indicator_of_notMem (show z∉{z : ℝ | z<t ∧ z<s} from hz) (fun z : ℝ=>((-1:ℝ)^(L+1)*B)*term x y z)).symm
     rw [hEq]
     exact hIn.indicator hCond
   have hOne (x : X) (y : Y) : probe (e (x,y)) = ∫ z,E x y z ∂effectiveClock := by
@@ -96,7 +96,7 @@ theorem effective_shared_factor_fixed_total_signed_clipped {L : ℕ} (j : Fin L)
         (effectiveWalkStep (effectiveLifetimeTransition m r) u x) hSuppz.1.le hz.1.le ht
       have hRight := effective_arm_convolution_with_clamped_weights
         (effectiveWalkStep (effectiveLifetimeTransition m r) v y) hSuppz.1.le hz.2.le hs
-      simp only [E,hz,true_and,if_true,hLeft,hRight]
+      simp only [E,hz,true_and,ite_true,hLeft,hRight]
       have hCenter : effectiveLifetimeCentral r z = effectiveLifetimeCentral r (effectivePhysicalClockClip z) :=
         congrArg (effectiveLifetimeCentral r) (effective_physical_clock_clip_eq ⟨hSuppz.1.le,hSuppz.2⟩).symm
       rw [hCenter]
@@ -112,21 +112,21 @@ theorem effective_shared_factor_fixed_total_signed_clipped {L : ℕ} (j : Fin L)
   simp_rw [hOne]
   have hSum (y : Y) : (∑ x : X, ∫ z,E x y z ∂effectiveClock) =
       ∫ z, (∑ x : X,E x y z) ∂effectiveClock :=
-    (MeasureTheory.integral_finset_sum Finset.univ (fun x _=>hI x y)).symm
+    (MeasureTheory.integral_finsetSum Finset.univ (fun x _=>hI x y)).symm
   have hLift : (∑ y : Y, ∑ x : X, ∫ z,E x y z ∂effectiveClock) =
       ∫ z, (∑ y : Y,∑ x : X,E x y z) ∂effectiveClock := by
     calc
       _ = ∑ y : Y, ∫ z, (∑ x : X,E x y z) ∂effectiveClock :=
         sum_congr rfl (fun y _=>hSum y)
-      _ = _ := (MeasureTheory.integral_finset_sum Finset.univ
-        (fun y _=>integrable_finset_sum Finset.univ (fun x _=>hI x y))).symm
+      _ = _ := (MeasureTheory.integral_finsetSum Finset.univ
+        (fun y _=>integrable_finsetSum Finset.univ (fun x _=>hI x y))).symm
   change (∑ y : Y, ∑ x : X, ∫ z,E x y z ∂effectiveClock)=_
   rw [hLift]
   rw [←MeasureTheory.integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with z
   by_cases hz : z<t ∧ z<s
-  · simp only [E,hz,true_and,if_true]
+  · simp only [E,hz,true_and,ite_true]
     have hFac : (∑ y : Y,∑ x : X, (-1:ℝ)^(L+1)*B*term x y z) =
         ((-1:ℝ)^(L+1)*B)*(∑ y : Y,∑ x : X,term x y z) := by
       simp_rw [Finset.mul_sum]

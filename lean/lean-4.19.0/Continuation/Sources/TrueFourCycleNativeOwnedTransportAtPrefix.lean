@@ -75,8 +75,8 @@ theorem actual_true_brace_sum_to_owned_roster_at_one_prefix
   have hEach (p : OfferType os) : |(∫ x,f p x ∂μ)-(∫ x,capped p x ∂ν)|≤
       nativeSeedActualCutLossAt n all G T p.val roots t+(μ {x|¬seedSixRaw os q x}).toReal :=
     native_true_seed_brace_integral_to_capped_with_one_more_raw_loss hG hT roots t ht p hLocal
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hIc (p : OfferType os) : Integrable (capped p) ν := by
     let A := nativeSeedSixHost all T hG hT roots t p hLocal
     let S : Set (RealKeys os Bool→ℝ) :=
@@ -87,7 +87,7 @@ theorem actual_true_brace_sum_to_owned_roster_at_one_prefix
         exact measurableSet_native_six_excess A.init A.label A.pivot A.a A.b A.c A.t₁ A.t₂ A.t₃ q
           (faceEdges T) (extraSupport (faceEdges T)) (·≤1)
       have h := hS.preimage (nativeFin2TapeEquiv os).measurable
-      simpa only [Set.preimage_setOf_eq,nativeFin2TapeEquiv_apply,S] using h
+      simpa only [Set.preimage_ofPred_eq,nativeFin2TapeEquiv_apply,S] using h
     have hM (x : RealKeys os Bool→ℝ) : capped p x=
         S.indicator (literalNativeRawSixMark phys p q r t) x := by
       have hE := native_high_genuine_seed_extra_is_charged_physical_excess hG hT roots t p hLocal x
@@ -99,7 +99,7 @@ theorem actual_true_brace_sum_to_owned_roster_at_one_prefix
       unfold capped
       by_cases h : x∈S
       · rw [signedEventCut_true (hh.mpr h),Set.indicator_of_mem h]
-      · rw [signedEventCut_false (fun h'=>h (hh.mp h')),Set.indicator_of_not_mem h]
+      · rw [signedEventCut_false (fun h'=>h (hh.mp h')),Set.indicator_of_notMem h]
     rw [funext hM]
     exact (integrate_bounded_real ν (literal_native_raw_six_mark_measurable phys p q r t)
       1 (literal_native_raw_six_mark_abs_one phys p q r t)).indicator hSm
@@ -108,7 +108,7 @@ theorem actual_true_brace_sum_to_owned_roster_at_one_prefix
       ∫ x,nativeOwnedCellRawScore hi T (roots 0).val C phys p q r t x ∂ν|≤_
   rw [←hPart]
   change |(∑ p,∫ x,f p x ∂μ)-(∫ x,∑ p,capped p x ∂ν)|≤_
-  rw [integral_finset_sum _ (fun p _=>hIc p),←Finset.sum_sub_distrib]
+  rw [integral_finsetSum _ (fun p _=>hIc p),←Finset.sum_sub_distrib]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   refine (Finset.sum_le_sum (fun p _=>hEach p)).trans_eq ?_
   simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,Finset.card_univ]

@@ -37,7 +37,7 @@ theorem effective_proxy_joint_mark_weight_relative {L : ℕ} (k l : ℕ)
     have hXY i : |X i-Y i|≤δ*Y i :=
       effective_proxy_deadline_tail_relative (a i) (b i) hδ (hRel i) (D i) (hD i)
     unfold effectiveJointMarkWeight
-    simp only [if_pos hO]
+    simp only [ite_eq_left hO]
     change |(∏ i,X i)-(∏ i,Y i)|≤_*_
     have H := effective_positive_word_relative_perturbation univ X Y hδ
       (fun i _=>hx i) (fun i _=>hy i) (fun i _=>hXY i)

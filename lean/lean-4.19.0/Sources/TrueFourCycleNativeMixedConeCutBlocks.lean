@@ -39,7 +39,7 @@ theorem cutMixedJobBlocks_mem
   induction Js generalizing k with
   | nil => simp [mixedTrace]
   | cons J Js ih =>
-    simp only [mixedTrace,List.take_append_eq_append_take,List.mem_append,ih]
+    simp only [mixedTrace,List.take_append,List.mem_append,ih]
     constructor
     · rintro (ha|⟨j,hj⟩)
       · exact ⟨(0 : Fin (Js.length+1)),ha⟩

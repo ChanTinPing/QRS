@@ -36,7 +36,7 @@ theorem effective_proxy_absolute_face_total (S : T→Finset I) {D : ℝ} (hD : 0
       exact mul_le_mul_of_nonneg_right (hN e) (abs_nonneg _)
   refine (sum_le_sum (fun t _=>h₁ t)).trans ?_
   rw [sum_add_distrib]
-  exact (add_le_add_left h₂ _).trans_eq (by unfold Y; field_simp [hD.ne']; ring)
+  exact (add_le_add_right h₂ _).trans_eq (by unfold Y; field_simp [hD.ne'])
 
 set_option maxHeartbeats 5000000 in
 /-- Aggregate the proxy's gate-history errors without paying a second
@@ -80,10 +80,10 @@ theorem effective_proxy_aux_history_sum (S : T→Finset I) (hS : ∀ t,(S t).car
         (mul_le_mul_of_nonneg_left (effective_proxy_absolute_face_total S hD hN (z v) (Z v)) (by norm_num)).trans_eq
           (by ring)
   have hIc : Continuous (fun v=>∑ t,∑ e∈S t,V v t e) :=
-    continuous_finset_sum _ (fun t _=>continuous_finset_sum _ (fun e _=>hV t e))
-  have hXc : Continuous X := continuous_finset_sum _ (fun e _=>(hzc e).abs)
+    continuous_finsetSum _ (fun t _=>continuous_finsetSum _ (fun e _=>hV t e))
+  have hXc : Continuous X := continuous_finsetSum _ (fun e _=>(hzc e).abs)
   have hYc : Continuous Y :=
-    (continuous_finset_sum _ (fun t _=>continuous_finset_sum _ (fun e _=>
+    (continuous_finsetSum _ (fun t _=>continuous_finsetSum _ (fun e _=>
       ((hZc e t).sub (hzc e)).abs))).div_const D
   have hZi (v : ℝ) : 0≤Y v := div_nonneg
     (sum_nonneg fun t _=>sum_nonneg fun e _=>abs_nonneg _) hD.le
@@ -91,17 +91,18 @@ theorem effective_proxy_aux_history_sum (S : T→Finset I) (hS : ∀ t,(S t).car
       (∑ t,∑ e∈S t,V v t e)≤12*D*(X v+Y v) := by
     have H := mul_nonneg (show 0≤6*D by positivity) (hZi v)
     linarith only [hVsum v,H]
-  have hFinalInt := intervalIntegral.integral_mono_on (μ:=volume) hu (hIc.intervalIntegrable 0 u)
-    ((continuous_const.mul (hXc.add hYc) : Continuous (fun v=>12*D*(X v+Y v))).intervalIntegrable 0 u)
-    hInt
+  have hFinalInt : (∫ v in (0:ℝ)..u, ∑ t, ∑ e∈S t, V v t e) ≤
+      ∫ v in (0:ℝ)..u, 12 * D * (X v + Y v) :=
+    intervalIntegral.integral_mono_on hu (hIc.intervalIntegrable 0 u)
+      ((continuous_const.mul (hXc.add hYc)).intervalIntegrable 0 u) hInt
   have hSumInt : (∑ t,∑ e∈S t,∫ v in (0:ℝ)..u,V v t e) =
       ∫ v in (0:ℝ)..u,∑ t,∑ e∈S t,V v t e := by
-    rw [intervalIntegral.integral_finset_sum]
+    rw [intervalIntegral.integral_finsetSum]
     · apply sum_congr rfl
       intro t _
-      rw [intervalIntegral.integral_finset_sum]
+      rw [intervalIntegral.integral_finsetSum]
       exact fun e _=>(hV t e).intervalIntegrable 0 u
-    · exact fun t _=>(continuous_finset_sum _ (fun e _=>hV t e)).intervalIntegrable 0 u
+    · exact fun t _=>(continuous_finsetSum _ (fun e _=>hV t e)).intervalIntegrable 0 u
   have hLocal : (∑ t,∑ e∈S t,|Z u e t-z u e|)≤
       (∑ t,∑ e∈S t,(4*A e t+H e t))+ (32/D)*(∑ t,∑ e∈S t,∫ v in (0:ℝ)..u,V v t e) := by
     have H₁ (e : I) (t : T) (he : e∈S t) : |Z u e t-z u e|≤
@@ -113,7 +114,7 @@ theorem effective_proxy_aux_history_sum (S : T→Finset I) (hS : ∀ t,(S t).car
   refine (div_le_div_of_nonneg_right hLocal hD.le).trans ?_
   rw [hSumInt]
   rw [intervalIntegral.integral_const_mul] at hFinalInt
-  refine (div_le_div_of_nonneg_right (add_le_add_left (mul_le_mul_of_nonneg_left hFinalInt (by positivity)) _) hD.le).trans_eq ?_
+  refine (div_le_div_of_nonneg_right (add_le_add_right (mul_le_mul_of_nonneg_left hFinalInt (by positivity)) _) hD.le).trans_eq ?_
   change (_ + 32/D * (12*D * (∫ v in (0:ℝ)..u, X v+(∑ t,∑ e∈S t,|Z v e t-z v e|)/D)))/D=_
   field_simp [hD.ne']
   ring

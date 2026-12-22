@@ -73,7 +73,7 @@ private theorem off_thin_dirty_signed_score_split (N d W : ℕ) (G : Graph) (bas
   have hCont (R : Finset DegreeGateHostMarkedObject) : Continuous (F R) := by
     have hRow : Continuous (fun b=>offNativeRetainedDialScore N d G R
         (offShortReleaseActualGradient N base G) b) := by
-      simpa only [offNativeRetainedDialScore,mul_div_assoc] using
+      simpa only [offNativeRetainedDialScore,mul_div_assoc] using!
         ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
           (off_native_retained_signed_dial_continuous N d G R (offShortReleaseActualGradient N base G) 1))
     exact ((continuous_const : Continuous (fun _ : ℝ=>(1:ℝ))).sub continuous_id).mul hRow
@@ -130,7 +130,7 @@ private theorem off_thin_disjoint_dirty_original_signed_split (N d W : ℕ) (G :
     have hN := off_thin_original_bank_native N d G hG z hz
     unfold offThinRetainedSectorSelect offThinRepeatedOwnerSelect
     rw [off_thin_disjoint_dirty_owner_iff N d W G base z hN]
-    simp only [offThinRepeatedMin,Bool.false_eq_true,if_false]
+    simp only [offThinRepeatedMin,Bool.false_eq_true,ite_false]
     constructor
     · rintro ⟨hc,(h|h),hp⟩
       · exact Or.inl ⟨h,hp,hc⟩
@@ -187,7 +187,6 @@ private theorem off_thin_dirty_guarded_abs_add (r N i : ℕ) (F P Q : Graph→�
   unfold ordinaryJointThinChargeMean at hP hQ ⊢
   have hStep := degree_gate_guarded_mean_mono_terminal (physicalCompleteOffers N) (offLongRootJointGuard r N)
     (fun G=>|F G|) (fun G=>|P G|+|Q G|) i 0 (physicalCompleteGraph N) (fun G hg=>by
-      change |F G|≤|P G|+|Q G|
       rw [hF G (by simpa only [Nat.zero_add] using hg)]
       exact abs_add_le _ _)
   rw [degree_gate_guarded_mean_add] at hStep
@@ -294,7 +293,7 @@ theorem off_thin_retained_dirty_host_payments (r W L : ℕ) (base : Offer) :
   filter_upwards [hReady] with N hReady
   intro i hi d hd s hs
   have H := hReady i hi
-  exact H.choose_spec d (by simpa only [D,dif_pos H] using hd) s hs
+  exact H.choose_spec d (by simpa only [D,dite_eq_left H] using hd) s hs
 
 private theorem off_thin_repeated_owner_full_grid_small (shared equal : Bool) (L : ℕ) :
     Tendsto (fun N=>(∑ i∈range (lowerCommonSteps N),offThinRepeatedOwnerPrice shared equal L N i)/

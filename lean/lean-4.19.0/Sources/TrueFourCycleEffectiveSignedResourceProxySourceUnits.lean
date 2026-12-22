@@ -31,7 +31,7 @@ theorem effective_proxy_local_source_row {T : Type*} (S : Finset T) (Θ : T→�
     have H := effective_proxy_phase_square u
     change Real.exp (2*u)*Q^2=1 at H
     calc
-      _ = (Real.exp (2*u)*Q^2)*(Q*(∑ q∈S,|Θ q|))*(D*m) := by ring
+      _ = (Real.exp (2*u)*Q^2)*(∑ q∈S,|Θ q|) := by ring
       _ = _ := by rw [H,one_mul]
   rw [H]
   have hQm : Q/m≤2 := (div_le_iff₀ hm').mpr (by linarith)
@@ -47,7 +47,7 @@ theorem effective_proxy_local_source_history {D m u V W P K : ℝ}
   have hQ : 0<Q := Real.exp_pos _
   have hm' : 0 < m := (by positivity : 0<Q/2) |>.trans_le hm
   have hP' : |P|/m≤2*(V*Real.exp (3*u)) := by
-    have H : |P|/m=(Q/m)*(|P|/Q) := by field_simp [hm'.ne',hQ.ne']; ring
+    have H : |P|/m=(Q/m)*(|P|/Q) := by field_simp [hm'.ne',hQ.ne']
     rw [H]
     exact mul_le_mul ((div_le_iff₀ hm').mpr (by linarith)) hP (by positivity) (by norm_num)
   have ht : effectiveLinkPhysicalTime D u≤Real.exp (3*u)/(2*D) := by

@@ -38,7 +38,7 @@ theorem cone_path_native_bans_per_edge
   let K (T : Offer) : Fin L := if h : T∈F then Classical.choose (hK T h)
     else ⟨0,by omega⟩
   have hKV (T : Offer) (hT : T∈F) : faceVerts T={a,xs (K T).castSucc,xs (K T).succ} := by
-    simpa only [K,dif_pos hT] using Classical.choose_spec (hK T hT)
+    simpa only [K,dite_eq_left hT] using Classical.choose_spec (hK T hT)
   have hPoss (T : Offer) (hT : T∈F) :
       w=xs (K T).castSucc ∨ w=xs (K T).succ := by
     have hk := hW T hT

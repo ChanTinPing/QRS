@@ -21,11 +21,11 @@ theorem longInjective_guarded_mean_cap
   induction r generalizing i G with
   | zero =>
     by_cases hg : good i G
-    · simpa only [guardedHostMean,hg,if_true] using hF G (by simpa only [Nat.add_zero] using hg)
-    · simpa only [guardedHostMean,hg,if_false] using hC
+    · simpa only [guardedHostMean,hg,ite_true] using hF G (by simpa only [Nat.add_zero] using hg)
+    · simpa only [guardedHostMean,hg,ite_false] using hC
   | succ r ih =>
     by_cases hg : good i G
-    · rw [guardedHostMean,if_pos hg]
+    · rw [guardedHostMean,ite_eq_left hg]
       let A := liveProposals T G
       by_cases hA : A.Nonempty
       · have hc : 0<(A.card:ℝ) := by exact_mod_cast hA.card_pos
@@ -40,7 +40,7 @@ theorem longInjective_guarded_mean_cap
       · have h0 : A=∅ := not_nonempty_iff_eq_empty.mp hA
         change (∑ τ∈A,guardedHostMean T good F r (i+1) (removeOffer G τ))/(A.card:ℝ)≤C
         simp [h0,hC]
-    · simpa only [guardedHostMean,hg,if_false] using hC
+    · simpa only [guardedHostMean,hg,ite_false] using hC
 
 def longInjectiveOrdinaryLongBill (C : ℝ) (N i : ℕ) : ℝ :=
   (12*C)*(N:ℝ)^(-longInjectiveGradGain/2)/Real.sqrt (sharedBFLD N i)+

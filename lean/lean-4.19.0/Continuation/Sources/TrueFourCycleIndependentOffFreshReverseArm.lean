@@ -15,7 +15,7 @@ theorem off_fresh_total_face_of_link (G : Graph) (a : ℕ) (base : Offer)
     (x y : ℕ) (h : offFreshPhysicalLink G a x y) :
     offFreshTotalFace a base x y = offFreshFace a x y h.2.1.symm h.2.2.1.symm h.1 := by
   unfold offFreshTotalFace
-  rw [dif_pos (show a≠x ∧ a≠y ∧ x≠y from ⟨h.2.1.symm,h.2.2.1.symm,h.1⟩)]
+  rw [dite_eq_left (show a≠x ∧ a≠y ∧ x≠y from ⟨h.2.1.symm,h.2.2.1.symm,h.1⟩)]
 
 theorem off_fresh_reverse_actual_arm (G : Graph) (T : Finset Offer)
     (complete : ∀ τ, Eligible G τ → τ∈T)

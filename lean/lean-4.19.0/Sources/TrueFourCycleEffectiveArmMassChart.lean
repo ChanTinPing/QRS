@@ -93,7 +93,7 @@ theorem effective_shared_right_weight_arm_chart {L : ℕ} (j : Fin L)
   congr 2
   apply prod_congr rfl
   intro i _
-  simp [effectiveRightRimWeight,effectiveCompleteMarkPrefix,i.isLt]
+  simp [effectiveRightRimWeight,effectiveCompleteMarkPrefix]
 
 theorem effective_shared_conditional_arm_mass_chart {L : ℕ} (j : Fin L)
     (ν : EffectivePathLifeKey L→Measure ℝ) [∀ i,IsProbabilityMeasure (ν i)]

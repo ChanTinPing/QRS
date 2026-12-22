@@ -48,7 +48,7 @@ theorem effective_proxy_forecast_strong_rank_good {a : ℝ}
     refine (prob_mono_on P _ (fun ξ=>(!A ξ) || (A ξ && !B ξ)) ?_).trans ?_
     · intro ξ _ h
       change (!B ξ)=true at h
-      cases hA : A ξ <;> simp only [hA,h,Bool.not_false,Bool.not_true,Bool.true_or,Bool.true_and,Bool.false_or]
+      cases A ξ <;> simp only [h,Bool.not_false,Bool.not_true,Bool.true_or,Bool.true_and,Bool.false_or]
     · exact ((finite_prob_or_bound _ _ _).trans (add_le_add hT4' hUp')).trans_eq (by simp only [Function.comp_apply]; ring)
 
 /-- Same H, exact unbanned private field, and center that is measurable
@@ -124,6 +124,7 @@ theorem effective_proxy_native_forecast_recenter_whp (base : Offer) (ε : ℝ) (
       have hBasic : traceGood (t4ActualGood n a) 0 G x :=
         traceGood_pointwise_mono (fun _ _ h=>h.1) H 0 G x hGood
       have hg : degreeGateStrongPrefix n r a H g := by
+        change degreeGateStrongPrefix n r a (lowerCommonSteps n) (host G x)
         simpa only [zero_add] using native_c4_trace_endpoint _ x hGood
       have hU : terminalVectorEnergy R≤N^((3:ℝ)/2+1/40960)/4 := by
         apply le_of_not_gt
@@ -171,8 +172,8 @@ theorem effective_proxy_native_forecast_recenter_whp (base : Offer) (ε : ℝ) (
         hκ.le (min_le_left _ _) hC hA hR hE
       exact (not_lt_of_ge (hFinal.trans (mul_le_mul_of_nonneg_right hκε (by positivity))))
         (of_decide_eq_true hBad)
-    · exact (finite_prob_or_bound _ _ _).trans (add_le_add_left
-        ((finite_prob_or_bound _ _ _).trans (add_le_add_left (finite_prob_or_bound _ _ _) _)) _)
+    · exact (finite_prob_or_bound _ _ _).trans (add_le_add_right
+        ((finite_prob_or_bound _ _ _).trans (add_le_add_right (finite_prob_or_bound _ _ _) _)) _)
 
 end
 end JSP960.TrueFourCycle

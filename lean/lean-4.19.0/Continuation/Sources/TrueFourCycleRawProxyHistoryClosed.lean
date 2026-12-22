@@ -2,6 +2,7 @@ module
 
 -- Unverified source: close one history inequality with its weight held fixed.
 public import TrueFourCycleRawProxyVolterraFactor
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 /-! The weights in the (16) application will be the accept-by-t
@@ -72,8 +73,12 @@ theorem raw_proxy_history_closed (E X W : ℝ→ℝ)
   have hBt (s : ℝ) (hs : s∈Icc (0:ℝ) u) : B s≤B u :=
     raw_proxy_primitive_mono X hX hX₀ ⟨hs.1,hs.2.trans hu.2⟩ hu hs.2
   have hI (s : ℝ) : (∫ v in (0:ℝ)..s,R*X v+W v)=R*B s+J s := by
-    rw [intervalIntegral.integral_add ((continuous_const.mul hX).intervalIntegrable 0 s)
-      (hW.intervalIntegrable 0 s), intervalIntegral.integral_const_mul]
+    have ha := intervalIntegral.integral_add (μ := volume)
+      ((continuous_const.mul hX : Continuous (fun v => R * X v)).intervalIntegrable 0 s)
+      (hW.intervalIntegrable 0 s)
+    rw [show (∫ v in (0:ℝ)..s,R*X v+W v) =
+      (∫ v in (0:ℝ)..s,R*X v) + ∫ v in (0:ℝ)..s,W v from ha,
+      intervalIntegral.integral_const_mul]
     rfl
   let U (s : ℝ) := 2*E s+10*b*R*X s+6*(R*B s)+6*J s
   have hUc : Continuous U := by
@@ -104,11 +109,13 @@ theorem raw_proxy_history_closed (E X W : ℝ→ℝ)
         rw [intervalIntegral.integral_const_mul]
       change (∫ t in (0:ℝ)..s,2*E t+10*b*R*X t+6*(R*B t)+6*J t)=_
       simp only [←mul_assoc (6:ℝ) R]
-      rw [intervalIntegral.integral_add (((hC₁.add hC₂).add hC₃).intervalIntegrable 0 s)
-          (hC₄.intervalIntegrable 0 s),
-        intervalIntegral.integral_add ((hC₁.add hC₂).intervalIntegrable 0 s) (hC₃.intervalIntegrable 0 s),
-        intervalIntegral.integral_add (hC₁.intervalIntegrable 0 s) (hC₂.intervalIntegrable 0 s),
-        hI₁,hI₂,hI₃]
+      have h₄ := intervalIntegral.integral_add (μ := volume) (((hC₁.add hC₂).add hC₃).intervalIntegrable 0 s)
+        (hC₄.intervalIntegrable 0 s)
+      have h₃ := intervalIntegral.integral_add (μ := volume) ((hC₁.add hC₂).intervalIntegrable 0 s)
+        (hC₃.intervalIntegrable 0 s)
+      have h₂ := intervalIntegral.integral_add (μ := volume) (hC₁.intervalIntegrable 0 s) (hC₂.intervalIntegrable 0 s)
+      simp only [Pi.add_apply] at h₄ h₃ h₂
+      rw [h₄,h₃,h₂,hI₁,hI₂,hI₃]
     rw [hSplit] at h'
     have hBB := (raw_proxy_double_primitive_unit_le X hX hX₀ ⟨hs.1,hs.2.trans hu.2⟩).trans (hBt s hs)
     have hBR := mul_le_mul_of_nonneg_left (hBt s hs) (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ)≤10) hb.1) hR)
@@ -120,7 +127,7 @@ theorem raw_proxy_history_closed (E X W : ℝ→ℝ)
       (fun _ _=>by norm_num) hInt
     simpa only [intervalIntegral.integral_const,sub_zero,smul_eq_mul,mul_comm] using H
   have hExp₆ : Real.exp (6:ℝ)≤404 := by
-    rw [show (6:ℝ)=(6:ℕ)*(1:ℝ) by norm_num,Real.exp_nat_mul]
+    rw [show (6:ℝ)=(6:ℕ)*(1:ℝ) by norm_num,Real.exp_natCast_mul]
     exact (pow_le_pow_left₀ (Real.exp_nonneg _) Real.exp_one_lt_d9.le 6).trans (by norm_num)
   have hExp : Real.exp (6*u)≤404 := (Real.exp_le_exp.mpr (by linarith only [hu.2])).trans hExp₆
   have hJ' := hJ.trans (mul_le_mul_of_nonneg_left hExp (show 0≤2*A u+16*R*B u by positivity))

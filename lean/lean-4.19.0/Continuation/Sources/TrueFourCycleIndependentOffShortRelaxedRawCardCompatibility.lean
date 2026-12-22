@@ -24,7 +24,7 @@ theorem off_short_raw_graft_card_zero_iff
       2+(P++W).length+((P++V).length-(P.length+1)) ↔
     (offNativePairFootprint (degreeGateWordEnd e.val P) W V).card =
       2+W.length+(V.length-1) ∧ ∀ i,¬offFreshActualBadLabelAt s B i := by
-  letI : DecidableEq ℕ := Classical.decEq _
+  let : DecidableEq ℕ := Classical.decEq _
   have hRead' : offNativePairFootprint e.val (P++W) (P++V)=
       s.2∪(offNativeBackwardNewLabels s B).toFinset := by
     rw [hRead]

@@ -23,7 +23,7 @@ theorem native_c4_mask_eq_sorted (n : ℕ) (g : Graph) (hG : Canonical g) :
   apply Bool.eq_iff_iff.mpr
   unfold terminalEdgeMask finiteTerminalGraphBool
   rw [decide_eq_true_eq,decide_eq_true_eq]
-  have h : Sym2.mk (a,b)∈c4PhaseHost n g ↔ adjacent g a.val b.val := by
+  have h : Sym2.mk a b∈c4PhaseHost n g ↔ adjacent g a.val b.val := by
     unfold c4PhaseHost c4PhaseSite
     simp
   rw [h]

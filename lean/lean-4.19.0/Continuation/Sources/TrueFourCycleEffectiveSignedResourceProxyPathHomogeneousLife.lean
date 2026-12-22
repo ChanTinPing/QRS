@@ -17,13 +17,12 @@ def effectiveProxyHomogeneousLife (D : ℝ) : Measure ℝ :=
 
 instance effectiveProxyHomogeneousLife_isProbability (D : ℝ) :
     IsProbabilityMeasure (effectiveProxyHomogeneousLife D) := by
-  letI : IsProbabilityMeasure (volume.restrict (Ioc (0:ℝ) 1)) := by
+  let : IsProbabilityMeasure (volume.restrict (Ioc (0:ℝ) 1)) := by
     constructor
     rw [Measure.restrict_apply_univ,Real.volume_Ioc]
     norm_num
   unfold effectiveProxyHomogeneousLife
-  apply isProbabilityMeasure_map
-  exact (show Measurable (fun z : ℝ=>(1/z^2-1)/(2*D)) by fun_prop).aemeasurable
+  infer_instance
 
 private theorem effective_proxy_homogeneous_quantile {D t z : ℝ}
     (hD : 0<D) (ht : 0≤t) (hz : 0<z) :

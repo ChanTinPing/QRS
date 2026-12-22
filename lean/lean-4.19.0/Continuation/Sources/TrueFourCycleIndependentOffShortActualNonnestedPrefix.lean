@@ -16,7 +16,9 @@ theorem off_short_strict_cone_common_prefix
     apply List.append_cancel_left (as:=P)
     simpa only [List.append_assoc] using hQ
   · rintro ⟨j,Q,hQ⟩
-    exact ⟨j,Q,by simpa only [List.append_assoc] using congrArg (List.append P) hQ⟩
+    refine ⟨j,Q,?_⟩
+    rw [List.append_assoc] at hQ
+    simp only [List.append_assoc,hQ]
 
 theorem off_short_true_nonnested_common_prefix
     (P W V : DegreeGateWord) (τ : Offer) :

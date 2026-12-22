@@ -71,7 +71,9 @@ theorem effective_proxy_actual_unified_lifetime_operator
       (os:=seedDisabledCatalog all g T) (B:=2*q) ban d e) t
     change |A-m|≤δ*m
     calc
-      _ = |(A/m-1)*m| := by congr 1; field_simp [hm.ne']
+      _ = |(A/m-1)*m| := by
+        congr 1
+        rw [sub_mul, div_mul_cancel₀ _ (show m ≠ 0 from hm.ne'), one_mul]
       _ = |A/m-1| * m := by rw [abs_mul,abs_of_pos hm]
       _ ≤ _ := mul_le_mul_of_nonneg_right H hm.le
 

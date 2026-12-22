@@ -88,7 +88,6 @@ theorem eventually_longInjective_actual_spectral_width {a : ℝ}
     have hE : x^(-2:ℝ)=(1/x)/x := by
       rw [Real.rpow_neg hx.le,Real.rpow_two]
       field_simp [hx.ne']
-      ring
     rw [hE]
     exact hd
   · intro u T

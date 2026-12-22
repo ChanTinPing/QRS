@@ -38,7 +38,7 @@ theorem measurable_fresh_candidate_cone_mass
     (fun _=>(measurable_fillUnread (fun q=>q∈Cone a) _).comp measurable_snd)
   convert hU.compl.union hV using 1
   ext x
-  simp only [freshCandidateConeMass,mem_setOf_eq,mem_union,mem_compl_iff]
+  simp only [freshCandidateConeMass,mem_ofPred_eq,mem_union,mem_compl_iff]
   tauto
 
 theorem exact_fresh_candidate_cone_mass
@@ -47,7 +47,7 @@ theorem exact_fresh_candidate_cone_mass
     (Measure.pi (fun _ : {q // q∈Cone a}=>clockMeasure)) (freshCandidateConeMass a fuel cut)=
       failMass a fuel cut := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let key : {q // q∈Cone a}↪Address R g os B := ⟨Subtype.val,Subtype.val_injective⟩
   let f (x : Address R g os B→ℝ) (q : {q // q∈Cone a}) := x q.val
   have hM := clock_marginal_embedding clockMeasure key
@@ -61,7 +61,7 @@ theorem exact_fresh_candidate_cone_mass
     have hw (q : Address R g os B) (hq : q∈Cone a) :
         fillUnread (fun q=>q∈Cone a) (f x) q=x q := by simp [f,fillUnread,hq]
     unfold freshCandidateConeMass
-    simp only [mem_preimage,mem_setOf_eq,f,Subtype.coe_mk]
+    simp only [mem_preimage,mem_ofPred_eq,f]
     have hU : rawFailed a fuel (fillUnread (fun q=>q∈Cone a) (f x)) ↔ rawFailed a fuel x := by
       unfold rawFailed
       rw [branch_congr a fuel hCap _ _ hw]
@@ -84,7 +84,7 @@ theorem named_and_private_pins_with_actual_fresh_competitors
     ∫⁻ t in F,∏ i,failMass (a i) (fuel i) (t (slot i))
        ∂(PriorityClockLaw.clockMeasure clockMeasure) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro W key
   have h := actual_unequal_bank_gate_sections clockMeasure key F hF
     (fun i (t : P→ℝ)=>freshCandidateConeMass (a i) (fuel i) (t (slot i)))

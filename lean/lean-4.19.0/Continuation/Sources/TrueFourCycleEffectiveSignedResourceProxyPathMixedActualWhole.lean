@@ -61,7 +61,7 @@ theorem effective_proxy_mixed_actual_whole {a v : ℝ}
     effective_proxy_mixed_actual_phase_scale,native_terminal_integer_bounds,
     eventually_ge_atTop (1:ℕ)] with n hKeep hSum hTet hPhase hNum hn
   intro r h g all hG hGood hHost hHost₄ T D os Γ J S₀ K hK hPr hOp hWheel hK₄ law hInst hLaw U hU s hs t c W P Z A B
-  letI : ∀ e,IsProbabilityMeasure (law e) := hInst
+  let : ∀ e,IsProbabilityMeasure (law e) := hInst
   have hD : 1≤D := hNum.1
   have hD₀ : 0<D := zero_lt_one.trans_le hD
   have hNR : (1:ℝ)≤n := by exact_mod_cast hn
@@ -108,7 +108,7 @@ theorem effective_proxy_mixed_actual_whole {a v : ℝ}
     rw [hSQ] at hSQ₁
     have HH := hT.1.trans (mul_le_mul_of_nonneg_left hSQ₁ (by positivity))
     rw [hSQ]
-    simp only [effectiveProxyMixedActiveTetra,←Fin.sum_univ_eq_sum_range,r₁,hr₁] at HH ⊢
+    simp only [effectiveProxyMixedActiveTetra,←Fin.sum_univ_eq_sum_range,r₁] at HH ⊢
     exact HH
   have hTC :
       (∑ q : CutFace T,∑ i : Fin 3,|effectiveProxyMixedNeutralTetra n q.val i h s|)≤

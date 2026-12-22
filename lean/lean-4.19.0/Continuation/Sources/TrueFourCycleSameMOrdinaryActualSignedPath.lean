@@ -82,7 +82,7 @@ theorem eventually_ordinary_actual_absolute_tail_of_signed_path {a v : ℝ}
       have hEq :
          ordinaryLiveMean T f i S-ea i S=(∑ τ∈L,W τ)/(L.card:ℝ) := by
         unfold ordinaryLiveMean f ordinaryWindowJump ea
-        simp only [if_pos hi,ordinaryNativeSignedLinearDrift,ordinaryLiveMean,W,L,T,
+        simp only [ite_eq_left hi,ordinaryNativeSignedLinearDrift,ordinaryLiveMean,W,L,T,
           Finset.sum_sub_distrib,sub_div]
       rw [hEq]
       exact ordinary_thick_box_mean_abs L hLive W (b i)
@@ -90,10 +90,10 @@ theorem eventually_ordinary_actual_absolute_tail_of_signed_path {a v : ℝ}
     · simpa [ordinaryLiveMean,f,ordinaryWindowJump,ea,hi] using hb i
   have hBracket : (∑ i∈range K,jA i)≤4194304*(n:ℝ)^(5/2-sharedCutEta+128*v) :=
     (sum_le_sum (fun i (_ : i∈range K)=>by unfold jA; split <;> simp [hj])).trans
-      ((sum_le_sum_of_subset_of_nonneg (Finset.range_subset.mpr hKH) (fun i _ _=>hj i)).trans
+      ((sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hKH) (fun i _ _=>hj i)).trans
         (ordinary_actual_cumulative_cost n hn v).2)
   have hTaylor : (∑ i∈range K,b i)≤E :=
-    (sum_le_sum_of_subset_of_nonneg (Finset.range_subset.mpr hKH) (fun i _ _=>hb i)).trans
+    (sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hKH) (fun i _ _=>hb i)).trans
       (ordinary_actual_cumulative_cost n hn v).1
   let L (z : ActualRank T) := ordinaryStoppedScalar T O (fun i S _=>ordinaryLiveMean T f i S) 0 G 0 (w z)
   let S (z : ActualRank T) := ∑ i∈range K,ea i (ordinaryTraceHostAt i G (w z))
@@ -149,7 +149,7 @@ theorem eventually_ordinary_actual_absolute_tail_of_signed_path {a v : ℝ}
       have hTri := abs_add_le (R z) (J (host G wA))
       rw [H,sub_add_cancel,←H] at hTri
       linarith only [h.2,hTri,le_of_not_gt hStart]
-  exact hWhole.trans (add_le_add_left (hA₂.trans
+  exact hWhole.trans (add_le_add_right (hA₂.trans
     (add_le_add (div_le_div_of_nonneg_right hBracket (sq_nonneg u)) hA₃)) _)
 
 #print axioms eventually_ordinary_actual_absolute_tail_of_signed_path

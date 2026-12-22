@@ -79,9 +79,9 @@ theorem effective_proxy_actual_private_row_mass
     _ ≤ ∑ v : Fin n,(2*Q)*prefixAdjacency g u v := by
       refine sum_le_sum fun v _=>?_
       by_cases H : u≠v ∧ canonicalEdge u.val v.val∈g
-      · simpa only [effectiveProxyLiveScalarMatrix,prefixAdjacency,dif_pos H,if_pos H,mul_one]
+      · simpa only [effectiveProxyLiveScalarMatrix,prefixAdjacency,dite_eq_left H,ite_eq_left H,mul_one]
           using (hM ⟨canonicalEdge u.val v.val,List.mem_toFinset.mpr H.2⟩)
-      · simp only [effectiveProxyLiveScalarMatrix,prefixAdjacency,dif_neg H,if_neg H,mul_zero,le_refl]
+      · simp only [effectiveProxyLiveScalarMatrix,prefixAdjacency,dite_eq_right H,ite_eq_right H,mul_zero,le_refl]
     _ = (2*Q)*(degree g u.val:ℝ) := by rw [←mul_sum,prefixAdjacency_row g hND hC hV u]
     _ ≤ 6*Real.sqrt (n:ℝ) := by
       refine (mul_le_mul_of_nonneg_left hdeg (by positivity)).trans ?_

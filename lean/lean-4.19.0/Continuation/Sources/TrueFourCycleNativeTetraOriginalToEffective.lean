@@ -68,7 +68,7 @@ theorem actual_original_tetra_owned_cell_to_packed_effective [Fintype Root]
     have hV : (OwnedMarkedCore.tetra z).valid T₀ g (a 0).val := ⟨hz,hInd⟩
     unfold nativeOwnedCellRawScore
     dsimp only
-    rw [if_pos hV]
+    rw [ite_eq_left hV]
     simp only [OwnedMarkedCore.support]
     let seed₀ := within S g.toFinset
     let ban₀ := os.toFinset.filter (fun U=>faceEdges U⊆seed₀)

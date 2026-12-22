@@ -46,7 +46,7 @@ theorem effective_proxy_independent_uniform_word {L : ℕ}
       unfold effectiveFactorialLengthWeight
       positivity
     by_cases h : L+1≤k.val+l.val
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hk : k.val≤L := Nat.le_of_lt_succ k.isLt
       have hl : l.val≤L := Nat.le_of_lt_succ l.isLt
       have H := effective_proxy_path_independent_overlap_positive hk hl h ν
@@ -73,7 +73,7 @@ theorem effective_proxy_independent_uniform_word {L : ℕ}
           rw [pow_succ]
           ring
         _ ≤ _ := (mul_le_mul_of_nonneg_right hK (by positivity)).trans_eq (by ring)
-    · rw [if_neg h]; positivity
+    · rw [ite_eq_right h]; positivity
   have hSum :
       (∑ k : Fin (L+1),∑ l : Fin (L+1),effectiveFactorialLengthWeight U V (k.val,l.val))≤
         Real.exp (U+V) := by

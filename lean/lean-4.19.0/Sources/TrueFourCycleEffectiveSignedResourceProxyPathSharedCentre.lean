@@ -39,7 +39,7 @@ theorem effective_proxy_spoke_center_upper
         · rw [max_eq_left h,min_eq_right h]; ring
       calc
         _ = (p^3/D^2)*(Real.exp (2*x)*Real.exp (2*y)*Real.exp (-(max x y))*Real.exp (-x)*Real.exp (-y)) := by
-          field_simp [hD.ne']; ring
+          field_simp [hD.ne']
         _ = _ := by rw [h])
 
 #print axioms effective_proxy_spoke_center_upper

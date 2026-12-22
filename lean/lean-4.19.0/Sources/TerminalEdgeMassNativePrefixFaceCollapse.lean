@@ -38,7 +38,7 @@ theorem degree_gate_face_attenuation_sum (a : ℝ) (q τ : Offer) :
       norm_num
     have hOv : degreeGateDistinctOverlap q τ := ⟨hNe,e,he,heτ⟩
     rw [←hSplit,hVal]
-    simp only [degreeGateAttenuation,hA,ne_eq,not_true_eq_false,if_false,if_pos hOv,mul_one]
+    simp only [degreeGateAttenuation,hA,ne_eq,not_true_eq_false,ite_false,ite_eq_left hOv,mul_one]
     ring
   · have hA (e : Edge) : ¬degreeGateAttenuated e q τ := by
       rintro ⟨hne,x,hx,_,hxτ⟩

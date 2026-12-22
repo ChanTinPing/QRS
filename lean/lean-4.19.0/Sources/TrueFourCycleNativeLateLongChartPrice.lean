@@ -47,7 +47,7 @@ theorem long_chamber_product_toReal
         (ENNReal.pow_ne_top (ENNReal.add_ne_top.mpr ⟨by norm_num,ENNReal.natCast_ne_top _⟩))
         (ENNReal.mul_ne_top (ENNReal.pow_ne_top (by norm_num)) (ENNReal.pow_ne_top (by norm_num)))
     · exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-        (by simp [ENNReal.inv_ne_top,Nat.factorial_ne_zero])
+        (by simp [Nat.factorial_ne_zero])
   have hR := ENNReal.toReal_mono hFin h
   have hR' : u.toReal≤(9+(M:ℝ))^m*((4:ℝ)^O*(16:ℝ)^F)*
       (α^m*((m.factorial:ℝ))⁻¹) := by

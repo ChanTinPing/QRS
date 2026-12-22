@@ -20,7 +20,7 @@ theorem off_fresh_real_link_arm_same_atlas
     (a x : ℕ) (f : Edge) (hf : f∈S.graph) (A : DegreeGateWord) (base τ : Offer) (Y : List ℕ)
     (hAnchor : OffFreshFormalFocus S a x f)
     (hA : degreeGateResourceAddress S hs f hf=A)
-    (hL : (x::Y).Chain' (offFreshPhysicalLink G (S.φ a)))
+    (hL : (x::Y).IsChain (offFreshPhysicalLink G (S.φ a)))
     (hNative : (A++offFreshReverseWord (S.φ a) (offFreshTotalFace (S.φ a) base) x Y,τ)∈
       degreeGateDirectRoster T d e p) :
     let W := A++offFreshReverseWord (S.φ a) (offFreshTotalFace (S.φ a) base) x Y

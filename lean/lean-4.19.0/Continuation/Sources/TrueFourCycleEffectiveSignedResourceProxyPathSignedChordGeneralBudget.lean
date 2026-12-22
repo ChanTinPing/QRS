@@ -28,7 +28,7 @@ theorem effective_proxy_signed_chord_general_budget
       (∑ z : Z,|f z|)≤B*effectiveCountChordedWheels N k g := by
   classical
   intro L I A Y Z f B hB hF
-  letI : Fintype Z := Fintype.ofFinite Z
+  let : Fintype Z := Fintype.ofFinite Z
   choose e he using fun u : GraphVertex g=>effective_proxy_signed_chord_endpoint (D:=D) u k hSort
   let F (z : Z) : EffectiveProxyNoninducedOccupiedWord g k D hSort := e z.1 z.2
   have hF' : Function.Injective F := by

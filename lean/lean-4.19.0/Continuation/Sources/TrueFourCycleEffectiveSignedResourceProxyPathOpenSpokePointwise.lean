@@ -55,7 +55,6 @@ theorem effective_proxy_open_spoke_pointwise
       unfold effectiveFactorialLengthWeight
       simp only [pow_add,pow_one]
       field_simp [hD.ne',hpf,hqf]
-      ring
 
 #print axioms effective_proxy_open_spoke_pointwise
 end

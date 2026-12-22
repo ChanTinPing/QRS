@@ -26,7 +26,6 @@ theorem off_accepted_inverse_square_telescope (m : ℝ) (L : ℕ)
       refine le_of_mul_le_mul_right ?_ ht
       have hLeft : x⁻¹ ^ 2 * (x^2*(x-3)*3) = 3*(x-3) := by
         field_simp [hx.ne']
-        ring
       have hRight : ((x-3)⁻¹-x⁻¹)/3 * (x^2*(x-3)*3) = 3*x := by
         field_simp [hx.ne',hy.ne']
         ring

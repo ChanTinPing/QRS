@@ -55,7 +55,7 @@ theorem restore_scaled_normalization_error {X x a s f e δ : ℝ}
     rw [←abs_of_nonneg (show 0≤s*f by linarith only [hHalf]),←abs_mul,hRearrange]
     refine (abs_sub_le _ 0 _).trans ?_
     simp only [sub_zero,zero_sub,abs_neg]
-    refine (add_le_add_right (abs_add_le _ _) _).trans ?_
+    refine (add_le_add_left (abs_add_le _ _) _).trans ?_
     simp only [abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2),
       abs_of_nonneg (by norm_num : (0:ℝ)≤8/3)]
     rw [abs_mul] at hErr
@@ -173,7 +173,7 @@ theorem original_jsp960_restore_eight_thirds_absolute_tail (ε : ℝ) (hε : 0<�
     have hRatio : X*f=restoreOrderedRaw n g/C := by
       change restoreOrderedRaw n g/restoreOrderedCapacity n q*f=_
       rw [hForecast]
-      field_simp [hC0.ne',hf0.ne']; ring
+      field_simp [hC0.ne',hf0.ne']
     have hExact : X*(s*f)=2*x*a+e*s := by
       apply mul_right_cancel₀ hC0.ne'
       calc

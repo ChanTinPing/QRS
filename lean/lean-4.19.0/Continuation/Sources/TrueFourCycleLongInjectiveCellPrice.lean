@@ -54,7 +54,7 @@ theorem longInjective_actual_ordered_leading_constant
     offShortActualNativeLeadingWeight h k z =
       (-1:ℝ)^(k+1+a+b)*degreeGateModelQ h 1*degreeGateForkMass h a b (k+1) 1 := by
   by_cases hout : L<a ∨ L<b
-  · rw [longInjectiveOrderedCell,if_pos hout] at hz
+  · rw [longInjectiveOrderedCell,ite_eq_left hout] at hz
     obtain ⟨_,hL,hR⟩ := Finset.mem_filter.mp hz
     unfold offShortActualNativeLeadingWeight
     rw [hL,hR,show k+1+a-(k+1)=a by omega,show k+1+b-(k+1)=b by omega]

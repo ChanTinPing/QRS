@@ -31,8 +31,9 @@ theorem weight_integral_paid_window {D s : ℝ} (hD : 0 < D) (hs : s ∈ Icc 0 1
     have hLin := ((hasDerivAt_id t).const_mul (2*D)).const_add 1
     have h := ((Real.hasDerivAt_log hV).comp t hLin).div_const (2*D)
     convert h using 1
-    unfold weight
-    field_simp [show 2 * D ≠ 0 by positivity]
+    · rfl
+    · unfold weight
+      field_simp [show 2 * D ≠ 0 by positivity]
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hDer hInt]
   simp [F,paidWindowMass]
 

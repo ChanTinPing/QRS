@@ -66,7 +66,7 @@ theorem stable_outside_single_resource_death
     fun h=>hShallow (rawReach_mono_cut get catalog nextCall (d+1) _ ht.le h)
   rw [timed_agrees_above_raw_bound get catalog nextCall (d+1) k (d+1) _ t hk le_rfl hLocal]
   unfold actualOutsideResourceDeath
-  rw [dif_pos e.property]
+  rw [dite_eq_left e.property]
   exact actual_timed_survivors_lt_death_bound (fun a=>p (thinType ban a)) d
     (outsideSingleCall ban B' e) u t ht (fun he => by
       obtain ⟨o,_,hpiv,_⟩ :=
@@ -119,7 +119,7 @@ theorem stable_actual_trimmed_port_resource_deaths
         hParent.symm hParent.symm k t
       rw [hPair,stable_outside_single_resource_death p ban d u e (hShallow e) (k+1) hk t ht hTie,
         stable_outside_single_resource_death p ban d u f (hShallow f) (k+1) hk t ht hTie,hF]
-      simp [Finset.forall_mem_insert]
+      simp
 
 end
 end JSP960.TrueFourCycle

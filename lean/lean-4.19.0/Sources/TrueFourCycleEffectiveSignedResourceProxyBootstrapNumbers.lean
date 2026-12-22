@@ -40,7 +40,7 @@ theorem effective_proxy_bootstrap_numbers {D P ρ : ℝ}
     exact div_nonneg (mul_nonneg hP (by linarith)) (by positivity)
   have hY : (2*A+(8*e/3)*K)≤400*P/D^3 := by
     have H := mul_le_mul_of_nonneg_left hK (show 0≤8*e/3 by unfold e; positivity)
-    refine (add_le_add_left H _).trans ?_
+    refine (add_le_add_right H _).trans ?_
     unfold A e
     have H' : 2*(6*P/D^3)+(8*(48/D)/3)*(3*P/D^2)=396*P/D^3 := by
       field_simp [hD₀.ne']; ring
@@ -52,9 +52,9 @@ theorem effective_proxy_bootstrap_numbers {D P ρ : ℝ}
     refine H.trans ?_
     have hPbig : 400*P/D^3≤P/D^2 := by
       apply (sub_nonneg).mp
-      rw [show P/D^2-400*P/D^3=P*(D-400)/D^3 by field_simp [hD₀.ne']; ring]
+      rw [show P/D^2-400*P/D^3=P*(D-400)/D^3 by field_simp [hD₀.ne']]
       exact div_nonneg (mul_nonneg hP (by linarith)) (by positivity)
-    refine (mul_le_mul_of_nonneg_left (add_le_add_left hPbig _) (show 0≤f/3 by unfold f; positivity)).trans ?_
+    refine (mul_le_mul_of_nonneg_left (add_le_add_right hPbig _) (show 0≤f/3 by unfold f; positivity)).trans ?_
     have hf : f/3≤1/2 := by unfold f; rw [div_div]; exact (div_le_iff₀ (by positivity)).mpr (by linarith)
     exact (mul_le_mul_of_nonneg_right hf (by positivity : 0≤12*P/D^2+P/D^2)).trans (by rw [show (1/2:ℝ)*(12*P/D^2+P/D^2)=(13/2)*P/D^2 by ring]; exact div_le_div_of_nonneg_right (by linarith) (by positivity))
   have hCore : 12*P/D^2*Real.exp (3*S)≤ρ/2 := by
@@ -62,9 +62,7 @@ theorem effective_proxy_bootstrap_numbers {D P ρ : ℝ}
     have hSQ : 0<Real.sqrt D := Real.sqrt_pos.mpr hD₀
     have H : 12*P/D^2*(6*D*Real.sqrt D)=72*P/Real.sqrt D := by
       field_simp [hD₀.ne',hSQ.ne']
-      calc
-        _ = 72*P*D*(Real.sqrt D)^2 := by ring
-        _ = _ := by rw [Real.sq_sqrt hD₀.le]; ring
+      linear_combination (72 * P) * (Real.sq_sqrt hD₀.le)
     rw [H]
     exact (div_le_iff₀ hSQ).mpr (by nlinarith only [hSmall])
   exact ⟨he,he',hef,(mul_le_mul_of_nonneg_right hX (Real.exp_nonneg _)).trans hCore,

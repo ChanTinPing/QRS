@@ -21,7 +21,7 @@ theorem named_frontier_after_gate_eq_incoming_charge
     directionalFrontier dir v vs (if dir then j.succ else j.castSucc)=coneIncomingCharge v vs dir j := by
   classical
   cases dir
-  · simp only [directionalFrontier,Bool.false_eq_true,if_false,coneBackwardReach,Fin.coe_castSucc,
+  · simp only [directionalFrontier,Bool.false_eq_true,ite_false,coneBackwardReach,Fin.val_castSucc,
       coneIncomingCharge,coneChargeSpoke]
     have ht : (Finset.univ.filter (fun i : Fin L=>i.val=j.val))={j} := by
       ext i
@@ -30,7 +30,7 @@ theorem named_frontier_after_gate_eq_incoming_charge
     rw [ht,Finset.image_singleton]
     ext e
     simp
-  · simp only [directionalFrontier,if_true,coneForwardReach,Fin.val_succ,coneIncomingCharge,coneChargeSpoke]
+  · simp only [directionalFrontier,ite_true,coneForwardReach,Fin.val_succ,coneIncomingCharge,coneChargeSpoke]
     have ht : (Finset.univ.filter (fun i : Fin L=>i.val+1=j.val+1))={j} := by
       ext i
       simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_singleton,Nat.add_right_cancel_iff]

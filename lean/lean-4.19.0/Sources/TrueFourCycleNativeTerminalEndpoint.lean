@@ -61,7 +61,7 @@ theorem NativeTerminalEndpoint.rows {n : ℕ} {a : ℝ} {T : Finset Offer} {g : 
     exact_mod_cast (show ((edgeHitChoices (liveProposals T g) e).card:ℝ)≤(sharedUpperRows n:ℝ) by
       linarith only [hE,hCeil,mul_le_mul_of_nonneg_right hδ hD0])
   · have hEmpty : incidence (suffixCatalog T g).toFinset e=∅ := by
-      apply Finset.eq_empty_of_forall_not_mem
+      apply Finset.eq_empty_of_forall_notMem
       intro U hU
       obtain ⟨hm,hf⟩ := Finset.mem_filter.mp hU
       exact he (List.mem_toFinset.mpr ((eligible_iff_edges.mp
@@ -170,7 +170,7 @@ theorem eventually_native_terminal_repivot_at_endpoint {a : ℝ} (ha : 0<a) (hTh
       2*(∑ i : Fin d,∑ p,(ν (nativeTerminalHighPairEvent hinit label i k k 38 p)).toReal) := by
     rw [Finset.mul_sum]
   rw [hS]
-  apply add_le_add_right
+  apply add_le_add_left
   have hEq : N^(151/100:ℝ)*(4*N^(2/5:ℝ))=4*N^(191/100:ℝ) := by
     rw [←mul_assoc,mul_comm (N^(151/100:ℝ)) 4,mul_assoc,←Real.rpow_add hN0]
     congr 2

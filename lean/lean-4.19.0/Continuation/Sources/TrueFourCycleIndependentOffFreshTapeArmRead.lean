@@ -24,7 +24,7 @@ theorem off_fresh_tape_arms_reconstruct {I : Type*} (x y : I) (l : ℕ) (xs : Li
     rw [hZ,List.length_append,List.length_singleton] at hl
     omega
   have hD : (x::xs).drop l=Z.drop l++[y] := by
-    rw [hZ,List.drop_append_eq_append_drop,Nat.sub_eq_zero_of_le hlZ,List.drop_zero]
+    rw [hZ,List.drop_append,Nat.sub_eq_zero_of_le hlZ,List.drop_zero]
   have hRight : U.2.reverse=Z.drop l := by
     change ((((x::xs).drop l).reverse).drop 1).reverse=Z.drop l
     rw [hD,List.reverse_append]

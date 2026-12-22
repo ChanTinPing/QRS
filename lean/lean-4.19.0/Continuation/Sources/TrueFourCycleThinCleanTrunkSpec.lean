@@ -109,7 +109,8 @@ theorem off_thin_clean_trunk_roster_spec (T : Finset Offer) (W : DegreeGateWord)
       obtain ⟨τ,_,hτ⟩ := Finset.mem_biUnion.mp h
       obtain ⟨f,_,hf⟩ := Finset.mem_biUnion.mp hτ
       obtain ⟨V,_,hEq⟩ := Finset.mem_map.mp hf
-      exact List.noConfusion (congrArg Prod.fst hEq)
+      have hWord : (τ,f)::V.1 = [] := congrArg (fun x : DegreeGateWord × Offer => x.1) hEq
+      cases hWord
   | cons st W ih =>
     rcases st with ⟨τ,f⟩
     intro k e U p σ hE hp
@@ -118,7 +119,8 @@ theorem off_thin_clean_trunk_roster_spec (T : Finset Offer) (W : DegreeGateWord)
       simp only [offThinCleanTrunkRoster,List.length_cons,Nat.succ_ne_zero,false_and,iff_false,
         Finset.mem_map]
       rintro ⟨κ,_,hEq⟩
-      exact List.noConfusion (congrArg Prod.fst hEq)
+      have hWord : [] = (τ,f)::W := congrArg (fun x : DegreeGateWord × Offer => x.1) hEq
+      cases hWord
     | succ k =>
       rw [off_thin_clean_trunk_cons_iff]
       let X := insert (degreeGateThird e τ) U
@@ -128,7 +130,7 @@ theorem off_thin_clean_trunk_roster_spec (T : Finset Offer) (W : DegreeGateWord)
         change U∪(faceVerts τ∪offRawFaceVerts W)=X∪offRawFaceVerts W
         rw [←Finset.union_assoc,(hGeom he hf).1]
       have hEnd : degreeGateWordEnd e ((τ,f)::W) = degreeGateWordEnd f W := by
-        simpa using degree_gate_word_end_append e [(τ,f)] W
+        simpa [degreeGateWordEnd] using degree_gate_word_end_append e [(τ,f)] W
       have hCase (he : e∈τ.edges) (hf : f∈τ.edges) :=
         ih k f X (some τ) σ (hGeom he hf).2.1
           (fun ρ hρ => by
@@ -149,7 +151,7 @@ theorem off_thin_clean_trunk_roster_spec (T : Finset Offer) (W : DegreeGateWord)
         refine ⟨by simp [hLen],⟨hLive,hParent,he,hf',hNe,hAllowed⟩,?_,?_⟩
         · rw [hRaw he hf',hCard]
           unfold X
-          rw [Finset.card_insert_of_not_mem hFresh]
+          rw [Finset.card_insert_of_notMem hFresh]
           omega
         · simpa only [hEnd,hRaw he hf'] using hSigma
       · rintro ⟨hLen,⟨hLive,hParent,he,hf,hNe,hAllowed⟩,hCard,hSigma⟩
@@ -165,7 +167,7 @@ theorem off_thin_clean_trunk_roster_spec (T : Finset Offer) (W : DegreeGateWord)
         have hCount : (X∪offRawFaceVerts W).card=X.card+k := by
           rw [hCard']
           unfold X
-          rw [card_insert_of_not_mem hFresh]
+          rw [card_insert_of_notMem hFresh]
           omega
         have hSigma' : σ∈offThinCleanTrunkRow T (degreeGateWordEnd f W) (X∪offRawFaceVerts W) := by
           simpa only [hEnd,hRaw he hf] using hSigma

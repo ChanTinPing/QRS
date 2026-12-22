@@ -103,11 +103,11 @@ theorem tetra_exterior_one_sheet_against_accepted_prefix
       (ban h) c.1 c.2 s D
   have hF : ∀ h, IsFiniteMeasure (clock h) := fun h=>by
     unfold clock PriorityClockLaw.clockMeasure
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
     infer_instance
   have hPay : ∀ c h,h∈Q.outcomes → ok c.1 h=true → ∀ w∈S c h,(clock h (cell c h w)).toReal≤price := by
     intro c h _ hOK w _
-    simp only [cell,if_pos hOK]
+    simp only [cell,ite_eq_left hOK]
     cases hd : cfg h with
     | none => simpa only [measure_empty,ENNReal.toReal_zero] using hPrice
     | some y =>
@@ -121,11 +121,11 @@ theorem tetra_exterior_one_sheet_against_accepted_prefix
     (fun h=>Classical.decEq (W h))
     (fun h=>inferInstanceAs (MeasurableSpace (ScopeKeys (host g h) (os h) B (ban h) Bool→ℝ)))
     clock hF event D s price hPrice
-    S cell mark hW (fun h _ u x hx=>by simpa only [event,Set.mem_setOf_eq] using hx)
+    S cell mark hW (fun h _ u x hx=>by simpa only [event,Set.mem_ofPred_eq] using hx)
     (fun c h w x hx=>by
       change ok c.1 h = true
       by_contra hh
-      simp only [cell,if_neg hh,Set.mem_empty_iff_false] at hx)
+      simp only [cell,ite_eq_right hh,Set.mem_empty_iff_false] at hx)
     hPay
   have hEq : seed.card+1+2*(b+1)=9+2*b := by omega
   rw [hEq,tetraExteriorAlphabet_card] at hUse

@@ -45,7 +45,7 @@ theorem forward_reduced_canonical_pair
     rw [←Finset.card_map (f:=⟨Subtype.val,Subtype.val_injective⟩)
       (s:=(nextCall (c,T)).focus)]
     change (physicalFocus (nextCall (c,T)).focus).card=2
-    rw [hC,hF,Finset.card_sdiff (Finset.singleton_subset_iff.mpr hIn),
+    rw [hC,hF,Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr hIn),
       faceEdges_card,Finset.card_singleton]
   obtain ⟨e,f,hne,hPair⟩ := Finset.card_eq_two.mp hCard
   have hLive (r : CutEdge g) (hr : r∈d.focus) : r.val∈faceEdges T.val := by
@@ -118,8 +118,8 @@ theorem eventually_forward_named_pairs_calibrate {a : ℝ} (ha : 0<a)
     rwa [←Real.rpow_mul (by norm_num : (0:ℝ)≤3),
       show 4/a*(a/4)=1 by field_simp,Real.rpow_one] at hh
   filter_upwards [eventually_sharedIntegerCut_banned_pair ha haε,hLarge] with N hBase hN
-  intro g origin os hinit hw0 m B k Root key caller x H m₀ D
-  intro hSub hPool hSort hRange hRow hWheel hBefore hRows hK hB hCat hOne i t ht
+  intro g origin os hinit hw0 m B k Root key caller x H m₀ D hSub hPool hSort hRange hRow
+    hWheel hBefore hRows hK hB hCat hOne i t ht
   let sub := trimOffers os (forwardNamedBan key)
   have hIncl : sub.toFinset⊆origin.toFinset := fun T he =>
     hSub (List.mem_toFinset.mpr (List.mem_of_mem_filter (List.mem_toFinset.mp he)))

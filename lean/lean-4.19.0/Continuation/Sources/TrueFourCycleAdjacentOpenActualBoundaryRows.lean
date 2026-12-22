@@ -42,7 +42,7 @@ theorem eventually_adjacent_open_actual_boundary_rows {a v : ℝ}
     eventually_adjacent_open_exact_log_square_cut,eventually_adjacent_open_actual_cut_scale] with
       n hStatic hKappa hCut hScale
   intro r g hStrong hHost hTriple D U os Γ K hK law hProb hLaw hG u z
-  letI : ∀ e,IsProbabilityMeasure (law e) := hProb
+  let : ∀ e,IsProbabilityMeasure (law e) := hProb
   let I := effectivePhysicalSpoke g u
   let S := adjacentOpenActualShortLengths n
   let P := S.image fun L=>L-1
@@ -81,6 +81,7 @@ theorem eventually_adjacent_open_actual_boundary_rows {a v : ℝ}
     intro L hLS M hMS he
     have hL0 := (hL L hLS).1
     have hM0 := (hL M hMS).1
+    change L - 1 = M - 1 at he
     omega
   have h1 (y : I) : |adjacentOpenCommonBoundaryHead n g u law z y|≤
       ∑ L∈S,∑ x : AdjacentEndpointFunctions g u L (offEndpoint u.val z.val.val)
@@ -94,7 +95,7 @@ theorem eventually_adjacent_open_actual_boundary_rows {a v : ℝ}
   have hArrival (L : ℕ) : (∑ y : I,∑ x : AdjacentEndpointFunctions g u L
       (offEndpoint u.val z.val.val) (offEndpoint u.val y.val.val),F L x.val)=
       ∑ w : Fin L→I,F L (Fin.cons (α:=fun _ : Fin (L+1)=>I) z w) := by
-    simpa only [if_true] using adjacent_physical_free_arrival_sum g u hG z (fun _=>True) (F L)
+    simpa only [ite_true] using adjacent_physical_free_arrival_sum g u hG z (fun _=>True) (F L)
   simp_rw [hArrival]
   refine le_trans (le_of_eq ?_) hBound
   let H (L : ℕ) := ∑ w : Fin L→I,F L (Fin.cons (α:=fun _ : Fin (L+1)=>I) z w)

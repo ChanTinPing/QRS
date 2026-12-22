@@ -75,8 +75,8 @@ theorem actual_geometry_stop_old_pin_density_from_real_assay_captures
         (stoppedScopeLocal G read accept))≤
       (PriorityClockLaw.clockMeasure clockMeasure).withDensity (fun u=>if u∈box then ω u else ⊤) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   intro P G hKnown hActual ω box
   obtain ⟨hG,hTrace,hNoAlias⟩ := actual_geometry_stop_fibers_and_clean_raw_owner hinit seed seen ban D Js
     hLen hRoot hWord hCap hCanon hAll hBan
@@ -87,17 +87,18 @@ theorem actual_geometry_stop_old_pin_density_from_real_assay_captures
       (withDensity_overwrites_bad_pin_ties_irrelevant clockMeasure w)
   intro u
   by_cases hu : Function.Injective u
-  · rw [show w' u=w u from if_pos hu]
+  · rw [show w' u=w u from ite_eq_left hu]
     by_cases hBox : u∈box
-    · rw [show w u=ω u from if_pos hBox]
+    · rw [show w u=ω u from ite_eq_left hBox]
       let A := {z : freeIndices key→ℝ |
         (fun o=>overwritePinned key u z (scopedReplayClockPhysical ban o))∈stoppedScopeCell G read accept}
       let A' := {z∈A | Function.Injective (overwritePinned key u z)}
       have hEq : (PriorityClockLaw.clockMeasure clockMeasure) A =
           (PriorityClockLaw.clockMeasure clockMeasure) A' := by
         apply measure_congr
-        exact (physical_pins_ae_injective_completion clockMeasure key u hu).mono (fun z h=>propext (show z∈A ↔ z∈A∧Function.Injective (overwritePinned key u z) from
-            ⟨fun hz=>⟨hz,h⟩,And.left⟩))
+        exact (physical_pins_ae_injective_completion clockMeasure key u hu).mono fun z h =>
+          show z ∈ A ↔ z ∈ A ∧ Function.Injective (overwritePinned key u z) from
+            ⟨fun hz => ⟨hz, h⟩, And.left⟩
       change (PriorityClockLaw.clockMeasure clockMeasure) A≤_
       rw [hEq]
       exact genuine_old_pin_section_from_variable_incoming_invocations hinit enlargedSeen preplant roots hCanon
@@ -111,9 +112,9 @@ theorem actual_geometry_stop_old_pin_density_from_real_assay_captures
           intro a b he
           exact congrArg Prod.fst (hz.2 he))
         κ β (fun j=>hPrice j (u j) (hBox j))
-    · rw [show w u=⊤ from if_neg hBox]
+    · rw [show w u=⊤ from ite_eq_right hBox]
       exact le_top
-  · rw [show w' u=⊤ from if_neg hu]
+  · rw [show w' u=⊤ from ite_eq_right hu]
     exact le_top
 
 end

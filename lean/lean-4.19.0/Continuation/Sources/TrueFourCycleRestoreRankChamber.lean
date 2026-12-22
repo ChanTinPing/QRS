@@ -20,8 +20,8 @@ theorem restore_full_iid_ranks_strictly_inside (os : List Offer) :
     ∀ᵐ x : OfferType os→ℝ ∂(PriorityClockLaw.clockMeasure clockMeasure),
       ∃ r : RestoreRanks os, x∈PriorityClockLaw.chamber r ∧
         ∀ U∈rankList r,physicalTapeExtend os x U∈Ioo (0:ℝ) 1 := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hOne : ∀ᵐ x : OfferType os→ℝ ∂(PriorityClockLaw.clockMeasure clockMeasure),
       ∀ T : OfferType os,x T≠1 := by
     apply Filter.eventually_all.mpr

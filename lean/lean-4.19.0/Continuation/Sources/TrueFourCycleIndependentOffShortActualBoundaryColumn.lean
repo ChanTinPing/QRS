@@ -108,7 +108,7 @@ theorem off_short_actual_port_boundary_column
   apply mul_le_mul_of_nonneg_left _ hC
   have hRest := off_short_release_two_finite_cut_costs B J L a b ha hb h S ζ
     hh hS hζ hSmall hClock
-  refine (add_le_add_left (Finset.sum_le_sum_of_subset_of_nonneg (fun k hk=>?_)
+  refine (add_le_add_right (Finset.sum_le_sum_of_subset_of_nonneg (fun k hk=>?_)
     (fun _ _ _=>by positivity)) _).trans hRest
   exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hk).1,(Finset.mem_filter.mp hk).2.2⟩
 

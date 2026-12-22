@@ -55,8 +55,8 @@ theorem effective_tetra_native_any_winner_budget
     have h := effective_tetra_native_conditional_role_eq μ p J τ 0
     simpa only [effectiveTetraNativeSealedWinningMass,w,h0] using h
   rw [hE]
-  simpa only [b,effectiveTetraNativeBare,effectiveTetraNativeSealedWinningMass,
-    μ',effectiveTetraPermute,Equiv.sumCongr_apply,Sum.map_inr,τ',Function.comp_apply,h0] using H
+  simpa only [b,effectiveTetraNativeBare,effectiveTetraNativeSealedWinningMass,effectiveTetraNativeWinnerEvent,
+    μ',effectiveTetraPermute,Equiv.sumCongr_apply,Sum.map_inr,τ',Function.comp_apply,p,Equiv.swap_apply_left] using H
 
 #print axioms effective_tetra_native_any_winner_budget
 end

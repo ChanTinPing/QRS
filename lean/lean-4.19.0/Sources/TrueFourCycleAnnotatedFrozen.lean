@@ -43,7 +43,7 @@ theorem freezeAnnotated_observed (pins : Q→Option V) (get : Q→V) (P : Annota
     cases hp : pins q <;>
       simp only [freezeAnnotated,hp,frozenGet,Option.getD_some,Option.getD_none,observedRun,ih,
         List.map_cons,freezeObservation,Option.isSome_none,Option.isSome_some,
-        Bool.false_eq_true,if_false,if_true]
+        Bool.false_eq_true,ite_false,ite_true]
 
 theorem freezeAnnotated_observed_fibers [MeasurableSpace X] [Countable Q] [Countable E] [Countable A]
     (pins : Q→Option V) (get : X→Q→V) (P : AnnotatedProgram Q V E A)

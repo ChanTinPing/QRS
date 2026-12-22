@@ -62,8 +62,19 @@ theorem effective_proxy_signed_physical_common_five_bills
         (∑ v,effectiveOccupiedAbs (M v) (∑ L∈S,A L v))+
         (∑ v,effectiveOccupiedAbs (M v) (G v))+
         (∑ v,effectiveOccupiedAbs (M v) (∑ L∈S,C L v)) := by
-    simpa only [effectiveOccupiedAbs,Matrix.sum_apply] using
-      effective_proxy_signed_short_long_independent_norm hD hSort S d₀ d₁ d₂ law
+    have hASum (v : GraphVertex g) :
+        (∑ L∈S, A L v : Matrix (I v) (I v) ℝ) =
+          fun i j => ∑ L∈S, A L v i j := by
+      ext i j
+      exact Matrix.sum_apply i j S _
+    have hCSum (v : GraphVertex g) :
+        (∑ L∈S, C L v : Matrix (I v) (I v) ℝ) =
+          fun i j => ∑ L∈S, C L v i j := by
+      ext i j
+      exact Matrix.sum_apply i j S _
+    simp_rw [hASum,hCSum]
+    simpa only [M,O,μ,ν,A,C,H,F,G,effectiveOccupiedAbs] using
+      effective_proxy_signed_short_long_independent_norm (t := t) hD hSort S d₀ d₁ d₂ law
   exact effective_proxy_signed_common_total_norm I S M F G U A C Rep Chord a c bR bC bU
     (fun v x y=>mul_nonneg hD.le (effective_physical_link_nonneg g v hD.le x y)) hSplit
     (fun v=>effective_proxy_signed_whole_induced_correction v hD hSort S

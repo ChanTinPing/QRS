@@ -28,7 +28,7 @@ theorem recordedClock_eq_of_mem (L : List Q) (x : Q→ℝ) (q : Q) (h : q∈L) :
     by_cases he : a=q
     · simp [recordedClock,he]
     · have hTail : q∈tail := (List.mem_cons.mp h).resolve_left (Ne.symm he)
-      simpa only [List.map_cons,recordedClock,he,if_false] using ih hTail
+      simpa only [List.map_cons,recordedClock,he,ite_false] using ih hTail
 
 theorem measurable_recordedClock_on_fixed_word (L : List Q) (p : Q) :
     Measurable (fun x : Q→ℝ=>recordedClock (L.map (fun q=>(q,x q))) p) := by
@@ -36,9 +36,9 @@ theorem measurable_recordedClock_on_fixed_word (L : List Q) (p : Q) :
   | nil => exact measurable_const
   | cons q L ih =>
     by_cases h : q=p
-    · simpa only [List.map_cons,recordedClock,h,if_true] using
+    · simpa only [List.map_cons,recordedClock,h,ite_true] using
         (measurable_pi_apply p : Measurable (fun x : Q→ℝ=>x p))
-    · simpa only [List.map_cons,recordedClock,h,if_false] using ih
+    · simpa only [List.map_cons,recordedClock,h,ite_false] using ih
 
 def capturedAssayCheck (cat : C→List O) (next : O→C) (k : ℕ) (c : C)
     (key : O→Q) (mark : Q) (old : List (Action C O)) (R : List (Q×ℝ)) : Prop :=
@@ -96,7 +96,7 @@ theorem capturedAssayCheck_measurable_on_fixed_word [Fintype O] [Countable C]
   have H := hF.event (fun z=>mark∈L ∧ z.1⊆old ∧ z.2=true ∧ ∀ d a,Action.read d a∈z.1→key a∈L)
   convert H using 1
   ext x
-  simp only [Set.mem_setOf_eq,capturedAssayCheck,List.map_map,Function.comp_def,List.map_id',get,t]
+  simp only [Set.mem_ofPred_eq,capturedAssayCheck,List.map_map,Function.comp_def,List.map_id',get,t]
 
 end
 end JSP960.TrueFourCycle

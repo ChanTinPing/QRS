@@ -40,7 +40,7 @@ theorem actual_tetra_exterior_seam_has_fixed_decoded_data
   have hDec : tetraDecodedTag (g:=g) seed hSix j=some e := by
     unfold tetraDecodedTag
     have hP : (tetraSeedIndex seed hSix j.1).val∈g.toFinset := hT.symm ▸ e.property
-    rw [dif_pos hP]
+    rw [dite_eq_left hP]
     exact congrArg some (Subtype.ext hT)
   refine ⟨j,?_⟩
   unfold tetraFixedExteriorData

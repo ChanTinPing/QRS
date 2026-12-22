@@ -52,8 +52,8 @@ theorem actual_third_seed_arm_nonempty_without_pool_completion
     obtain ⟨_,b,hb,hPath⟩ := Finset.mem_filter.mp (hRet a List.mem_cons_self)
     have hb' : b = edge v x := Finset.mem_singleton.mp hb
     subst b
-    exact ⟨hSeed, hPath.swap.mono (fun _ _ hz =>
-      ⟨hz.2.1,hz.1,Finset.not_mem_empty _,Finset.not_mem_empty _,hz.2.2⟩)⟩
+    exact ⟨hSeed, Relation.ReflTransGen.mono (fun _ _ hz =>
+      ⟨hz.2.1,hz.1,Finset.notMem_empty _,Finset.notMem_empty _,hz.2.2⟩) _ _ hPath.swap⟩
   have hRootCol : edge v a=k.val :=
     seedAncestors_unique A hAncestor
       (by
@@ -80,15 +80,15 @@ theorem actual_third_seed_arm_nonempty_without_pool_completion
     · rw [faceVerts_card]
       simp [hav.symm,hvy,hay]
   have hAsc := ordinaryAnchorLink_simple_from_rank_zero hv ha P.rest P.edges P.simple
-  have rankTail (b : ℕ) (l : List ℕ) (hB : (b::l).Chain' (ascendingAnchorLink A.asEnrollment v))
+  have rankTail (b : ℕ) (l : List ℕ) (hB : (b::l).IsChain (ascendingAnchorLink A.asEnrollment v))
       (z : ℕ) (hz : z∈l) : A.rank b<A.rank z := by
     induction l generalizing b with
     | nil => exact (List.not_mem_nil hz).elim
     | cons t p ih =>
-      have h₁ := (List.chain'_cons.mp hB).1.2
+      have h₁ := (List.isChain_cons_cons.mp hB).1.2
       rcases List.mem_cons.mp hz with rfl|hZ
       · exact h₁
-      · exact h₁.trans (ih t (List.chain'_cons.mp hB).2 hZ)
+      · exact h₁.trans (ih t (List.isChain_cons_cons.mp hB).2 hZ)
   have hNoY : y∉a::P.rest := by
     intro hY
     rcases List.mem_cons.mp hY with e|hY

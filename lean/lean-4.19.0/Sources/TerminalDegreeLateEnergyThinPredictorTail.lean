@@ -73,7 +73,7 @@ theorem degree_gate_thin_strong_prefix_tail (N r : ℕ) (hN : 0<N) (base : Offer
       by_cases h2 : traceGood P 0 G (thinActualPrefixTrace N x) <;>
       by_cases h3 : t<pay (thinActualPrefixHost N x) <;> simp [E,F,hEq,bit,h1,h2,h3]
     exact hBit
-  refine hEF.trans (add_le_add_left ?_ _)
+  refine hEF.trans (add_le_add_right ?_ _)
   change prob (actualRankLaw T) (fun x=>decide (traceGood P 0 G (thinActualPrefixTrace N x) ∧
     t<pay (thinActualPrefixHost N x))) ≤ _
   rw [thin_prefix_guarded_event_exact N P (fun g=>t<pay g)]

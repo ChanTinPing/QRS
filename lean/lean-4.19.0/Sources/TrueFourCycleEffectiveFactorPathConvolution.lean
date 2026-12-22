@@ -66,14 +66,14 @@ theorem effective_factor_path_joint_convolution {I : Type*} {L : ℕ} (j : Fin L
   have hN1 : ν (.inl (Fin.last L)) = m v := congrArg m hp1
   rw [hN0,hN1]
   by_cases hcz : z<t ∧ z<s
-  · rw [if_pos hcz,if_pos hcz]
+  · rw [ite_eq_left hcz,ite_eq_left hcz]
     rw [effective_uniform_arm_eq_ordered_convolution _ (effective_lifetime_walk_weight_measurable m r u x)
         (effective_lifetime_walk_weight_abs m r u x) hz.1.le hcz.1.le ht,
       effective_uniform_arm_eq_ordered_convolution _ (effective_lifetime_walk_weight_measurable m r v y)
         (effective_lifetime_walk_weight_abs m r v y) hz.1.le hcz.2.le hs]
     unfold effectiveLifetimeCentral
     ring
-  · simp only [if_neg hcz,zero_mul]
+  · simp only [ite_eq_right hcz,zero_mul]
 
 #print axioms effective_factor_path_joint_convolution
 end

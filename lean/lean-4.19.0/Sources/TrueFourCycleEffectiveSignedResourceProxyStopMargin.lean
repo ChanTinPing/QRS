@@ -16,9 +16,9 @@ theorem effective_proxy_exp3_integral {S M : ℝ} {f : ℝ→ℝ}
   have hC : Continuous (fun v : ℝ=>M*Real.exp (3*v)) :=
     continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul continuous_id))
   have hD (t : ℝ) : HasDerivAt (fun v : ℝ=>M*Real.exp (3*v)/3) (M*Real.exp (3*t)) t := by
-    have H := (((hasDerivAt_id t).const_mul (3:ℝ)).exp.const_mul M).div_const 3
-    convert H using 1
-    simp only [id_eq,mul_one]
+    have hLinear : HasDerivAt (fun x : ℝ => 3*x) 3 t := by
+      simpa using (hasDerivAt_id t).const_mul 3
+    convert (hLinear.exp.const_mul M).div_const 3 using 1
     ring
   calc
     _ ≤ ∫ v in (0:ℝ)..u,M*Real.exp (3*v) :=
@@ -65,11 +65,11 @@ theorem effective_proxy_stopped_margin {S c e A B : ℝ} {X Y : ℝ→ℝ}
   have hI₂ := effective_proxy_exp3_integral (S:=S) (M:=B+c*L+(5/2)*M)
     (f:=fun v=>B*Real.exp (3*v)+c*Y v+(5/2)*X v) (by positivity)
     (((continuous_const.mul hEx).add (continuous_const.mul hY)).add (continuous_const.mul hX))
-    (fun u hu=>(add_le_add (add_le_add_left (mul_le_mul_of_nonneg_left (hL u hu) hc) _)
+    (fun u hu=>(add_le_add (add_le_add_right (mul_le_mul_of_nonneg_left (hL u hu) hc) _)
       (mul_le_mul_of_nonneg_left (hM u hu) (by norm_num))).trans_eq (by ring))
   have hLraw : L≤A+(e/3)*(M+L) := by
     apply (div_le_iff₀ (Real.exp_pos (3*b))).mpr
-    exact ((hAux b hb).trans (add_le_add_left (mul_le_mul_of_nonneg_left (hI₁ b hb) he) _)).trans_eq
+    exact ((hAux b hb).trans (add_le_add_right (mul_le_mul_of_nonneg_left (hI₁ b hb) he) _)).trans_eq
       (by ring)
   have hAL : 0≤A+e/3*M := by
     have H := mul_le_mul_of_nonneg_right he₁ hL₀
@@ -81,7 +81,7 @@ theorem effective_proxy_stopped_margin {S c e A B : ℝ} {X Y : ℝ→ℝ}
     exact ((hMain a ha).trans (hI₂ a ha)).trans_eq (by ring)
   have hM' : M≤(B+2*c*A)/3+(5/6+2*c*e/9)*M :=
     (hMraw.trans (div_le_div_of_nonneg_right
-      (add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left hL' hc) B) _) (by norm_num))).trans_eq
+      (add_le_add_left (add_le_add_right (mul_le_mul_of_nonneg_left hL' hc) B) _) (by norm_num))).trans_eq
       (by ring)
   have hCoeff : 5/6+2*c*e/9≤(11/12:ℝ) := by linarith only [hce]
   have hBound : M≤4*(B+2*c*A) := by nlinarith only [hM',mul_le_mul_of_nonneg_right hCoeff hM₀]

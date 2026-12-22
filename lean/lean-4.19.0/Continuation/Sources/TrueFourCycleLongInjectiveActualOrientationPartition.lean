@@ -41,11 +41,11 @@ theorem longInjective_actual_orientation_rectangle_complement
         apply sum_congr rfl
         intro a _
         exact sum_subset hSub (fun b _ hb=>hP a b (Or.inr (by
-          simpa only [mem_range,not_lt] using hb)))
+          simpa only [mem_range,not_lt] using! hb)))
       _ = _ := by
         refine sum_subset hSub (fun a _ ha=>?_ )
         exact sum_eq_zero (fun b _=>hP a b (Or.inl (by
-          simpa only [mem_range,not_lt] using ha)))
+          simpa only [mem_range,not_lt] using! ha)))
   have hFold : (∑ a∈range (J+1),∑ b∈range (J+1),
         ∑ z∈offShortActualOrderedLengthCell N d k B J J a b G base τ e hS,f z) =
       (∑ a∈range (J+1),∑ b∈range (J+1),P a b)+

@@ -30,7 +30,7 @@ theorem off_native_retained_signed_dial_continuous
     Continuous (fun b=>(∑ z∈A,grad z.1*degreeGateNativeMarkedCoefficient N d G s b z) /
       ((liveProposals (physicalCompleteOffers N) G).card:ℝ)) := by
   apply Continuous.div_const
-  exact continuous_finset_sum _ (fun z _=>continuous_const.mul
+  exact continuous_finsetSum _ (fun z _=>continuous_const.mul
     (off_native_coefficient_dial_continuous N d G s z))
 
 end

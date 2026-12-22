@@ -82,7 +82,7 @@ theorem effective_proxy_forecast_private_energy_at_law {Ω V : Type*} [Fintype V
       terminalVectorEnergy Q + mean P (fun ω => ∑ v,(D ω v-Q v)^2) := by
   intro M
   exact (effective_proxy_forecast_private_energy_le M Q).trans
-    (add_le_add_left (effective_proxy_mean_degree_square_le P D Q) _)
+    (add_le_add_right (effective_proxy_mean_degree_square_le P D Q) _)
 
 end
 end JSP960.TrueFourCycle

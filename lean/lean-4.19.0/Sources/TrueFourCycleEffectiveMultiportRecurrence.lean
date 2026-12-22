@@ -52,12 +52,12 @@ theorem effectiveCoreRun_focus_first_loss (support : G→Finset V) (bare : G→B
         apply hKeep
         have hv : ¬(bare g && decide (support g⊆live))=true := by
           simpa only [Bool.and_eq_true,decide_eq_true_eq] using hn
-        rw [effectiveCoreJump,if_neg hv]
+        rw [effectiveCoreJump,ite_eq_right hv]
         exact hLive
       have hMeet : ¬Disjoint (support g) focus := by
         intro hd
         apply hKeep
-        rw [effectiveCoreJump,if_pos (by simp [hB.1,hB.2])]
+        rw [effectiveCoreJump,ite_eq_left (by simp [hB.1,hB.2])]
         intro v hv
         exact Finset.mem_sdiff.mpr ⟨hLive hv,fun hm=>(Finset.disjoint_left.mp hd) hm hv⟩
       exact ⟨[],g,gs,rfl,hMeet,hB⟩
@@ -72,7 +72,7 @@ theorem effectiveScheduledBefore_self_prefix (clock : G→ℝ) (a b : List G) (g
     (hs : (a++g::b).Pairwise (fun x y=>clock x<clock y)) :
     effectiveScheduledBefore clock (clock g) (a++g::b)=a := by
   unfold effectiveScheduledBefore
-  rw [List.filter_append,List.filter_cons,if_neg (by simp)]
+  rw [List.filter_append,List.filter_cons,ite_eq_right (by simp)]
   have ha := (List.pairwise_append.mp hs).2.2
   have hb := (List.pairwise_cons.mp (List.pairwise_append.mp hs).2.1).1
   rw [List.filter_eq_self.mpr (fun x hx=>decide_eq_true (ha x hx g List.mem_cons_self))]

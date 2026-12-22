@@ -65,7 +65,6 @@ theorem native_prefix_center_tail_from_degree (k : ℝ) (hk : 0≤k) :
       change 2*M/(N*(N-1))-nativeDegreeScale n/(N-1)=_
       unfold c
       field_simp [hn0.ne',hn'.ne']
-      ring
     rw [hCal,abs_div,abs_of_pos (mul_pos hn0 hn'),abs_mul,abs_of_nonneg (by norm_num : 0≤(2:ℝ)),
       le_div_iff₀ (mul_pos hn0 hn')]
     change η*(N*(N-1)) ≤ 2*|M-c| ↔ L≤|M-c|

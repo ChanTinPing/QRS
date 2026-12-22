@@ -56,12 +56,12 @@ theorem restore_relative_monomial_price
     calc
       _ ≤ 1*Q^J.card := mul_le_mul
         (by
-          apply prod_le_one
+          apply prod_le_one₀
           · intro i _; exact (hG i).1
           · intro i _; exact (hG i).2)
         (by
           calc
-            _ ≤ ∏ _i∈J,Q := prod_le_prod (fun i _=>(hG i).1) hJ
+            _ ≤ ∏ _i∈J,Q := prod_le_prod₀ (fun i _=>(hG i).1) hJ
             _ = _ := Finset.prod_const _)
         (prod_nonneg (fun i _=>(hG i).1)) (by norm_num)
       _ = _ := one_mul _

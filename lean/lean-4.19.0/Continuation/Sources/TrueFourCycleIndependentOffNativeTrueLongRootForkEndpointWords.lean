@@ -28,7 +28,7 @@ private def offLongRootWordConsEquiv (I : Type*) (j : ℕ) :
     have hw : (fun k : Fin j => Fin.cons (α := fun _ : Fin (j+1) => I) x w k.succ)=w := by
       funext k
       simp
-    simp [hw]
+    simp
 
 theorem off_long_root_endpoint_word_sum {I : Type*} [Fintype I] [DecidableEq I]
     (P : Matrix I I ℝ) (j : ℕ) (x y : I) :

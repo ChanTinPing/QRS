@@ -41,7 +41,7 @@ theorem bounded_forward_charged_second_moment
       obtain ⟨n,hn,w,hw,J,hJ,hp,hx⟩ := hCover p x hx
       refine mem_iUnion.mpr ⟨n,mem_iUnion.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hn),
         mem_iUnion.mpr ⟨w,mem_iUnion.mpr ⟨hw,?_⟩⟩⟩⟩
-      simp only [part,if_pos hp]
+      simp only [part,ite_eq_left hp]
       exact mem_iUnion.mpr ⟨J,mem_iUnion.mpr ⟨hJ,hx⟩⟩
     apply (ENNReal.toReal_mono (measure_ne_top ν _) (measure_mono hIncl)).trans
     apply (measureReal_biUnion_finset_le _ _).trans

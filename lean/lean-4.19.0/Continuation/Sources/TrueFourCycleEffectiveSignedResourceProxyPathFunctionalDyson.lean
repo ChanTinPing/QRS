@@ -40,12 +40,16 @@ theorem effective_proxy_functional_native_dyson_chart
   let G := fun s=>effectiveLinkPhaseRate h s • F (effectiveLinkPhysicalTime h s)
   have hEq : EqOn G W (Icc a b) := by
     intro s hs
-    unfold G F W
+    let A : Matrix (effectivePhysicalSpoke g u) (effectivePhysicalSpoke g u) ℝ :=
+      fun x y => m y (effectiveLinkPhysicalTime h s) * r x y (effectiveLinkPhysicalTime h s)
+    change effectiveLinkPhaseRate h s • effectiveMatrixCLM A = W s
+    unfold W
     rw [←map_smul]
     congr 1
     ext x y
-    rw [←effective_native_rim_matrix_as_weight,Matrix.smul_apply,smul_eq_mul,
-      hM s hs,hR s hs]
+    rw [←effective_native_rim_matrix_as_weight,Matrix.smul_apply,smul_eq_mul]
+    dsimp only [A]
+    rw [hM s hs,hR s hs]
     calc
       _ = (effectiveNativeRimMatrix g u h θ s x y * θ y.1 s) *
         (Real.exp (-s)*(effectiveLinkPhaseRate h s*(h*Real.exp (-s)))) := by ring

@@ -57,8 +57,8 @@ theorem off_native_true_root_clean_seam_absent
     edge y z∉offShortAliasRimPathEdges (s::A) ∧
     edge y z∉offShortAliasRimPathEdges (s::B) := by
   have hLeft : (s::A).Nodup := by
-    exact (List.nodup_append.mp (show ((s::A)++B).Nodup from hND)).1
-  have hTail := List.nodup_append.mp (List.nodup_cons.mp hND).2
+    exact (List.nodup_append'.mp (show ((s::A)++B).Nodup from hND)).1
+  have hTail := List.nodup_append'.mp (List.nodup_cons.mp hND).2
   have hs := (List.nodup_cons.mp hND).1
   have hRight : (s::B).Nodup :=
     List.nodup_cons.mpr ⟨fun h=>hs (List.mem_append_right _ h),hTail.2.1⟩

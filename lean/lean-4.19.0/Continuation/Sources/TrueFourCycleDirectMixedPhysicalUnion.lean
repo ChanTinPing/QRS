@@ -62,15 +62,15 @@ theorem direct_mixed_physical_clock_cover
     ¬(physicalEdgeBit g (openedOrder oneB (get x) s) f ≠
       physicalEdgeBit g (openedOrder off (get x) s) f) := by
     simp only [Set.mem_union,not_or,directMixedOnClock,directChangeOnClock,
-      Set.mem_setOf_eq] at hNo
+      Set.mem_ofPred_eq] at hNo
     tauto
   have hFilter (T : Offer→Bool) (r : ℝ) :
       openedOrder (os.filter T) (get x) r=(openedOrder os (get x) r).filter T :=
     openedOrder_filter_roster os (get x) r T hO hI
   simp only [oneA,oneB,off,hFilter] at hN
   dsimp only [full,pre] at h
-  simp only [probabilityBit, decide_eq_true_eq, if_neg hN.1, if_neg hN.2.1,
-    if_neg hN.2.2.1, if_neg hN.2.2.2.1, if_neg hN.2.2.2.2, add_zero] at h
+  simp only [probabilityBit, decide_eq_true_eq, ite_eq_right hN.1, ite_eq_right hN.2.1,
+    ite_eq_right hN.2.2.1, ite_eq_right hN.2.2.2.1, ite_eq_right hN.2.2.2.2, add_zero] at h
   exact (not_le_of_gt (zero_lt_one : (0 : ℝ) < 1)) h
 
 theorem direct_mixed_physical_measure_budget
@@ -99,7 +99,7 @@ theorem direct_mixed_physical_measure_budget
     hI.mono fun x hx=>direct_mixed_physical_clock_cover g os get s hs hG hO A B hne opp e f d
       ha hb hA hB x hx
   have h := weighted_mixed_event_three_cover μ _ P (U∪V) (W∪Z) hCover
-  exact h.trans (add_le_add (add_le_add_left (nonincident_two_face_outer_cost μ _ U V subset_rfl) _)
+  exact h.trans (add_le_add (add_le_add_right (nonincident_two_face_outer_cost μ _ U V subset_rfl) _)
     (nonincident_two_face_outer_cost μ _ W Z subset_rfl))
 
 end

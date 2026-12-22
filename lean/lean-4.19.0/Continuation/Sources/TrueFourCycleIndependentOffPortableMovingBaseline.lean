@@ -20,7 +20,7 @@ theorem off_degree_gate_portable_moving_baseline
     (hRows : ∀ e : CutEdge G,
       |1-(((physicalCatalog G T hw).offers e).card:ℝ)/h|≤δ)
     (hSem : ∀ t∈Icc 0 (degreeGateNormHorizon h),
-      ‖exp ℝ ((-t) • physicalTransition G T hw h)‖≤P) :
+      ‖exp ((-t) • physicalTransition G T hw h)‖≤P) :
     let R := degreeGateNormHorizon h
     ∀ (X ζ : ℝ),1≤X→R≤X→P≤X→δ≤1→δ≤ζ→1/h≤ζ→3200*X^2*(1000*X^3*ζ)≤1→
     ∀ (τ : CutFace T) (M : C(ClockWindow×ClockWindow,DegreeGateJetState (CutEdge G) (CutFace T))),

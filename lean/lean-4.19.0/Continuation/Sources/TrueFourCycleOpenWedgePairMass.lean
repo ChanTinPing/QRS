@@ -48,10 +48,10 @@ theorem mixed_pair_certificate_mass_real_parent
   let Q : Set (OfferType os × Fin W → ℝ) :=
     {x | mixedPairCertificate (g := g) G L.seed M B D job replica x}
   let Qw := Q ∩ {x | ∀ z, x z ∈ Icc (0:ℝ) 1}
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hAE : Q =ᵐ[PriorityClockLaw.clockMeasure clockMeasure] Qw := by
     filter_upwards [iid_clock_coordinates_unit (I := OfferType os × Fin W)] with x hx
-    exact propext ⟨fun h => ⟨h,fun i => ⟨(hx i).1.le,(hx i).2⟩⟩,And.left⟩
+    exact ⟨fun h => ⟨h,fun i => ⟨(hx i).1.le,(hx i).2⟩⟩,And.left⟩
   change (PriorityClockLaw.clockMeasure clockMeasure Q).toReal ≤ β*((Bc:ℝ)*A)^b/(b.factorial:ℝ)
   rw [measure_congr hAE]
   obtain ⟨N,hNC,hN⟩ := decoded_mixed_numeric_numbering L M F hF hOrient ty hTy os hTyHost job replica
@@ -111,7 +111,7 @@ theorem mixed_pair_certificate_mass_real_parent
   have hVol := ennreal_chain_volumes_le N.length (ENNReal.ofReal A) ENNReal.ofReal_ne_top
     b Bc hN (by simpa using hChain)
   simp only [ENNReal.toReal_ofReal hA.le] at hVol
-  have hAll := hMass.trans (mul_le_mul_left' hVol _)
+  have hAll := hMass.trans (mul_le_mul_right hVol _)
   have hNR : 0 ≤ ((Bc:ℝ)*A)^b/(b.factorial:ℝ) := by positivity
   rw [← ENNReal.ofReal_mul hβ] at hAll
   have hReal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hAll

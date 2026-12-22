@@ -22,7 +22,7 @@ theorem t4_greedy_mean_degree_lower_power :
       (actualRankTerminal (physicalCompleteOffers n) (physicalCompleteGraph n) r)) =
         greedyMean (physicalCompleteOffers n) (removalDegreeReward n)
           (physicalCompleteGraph n).length (physicalCompleteGraph n) := by
-    simpa only [Finset.toList_toFinset] using rankOutcome_mean_eq_greedy
+    simpa only [Finset.toList_toFinset] using! rankOutcome_mean_eq_greedy
       (Fintype.equivFin (JSP960.BookSingleSurvival.Catalog.OfferType (physicalCompleteOffers n).toList)).symm
       (Finset.nodup_toList _) (physicalCompleteGraph n) (Finset.nodup_toList _)
       (removalDegreeReward n) (physicalCompleteGraph n).length le_rfl

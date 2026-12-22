@@ -54,13 +54,13 @@ theorem ordinal_telescope_prefix_lane
 theorem scoped_full_selectors_agree_off_current_pivot
     (num : Q≃Fin d) (i : Fin d) (q : Q) (hq : q≠num.symm i) :
     scopedFullSelector num i false q=scopedFullSelector num i true q := by
-  have h : num q≠i := fun h=>hq (num.apply_eq_iff_eq_symm_apply.mp h)
+  have h : num q≠i := fun h=>hq (num.eq_symm_apply.mpr h)
   simp [scopedFullSelector,h]
 
 theorem scoped_prefix_selectors_agree_off_current_pivot
     (num : Q≃Fin d) (i : Fin d) (q : Q) (hq : q≠num.symm i) :
     scopedPrefixSelector num (i.val+1) q=scopedPrefixSelector num i.val q := by
-  have h : (num q).val≠i.val := fun h=>hq (num.apply_eq_iff_eq_symm_apply.mp (Fin.ext h))
+  have h : (num q).val≠i.val := fun h=>hq (num.eq_symm_apply.mpr (Fin.ext h))
   have h' : (i.val+1≤(num q).val)↔i.val≤(num q).val := by omega
   simp [scopedPrefixSelector,h']
 

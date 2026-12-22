@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Tactic.FieldSimp
@@ -41,7 +42,7 @@ private theorem deriv_sqrt_coord {h : ℝ} (hh : 0 < h) {w : ℝ} (hw : w ∈ Ic
     simpa only [id, mul_one] using ((hasDerivAt_id w).const_mul (2*h)).const_add 1
   convert hA.sqrt (positive_gap hh hw).ne' using 1
   have H : Real.sqrt (1+2*h*w) ≠ 0 := (Real.sqrt_pos.2 (positive_gap hh hw)).ne'
-  field_simp [H]; ring
+  field_simp [H]
 
 theorem chordCavity_continuousOn {h : ℝ} (hh : 0 < h) :
     ContinuousOn (chordCavity h) (Icc 0 1) := by
@@ -82,7 +83,8 @@ theorem chordCavity_integral_weighted {h : ℝ} (hh : 0 < h) :
     have hz : z w ≠ 0 := (Real.sqrt_pos.2 (positive_gap hh hw)).ne'
     have hz2 : z w^2 = 1+2*h*w := Real.sq_sqrt (positive_gap hh hw).le
     field_simp [hh.ne',hz]
-    nlinarith [congrArg (fun x : ℝ => h*x) hz2]
+    norm_num
+    nlinarith only [hz2]
   have hInt : IntervalIntegrable (fun w => 2*w*chordCavity h w) volume 0 1 :=
     (((continuous_const.mul continuous_id).continuousOn).mul
       (chordCavity_continuousOn hh)).intervalIntegrable_of_Icc zero_le_one

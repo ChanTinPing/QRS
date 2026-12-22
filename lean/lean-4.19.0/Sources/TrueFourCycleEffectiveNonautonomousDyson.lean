@@ -31,10 +31,10 @@ theorem orderedLinkVolterra_add (right : Bool) (a : ℝ) (F f g : ℝ → A)
     orderedLinkVolterra right a F (fun s => f s+g s) t =
       orderedLinkVolterra right a F f t + orderedLinkVolterra right a F g t := by
   cases right
-  · simp only [orderedLinkVolterra,Bool.false_eq_true,if_false,mul_add,neg_add]
+  · simp only [orderedLinkVolterra,Bool.false_eq_true,ite_false,mul_add,neg_add]
     exact intervalIntegral.integral_add ((hF.mul hf).neg.intervalIntegrable a t)
       ((hF.mul hg).neg.intervalIntegrable a t)
-  · simp only [orderedLinkVolterra,if_true,add_mul,neg_add]
+  · simp only [orderedLinkVolterra,ite_true,add_mul,neg_add]
     exact intervalIntegral.integral_add ((hf.mul hF).neg.intervalIntegrable a t)
       ((hg.mul hF).neg.intervalIntegrable a t)
 
@@ -83,7 +83,6 @@ theorem ordered_link_exact_finite_tail (right : Bool) (a : ℝ) (F E f : ℝ →
   have ht (j : ℕ) : orderedLinkDyson right a F E j t =
       orderedLinkDyson right a F f j t + orderedLinkDyson right a F E (j+1) t := by
     have h := congrFun (congrArg (fun g => orderedLinkDyson right a F g j) h₀) t
-    dsimp only at h
     rw [orderedLinkDyson_add right a F _ _ hF hf
       (orderedLinkVolterra_continuous right a F E hF hE),orderedLinkDyson_step] at h
     exact h
@@ -104,8 +103,12 @@ theorem ordered_link_exact_finite_tail_from_derivative
   intro q
   have hC : Continuous (fun u => if right then -(E u*F u) else -(F u*E u)) := by
     cases right
-    · simpa only [Bool.false_eq_true,if_false] using (hF.mul hE).neg
-    · simpa only [if_true] using (hE.mul hF).neg
+    · simp only [Bool.false_eq_true,ite_false]
+      change Continuous (-(F * E))
+      exact (hF.mul hE).neg
+    · simp only [ite_true]
+      change Continuous (-(E * F))
+      exact (hE.mul hF).neg
   unfold orderedLinkVolterra
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ => hDeriv u)
     (hC.intervalIntegrable a q)]

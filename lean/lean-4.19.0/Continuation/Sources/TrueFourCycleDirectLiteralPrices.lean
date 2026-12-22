@@ -148,7 +148,8 @@ theorem eventually_native_one_enabled_integral :
         exact hSub (by
           rw [←hExact]
           exact native_pivot_faceEdges_within _ _ _ hElig hZv)
-      simp [hNot,full] at *
+      dsimp only [full] at hNot
+      simp only [ite_eq_right hNot,le_refl]
     · simpa [directNativeStoppedSeedMean] using hNonneg
 
 end

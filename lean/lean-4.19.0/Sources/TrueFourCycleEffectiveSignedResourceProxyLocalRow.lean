@@ -21,7 +21,7 @@ theorem effective_proxy_local_face {a b c z₀ z₁ z₂ ρ X Y : ℝ}
   have Hρ := effective_proxy_three_product_l1 hρ hr hb hc (a:=a)
   have hlin : |a+b+c-z₀|≤2*X+3*Y := by
     rw [show a+b+c-z₀=(a-z₀)+b+c by ring]
-    have H := (abs_add_le ((a-z₀)+b) c).trans (add_le_add_right (abs_add_le (a-z₀) b) _)
+    have H := (abs_add_le ((a-z₀)+b) c).trans (add_le_add_left (abs_add_le (a-z₀) b) _)
     have hb' := hab b z₁ h1 hz1
     have hc' := hab c z₂ h2 hz2
     linarith

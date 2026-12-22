@@ -36,24 +36,24 @@ theorem effective_proxy_weighted_disjoint_orders {L k : ℕ} (hk : k≤L)
     unfold paidWindowMass
     exact div_pos (Real.log_pos (by nlinarith)) (by positivity)
   have haTop : a≠⊤ := ENNReal.ofReal_ne_top
-  letI : IsFiniteMeasure ν := ⟨by rw [hMass]; exact lt_top_iff_ne_top.mpr haTop⟩
+  let : IsFiniteMeasure ν := ⟨by rw [hMass]; exact lt_top_iff_ne_top.mpr haTop⟩
   let ν₀ : Measure ℝ := a⁻¹ • ν
-  letI : IsProbabilityMeasure ν₀ := ⟨by
-    rw [show ν₀ univ=a⁻¹*ν univ from Measure.smul_apply _ _ _,hMass]
+  let : IsProbabilityMeasure ν₀ := ⟨by
+    rw [show ν₀ univ=a⁻¹*ν univ from smul_apply _ _ _,hMass]
     exact ENNReal.inv_mul_cancel ha.ne' haTop⟩
-  letI : NoAtoms clockMeasure := by unfold clockMeasure;infer_instance
-  letI : NoAtoms ν := ⟨fun x=>withDensity_absolutelyContinuous clockMeasure _
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure;infer_instance
+  let : NullSingletonClass ν := ⟨fun x=>withDensity_absolutelyContinuous clockMeasure _
     (measure_singleton x)⟩
-  letI : NoAtoms ν₀ := ⟨fun x=>by
-    rw [show ν₀ ({x}:Set ℝ)=a⁻¹*ν {x} from Measure.smul_apply _ _ _,measure_singleton,mul_zero]⟩
+  let : NullSingletonClass ν₀ := ⟨fun x=>by
+    rw [show ν₀ ({x}:Set ℝ)=a⁻¹*ν {x} from smul_apply _ _ _,measure_singleton,mul_zero]⟩
   have hScale : a • ν₀=ν := by
     unfold ν₀
     rw [smul_smul,ENNReal.mul_inv_cancel ha.ne' haTop,one_smul]
   have hPi : (Measure.pi (fun _ : Fin L=>ν))=a^L • PriorityClockLaw.clockMeasure ν₀ := by
     apply Measure.pi_eq
     intro S _
-    rw [Measure.smul_apply,smul_eq_mul,PriorityClockLaw.clockMeasure,Measure.pi_pi]
-    conv_rhs => arg 2; ext j; rw [←hScale,Measure.smul_apply,smul_eq_mul]
+    rw [smul_apply,smul_eq_mul,PriorityClockLaw.clockMeasure,Measure.pi_pi]
+    conv_rhs => arg 2; ext j; rw [←hScale,smul_apply,smul_eq_mul]
     rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
   have hw : μ.withDensity w=Measure.pi (fun _ : Fin L=>ν) := by
     unfold μ w ν
@@ -65,8 +65,8 @@ theorem effective_proxy_weighted_disjoint_orders {L k : ℕ} (hk : k≤L)
       exact ENNReal.ofReal_ne_top
   have hA : MeasurableSet A := (effective_ordered_prefix_measurable k t).inter
     (effective_ordered_reflected_prefix_measurable (L-k) s)
-  rw [←withDensity_apply _ hA,hw,hPi,Measure.smul_apply,smul_eq_mul]
-  exact mul_le_mul_left' (effective_proxy_disjoint_orders_probability hk ν₀ t s) _
+  rw [←withDensity_apply _ hA,hw,hPi,smul_apply,smul_eq_mul]
+  exact mul_le_mul_right (effective_proxy_disjoint_orders_probability hk ν₀ t s) _
 
 #print axioms effective_proxy_weighted_disjoint_orders
 end

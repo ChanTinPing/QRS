@@ -61,7 +61,7 @@ theorem nonincident_cross_edge_adds_one_exact {m : ℕ} (L : BirthLog m)
       · exact (Finset.mem_filter.mp (L.seedWithin h)).1
       · exact L.birthsInHost h
   · rw [show F.card=(L.seed∪paid).card+1 from
-        Finset.card_insert_of_not_mem (fun h => (Finset.mem_union.mp h).elim hSeed hPaid),
+        Finset.card_insert_of_notMem (fun h => (Finset.mem_union.mp h).elim hSeed hPaid),
       Finset.card_union_of_disjoint hDis]
     rw [show paid.card=2*m from birthResources_card L.label L.parent L.rank
       L.labelInj L.twoParents L.older]
@@ -105,7 +105,7 @@ theorem nonincident_literal_birth_face_support
       · exact (visit P c o).left_mem
       · exact (visit P c o).right_mem
     exact hBefore c o hMem (by simpa only [hPivot.trans hEq] using hFace)
-  have hh := nonincident_cross_edge_adds_one_exact B i y hy hPar (by simpa only [hi] using hXY)
+  have hh := nonincident_cross_edge_adds_one_exact B i y hy hPar (by simpa only [hi] using! hXY)
   have hPaid : birthResources B.label B.parent=
       listedBirthEdges (firstIntroductions seen (timelineVisits P (pre++post))) := by
     ext e

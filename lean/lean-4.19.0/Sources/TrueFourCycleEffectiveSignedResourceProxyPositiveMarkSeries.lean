@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveSharedFactorFactorialTail
-public import Mathlib.Analysis.SpecialFunctions.Integrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -23,7 +23,7 @@ theorem effective_proxy_positive_mark_series (s t : Finset ℕ)
       (∑ p∈s ×ˢ t,α^(p.1+p.2)*effectiveFactorialLengthWeight (U-x) (V-x) p)
   have hf : Continuous f := by
     unfold f
-    refine Real.continuous_exp.mul (continuous_finset_sum _ fun p _=>?_ )
+    refine Real.continuous_exp.mul (continuous_finsetSum _ fun p _=>?_ )
     unfold effectiveFactorialLengthWeight
     fun_prop
   let g := fun x=>Real.exp (α*(U+V))*Real.exp (-x)
@@ -39,7 +39,9 @@ theorem effective_proxy_positive_mark_series (s t : Finset ℕ)
   refine (intervalIntegral.integral_mono_on hR (hf.intervalIntegrable _ _) (hg.intervalIntegrable _ _) H).trans ?_
   have hI : (∫ x in (0:ℝ)..R,Real.exp (-x))=1-Real.exp (-R) := by
     have hE (t : ℝ) : HasDerivAt (fun x:ℝ=>-Real.exp (-x)) (Real.exp (-t)) t := by
-      simpa using (((hasDerivAt_id t).neg).exp.neg)
+      have hNeg : HasDerivAt (fun x : ℝ => -x) (-1) t := (hasDerivAt_id t).neg
+      convert hNeg.exp.neg using 1
+      simp
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
       (fun t _=>hE t) ((Real.continuous_exp.comp continuous_neg).intervalIntegrable _ _)]
     simp [sub_eq_add_neg,add_comm]

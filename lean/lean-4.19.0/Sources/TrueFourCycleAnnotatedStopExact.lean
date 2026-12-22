@@ -21,7 +21,7 @@ theorem encode_pure_tail (kind : Q→K) (P : Program Q V A) (f : A→Z)
     cases hs : s (kind q) with
     | none => simp only [Eager.bind,encode,hs,ih]
     | some r =>
-      by_cases h : r=q <;> simp only [Eager.bind,encode,hs,h,if_true,if_false,ih]
+      by_cases h : r=q <;> simp only [Eager.bind,encode,hs,h,ite_true,ite_false,ih]
 
 omit [DecidableEq Q] in
 theorem projected_readProgram_reads (P : AnnotatedProgram Q V E A) (x : Q→V) :
@@ -43,7 +43,7 @@ theorem encode_readProgram_eq (kind : Q→K) (P : AnnotatedProgram Q V E A)
     | none => simp only [readProgram,queryProgram,encode,hs,encode_pure_tail,ih]
     | some r =>
       by_cases h : r=q <;>
-        simp only [readProgram,queryProgram,encode,hs,h,if_true,if_false,encode_pure_tail,ih]
+        simp only [readProgram,queryProgram,encode,hs,h,ite_true,ite_false,encode_pure_tail,ih]
 
 theorem encode_stopped_markers_same (kind : Q→K) (P : AnnotatedProgram Q V E A)
     (s : SeenMarkers Q K E) (x : Tape Q K V) :

@@ -82,7 +82,7 @@ theorem effective_proxy_actual_rank_terminal_split {v : ℝ}
     refine (hP.cCap t ht e j).trans ?_
     calc
       _ ≤ D/D^2 := div_le_div_of_nonneg_right hpD (sq_nonneg _)
-      _ = _ := by field_simp [hD₀.ne']; ring
+      _ = _ := by field_simp [hD₀.ne']
   obtain ⟨hLive,_,_⟩ := hRows r (lowerCommonSteps n) g hg
   have hR (e : RawProxyEdge n h) : rawProxyWeightedRow (rawProxyRefIncidence n h)
       (fun _=>1) e≤2*D := by

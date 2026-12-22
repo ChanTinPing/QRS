@@ -22,7 +22,7 @@ theorem adjacent_open_literal_effective_zero_above_depth (n : ℕ) (T : Offer) {
   · split
     · rfl
     · rename_i y _
-      exact if_pos hLong
+      exact ite_eq_left hLong
   · rfl
 
 /-- The comparison against the effective roster only reaches the cells
@@ -42,12 +42,12 @@ theorem adjacent_open_effective_by_key_active_lengths {n : ℕ} (w : AdjacentWed
   by_cases hL : 2≤L
   · by_cases hCap : 4*L≤nativeTerminalDepth n
     · have hBoth : 2 ≤ L ∧ 4*L ≤ nativeTerminalDepth n := ⟨hL, hCap⟩
-      rw [if_pos hL, if_pos hBoth]
-    · rw [if_pos hL,if_neg (show ¬(2 ≤ L ∧ 4*L ≤ nativeTerminalDepth n) from fun h => hCap h.2)]
+      rw [ite_eq_left hL, ite_eq_left hBoth]
+    · rw [ite_eq_left hL,ite_eq_right (show ¬(2 ≤ L ∧ 4*L ≤ nativeTerminalDepth n) from fun h => hCap h.2)]
       apply Finset.sum_eq_zero
       intro x _
       exact adjacent_open_literal_effective_zero_above_depth n w.triangle _ _ _ _ h (lt_of_not_ge hCap)
-  · rw [if_neg hL,if_neg (show ¬(2 ≤ L ∧ 4*L ≤ nativeTerminalDepth n) from fun h => hL h.1)]
+  · rw [ite_eq_right hL,ite_eq_right (show ¬(2 ≤ L ∧ 4*L ≤ nativeTerminalDepth n) from fun h => hL h.1)]
 
 #print axioms adjacent_open_effective_by_key_active_lengths
 end

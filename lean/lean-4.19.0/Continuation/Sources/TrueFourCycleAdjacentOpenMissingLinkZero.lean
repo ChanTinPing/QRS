@@ -20,7 +20,7 @@ private theorem adjacent_open_reflect_rim_bound {L : ℕ} (j : Fin L) {k l : ℕ
 private theorem adjacent_open_left_rim_deadline {L : ℕ} (x : Fin L→ℝ) {k : ℕ}
     (t : ℝ) (j : Fin L) (h : j.val<k) :
     effectiveLeftDeadline x k t (.inr j)=some (x j) := by
-  simp only [effectiveLeftDeadline,if_pos h]
+  simp only [effectiveLeftDeadline,ite_eq_left h]
 
 private theorem adjacent_open_right_rim_deadline {L : ℕ} (x : Fin L→ℝ) {l : ℕ}
     (t : ℝ) (j : Fin L) (h : j.rev.val<l) :
@@ -54,7 +54,7 @@ theorem adjacent_open_missing_rim_probe_zeros {L : ℕ}
     let P := (Measure.pi (fun _ : Fin L=>clockMeasure)).prod (Measure.pi ν)
     (P (EffectiveJointProbeEvent k l t s)).toReal=0 ∧
     (P (EffectiveLeftProbeEvent k t)).toReal*(P (EffectiveRightProbeEvent l s)).toReal=0 := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let C : Fin L→Measure ℝ := fun _=>clockMeasure
   intro P
   have hUnit : ∀ᵐ x ∂Measure.pi C,∀ i,x i∈Ioc (0:ℝ) 1 := iid_clock_coordinates_unit
@@ -109,7 +109,7 @@ theorem adjacent_open_missing_rim_covariance_zero {L : ℕ}
     (t s : ℝ) (j : Fin L)
     (hMissing : ∀ a:ℝ,0≤a → offLifetimeTail (ν (.inr j)) a=0) :
     adjacentOpenPathCovariance ν t s=0 := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hEq := effective_path_covariance_sector_sum t s (fun _ : Fin L=>clockMeasure) ν
   dsimp only at hEq
   unfold adjacentOpenPathCovariance
@@ -120,30 +120,30 @@ theorem adjacent_open_missing_rim_covariance_zero {L : ℕ}
       (if k.val+l.val=L then (-1:ℝ)^L*((P (EffectiveJointProbeEvent k.val l.val t s)).toReal-
         (P (EffectiveLeftProbeEvent k.val t)).toReal*(P (EffectiveRightProbeEvent l.val s)).toReal) else 0)=0 := by
     by_cases hk : k.val+l.val=L
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have h := adjacent_open_missing_rim_probe_zeros ν k.val l.val t s j hk.ge hMissing
       dsimp only at h
       change (P (EffectiveJointProbeEvent k.val l.val t s)).toReal=0 ∧
         (P (EffectiveLeftProbeEvent k.val t)).toReal*(P (EffectiveRightProbeEvent l.val s)).toReal=0 at h
       rw [h.1,h.2,sub_zero,mul_zero]
-    · exact if_neg hk
+    · exact ite_eq_right hk
   have hFace (k l : Fin (L+1)) :
       (if k.val+l.val=L+1 then (-1:ℝ)^(L+1)*(P (EffectiveJointProbeEvent k.val l.val t s)).toReal else 0)=0 := by
     by_cases hk : k.val+l.val=L+1
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have h : (P (EffectiveJointProbeEvent k.val l.val t s)).toReal=0 :=
         (adjacent_open_missing_rim_probe_zeros ν k.val l.val t s j (by omega) hMissing).1
       rw [h,mul_zero]
-    · exact if_neg hk
+    · exact ite_eq_right hk
   have hDup (k l : Fin (L+1)) :
       (if L+1≤k.val+l.val then (-1:ℝ)^(k.val+l.val)*
         ((P (EffectiveLeftProbeEvent k.val t)).toReal*(P (EffectiveRightProbeEvent l.val s)).toReal) else 0)=0 := by
     by_cases hk : L+1≤k.val+l.val
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have h : (P (EffectiveLeftProbeEvent k.val t)).toReal*(P (EffectiveRightProbeEvent l.val s)).toReal=0 :=
         (adjacent_open_missing_rim_probe_zeros ν k.val l.val t s j (by omega) hMissing).2
       rw [h,mul_zero]
-    · exact if_neg hk
+    · exact ite_eq_right hk
   unfold P at hSpoke hFace hDup
   simp only [hSpoke,hFace,hDup,Finset.sum_const_zero,add_zero,sub_zero]
 
@@ -161,7 +161,7 @@ theorem adjacent_open_physical_word_missing_covariance_zero {L : ℕ}
   rw [effective_proxy_full_rim_law_physical _ _ _ _ _ ha]
   unfold effectiveProxyRimField
   dsimp only
-  rw [dif_neg (fun h=>hMissing h.2)]
+  rw [dite_eq_right (fun h=>hMissing h.2)]
 
 #print axioms adjacent_open_missing_rim_probe_zeros
 #print axioms adjacent_open_missing_rim_covariance_zero

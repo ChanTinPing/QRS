@@ -57,13 +57,14 @@ theorem effective_proxy_signed_pairs_native_long
       (fun p=>p.1+p.2+o∈effectiveProxyMixedRetainedLengths n))\(range d ×ˢ range d) =
       effectiveProxyTotalLengthPairs K o\(range d ×ˢ range d) := by
   classical
-  ext p
-  simp only [mem_sdiff,mem_filter,hS,mem_Icc]
+  apply Finset.ext
+  intro p
+  simp only [Finset.mem_sdiff,Finset.mem_filter,hS,Finset.mem_Icc]
   constructor
   · rintro ⟨⟨hP,_⟩,hD⟩
     exact ⟨hP,hD⟩
   · rintro ⟨hP,hD⟩
-    have hUpper := (mem_filter.mp hP).2
+    have hUpper := (Finset.mem_filter.mp hP).2
     have hLower : 3≤p.1+p.2+o := by
       by_contra! hh
       apply hD

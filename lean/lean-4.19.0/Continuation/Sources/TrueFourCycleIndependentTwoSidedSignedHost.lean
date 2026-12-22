@@ -21,7 +21,7 @@ theorem two_side_matrix_respects_mask (n : ℕ) (g : Graph) (f : CutEdge g→ℝ
     unfold twoSidePhysicalMask at h
     rw [decide_eq_true hh] at h
     contradiction
-  exact dif_neg h'
+  exact dite_eq_right h'
 
 theorem two_side_mask_codegree (n : ℕ) (g : Graph) (u v : Fin n) :
     (((univ : Finset (Fin n)).filter (fun z=>twoSidePhysicalMask n g u z=true ∧
@@ -48,16 +48,16 @@ theorem two_side_host_centered_pointwise (n : ℕ) (g : Graph) (f : CutEdge g→
   · by_cases he : canonicalEdge u.val v.val∈g
     · have hUV : u≠v ∧ canonicalEdge u.val v.val∈g.toFinset := ⟨h,List.mem_toFinset.mpr he⟩
       let e : CutEdge g := ⟨canonicalEdge u.val v.val,hUV.2⟩
-      simp only [signedCenter,prefixAdjacency,if_neg h,he,and_true,if_pos h,sub_zero,
-        twoSidePhysicalMatrix,dif_pos hUV]
+      simp only [signedCenter,prefixAdjacency,ite_eq_right h,he,and_true,ite_eq_left h,sub_zero,
+        twoSidePhysicalMatrix,dite_eq_left hUV]
       change |f e-c-(1-p)| ≤ δ*(1+p)
       rw [show f e-c-(1-p)=(f e-1)-(c-p) by ring,mul_add,mul_one]
       rw [sub_eq_add_neg]
       exact (abs_add_le _ _).trans (add_le_add (hf e) (by simpa only [abs_neg] using hc))
     · have hUV : ¬(u≠v ∧ canonicalEdge u.val v.val∈g.toFinset) :=
         fun hh=>he (List.mem_toFinset.mp hh.2)
-      simp only [signedCenter,prefixAdjacency,h,if_false,he,and_false,
-        twoSidePhysicalMatrix,dif_neg hUV,sub_zero,zero_add]
+      simp only [signedCenter,prefixAdjacency,h,ite_false,he,and_false,
+        twoSidePhysicalMatrix,dite_eq_right hUV,sub_zero,zero_add]
       rw [show (0:ℝ)-c-(0-p)=-(c-p) by ring,abs_neg]
       exact hc
 

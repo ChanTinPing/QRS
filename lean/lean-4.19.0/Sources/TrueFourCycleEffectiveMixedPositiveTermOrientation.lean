@@ -31,7 +31,7 @@ theorem effective_neg_field_left_order_nonnegative
     rw [←intervalIntegral.integral_neg]
     apply intervalIntegral.integral_nonneg hab
     intro s hs
-    simp only [Bool.false_eq_true,if_false,effective_operator_matrix_negate,neg_mul,Matrix.neg_apply,neg_neg]
+    simp only [Bool.false_eq_true,ite_false,effective_operator_matrix_negate,neg_mul,Matrix.neg_apply,neg_neg]
     rw [Matrix.mul_apply]
     exact Finset.sum_nonneg fun l _=>mul_nonneg (hPos s hs i l)
       (ih hs.1 (fun t ht=>hPos t ⟨ht.1,ht.2.trans hs.2⟩) l j)

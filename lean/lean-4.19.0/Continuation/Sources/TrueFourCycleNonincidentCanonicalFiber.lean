@@ -23,7 +23,7 @@ theorem nonincident_canonical_word_eq (start : Offer) (seen : List ℕ)
   classical
   unfold nonincidentCanonicalWord
   have hh : ∃ w,NonincidentDecodes start seen digits w := ⟨word,h⟩
-  rw [dif_pos hh]
+  rw [dite_eq_left hh]
   exact congrArg some (NonincidentDecodes.unique (Classical.choose_spec hh) h)
 
 /-- Code is chosen before the prefix exposing its host tape; the actual
@@ -55,7 +55,7 @@ theorem actual_nonincident_event_in_canonical_fiber
   change r∈nativeWordRoster (label:=label) (i:=i) B hinit k (faceVerts (label i).val)
     ξ ℓ (word.map (Prod.mk .left)) c.2.val
   unfold nativeWordRoster
-  rw [dif_pos hLen.symm,dif_pos (Nonempty.intro W)]
+  rw [dite_eq_left hLen.symm,dite_eq_left (Nonempty.intro W)]
   have h (V : NativeForwardWord os label i (word.map (Prod.mk .left))) :
       r∈V.rosterEvent B hinit k (faceVerts (label i).val) ξ
         (c.2.val.map (finCongr hLen.symm).toEmbedding) := by

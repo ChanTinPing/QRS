@@ -85,8 +85,9 @@ theorem forward_word_at_step
       obtain ⟨ha,hw⟩ := (forwardWordChoices_cons offers n p a w).mp h
       refine Fin.cases ?_ (fun j => ?_) i
       · exact (mem_forwardStepChoices offers p a.1 a.2).mp ha
-      · have hNext := ih w (forwardUpdatePair p a) hw j
-        simpa only [forwardWordHead,List.take_succ_cons,List.foldl_cons,List.get_cons_succ] using hNext
+      · change (w.get j).2 ∈ offers ∧
+          ¬Disjoint (faceEdges (forwardWordHead (forwardUpdatePair p a) w j)) (faceEdges (w.get j).2)
+        exact ih w (forwardUpdatePair p a) hw j
 
 def forwardDecodedPivot
     {os : Finset Offer} (pivot : Offer) {w : List (ForwardArm×Offer)}
@@ -109,7 +110,7 @@ def forwardDecodedKey {os : List Offer} (pivot : Offer) {w : List (ForwardArm×O
     let f : Fin w.length ≃ Fin (w.map Prod.snd).length := finCongr (List.length_map Prod.snd).symm
     apply f.injective
     apply (List.nodup_iff_injective_get.mp hName)
-    simpa only [List.get_eq_getElem,List.getElem_map] using
+    simpa [f,finCongr,List.get_eq_getElem,List.getElem_map] using
       (congrArg (Subtype.val : OfferType os→Offer) h : (w.get i).2=(w.get j).2)
 
 def forwardDecodedCaller {g : Graph} {os : List Offer} (B : ℕ)

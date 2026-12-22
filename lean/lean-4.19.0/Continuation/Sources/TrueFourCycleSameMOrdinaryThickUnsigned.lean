@@ -73,9 +73,9 @@ theorem ordinary_thick_unsigned_box {V : Type*} [Fintype V] [DecidableEq V]
   have hSup (i j : V) : |signedCenter W p i j|≤S i j := by
     by_cases H : i=j
     · subst j
-      simpa only [signedCenter,if_true,sub_self,sub_zero,abs_of_nonneg (h0 i i).1,S] using
+      simpa only [signedCenter,ite_true,sub_self,sub_zero,abs_of_nonneg (h0 i i).1,S] using
         (le_add_of_nonneg_right hp.1 : W i i≤W i i+p)
-    · rw [signedCenter,if_neg H,sub_zero]
+    · rw [signedCenter,ite_eq_right H,sub_zero]
       exact (abs_sub _ _).trans_eq (by rw [abs_of_nonneg (h0 i j).1,abs_of_nonneg hp.1])
   obtain ⟨hR,hOff,_⟩ := ordinary_supported_envelope_rows W 1 p (3*d) (2*h) (by norm_num) hp.1 h0 hSym hRow hC
   have hRs (i : V) : ∑ j,S i j≤4*d := by

@@ -37,7 +37,7 @@ theorem higher_off_induced_cell_exact {n : ℕ} (G : Graph) (v : HigherOffTuple 
     have hG := (Finset.mem_filter.mp hj).2
     apply Finset.mem_filter.mpr
     refine ⟨hG,?_⟩
-    fin_cases j <;> apply hEnds <;> simp [higherOffSeen,higherOffSixEdges]
+    fin_cases j <;> apply hEnds <;> simp [higherOffSeen]
   · intro he
     obtain ⟨hG,hx,hy⟩ := Finset.mem_filter.mp he
     have hOrd := hCanon e (List.mem_toFinset.mp hG)
@@ -47,8 +47,7 @@ theorem higher_off_induced_cell_exact {n : ℕ} (G : Graph) (v : HigherOffTuple 
       change e.2∈({v.1.val,v.2.1.val,v.2.2.1.val,v.2.2.2.val}:Finset ℕ) at hy
       simp only [Finset.mem_insert,Finset.mem_singleton] at hx hy
       rcases hx with ha|hb|hc|hd <;> rcases hy with ha'|hb'|hc'|hd'
-      all_goals
-        first | omega | skip
+      all_goals try omega
       all_goals
         first | rw [ha] at hEq | rw [hb] at hEq | rw [hc] at hEq | rw [hd] at hEq
         first | rw [ha'] at hEq | rw [hb'] at hEq | rw [hc'] at hEq | rw [hd'] at hEq

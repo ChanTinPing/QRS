@@ -33,7 +33,7 @@ theorem restore_guarded_normalized_annealed_tail
     Tendsto (fun n=>prob (restorePrefixLaw n) (fun w=>decide
       (c*(n:ℝ)^(3/2:ℝ)≤|f n w|))) atTop (𝓝 0) := by
   have hPow : Tendsto (fun n : ℕ=>(K/c)*(n:ℝ)^(-γ)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using (((tendsto_rpow_neg_atTop hγ).comp
+    simpa only [Function.comp_def, mul_zero] using (((tendsto_rpow_neg_atTop hγ).comp
       (tendsto_natCast_atTop_atTop (R:=ℝ))).const_mul (K/c))
   have H := hGood.add hPow
   rw [zero_add] at H
@@ -48,14 +48,13 @@ theorem restore_guarded_normalized_annealed_tail
   have ht : 0<t := mul_pos hc (Real.rpow_pos_of_pos h0 _)
   refine (weighted_tail_guarded_absolute (restorePrefixLaw n) (keep n)
     (fun w=>t≤|f n w|) (f n) t ht (fun _ _ _ hw=>hw)).trans ?_
-  apply add_le_add_left
+  apply add_le_add_right
   calc
     _ ≤ (K*(n:ℝ)^(3/2-γ))/t := div_le_div_of_nonneg_right hN ht.le
     _ = _ := by
       unfold t
       rw [Real.rpow_sub h0,Real.rpow_neg h0.le]
       field_simp [hc.ne',(Real.rpow_pos_of_pos h0 _).ne',(Real.rpow_pos_of_pos h0 γ).ne']
-      ring
 
 end
 end JSP960.TrueFourCycle

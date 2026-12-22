@@ -18,12 +18,12 @@ noncomputable section
 theorem anchorLink_chain_has_ordinary_spokes
     {E : Enrollment} {v r : ℕ} (l : List ℕ)
     (hR : edge v r∈E.ordinary)
-    (hC : (r::l).Chain' (ordinaryAnchorLink E v)) :
+    (hC : (r::l).IsChain (ordinaryAnchorLink E v)) :
     ∀ x∈r::l,edge v x∈E.ordinary := by
   induction l generalizing r with
   | nil => simpa using hR
   | cons a l ih =>
-    have hh := List.chain'_cons.mp hC
+    have hh := List.isChain_cons_cons.mp hC
     intro x hx
     rcases List.mem_cons.mp hx with rfl|hx
     · exact hR
@@ -31,12 +31,12 @@ theorem anchorLink_chain_has_ordinary_spokes
 
 theorem ascending_anchorLink_chain_has_predecessor
     {E : Enrollment} {v r x : ℕ} (l : List ℕ)
-    (hC : (r::l).Chain' (ascendingAnchorLink E v)) (hx : x∈l) :
+    (hC : (r::l).IsChain (ascendingAnchorLink E v)) (hx : x∈l) :
     ∃ a∈r::l,ascendingAnchorLink E v a x := by
   induction l generalizing r with
   | nil => exact (List.not_mem_nil hx).elim
   | cons a l ih =>
-    obtain ⟨hA,hC'⟩ := List.chain'_cons.mp hC
+    obtain ⟨hA,hC'⟩ := List.isChain_cons_cons.mp hC
     rcases List.mem_cons.mp hx with rfl|hx
     · exact ⟨r,List.mem_cons_self,hA⟩
     · obtain ⟨b,hB,hX⟩ := ih hC' hx

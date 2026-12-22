@@ -13,6 +13,11 @@ open JSP960.BookSingleSurvival.PrefixMixture JSP960.CodegreeMomentAssembly JSP96
 open scoped BigOperators Classical
 noncomputable section
 
+private theorem prefix_zero_mean (T : Finset Offer) (g : Graph) (f : PrefixTrace 0 → ℝ) :
+    mean (prefixLaw T 0 g) f = f () := by
+  change (∑ w ∈ ({()} : Finset Unit), 1 * f w) = f ()
+  rw [Finset.sum_singleton,one_mul]
+
 theorem finite_mean_square_jensen {W : Type*} (P : OutcomeLaw W) (f : W→ℝ) :
     (mean P f)^2 ≤ mean P (fun w=> (f w)^2) := by
   let m := mean P f
@@ -55,7 +60,7 @@ theorem finite_stopped_forecast_vector_jensen
   apply mul_le_mul_of_nonneg_left _ (P.weight_nonneg a ha)
   cases hg : good a
   · simp [hg]
-  · have hTrue (z : ℝ) : (if good a then z else 0)=z := if_pos hg
+  · have hTrue (z : ℝ) : (if good a then z else 0)=z := ite_eq_left hg
     simp only [hTrue]
     calc
       _ ≤ ∑ x, ∑ b∈(K a).outcomes,(K a).weight b*(f a b x-old a x)^2 :=
@@ -95,7 +100,7 @@ theorem accepted_prefix_suffix_mean_tower
   have h0 := mixed_terminal_mean_eq_one_rank T 0 g hg f e
   rw [mixedLaw,prefix_compound_mean] at hs h0
   rw [hs,←h0]
-  simp [prefixLaw,mean,host]
+  exact prefix_zero_mean T g _
 
 /-- Preserve the early guard and score, even when neither is a function
 of the later host alone. Earlier prefix and later kernel are both genuine. -/
@@ -134,7 +139,9 @@ theorem concat_accepted_prefix_mean (T : Finset Offer) (h L : ℕ) (g : Graph)
       mean (prefixLaw T L g) (fun w=>mean (prefixLaw T h (host g w))
         (fun v=>f (concatAcceptedPrefix h w v))) := by
   induction L generalizing g with
-  | zero => simp [prefixLaw, mean,host,concatAcceptedPrefix]
+  | zero =>
+    rw [prefix_zero_mean]
+    rfl
   | succ L ih =>
     change mean (compoundLaw (liveChoice T g) (fun a=>prefixLaw T (h+L) (JSP960.BookSingleSurvival.PrefixMixture.advance g a)))
       (fun z=>f ⟨z.1,z.2⟩) =

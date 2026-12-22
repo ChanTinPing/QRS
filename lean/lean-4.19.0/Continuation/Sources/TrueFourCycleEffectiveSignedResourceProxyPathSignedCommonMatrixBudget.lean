@@ -37,9 +37,9 @@ theorem effective_proxy_signed_common_matrix_budget
     refine sum_le_sum fun x _=>sum_le_sum fun y _=>?_
     rw [hEq]
     have h := (abs_sub (A v x y+B v x y+L v x y+R v x y) (I v x y)).trans
-      (add_le_add_right
-        ((abs_add_le _ _).trans (add_le_add_right
-          ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)) _)) _)
+      (add_le_add_left
+        ((abs_add_le _ _).trans (add_le_add_left
+          ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) _)) _)
     exact (mul_le_mul_of_nonneg_left h
       (mul_nonneg hD.le (effective_physical_link_nonneg g v hD.le x y))).trans_eq (by ring)
   calc

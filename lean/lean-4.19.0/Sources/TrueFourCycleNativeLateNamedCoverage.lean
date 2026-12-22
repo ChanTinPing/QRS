@@ -37,8 +37,8 @@ theorem repicked_old_named_and_fresh_cover_the_link
     exact (Finset.mem_sdiff.mp h₂).2 (Finset.mem_union_left _ (hO h₁))
   have hGap : (W\O).card≤skip.card := by
     have h := Finset.card_le_card hSkip
-    rw [Finset.card_sdiff hOld] at h
-    simpa only [Finset.card_sdiff hO,hC] using h
+    rw [Finset.card_sdiff_of_subset hOld] at h
+    simpa only [Finset.card_sdiff_of_subset hO,hC] using h
   have hSub : Finset.univ\(O∪N)⊆(W\O)∪skip := by
     intro i hi
     obtain ⟨_,hOff⟩ := Finset.mem_sdiff.mp hi

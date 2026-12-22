@@ -49,7 +49,7 @@ theorem off_short_true_root_fork_actual_uniform_cal (L : ℕ) :
   calc
     _ ≤ ∏ q∈(K.offers e.val)\Z,
       (1-(K.gatedRegularHit (degreeGateFixedTypeClock τ dial) j e.val q t).toReal) := by
-      apply Finset.prod_le_prod (fun _ _=>ENNReal.toReal_nonneg)
+      apply Finset.prod_le_prod₀ (fun _ _=>ENNReal.toReal_nonneg)
       intro q _
       let hit := K.gatedRegularHit (degreeGateFixedTypeClock τ dial) j e.val q t
       have hHit : hit≤1 :=
@@ -66,7 +66,7 @@ theorem off_short_true_root_fork_actual_uniform_cal (L : ℕ) :
     _ ≤ (1+δ)*degreeGateModelQ h t := by
       have hu := (abs_le.mp hReady).2
       linarith
-    _ ≤ _ := mul_le_mul_of_nonneg_right ((add_le_add_left hδ' 1).trans (by norm_num)) hQ
+    _ ≤ _ := mul_le_mul_of_nonneg_right ((add_le_add_right hδ' 1).trans (by norm_num)) hQ
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

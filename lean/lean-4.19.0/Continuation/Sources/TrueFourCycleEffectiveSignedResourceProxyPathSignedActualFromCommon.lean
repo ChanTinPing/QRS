@@ -66,7 +66,7 @@ theorem effective_proxy_signed_actual_from_common {a v : ℝ}
     effective_proxy_mixed_retained_tail 1,effective_proxy_tetra_actual_all_slots,
     native_terminal_integer_bounds,eventually_ge_atTop (1:ℕ)] with n hKeep hTail hTet hNum hn
   intro r h g all hG hGood hHost hHost₄ T D os Γ J S₀ K hK hPr hOp hWheel hK₄ law hInst hLaw u hu t S hSort E P X Y H hE
-  letI : ∀ e,IsProbabilityMeasure (law e) := hInst
+  let : ∀ e,IsProbabilityMeasure (law e) := hInst
   have hD : 1≤D := hNum.1
   have hD₀ : 0<D := zero_lt_one.trans_le hD
   have ht := effective_proxy_phase_in_closed_unit hD₀ hu

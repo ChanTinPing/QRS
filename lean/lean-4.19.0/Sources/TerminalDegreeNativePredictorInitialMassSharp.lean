@@ -93,7 +93,7 @@ theorem native_degree_initial_mass_error_sharp {a v : ℝ}
         1000*w*n*n^(v*(3:ℕ))*n^κ := by
       have hS := Real.sq_sqrt hn0.le
       field_simp [(Real.sqrt_pos.mpr hn0).ne']
-      ring
+      rw [hS, mul_comm]
     rw [he,show v*(3:ℕ)=3*v by push_cast; ring]
     have H : n*n^(3*v)*n^κ=n^(1+3*v+κ) := by
       rw [Real.rpow_add hn0,Real.rpow_add hn0,Real.rpow_one]

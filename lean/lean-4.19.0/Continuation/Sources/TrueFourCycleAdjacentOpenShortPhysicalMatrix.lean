@@ -60,7 +60,7 @@ private theorem adjacent_open_native_short_support {n : ℕ}
     rw [x.val.val.property.1,x.val.val.property.2.1]
   unfold nativeOpenWedgeCanonicalEffectiveCell
   dsimp only
-  rw [if_neg fun h=>h.2.1 (hf.symm ▸ ho)]
+  rw [ite_eq_right fun h=>h.2.1 (hf.symm ▸ ho)]
 
 /-- Neither side acquires an endpoint pair merely by adding the
 virtual closing edge. The exact actual wedge score is the pullback
@@ -89,17 +89,17 @@ theorem adjacent_open_native_short_eq_physical {n : ℕ}
       exact offEndpoint_of_spoke _ _ (fun h=>w.property.2.1 (Fin.ext h))
     have hV : (⟨u.val,effective_physical_graph_vertex_bound n G u hG hN⟩ : Fin n)=w.v := Fin.ext rfl
     unfold adjacentOpenActualSignedStars adjacentOpenSignedStarPullback
-    simp only [dif_pos hKeep,dif_pos hv]
+    simp only [dite_eq_left hKeep,dite_eq_left hv]
     change _ = adjacentOpenDenseWedge (fun z=>nativeAdjacentEffectiveBelowLogSquare z hist)
       ⟨u.val,effective_physical_graph_vertex_bound n G u hG hN⟩
       (effectivePhysicalRimOf n G u hG hN (E ⟨w.a,ha⟩))
       (effectivePhysicalRimOf n G u hG hN (E ⟨w.c,hc⟩))
     rw [hV,hLeft,hRight]
     unfold adjacentOpenDenseWedge
-    rw [dif_pos (show w.v≠w.a ∧ w.v≠w.c ∧ w.a≠w.c from w.property)]
+    rw [dite_eq_left (show w.v≠w.a ∧ w.v≠w.c ∧ w.a≠w.c from w.property)]
     rfl
   · unfold adjacentOpenActualSignedStars adjacentOpenSignedStarPullback
-    rw [dif_neg hKeep]
+    rw [dite_eq_right hKeep]
     exact adjacent_open_native_short_support hist w hKeep
 
 theorem adjacent_open_physical_pullback_sub {n : ℕ} (G : Graph)
@@ -110,8 +110,8 @@ theorem adjacent_open_physical_pullback_sub {n : ℕ} (G : Graph)
       adjacentOpenActualSignedStars G hG hN M w-adjacentOpenActualSignedStars G hG hN N w := by
   by_cases h : w.a∈adjacentLocalLiveNbr G w.v ∧ w.c∈adjacentLocalLiveNbr G w.v ∧ edge w.a.val w.c.val∉G.toFinset
   · have hv : w.v.val∈graphEndpoints G := adjacent_live_anchor_exists h.1
-    simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dif_pos h,dif_pos hv,Matrix.sub_apply]
-  · simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dif_neg h,sub_zero]
+    simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dite_eq_left h,dite_eq_left hv,Matrix.sub_apply]
+  · simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dite_eq_right h,sub_zero]
 
 #print axioms adjacent_open_native_short_eq_physical
 #print axioms adjacent_open_physical_pullback_sub

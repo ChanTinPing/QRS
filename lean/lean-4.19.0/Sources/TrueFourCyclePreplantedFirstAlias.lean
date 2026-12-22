@@ -101,7 +101,7 @@ theorem preplanted_private_distinct_reads_force_extra
       by_cases hU : U=∅
       · simp [hU,within]
       · exact (Finset.card_filter_le _ _).trans
-          (Nat.le_mul_of_pos_right _ (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hU)))
+          (Nat.le_mul_of_pos_right _ (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hU)))
     have hR := L.repairMarks_card offers L.seed.card hs
     rw [hEmpty,Finset.card_empty,mul_zero] at hR
     omega)

@@ -81,8 +81,8 @@ theorem native_true_seed_brace_integral_to_capped_with_one_more_raw_loss
   let z : (RealKeys os Bool→ℝ)≃ᵐ (OfferType os×Fin 2→ℝ) := nativeFin2TapeEquiv os
   let Active : Set (RealKeys os Bool→ℝ) := z⁻¹' {x|seedSixRaw os q x}
   let Small : Set (RealKeys os Bool→ℝ) := z⁻¹' {x|actualSixExcess A x≤1}
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hZ : MeasurePreserving z ν μ :=
     measurePreserving_piCongrLeft (fun _ : OfferType os×Fin 2=>clockMeasure)
       ((Equiv.refl (OfferType os)).prodCongr finTwoEquiv.symm)
@@ -104,7 +104,7 @@ theorem native_true_seed_brace_integral_to_capped_with_one_more_raw_loss
     by_cases h : x∈Small
     · rw [Set.indicator_of_mem h]
       exact signedEventCut_true (hK.mp h) _
-    · rw [Set.indicator_of_not_mem h]
+    · rw [Set.indicator_of_notMem h]
       exact signedEventCut_false (fun h'=>h (hK.mpr h')) _
   have hc : Measurable capped := by
     rw [funext hCap]
@@ -123,19 +123,19 @@ theorem native_true_seed_brace_integral_to_capped_with_one_more_raw_loss
     have hMem : z x∈actualSixClean A↔x∈Active∧x∈Small := Iff.rfl
     by_cases ha : x∈Active <;> by_cases hs : x∈Small
     · have hVal := hx (hR.mp ha)
-      simp only [ha,hs,true_and,Set.indicator_of_mem,(hMem.mpr ⟨ha,hs⟩),
-        hCap,Set.indicator_of_mem hs]
+      simp only [ha,hs,Set.indicator_of_mem,(hMem.mpr ⟨ha,hs⟩),
+        hCap]
       exact hVal.trans (by rw [show z x=nativeFin2Tape x from nativeFin2TapeEquiv_apply _ x])
-    · rw [Set.indicator_of_mem ha,hCap,Set.indicator_of_not_mem hs,
-        Set.indicator_of_not_mem (fun h=>(hs (hMem.mp h).2))]
-    · rw [Set.indicator_of_not_mem ha,Set.indicator_of_not_mem (fun h=>(ha (hMem.mp h).1))]
-    · rw [Set.indicator_of_not_mem ha,Set.indicator_of_not_mem (fun h=>(ha (hMem.mp h).1))]
+    · rw [Set.indicator_of_mem ha,hCap,Set.indicator_of_notMem hs,
+        Set.indicator_of_notMem (fun h=>(hs (hMem.mp h).2))]
+    · rw [Set.indicator_of_notMem ha,Set.indicator_of_notMem (fun h=>(ha (hMem.mp h).1))]
+    · rw [Set.indicator_of_notMem ha,Set.indicator_of_notMem (fun h=>(ha (hMem.mp h).1))]
   have hTransport := (hZ.integral_comp z.measurableEmbedding ((actualSixClean A).indicator f)).symm
   have hCut : |(∫ x,f x ∂μ)-(∫ x,(actualSixClean A).indicator f x ∂μ)| =
       nativeSeedActualCutLossAt n all G T p.val roots t := by
     unfold nativeSeedActualCutLossAt
     dsimp only
-    rw [dif_pos ⟨hG,hT,p.property,hLocal⟩]
+    rw [dite_eq_left ⟨hG,hT,p.property,hLocal⟩]
   have hErr := integral_signed_discard_by_outer_mass ν capped hc hb Active Activeᶜ hActive
     (Filter.Eventually.of_forall fun _ h _=>h)
   have hM : ν Activeᶜ=μ {x|¬seedSixRaw os q x} := by
@@ -151,7 +151,7 @@ theorem native_true_seed_brace_integral_to_capped_with_one_more_raw_loss
       simpa only [sub_add_sub_cancel] using abs_add_le
         ((∫ x,f x ∂μ)-(∫ x,(actualSixClean A).indicator f x ∂μ))
         ((∫ x,(actualSixClean A).indicator f x ∂μ)-(∫ x,capped x ∂ν))
-    _≤_ := by rw [hCut,hTransport,←integral_congr_ae hAe,abs_sub_comm]; exact add_le_add_left hErr _
+    _≤_ := by rw [hCut,hTransport,←integral_congr_ae hAe,abs_sub_comm]; exact add_le_add_right hErr _
 
 end
 end JSP960.TrueFourCycle

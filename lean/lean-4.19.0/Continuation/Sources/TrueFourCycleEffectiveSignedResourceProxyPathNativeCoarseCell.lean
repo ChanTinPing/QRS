@@ -66,11 +66,11 @@ theorem effective_proxy_actual_cone_coarse_positive :
       benchmark,one_div] using H
   let ν (i : EffectivePathLifeKey L) := P (nativePathPort (NativeConeCfg.spoke y) (NativeConeCfg.rim y) i)
   let ρ := P y.e₂
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
-  letI : ∀ i,IsProbabilityMeasure (q i) := fun _=>by unfold q;infer_instance
-  letI : ∀ i,IsProbabilityMeasure (ν i) := fun i=>native_effective_port_life_probability _ _ _
-  letI : IsProbabilityMeasure ρ := native_effective_port_life_probability _ _ _
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
+  let : ∀ i,IsProbabilityMeasure (q i) := fun _=>by unfold q;infer_instance
+  let : ∀ i,IsProbabilityMeasure (ν i) := fun i=>native_effective_port_life_probability _ _ _
+  let : IsProbabilityMeasure ρ := native_effective_port_life_probability _ _ _
   have hM : ∀ᵐ w ∂Measure.pi μ,∀ j,w j∈Icc (0:ℝ) 1 :=
     (iid_clock_coordinates_unit (I:=Fin L)).mono (fun _ hw j=>Ioc_subset_Icc_self (hw j))
   have hν (i) (s) (hs : s∈Icc (0:ℝ) 1) :

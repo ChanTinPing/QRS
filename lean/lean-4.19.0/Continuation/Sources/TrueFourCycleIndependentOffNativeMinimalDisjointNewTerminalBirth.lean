@@ -39,7 +39,7 @@ theorem off_native_new_terminal_actual_suffix_birth
       obtain ⟨hAt,_⟩ := off_short_actual_atlas_anchor_persistence C t e V hTail x hxOld hx
       have hX : m.c=x := by
         rcases hc with hc|hc <;> rw [hc] at hAt <;>
-          simp only [offExposeEndpoints,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hAt
+          simp only [mem_insert,mem_singleton] at hAt
         all_goals have hAB := m.ab; omega
       exact ⟨m,t,List.mem_cons_self,hX⟩
 

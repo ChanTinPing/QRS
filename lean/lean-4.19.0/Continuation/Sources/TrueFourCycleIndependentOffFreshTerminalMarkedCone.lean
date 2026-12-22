@@ -21,10 +21,10 @@ theorem off_fresh_marked_terminal_cone_laws
   intro z hz
   by_cases hm : z=m
   · subst z
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact off_fresh_selected_clock_is_raw τ a m n m (Or.inl rfl)
   · have hn : z≠n := fun eq=>hOut (eq ▸ hz)
-    rw [if_neg hm]
+    rw [ite_eq_right hm]
     exact degree_gate_marked_clock_eq τ a m n z hm hn
 
 theorem off_fresh_mark_cones_separate
@@ -45,7 +45,7 @@ theorem off_fresh_two_terminal_factor_loss
     (L R η : ℝ) (hL : L∈Icc 0 1) (hR : R∈Icc 0 1)
     (hL' : |L-1|≤η) (hR' : |R-1|≤η) :
     |L*R-1|≤2*η := by
-  have hLR : L*R≤1 := mul_le_one₀ hL.2 hR.1 hR.2
+  have hLR : L*R≤1 := ((mul_le_of_le_one_left hR.1 hL.2).trans hR.2)
   rw [abs_of_nonpos (sub_nonpos.mpr hLR)]
   have H := mul_nonneg (sub_nonneg.mpr hL.2) (sub_nonneg.mpr hR.2)
   nlinarith only [H,(abs_le.mp hL').1,(abs_le.mp hR').1]

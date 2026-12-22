@@ -35,7 +35,7 @@ structure OffThinPhysicalPort (G : Graph) where
   s : effectivePhysicalSpoke G x
   t : effectivePhysicalSpoke G x
 
-private theorem off_thin_graph_anchor_of_edge (G : Graph) (x s : ℕ) (h : edge x s∈G.toFinset) :
+theorem off_thin_graph_anchor_of_edge (G : Graph) (x s : ℕ) (h : edge x s∈G.toFinset) :
     x∈graphEndpoints G := by
   rcases le_total x s with h₁|h₁
   · have hx := (graphLeft G ⟨edge x s,h⟩).property
@@ -94,9 +94,9 @@ theorem off_thin_actual_trunk_ban_card
     (offThinTrunkFootprint e c.val.1) c.val.2 hE hE
     (off_thin_allowed_end_subset_footprint _ _ _ none hAllow)).1
   have hCardRoot : ({e.1,e.2}:Finset ℕ).card=2 := by
-    rw [Finset.card_insert_of_not_mem (by simpa using he),Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem (by simpa using he),Finset.card_singleton]
   change (offThinTrunkFootprint e c.val.1).card=({e.1,e.2}:Finset ℕ).card+k at hC
-  rw [offThinActualTrunkBan,hF,Finset.card_insert_of_not_mem hNew,hC,hCardRoot]
+  rw [offThinActualTrunkBan,hF,Finset.card_insert_of_notMem hNew,hC,hCardRoot]
   omega
 
 def offThinTrunkPortRims (N : ℕ) (G : Graph) (e : Edge) (k m : ℕ)

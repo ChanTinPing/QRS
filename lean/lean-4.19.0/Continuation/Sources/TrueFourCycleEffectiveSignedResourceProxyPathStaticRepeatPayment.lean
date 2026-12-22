@@ -49,7 +49,7 @@ theorem effective_proxy_static_repeat_pair_payment
     intro u _
     apply sum_congr rfl
     intro y _
-    split <;> simp_all only [if_true,if_false,mul_zero,mul_assoc]
+    split <;> simp_all only [mul_zero,mul_assoc]
   rw [hEq,abs_mul,abs_of_nonneg hD,effective_proxy_static_repeat_closed_exact A L i j hij]
   have hX : xs.map W=List.replicate L A := by unfold xs W;simp
   rw [hX] at hPay

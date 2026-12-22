@@ -27,14 +27,14 @@ theorem adjacent_open_dense_wedge_fold {n : ℕ} (K : AdjacentWedgeKey n→ℝ) 
     have hE := Equiv.sum_comp E K
     have hP (z : {z // S z}) : F z.val=K (E z) := by
       unfold F adjacentOpenDenseWedge
-      exact dif_pos z.property
+      exact dite_eq_left z.property
     simp_rw [hP]
     exact hE
   have hZ : (∑ z : {z // ¬S z},F z.val)=0 := by
     apply Finset.sum_eq_zero
     intro z _
     unfold F adjacentOpenDenseWedge
-    exact dif_neg z.property
+    exact dite_eq_right z.property
   rw [hG,hZ,add_zero] at h
   exact h.trans (by simp only [Fintype.sum_prod_type,F])
 
@@ -57,9 +57,9 @@ theorem adjacent_open_wedge_free_mass_of_rows {n : ℕ} (K : AdjacentWedgeKey n�
     have hEq (a : Fin n) :
         (∑ c : Fin n,|adjacentOpenDenseWedge K v a c|) ≤ (if a∈H v then B else 0) := by
       by_cases ha : a∈H v
-      · rw [if_pos ha]
+      · rw [ite_eq_left ha]
         exact hRows v a ha
-      · rw [if_neg ha]
+      · rw [ite_eq_right ha]
         have hC (c : Fin n) : adjacentOpenDenseWedge K v a c=0 := by
           unfold adjacentOpenDenseWedge
           split

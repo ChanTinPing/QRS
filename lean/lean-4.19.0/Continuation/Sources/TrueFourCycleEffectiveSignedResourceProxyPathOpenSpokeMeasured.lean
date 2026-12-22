@@ -14,7 +14,7 @@ theorem effective_proxy_left_step_unit {L p : ℕ} (hp : p≤L)
     0≤effectiveSpokeLeftStep hp ν i u ∧ effectiveSpokeLeftStep hp ν i u≤1 := by
   have A := effective_lifetime_tail_bounds (ν (.inl (i.castLE hp).succ)) u
   have B := effective_lifetime_tail_bounds (ν (.inr (i.castLE hp))) u
-  exact ⟨mul_nonneg A.1 B.1,mul_le_one₀ A.2 B.1 B.2⟩
+  exact ⟨mul_nonneg A.1 B.1,((mul_le_of_le_one_left B.1 A.2).trans B.2)⟩
 
 theorem effective_proxy_right_step_unit {L q : ℕ} (hq : q≤L)
     (ν : EffectivePathLifeKey L→Measure ℝ) [∀ e,IsProbabilityMeasure (ν e)]
@@ -22,11 +22,11 @@ theorem effective_proxy_right_step_unit {L q : ℕ} (hq : q≤L)
     0≤effectiveSpokeRightStep hq ν i u ∧ effectiveSpokeRightStep hq ν i u≤1 := by
   have A := effective_lifetime_tail_bounds (ν (.inl (i.castLE hq).succ.rev)) u
   have B := effective_lifetime_tail_bounds (ν (.inr (i.castLE hq).rev)) u
-  exact ⟨mul_nonneg A.1 B.1,mul_le_one₀ A.2 B.1 B.2⟩
+  exact ⟨mul_nonneg A.1 B.1,((mul_le_of_le_one_left B.1 A.2).trans B.2)⟩
 
 theorem effective_proxy_product_unit {x y : ℝ} (hx : x∈Icc (0:ℝ) 1)
     (hy : y∈Icc (0:ℝ) 1) : x*y∈Icc (0:ℝ) 1 :=
-  ⟨mul_nonneg hx.1 hy.1,mul_le_one₀ hx.2 hy.1 hy.2⟩
+  ⟨mul_nonneg hx.1 hy.1,((mul_le_of_le_one_left hy.1 hx.2).trans hy.2)⟩
 
 theorem effective_proxy_open_spoke_kernel_measured {L p q : ℕ} (h : p+1+(q+1)=L)
     (ν : EffectivePathLifeKey L→Measure ℝ) [∀ e,IsProbabilityMeasure (ν e)] (t s : ℝ) :

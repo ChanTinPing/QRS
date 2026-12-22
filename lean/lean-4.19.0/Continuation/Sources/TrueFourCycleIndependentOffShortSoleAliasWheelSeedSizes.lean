@@ -24,7 +24,7 @@ theorem off_short_alias_wheel_seed_size
   let S := R.toFinset.image (edge x)
   have hP : P.card=R.length := by
     unfold P
-    rw [Finset.card_insert_of_not_mem (off_short_alias_closing_not_path a b L hL hN),
+    rw [Finset.card_insert_of_notMem (off_short_alias_closing_not_path a b L hL hN),
       off_short_alias_nodup_path_card R hN]
     simp [R]
   have hS : S.card=R.length := by
@@ -90,8 +90,8 @@ theorem off_short_alias_extended_wheel_seed_size
     · exact hX (h.1.symm ▸ List.mem_cons_self)
     · exact hzx h.1.symm
   unfold offShortAliasExtendedWheelSeed
-  rw [Finset.card_insert_of_not_mem (by simp [hNe,hNew]),
-    Finset.card_insert_of_not_mem (hNew _),off_short_alias_wheel_seed_size x a b L hL hN hX]
+  rw [Finset.card_insert_of_notMem (by simp [hNe,hNew]),
+    Finset.card_insert_of_notMem (hNew _),off_short_alias_wheel_seed_size x a b L hL hN hX]
   omega
 
 end

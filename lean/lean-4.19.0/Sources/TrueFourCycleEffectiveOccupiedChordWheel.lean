@@ -52,7 +52,7 @@ theorem effective_rim_chord_outside_wheel {N r : ℕ} (w : effectiveWheelChordRo
 theorem effective_wheel_chord_card {N r : ℕ} (w : effectiveWheelChordRoster N r) :
     (effectiveWheelChordEdges w).card=2*(r+3)+1 := by
   unfold effectiveWheelChordEdges
-  rw [Finset.card_insert_of_not_mem (effective_rim_chord_outside_wheel w),effective_wheel_roster_size]
+  rw [Finset.card_insert_of_notMem (effective_rim_chord_outside_wheel w),effective_wheel_roster_size]
 
 theorem effective_wheel_chord_valid {N r : ℕ} (w : effectiveWheelChordRoster N r) :
     bflMomentSeedValid (range N) (effectiveWheelChordEdges w) := by

@@ -96,7 +96,7 @@ theorem literal_named_rejection_admits_one_old_and_named_plan
     omega
   have hDeep : deep=∅ := by
     ext a
-    simp [deep,latePrivateEntrance,l,w]
+    simp [deep,latePrivateEntrance,l]
   have hReadDeep (i) (_hi : i∈R) :
       i∈outsideSelectedPrivateCones (Rep:=Bool) ban deep := by
     rw [hDeep]

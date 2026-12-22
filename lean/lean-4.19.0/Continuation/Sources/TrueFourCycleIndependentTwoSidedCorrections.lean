@@ -14,7 +14,7 @@ theorem two_side_abs_sq_delta {x e q δ : ℝ}
     (hx : |x|≤q) (he : |e|≤δ) :
     |(x+e)^2-x^2|≤(2*q+δ)*|e| := by
   rw [show (x+e)^2-x^2=(2*x+e)*e by ring,abs_mul]
-  refine mul_le_mul_of_nonneg_right ((abs_add _ _).trans ?_) (abs_nonneg _)
+  refine mul_le_mul_of_nonneg_right ((abs_add_le _ _).trans ?_) (abs_nonneg _)
   rw [abs_mul,abs_of_nonneg (show (0:ℝ)≤2 by norm_num)]
   exact add_le_add (mul_le_mul_of_nonneg_left hx (by norm_num)) he
 
@@ -22,10 +22,10 @@ theorem two_side_abs_pow_four_delta {x e q δ : ℝ}
     (hq : 0≤q) (hδ : 0≤δ) (hx : |x|≤q) (he : |e|≤δ) :
     |(x+e)^4-x^4|≤4*(q+δ)^3*|e| := by
   let y := x+e
-  have hy : |y|≤q+δ := (abs_add _ _).trans (add_le_add hx he)
+  have hy : |y|≤q+δ := (abs_add_le _ _).trans (add_le_add hx he)
   have hx' : |x|≤q+δ := hx.trans (le_add_of_nonneg_right hδ)
   have hp := add_nonneg hq hδ
-  have hS : |y+x|≤2*(q+δ) := (abs_add _ _).trans ((add_le_add hy hx').trans_eq (by ring))
+  have hS : |y+x|≤2*(q+δ) := (abs_add_le _ _).trans ((add_le_add hy hx').trans_eq (by ring))
   have hS₂ : |y^2+x^2|≤2*(q+δ)^2 := by
     rw [abs_of_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))]
     have h₁ := pow_le_pow_left₀ (abs_nonneg _) hy 2

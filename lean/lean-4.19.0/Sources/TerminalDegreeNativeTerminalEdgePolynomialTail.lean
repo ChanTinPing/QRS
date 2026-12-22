@@ -71,10 +71,10 @@ theorem native_actual_terminal_edge_polynomial_tail :
       have ht : 2*B< |nativeActualTerminalEdges n w-I| := by linarith only [hW,H,hIS]
       have ht' := pow_lt_pow_left₀ ht (by positivity) (by decide : 2≠0)
       rw [hSquare,sq_abs] at ht'
-      simpa only [B,N,hW,ht',decide_true,bit] using (le_refl (1:ℝ))
+      simpa only [B,N,hW,ht',decide_true,bit] using! (le_refl (1:ℝ))
     · change bit (decide (3*B< |nativeActualTerminalEdges n w-N*nativeDegreeScale n/2|))≤_
       rw [decide_eq_false hW]
-      simp only [bit,Bool.false_eq_true,if_false]
+      simp only [bit,Bool.false_eq_true,ite_false]
       split <;> norm_num
   refine hCmp.trans ((hSuffix (4*A) (by positivity)).trans_eq ?_)
   have h4 : 4*A/4=A := by ring
@@ -87,7 +87,7 @@ theorem native_actual_terminal_edge_polynomial_tail :
   have hRatio : N/(4*A)=(1/4)/N^(3/2+1/40960:ℝ) := by
     change N/(4*N^(5/2+1/40960:ℝ))=_
     rw [show (5/2+1/40960:ℝ)=1+(3/2+1/40960) by ring,Real.rpow_add hn0,Real.rpow_one]
-    field_simp [hn0.ne']; ring
+    field_simp [hn0.ne']
   have hTerm : N^(3/2+sharedCutEta)/N^(3/2+1/40960:ℝ)=N^(-(1/40960-sharedCutEta)) := by
     rw [←Real.rpow_sub hn0]
     congr 1

@@ -82,7 +82,7 @@ theorem effective_signed_physical_left_tail
   have hR := effective_signed_left_tail_difference_with_factor W W₀ hW hW₀ hC hCap hCap₀ k
       ha hab hb hd₁ hκ hp hq M H hM hQ (fun z hz=>(hWord z hz).1) (fun z hz=>(hWord z hz).2)
       hSuf hSufDiff
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hm : 0<cardR := by unfold cardR I; exact_mod_cast Fintype.card_pos
   have hRows := (effective_physical_link_rows g os hw hPool hSort hBounds hΔ D hD.le u).1
   have hMrow (i : I) : ∑ j,M i j≤(Δ:ℝ) := by
@@ -96,7 +96,6 @@ theorem effective_signed_physical_left_tail
   refine hR.trans ((mul_le_mul_of_nonneg_right hmass (by positivity)).trans_eq ?_)
   unfold d₁ κ
   field_simp [hm.ne']
-  ring
 #print axioms effective_signed_physical_left_tail
 end
 end JSP960.TrueFourCycle

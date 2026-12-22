@@ -32,11 +32,11 @@ theorem off_fresh_native_witness_measurable
     degree_gate_branch_measurable T (d-o.1.1.length-1) (degreeGateWordEnd e o.1.1)
       _ _ o.1.2 (degree_gate_incoming_measurable C (fun _=>s) o.1.1 hC measurable_const)
       (fun z=>hC (degreeGatePrependCandidate o.1.1 z))
-  refine hA.inter (hB.inter ?_)
-  change MeasurableSet {x | ∀ o : ↥O, degreeGateFiniteConeFailure T d e (C x)
-    (degreeGateIncoming (C x) s o.1.1) o.1}
-  rw [Set.setOf_forall]
-  exact MeasurableSet.iInter hQ
+  have hAll : MeasurableSet {x | ∀ o : ↥O, degreeGateFiniteConeFailure T d e (C x)
+      (degreeGateIncoming (C x) s o.1.1) o.1} := by
+    rw [Set.ofPred_forall]
+    exact MeasurableSet.iInter hQ
+  exact hA.inter (hB.inter hAll)
 
 /-- Exact pointwise four-world identity under the original formal
 clock scan. It requires only native roster membership and formal
@@ -56,7 +56,7 @@ theorem off_fresh_native_four_world_indicator
     obtain ⟨hM,hN,hO⟩ := h
     exact off_fresh_clean_full_witness_value T d e p C s m n hm hn hmn hnm hM hN
       (fun o ho=>hO ⟨o,ho⟩)
-  · rw [Set.indicator_of_not_mem h]
+  · rw [Set.indicator_of_notMem h]
     by_contra hnz
     obtain ⟨hM,hN,hO⟩ := off_fresh_nonzero_implies_full_witness T d e p C s m n hm hn hmn hnm hnz
     exact h ⟨hM,hN,fun o=>hO o.1 o.2⟩

@@ -104,7 +104,7 @@ theorem forward_zero_job_records_enabledMarks
         ((timed J.get P.catalog P.next k (P.next J.offer) (J.get J.offer)).1++tail) := by
       simpa only [List.append_assoc,List.cons_append,List.nil_append] using hInv
     rw [←hInvRaw,hZero] at hAll
-    exact Finset.not_mem_empty _ hAll
+    exact Finset.notMem_empty _ hAll
   have hBirth := actual_paid_mark_birth_ordinal_under_zero_extra P k B J tail seen seed hHost
     hCanon hSeed hBReady hBefore hLater hEnable (hSplit ▸ hFfull) (hSplit ▸ hZero)
   obtain ⟨j,hj,hGet⟩ := hBirth
@@ -133,8 +133,8 @@ theorem forward_zero_job_records_enabledMarks
     exact h
   have hRank : L.asResourceForest.depth (L.bornEdge j' false)=j'.val+1 := by
     change L.resourceRank (L.bornEdge j' false)=_
-    rw [L.resourceRank_born]
-    exact ((hFull.invoked_legal P hHost).first_legal.rank_of_get j')
+    exact (L.resourceRank_born j' false).trans
+      ((hFull.invoked_legal P hHost).first_legal.rank_of_get j')
   exact ⟨j',hj,hGet',hRank,hPivot,hh.1,hh.2.1,hh.2.2.1,hh.2.2.2.2 hNo⟩
 
 theorem forward_zero_job_records

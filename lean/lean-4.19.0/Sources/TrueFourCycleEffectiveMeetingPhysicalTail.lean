@@ -49,12 +49,12 @@ theorem effective_meeting_term_physical_bound (l r : Bool)
       (Real.sqrt (Fintype.card I : ℝ)*‖(1 : EffectiveEucEnd I)‖^2*H) *
         effectiveFactorialLengthWeight U V p := by
   by_cases htz : z<t ∧ z<s
-  · rw [effectiveMeetingTerm,if_pos htz]
+  · rw [effectiveMeetingTerm,ite_eq_left htz]
     exact effective_single_meeting_factorial l r F G (C z) hF hG
       (by rw [abs_of_nonneg (sub_nonneg.mpr htz.1.le)]; linarith [hz.1])
       (by rw [abs_of_nonneg (sub_nonneg.mpr htz.2.le)]; linarith [hz.1])
       hU hV hUF hVG hCore p u v
-  · rw [effectiveMeetingTerm,if_neg htz,abs_zero]
+  · rw [effectiveMeetingTerm,ite_eq_right htz,abs_zero]
     unfold effectiveFactorialLengthWeight
     positivity
 

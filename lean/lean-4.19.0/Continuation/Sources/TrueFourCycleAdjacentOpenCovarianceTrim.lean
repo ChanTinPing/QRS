@@ -43,7 +43,7 @@ theorem adjacent_open_packed_covariance_trim_short {L : ℕ}
       |offLifetimeTail (μ i) a-offLifetimeTail (ν i) a|≤ε*offLifetimeTail (ν i) a) :
     |adjacentOpenPathCovariance μ t s-adjacentOpenPathCovariance ν t s|≤
       adjacentOpenTrimBill ν t s ε := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let clocks : Fin L→Measure ℝ := fun _=>clockMeasure
   let M := Fintype.card (EffectivePathLifeKey L)
   let J (ξ : EffectivePathLifeKey L→Measure ℝ) (k l : Fin (L+1)) :=
@@ -75,19 +75,19 @@ theorem adjacent_open_packed_covariance_trim_short {L : ℕ}
         effective_probe_one_spoke_covariance hx t s clocks ν
       change |(if k.val+l.val=L then (-1:ℝ)^L*(J μ k l-R μ k l) else 0) -
         (if k.val+l.val=L then (-1:ℝ)^L*(J ν k l-R ν k l) else 0)|≤_
-      rw [if_pos hx,if_pos hx,←mul_sub,abs_mul,hNeg,one_mul,hμ,hν]
-      simpa only [A,if_pos hx] using hx'
+      rw [ite_eq_left hx,ite_eq_left hx,←mul_sub,abs_mul,hNeg,one_mul,hμ,hν]
+      simpa only [A,ite_eq_left hx] using hx'
     · simp [F,A,hx]
   have hG (k l : Fin (L+1)) : |G μ k l-G ν k l|≤B k l := by
     by_cases hx : k.val+l.val=L+1
-    · simp only [G,B,if_pos hx,←mul_sub,abs_mul,hNeg,one_mul]
+    · simp only [G,B,ite_eq_left hx,←mul_sub,abs_mul,hNeg,one_mul]
       exact adjacent_open_joint_probe_relative μ ν k.val l.val hs ht hε hRel
     · simp [G,B,hx]
   have hH (k l : Fin (L+1)) : |H μ k l-H ν k l|≤C k l := by
     by_cases hx : L+1≤k.val+l.val
-    · simp only [H,C,if_pos hx,←mul_sub,abs_mul,hNeg,one_mul]
+    · simp only [H,C,ite_eq_left hx,←mul_sub,abs_mul,hNeg,one_mul]
       exact adjacent_open_duplicate_probe_product_relative μ ν k.val l.val ht hs hε hRel
-    · simp [H,C,hx]
+    · simp only [H,C,ite_eq_right hx,sub_zero,abs_zero,le_refl]
   have hSum (X Y Z : Fin (L+1)→Fin (L+1)→ℝ) (h : ∀ k l,|X k l-Y k l|≤Z k l) :
       |(∑ k,∑ l,X k l)-(∑ k,∑ l,Y k l)|≤∑ k,∑ l,Z k l := by
     rw [←Finset.sum_sub_distrib]

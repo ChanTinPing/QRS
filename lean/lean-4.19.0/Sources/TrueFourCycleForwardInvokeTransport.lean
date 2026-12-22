@@ -69,13 +69,13 @@ theorem timedBatch_invocation_relabeled
       by_cases hv : v<t
       · cases ha : (A a v).2
         · have hb : (B b v).2=false := hyp.2.symm.trans ha
-          simp only [invocationCode,timedBatch,hv,if_true,ha,hb,Bool.false_eq_true,if_false,
+          simp only [invocationCode,timedBatch,hv,ite_true,ha,hb,Bool.false_eq_true,ite_false,
             invocations_invoke,invocations_append,List.map_append,List.map_cons,hFaces,hTail,hr.2]
           exact ⟨congrArg (fun s => s::_) hHd,trivial⟩
         · have hb : (B b v).2=true := hyp.2.symm.trans ha
-          simp only [invocationCode,timedBatch,hv,if_true,ha,hb,invocations_invoke,List.map_cons,hFaces]
+          simp only [invocationCode,timedBatch,hv,ite_true,ha,hb,invocations_invoke,List.map_cons,hFaces]
           exact ⟨congrArg (fun s => s::_) hHd,trivial⟩
-      · simpa only [timedBatch,hv,if_false] using hr
+      · simpa only [timedBatch,hv,ite_false] using hr
 
 theorem timed_invocation_relabeled
     {O₁ O₂ C₁ C₂ K Z V : Type*} [LinearOrder V]

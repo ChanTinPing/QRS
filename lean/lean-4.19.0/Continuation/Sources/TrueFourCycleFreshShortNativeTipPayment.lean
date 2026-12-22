@@ -19,12 +19,12 @@ theorem off_fresh_short_guarded_host_mono_at_terminal
   induction m generalizing j G with
   | zero =>
     by_cases hg : good j G
-    · simp only [guardedHostMean,if_pos hg]
+    · simp only [guardedHostMean,ite_eq_left hg]
       exact h G (by simpa only [Nat.add_zero] using hg)
     · simp [guardedHostMean,hg]
   | succ m ih =>
     by_cases hg : good j G
-    · simp only [guardedHostMean,if_pos hg]
+    · simp only [guardedHostMean,ite_eq_left hg]
       apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg (α:=ℝ) (liveProposals T G).card)
       apply Finset.sum_le_sum
       intro t _
@@ -42,7 +42,7 @@ theorem off_fresh_short_native_tip_row_upper (N i : ℕ) (G : Graph)
   have hSub := (off_fresh_actual_tip_forbidden_card T a v F).1
   have hR : offFreshIncidentOffers T a v=edgeHitChoices T (canonicalEdge a v) := by
     ext τ
-    simp [offFreshIncidentOffers,edgeHitChoices,mem_offerEdges]
+    simp [offFreshIncidentOffers,edgeHitChoices]
   have hA := (abs_le.mp (H.1.1.2.2 _ hF)).2
   have hCast : (((offFreshActualTipOffers T a v F).card):ℝ) ≤
       ((offFreshIncidentOffers T a v).card:ℝ) := by exact_mod_cast hSub
@@ -73,9 +73,9 @@ theorem off_fresh_short_native_tip_after_seed {X : Type*} (N i : ℕ)
   intro x hx
   by_cases hs : ∀ e∈S x,e∈G
   · have hE : canonicalEdge (a x) (v x)∈G.toFinset := List.mem_toFinset.mpr (hs _ (hFocus x hx))
-    simp only [hostSeedIndicator,if_pos hs,one_mul,mul_one]
+    simp only [hostSeedIndicator,ite_eq_left hs,one_mul,mul_one]
     exact off_fresh_short_native_tip_row_upper N i G hActual (a x) (v x) hE (F x)
-  · simp only [hostSeedIndicator,if_neg hs,zero_mul,mul_zero,le_refl]
+  · simp only [hostSeedIndicator,ite_eq_right hs,zero_mul,mul_zero,le_refl]
 
 end
 end JSP960.TrueFourCycle

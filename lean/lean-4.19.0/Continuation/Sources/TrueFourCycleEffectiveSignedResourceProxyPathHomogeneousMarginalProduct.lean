@@ -27,7 +27,7 @@ theorem effective_proxy_homogeneous_left_product_bound
   have hQ (j : Fin L) : 0≤Q j := ENNReal.toReal_nonneg
   have hR (j : Fin L) (hj : j∈B) : T (.inr j)=Q j := by
     unfold T Q
-    rw [effectiveLeftDeadline,if_pos (mem_filter.mp hj).2]
+    rw [effectiveLeftDeadline,ite_eq_left (mem_filter.mp hj).2]
     rfl
   have hA (j : Fin L) (hj : j∈B) : T (.inl j.succ)=Q j := by
     unfold T Q
@@ -38,7 +38,7 @@ theorem effective_proxy_homogeneous_left_product_bound
       _ = (∏ i∈(univ : Finset (Fin (L+1)))\B.image Fin.succ,T (.inl i))*
           (∏ i∈B.image Fin.succ,T (.inl i)) := (prod_sdiff (subset_univ _)).symm
       _ ≤ 1*(∏ i∈B.image Fin.succ,T (.inl i)) := mul_le_mul_of_nonneg_right
-        (prod_le_one (fun i _=>(hT (.inl i)).1) (fun i _=>(hT (.inl i)).2))
+        (prod_le_one₀ (fun i _=>(hT (.inl i)).1) (fun i _=>(hT (.inl i)).2))
         (prod_nonneg (fun i _=>(hT (.inl i)).1))
       _ = _ := by
         rw [one_mul,prod_image]
@@ -51,7 +51,7 @@ theorem effective_proxy_homogeneous_left_product_bound
       _ = (∏ j∈(univ : Finset (Fin L))\B,T (.inr j))*(∏ j∈B,T (.inr j)) :=
         (prod_sdiff (subset_univ _)).symm
       _ ≤ 1*(∏ j∈B,T (.inr j)) := mul_le_mul_of_nonneg_right
-        (prod_le_one (fun i _=>(hT (.inr i)).1) (fun i _=>(hT (.inr i)).2))
+        (prod_le_one₀ (fun i _=>(hT (.inr i)).1) (fun i _=>(hT (.inr i)).2))
         (prod_nonneg (fun i _=>(hT (.inr i)).1))
       _ = _ := by rw [one_mul]; exact prod_congr rfl hR
   have hAll : (∏ i,T i)≤∏ j∈B,(Q j)^2 := by
@@ -61,8 +61,8 @@ theorem effective_proxy_homogeneous_left_product_bound
     simp only [sq,prod_mul_distrib]
   unfold effectiveLeftMarkWeight
   split <;> rename_i H
-  · simpa only [if_pos H] using hAll
-  · simp only [if_neg H,le_refl]
+  · simpa only [ite_eq_left H] using hAll
+  · simp only [le_refl]
 
 /-- Right-only reading is the full reflection of the same
 homogeneous marginal product, not a new set of physical types. -/

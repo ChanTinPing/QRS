@@ -69,8 +69,8 @@ theorem native_adjacent_open_after_true_debt
       refine le_of_eq_of_le ?_ (hOcc w)
       refine Finset.sum_congr rfl fun d _=>?_
       by_cases hM : edge w.v.val d.val∈G
-      · rw [if_pos hM,if_pos hM]
-      · rw [if_neg hM,if_neg hM]
+      · rw [ite_eq_left hM,ite_eq_left hM]
+      · rw [ite_eq_right hM,ite_eq_right hM]
   rw [hLit,abs_mul,abs_of_nonneg (show (0:ℝ)≤4 by norm_num)]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
   have h12 := abs_sub_le (nativeAdjacentSignedContraction G J L)

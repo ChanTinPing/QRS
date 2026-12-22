@@ -50,13 +50,14 @@ theorem native_tetra_greedy_pack_preserves (R : NativeDisabledTetraRoles g os ba
     MeasurePreserving (nativeTetraGreedyPack (B:=B) R d) (PriorityClockLaw.clockMeasure clockMeasure)
       ((Measure.pi fun _ : Fin 3=>clockMeasure).prod
         (Measure.pi fun i : TetraPortKey=>nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d (R.ports i))) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have h := effective_used_named_and_port_lifetimes_preserve
     (fun _ : EffectiveScopedBase g os B ban=>clockMeasure) R.faces R.ports
     (fun e=>effectivePortLifeOnBlock (os:=os) (B:=B) ban e d)
     (fun e=>measurable_effective_port_life_on_block ban e d)
-  simpa only [nativeTetraGreedyPack,nativeEffectivePortLifeLaw,
-    effective_port_life_is_its_block,PriorityClockLaw.clockMeasure] using h
+  unfold nativeTetraGreedyPack nativeEffectivePortLifeLaw
+  simp only [effective_port_life_is_its_block,PriorityClockLaw.clockMeasure]
+  exact h
 
 theorem tetra_past_gate_count_le_three (m : Fin 3→ℝ) (t : ℝ) : pastGateCount m t≤3 := by
   unfold pastGateCount
@@ -77,8 +78,8 @@ theorem native_tetra_bits_equal_packed_off_raw_depth_failure
   classical
   intro H r
   let P : Measure (H→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hTie : ∀ᵐ x ∂P,∀ (j : H) (i : Fin 3),x j≠t i :=
     Filter.eventually_all.mpr (fun j=>Filter.eventually_all.mpr (fun i=>
       Measure.ae_eval_ne (fun _ : H=>clockMeasure) j (t i)))
@@ -99,7 +100,8 @@ theorem native_tetra_bits_equal_packed_off_raw_depth_failure
     intro a _
     rcases hs with ⟨j,rfl⟩|⟨j,rfl⟩
     · exact hFixed _ j
-    · exact fun h=>(Sum.noConfusion (hInj h))
+    · intro h
+      cases hInj h
   let A (i : Fin 3) := namedGateResources g (R.faces i).val
   have hUsed (i : Fin 3) : A i⊆used := by
     intro e he

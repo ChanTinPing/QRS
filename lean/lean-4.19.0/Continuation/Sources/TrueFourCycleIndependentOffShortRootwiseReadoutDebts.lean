@@ -44,7 +44,7 @@ theorem off_short_rootwise_three_debts_abs
     (actual compatible relaxed infinite finite : ℝ) :
     |(actual-compatible)+(compatible-relaxed)+(infinite-finite)| ≤
       |actual-compatible|+|compatible-relaxed|+|infinite-finite| :=
-  (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+  (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
 
 end
 end JSP960.TrueFourCycle

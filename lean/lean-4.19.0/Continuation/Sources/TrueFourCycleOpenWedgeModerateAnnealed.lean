@@ -80,7 +80,7 @@ theorem actual_open_wedge_six_moderate_against_accepted_prefix
     have hit : ∃ i' : I, target i' = target i := ⟨i,rfl⟩
     have hh : Classical.choose hit = i := target.injective (Classical.choose_spec hit)
     unfold replica
-    rw [dif_pos hit,hh]
+    rw [dite_eq_left hit,hh]
   apply decoded_absolute_marked_clock_series Q (fun h=>fake::host g h) os target good' seed seen
     B D n j c 6 2 (2*C*(6*D)+1) 0 replica A hP.le hα (inv_nonneg.mpr hP.le) hβ
     (fun X hX=>hPrice X (hX.trans hCap))

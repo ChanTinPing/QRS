@@ -52,7 +52,7 @@ theorem direct_actual_charge_zero_without_face (n : ℕ) (v : DirectFourLabels n
     constructor
     · change directEnabledResidual (full.toFinset.erase Q.bd) Q.ac _ _ 1+
         directEnabledResidual (full.toFinset.erase Q.ac) Q.bd _ _ 1=0
-      simp [directEnabledResidual,Finset.mem_erase,hU,hW]
+      simp [directEnabledResidual,hU,hW]
     · change nativeDirectNuisanceDiff n (directNamedRoots v) Q.nA _ _ h+
         nativeDirectNuisanceDiff n (directNamedRoots v) Q.nB _ _ h=0
       rw [direct_nuisance_zero_if_unoffered _ _ _ _ _ _ (hNot _ ha),

@@ -66,7 +66,8 @@ theorem actual_stopped_mixed_repair_birth_pair_order
   have hIntro := (H.invoked_legal P hHost).first_legal
   have hRank (u : Fin (firstIntroductions seen (timelineVisits P xs)).length) (v : Bool) :
       L.resourceRank (bornResource L u v) = u.val+1 := by
-    rw [bornResource,L.resourceRank_edge,max_eq_left (L.older u v).le]
+    change L.resourceRank (L.bornEdge u v) = u.val + 1
+    erw [L.resourceRank_edge,max_eq_left (L.older u v).le]
     exact hIntro.rank_of_get u
   have hF := (L.asResourceForest.chainForest marks).depth_strict _ hS.2.1 _ hS.2.2
   change L.resourceRank (bornResource L i b) < L.resourceRank (bornResource L j c) at hF

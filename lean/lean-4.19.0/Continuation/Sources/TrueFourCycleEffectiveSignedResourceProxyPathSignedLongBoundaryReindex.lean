@@ -34,6 +34,7 @@ theorem effective_proxy_signed_boundary_length_shift
   intro L hL K hK hEq
   have hL' := hS L (mem_filter.mp hL).1
   have hK' := hS K (mem_filter.mp hK).1
+  change L-1=K-1 at hEq
   omega
 
 theorem effective_proxy_signed_boundary_long_index_bound
@@ -66,7 +67,7 @@ theorem effective_proxy_signed_long_boundary_reindex
     apply sum_congr rfl
     intro L hL
     unfold effectiveProxySpokeIndexHead
-    simp only [Fin.val_last,or_true,if_true]
+    simp only [Fin.val_last,or_true,ite_true]
     have hLen : L-1+1=L := by have := hS L hL;omega
     rw [hLen]
     split <;> simp
@@ -75,7 +76,7 @@ theorem effective_proxy_signed_long_boundary_reindex
     apply sum_congr rfl
     intro L hL
     unfold effectiveProxySpokeIndexHead
-    simp only [Fin.val_zero,true_or,if_true]
+    simp only [Fin.val_zero,true_or,ite_true]
     have hLen : L-1+1=L := by have := hS L hL;omega
     rw [hLen]
     split <;> simp

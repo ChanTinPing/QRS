@@ -48,7 +48,7 @@ theorem stopped_group_owner_readProgram_eq_clip [DecidableEq I] [DecidableEq K]
     | some z =>
       obtain ⟨i,z⟩ := z
       by_cases hI : i=base q <;>
-        simp only [stopWithGroupOwner,hS,hI,if_true,if_false,queryProgram,Program.run,run,observedRun,
+        simp only [stopWithGroupOwner,hS,hI,ite_true,ite_false,queryProgram,Program.run,run,observedRun,
           groupClip,←ih]
 
 theorem measurableFibers_group_stopped_readProgram
@@ -87,10 +87,10 @@ theorem exact_group_owner_stopped_signed [Fintype Q] [Fintype R]
       (stopped_group_owner_read_properties base kind get (fun _=>none) P).2 hKey hBase
   have hEqP (x : Tape Q R ℝ) :
       physicalSigned key U (fun z=>score z.2) x=score (S.run (fun q=>x (.inr (key q)))) := by
-    simp only [physicalSigned,hNC,if_true,U,readProgram_run]
+    simp only [physicalSigned,hNC,ite_true,U,readProgram_run]
   have hEqL (x : Tape Q R ℝ) :
       logicalSigned key U (fun z=>score z.2) x=score (S.run (fun q=>x (.inl q))) := by
-    simp only [logicalSigned,hNC,if_true,U,readProgram_run]
+    simp only [logicalSigned,hNC,ite_true,U,readProgram_run]
   simpa only [hEqP,hEqL] using h
 
 end JSP960.TrueFourCycle.AnnotatedProgram

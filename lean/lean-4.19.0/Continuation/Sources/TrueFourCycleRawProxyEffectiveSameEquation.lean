@@ -24,8 +24,8 @@ theorem raw_proxy_ref_ordinary_mask_is_effective {E T : Type*}
   · funext e q
     by_cases he : q ∈ row e
     · simp only [rawProxyRefMaskedField,effectiveProxyHistoryMask,effectiveProxyOrdinaryField,
-        effectiveProxyRHS,rawProxyRefOrdinaryOmitted,effectiveProxyOrdinaryOmitted,if_pos he]
-    · simp only [rawProxyRefMaskedField,effectiveProxyHistoryMask,if_neg he]
+        effectiveProxyRHS,rawProxyRefOrdinaryOmitted,effectiveProxyOrdinaryOmitted,ite_eq_left he]
+    · simp only [rawProxyRefMaskedField,effectiveProxyHistoryMask,ite_eq_right he]
 
 theorem native_raw_proxy_reference_field_is_effective (n : ℕ)
     (h : PrefixTrace (lowerCommonSteps n)) (t : ℝ) (x : RawProxyState n h) :

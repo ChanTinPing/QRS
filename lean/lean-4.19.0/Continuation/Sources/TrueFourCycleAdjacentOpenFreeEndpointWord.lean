@@ -32,9 +32,9 @@ theorem adjacent_physical_free_arrival_sum {L : ℕ} (g : Graph) (v : GraphVerte
       ∑ W : Fin L→effectivePhysicalSpoke g v,
         if A w ∧ effectiveWalkTarget u W=w then R W else 0 := by
     by_cases h : A w
-    · simp only [if_pos h,h,true_and,R]
+    · simp only [h,true_and,R]
       exact adjacent_physical_fixed_word_sum g v hSort u w F
-    · simp only [if_neg h,h,false_and,if_false,sum_const_zero]
+    · simp only [h,false_and,ite_false,sum_const_zero]
   simp_rw [hEach]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl

@@ -43,8 +43,7 @@ theorem centered_rim_first_two_eq_pair_cov {W : Type*}
   simp only [show ∀ r, Q.weight r*((x r 0-u)*(x r 1-v)) =
       Q.weight r*(x r 0*x r 1) -
       Q.weight r*x r 0*v - u*(Q.weight r*x r 1)+Q.weight r*(u*v) by intro r; ring,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib, hN, ←Finset.sum_mul, ←Finset.mul_sum,
-    Q.total, one_mul]
+    Finset.sum_add_distrib, Finset.sum_sub_distrib, hN, ←Finset.sum_mul, ←Finset.mul_sum]
   rw [←show u = ∑ r∈Q.outcomes,Q.weight r*x r 0 from rfl,
     ←show v = ∑ r∈Q.outcomes,Q.weight r*x r 1 from rfl]
   ring
@@ -93,7 +92,7 @@ theorem actual_full_off_first_two_eq_open_wedge
     rw [edge_comm a.val v.val,hP]
   have hSecond (r : SuffixRanks all g) :
       nativeRimOffReadout all g a v c d r 1=pind (f∈suffixTerminal all g r) := by
-    simp only [nativeRimOffReadout,nativeRimEdges,Matrix.cons_val_succ,Matrix.cons_val_zero,hOv]
+    simp only [nativeRimOffReadout,nativeRimEdges,hOv]
     exact hP r f
   rw [centered_rim_first_two_eq_pair_cov]
   simp_rw [hFirst,hSecond]
@@ -106,11 +105,11 @@ theorem actual_full_off_first_two_eq_open_wedge
   by_cases hE : Eligible (q::g) T
   · unfold nativeOpenWedgeCovarianceAtPrefix
     dsimp only
-    rw [if_pos ⟨hGood,hnQ,hE⟩,hR]
+    rw [ite_eq_left ⟨hGood,hnQ,hE⟩,hR]
     exact (physical_terminal_pair_cov_rank all g e f).symm
   · have hMiss : e∉g ∨ f∉g := by
       by_contra hn
-      push_neg at hn
+      push Not at hn
       apply hE
       apply eligible_iff_edges.mpr
       intro z hz
@@ -129,7 +128,7 @@ theorem actual_full_off_first_two_eq_open_wedge
     have hZ : nativeOpenWedgeCovarianceAtPrefix n T v.val a.val c.val (fun _=>1) h=0 := by
       unfold nativeOpenWedgeCovarianceAtPrefix
       dsimp only
-      rw [if_neg (fun hx=>hE hx.2.2)]
+      rw [ite_eq_right (fun hx=>hE hx.2.2)]
     rw [hZ]
     rcases hMiss with hl|hr
     · exact suffix_pair_cov_zero_of_missing_left all g e f hl

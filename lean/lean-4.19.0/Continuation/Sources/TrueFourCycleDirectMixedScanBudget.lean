@@ -37,8 +37,13 @@ theorem direct_two_nuisance_mixed_scan_budget
         ls.filter (fun T=>decide (T≠A ∧ T≠B)) ∧
       ((ls.filter fun T=>decide (T≠A)).filter fun T=>decide (T≠B)) =
         ls.filter (fun T=>decide (T≠A ∧ T≠B)) := by
-    constructor <;> rw [List.filter_filter] <;> congr 1 <;>
-      funext T <;> by_cases hA' : T=A <;> by_cases hB' : T=B <;> simp [hA',hB']
+    constructor
+    · rw [List.filter_filter]
+      congr 1
+    · rw [List.filter_filter]
+      congr 1
+      funext T
+      by_cases hA' : T=A <;> by_cases hB' : T=B <;> simp [hA',hB']
   have hp (b : Bool) : 0≤probabilityBit b := by cases b <;> norm_num [probabilityBit]
   have hBare (q r : List Offer) :
       physicalMixedBit g q r e f d=physicalMixedBit g q r e d f := by

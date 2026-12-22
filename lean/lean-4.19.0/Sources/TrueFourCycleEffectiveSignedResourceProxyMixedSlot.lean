@@ -24,10 +24,10 @@ theorem effective_proxy_mixed_slot_payment {I T : Type*} (Ψ : ℝ→ℝ→I→T
   have hκ : 4*|effectiveProxyNeutralSource C t e q|≤8*(∫ s in (0:ℝ)..t,|C s e q|) := by linarith only [hInt,hb]
   have hE : (∫ s in (0:ℝ)..t,|Ψ t s e q|+2*Q*|C s e q|)/Q =
       (∫ s in (0:ℝ)..t,|Ψ t s e q|)/Q+2*(∫ s in (0:ℝ)..t,|C s e q|) := by
-    rw [intervalIntegral.integral_add (hΨ.abs.intervalIntegrable 0 t)
+    rw [intervalIntegral.integral_add (g := fun s => 2 * Q * |C s e q|)
+      (hΨ.abs.intervalIntegrable 0 t)
       ((continuous_const.mul hC.abs).intervalIntegrable 0 t),intervalIntegral.integral_const_mul]
     field_simp [hQ.ne']
-    ring
   rw [hE]
   linarith only [H,hκ]
 

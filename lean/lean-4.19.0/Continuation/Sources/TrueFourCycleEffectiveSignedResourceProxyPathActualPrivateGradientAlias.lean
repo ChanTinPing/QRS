@@ -38,20 +38,20 @@ theorem effective_proxy_canonical_private_is_native_gradient_field
     rw [min_eq_left hb,max_eq_right hb]
   by_cases hUV : u=v
   · simp [nativePrefixGradientField,hUV]
-  · rw [nativePrefixGradientField,if_neg hUV]
+  · rw [nativePrefixGradientField,ite_eq_right hUV]
     by_cases hh : canonicalEdge u.val v.val∈g
-    · rw [dif_pos ⟨hUV,hh⟩]
+    · rw [dite_eq_left ⟨hUV,hh⟩]
       have hH : canonicalEdge (canonicalEdge u.val v.val).1 (canonicalEdge u.val v.val).2∈g := by
         rw [HE]
         exact hh
       unfold degreeGatePhysicalRootPay
-      rw [if_pos hH]
+      rw [ite_eq_left hH]
       refine (degree_gate_cover_limit_is_paired_root
         (canonicalEdge u.val v.val).1 (canonicalEdge u.val v.val).2 base g T hw hH τ K hK).trans ?_
       exact congrArg (fun e : CutEdge g=>Γ.survive (extendMap K) e 1) (Subtype.ext HE)
-    · rw [dif_neg (fun H=>hh H.2)]
+    · rw [dite_eq_right (fun H=>hh H.2)]
       unfold degreeGatePhysicalRootPay
-      rw [if_neg (fun H=>hh (HE ▸ H))]
+      rw [ite_eq_right (fun H=>hh (HE ▸ H))]
 
 #print axioms effective_proxy_canonical_private_is_native_gradient_field
 end

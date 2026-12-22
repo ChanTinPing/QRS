@@ -34,21 +34,20 @@ theorem effective_proxy_duplicate_phase_disintegrate {p q : ℕ}
     unfold f
     split
     · rw [Real.norm_eq_abs,Finset.abs_prod]
-      exact Finset.prod_le_one (fun i _=>abs_nonneg _) (fun i _=>hW i _)
+      exact Finset.prod_le_one₀ (fun i _=>abs_nonneg _) (fun i _=>hW i _)
     · simp
   have hF (z : Fin (p+(q+1))→ℝ) :
       (∏ i,w i (z i)) = (∏ i,L i ((e z).1 i))*(∏ j,R j ((e z).2 j)) := by
     rw [Fin.prod_univ_add]
-    all_goals
-      congr 1
-      · apply Finset.prod_congr rfl
-        intro i _
-        rw [show (e z).1 i=z (Fin.castAdd (q+1) i) from
-          effectiveTapeCoordinateSplit_left finSumFinEquiv z i]
-      · apply Finset.prod_congr rfl
-        intro j _
-        rw [show (e z).2 j=z (Fin.natAdd p j) from
-          effectiveTapeCoordinateSplit_right finSumFinEquiv z j]
+    congr 1
+    · apply Finset.prod_congr rfl
+      intro i _
+      rw [show (e z).1 i=z (Fin.castAdd (q+1) i) from
+        effectiveTapeCoordinateSplit_left finSumFinEquiv z i]
+    · apply Finset.prod_congr rfl
+      intro j _
+      rw [show (e z).2 j=z (Fin.natAdd p j) from
+        effectiveTapeCoordinateSplit_right finSumFinEquiv z j]
   have hI' : Integrable (fun z=>if EffectiveOrderedMarkWindow z (p+(q+1)) 0 U
       then (∏ i,L i ((e z).1 i))*(∏ j,R j ((e z).2 j)) else 0) (Measure.pi fun _=>μ) := by
     simpa only [f,hF] using hI
@@ -64,7 +63,7 @@ theorem effective_proxy_duplicate_phase_disintegrate {p q : ℕ}
   by_cases hy : EffectiveOrderedMarkWindow y (q+1) 0 U
   · have ha : 0≤y 0 := (hy.2 (0:Fin (q+1)) (by simp)).le
     have hab : y 0≤U := (hy.1.1 (0:Fin (q+1)) (by simp)).le
-    rw [if_pos hy,indicator_of_mem (show y∈{x | EffectiveOrderedMarkWindow x (q+1) 0 U} from hy)]
+    rw [ite_eq_left hy,indicator_of_mem (show y∈{x | EffectiveOrderedMarkWindow x (q+1) 0 U} from hy)]
     congr 1
     exact effective_proxy_phase_arm_product_exact L (fun i=>hM _) (fun i=>hW _) ha hab le_rfl
   · simp [hy,indicator]

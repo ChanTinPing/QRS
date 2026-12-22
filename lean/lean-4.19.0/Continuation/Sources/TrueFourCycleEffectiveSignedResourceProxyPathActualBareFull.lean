@@ -39,7 +39,7 @@ theorem effective_proxy_actual_bare_full_bound
     (tendsto_natCast_atTop_atTop (R:=ℝ)))).eventually_le_const hLog
   filter_upwards [hFeat,hRpow,eventually_ge_atTop (1:ℕ)] with N hFeat hRpow hN
   intro g all T hT Γ K J s D hD hg hp hOp u L hLength hLimit A I
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   let δ := (N:ℝ)^(-a)
   let p := 1+δ
   let C := 1+(s:ℝ)*10^s
@@ -61,7 +61,7 @@ theorem effective_proxy_actual_bare_full_bound
     calc
       _ ≤ (Real.exp δ)^(L+1) := pow_le_pow_left₀ (by linarith)
         (by unfold p; simpa only [add_comm] using Real.add_one_le_exp δ) _
-      _ = Real.exp (((L+1:ℕ):ℝ)*δ) := by rw [Real.exp_nat_mul]
+      _ = Real.exp (((L+1:ℕ):ℝ)*δ) := by rw [Real.exp_natCast_mul]
       _ ≤ _ := by rw [←Real.exp_log (by norm_num : 0<(2:ℝ))];exact Real.exp_le_exp.mpr hs
   have hA (i j : I) : 0≤A i j := by unfold A effectivePhysicalLink;split <;> positivity
   have hFlat : ∀ i j : I,|(A^s) i j|≤d :=
@@ -86,7 +86,9 @@ theorem effective_proxy_actual_bare_full_bound
   calc
     _ ≤ (nV*(D*p))*(d*2) :=
       mul_le_mul hMass (mul_le_mul_of_nonneg_left hpow hd) (by positivity) (by positivity)
-    _ = (2*D*C)*p := by unfold d;field_simp [hnV.ne']; ring
+    _ = (2*D*C)*p := by
+      unfold d
+      field_simp [hnV.ne']
     _ ≤ _ := (mul_le_mul_of_nonneg_left hp2 (by unfold C;positivity)).trans_eq (by ring)
 
 #print axioms effective_proxy_actual_bare_full_bound

@@ -125,13 +125,13 @@ theorem actual_capped_nonzero_raw_six_has_finite_owner
       have hVy : ∀ i,v≠ys i := fun i=>hV i.rev
       have hXy : ∀ i,ys i<n := fun i=>hXB i.rev
       have hVerty : faceVerts T={v,ys 0,ys (Fin.last L)} := by
-        rw [hVerts]; ext w; simp [ys,or_comm,or_left_comm]
+        rw [hVerts]; ext w; simp [ys,or_comm]
       have hY : within (conePathVertices v ys) g.toFinset=conePathCore v ys := by simpa [ys] using hAll
       refine ⟨.cone v L ys,native_owned_roster_mem_cone ys hLen hVB hXy,
         ⟨hL,hVy,hVerty,by simpa [ys] using hT,hY,by simpa [ys,coneSpoke] using hF,
           named_abstract_faces_from_indexed_cone v ys hVy⟩,?_,?_⟩
-      · simpa [ys,OwnedMarkedCore.support] using hKnown
-      · simpa [ys,OwnedMarkedCore.support,hAll] using hClear
+      · simpa [P,full,ys,OwnedMarkedCore.support] using hKnown
+      · simpa [P,full,ys,OwnedMarkedCore.support,hAll] using hClear
   · have hz : z∉faceVerts T := by
       intro he
       rw [Finset.insert_eq_of_mem he,faceVerts_card] at hV

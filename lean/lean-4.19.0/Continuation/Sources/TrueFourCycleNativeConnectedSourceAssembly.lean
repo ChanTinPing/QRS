@@ -64,8 +64,8 @@ theorem native_disabled_first_mean_abs_le (n : ℕ) (T : Offer)
     let lab : Fin (Fintype.card (OfferType os)) ≃ OfferType os := (Fintype.equivFin _).symm
     let f := physicalRootFunction lab G (root 0).val (t 0)
     let μ : Measure (Fin (Fintype.card (OfferType os))→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-    letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
     have hb := physicalRootFunction_abs_bound lab G (root 0).val (t 0)
     have hI := integrate_bounded_real μ (measurable_physicalRootFunction lab G (root 0).val (t 0)) 1 hb
     change |∫ x,f x ∂μ| ≤ 1
@@ -105,7 +105,7 @@ theorem native_connected_is_two_original_half_braces (n : ℕ) (T : Offer)
       phys.sum_comp f
     unfold nativeDisabledConnectedAtPrefix nativePhysicalHalfBraceAtPrefix nativeDisabledFirstMeanAtPrefix
     dsimp only
-    rw [if_pos hG,if_pos hG,if_pos hG,if_pos hG]
+    rw [ite_eq_left hG,ite_eq_left hG,ite_eq_left hG,ite_eq_left hG]
     simp only [Function.comp_apply,nativeNeutralHorizons,nativeNeutralRootPerm_zero,
       nativeNeutralRootPerm_one,nativeNeutralRootPerm_two,Matrix.cons_val_zero,
       Matrix.cons_val_one,Matrix.cons_val_two]
@@ -168,7 +168,7 @@ theorem eventually_native_connected_to_effective_source (W : ℝ) :
       _=|D T h+c*D' T h| := by unfold D D' c root' t' R; congr 1; ring
       _ ≤ |D T h| + |c| * |D' T h| := by rw [←abs_mul]; apply abs_add_le
       _≤|D T h|+|D' T h| :=
-        add_le_add_left ((mul_le_mul_of_nonneg_right (native_disabled_first_mean_abs_le n T (root T) (t T) h)
+        add_le_add_right ((mul_le_mul_of_nonneg_right (native_disabled_first_mean_abs_le n T (root T) (t T) h)
           (abs_nonneg _)).trans_eq (one_mul _)) _
   calc
     _≤∑ T∈physicalCompleteOffers n,∑ h∈Q.outcomes,Q.weight h*(|D T h|+|D' T h|) :=

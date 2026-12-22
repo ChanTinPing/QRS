@@ -62,7 +62,7 @@ theorem independent_off_native_lower_tail_of_forecast
     rw [mul_zero] at hTail
     refine squeeze_zero' (Filter.Eventually.of_forall (fun n => hNonneg n (F n))) ?_ hTail
     filter_upwards [eventually_higher_off_forecast_gate_tail 2 (by norm_num)] with n h
-    simpa only [D,F,hostN,show -((2:ℝ)-1) = -1 by norm_num] using h
+    simpa only [D,F,hostN,Function.comp_def,show -((2:ℝ)-1) = -1 by norm_num] using h
   have hLimit := (hB.add hF).add hR
   simp only [add_zero] at hLimit
   let Bad (n : ℕ) (w : PrefixTrace (lowerCommonSteps n)) : Bool :=
@@ -72,7 +72,7 @@ theorem independent_off_native_lower_tail_of_forecast
   filter_upwards [eventually_higher_off_native_density_and_capacity,eventually_ge_atTop (1:ℕ)]
     with n hCap hn
   apply le_trans _ ((finite_prob_or_bound (D n) (fun w=>B n w || F n w) (R n)).trans
-    (add_le_add_right (finite_prob_or_bound (D n) (B n) (F n)) _))
+    (add_le_add_left (finite_prob_or_bound (D n) (B n) (F n)) _))
   apply prob_mono_on
   intro w hw hbad
   by_contra ht

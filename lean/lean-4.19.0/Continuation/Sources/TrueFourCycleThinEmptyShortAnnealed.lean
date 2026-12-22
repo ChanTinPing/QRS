@@ -29,7 +29,7 @@ private theorem off_thin_empty_short_bill_full_harmonic (L : ℕ) :
     rw [←mul_div_assoc,Finset.mul_sum]
     congr 1
     exact Finset.sum_congr rfl (fun i _=>by unfold c W; ring)
-  have h := tendsto_finset_sum (Finset.univ : Finset (OffThinEmptyShortLayout L)) (fun p _=>hCell p)
+  have h := tendsto_finsetSum (Finset.univ : Finset (OffThinEmptyShortLayout L)) (fun p _=>hCell p)
   simp only [Finset.sum_const_zero] at h
   refine h.congr ?_
   intro N
@@ -100,7 +100,7 @@ theorem off_thin_empty_short_actual_abs_annealed
     have hi' : i<lowerCommonSteps N := (mem_Ico.mp hi).2
     have hR : ready N i (D N i) := by
       have h := hN i hi'.le
-      simpa only [D,dif_pos h] using h.choose_spec
+      simpa only [D,dite_eq_left h] using h.choose_spec
     have hC : 0≤C := by unfold C offShortReleaseGradientBound bflSignedWeight; positivity
     have hM : 0<M := by
       have hiR : (i:ℝ)≤(lowerCommonSteps N:ℝ) := by exact_mod_cast hi'.le
@@ -122,7 +122,7 @@ theorem off_thin_empty_short_actual_abs_annealed
     apply off_native_guarded_integrated_cost_bound T H F
       (fun G=>by
         unfold F
-        exact (continuous_finset_sum _ (fun z _=>continuous_const.mul
+        exact (continuous_finsetSum _ (fun z _=>continuous_const.mul
           (longInjective_native_mark_dial_continuous N d G 1 z))).div_const _)
       i 0 (physicalCompleteGraph N)
     intro b hb

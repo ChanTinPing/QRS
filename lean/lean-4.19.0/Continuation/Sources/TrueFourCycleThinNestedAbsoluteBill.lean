@@ -109,12 +109,12 @@ theorem off_thin_guard_restrict_nonnegative (T : Finset Offer)
   | zero =>
     by_cases h : A i G
     · simp [guardedHostMean,h,hAB _ _ h]
-    · simpa only [guardedHostMean,if_neg h] using hPos 0 i G
+    · simpa only [guardedHostMean,ite_eq_right h] using hPos 0 i G
   | succ k ih =>
     by_cases h : A i G
-    · simp only [guardedHostMean,if_pos h,if_pos (hAB _ _ h)]
+    · simp only [guardedHostMean,ite_eq_left h,ite_eq_left (hAB _ _ h)]
       exact div_le_div_of_nonneg_right (Finset.sum_le_sum (fun t _=>ih _ _)) (Nat.cast_nonneg _)
-    · simpa only [guardedHostMean,if_neg h] using hPos (k+1) i G
+    · simpa only [guardedHostMean,ite_eq_right h] using hPos (k+1) i G
 
 def offThinNestedBill (L N i : ℕ) : ℝ :=
   (2*offShortReleaseGradientBound N i/offShortReleaseLiveFloor N i)*offNativeNestedLeftStoppedWidth L N i

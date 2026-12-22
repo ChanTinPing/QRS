@@ -105,7 +105,7 @@ theorem literal_open_frame_preplants_clean_same_actions
   · rw [hS]
     exact Finset.mem_union_right _ hv'
   · have hB : L.parent i b'∈L.backSlots (L.label i) := by
-      rw [L.backSlots_at_birth]
+      erw [L.backSlots_at_birth i]
       cases b' <;> simp
     rcases Finset.mem_union.mp hv' with hA|hB'
     · rcases hLP _ (List.mem_toFinset.mp hA) _ hB with eq|hA'

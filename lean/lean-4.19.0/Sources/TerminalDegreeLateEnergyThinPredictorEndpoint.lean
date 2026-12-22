@@ -58,7 +58,7 @@ theorem degree_gate_proved_thin_actual_pointwise_raw_rate {v : ℝ}
   have heN : e∈physicalCompleteGraph N := Finset.mem_toList.mpr (mem_physicalCompleteEdges.mpr heL)
   let f : CutEdge g := ⟨e,he⟩
   by_cases ht : i<nativeDegreeGridEarly N
-  · rw [if_pos ht,mul_one]
+  · rw [ite_eq_left ht,mul_one]
     have hU := degree_gate_native_unsigned_from_physical_profiles N g base e heG hec heN hG.1 h P (nativeThirdJetC P)
       hh0 hP0 (by unfold nativeThirdJetC nativeThirdJetQ; positivity) M d.lim (d.rows f).2
     have hRaw : |degreeGatePhysicalRawDrift N g base e|≤
@@ -81,7 +81,7 @@ theorem degree_gate_proved_thin_actual_pointwise_raw_rate {v : ℝ}
     calc
       _=(√h)⁻¹*(Real.exp 1*(nativeThirdJetC P+P^2+4*P)/2) := by ring
       _≤_ := (mul_le_mul_of_nonneg_left hB' (by positivity)).trans_eq (by ring)
-  · rw [if_neg ht]
+  · rw [ite_eq_right ht]
     have hTriple : ¬degreeGateTripleLarge N r g := fun h=>hg.2 (Or.inr ⟨le_of_not_gt ht,h⟩)
     have hRoot := degree_gate_moving_late_endpoint_of_data N r g T hw hG.2.2 hTriple M h X P K ζ d hh hX hR hζL
       hζU hSmall hMh le_rfl hPx' hK (by exact_mod_cast hKr) hKP hKQ hKC hKF2 hKZ hKD hKX f

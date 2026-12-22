@@ -35,7 +35,7 @@ theorem off_short_old_joined_ends
       have hRev : (t::a::R).reverse.drop 1=P.reverse++[t] := by
         calc
           _ = (t::(P++[y])).reverse.drop 1 := by rw [←hP]
-          _ = _ := by simp [List.reverse_append,List.append_assoc,List.cons_append]
+          _ = _ := by simp [List.reverse_append,List.cons_append]
       rw [hRev,←List.append_assoc,←List.cons_append,List.getLast?_append_cons]
       simp
   · simp
@@ -55,9 +55,9 @@ theorem off_short_old_actual_distinct_compact_line
     have hh : (a::K).getLast?=some t := by simpa using hLast
     obtain ⟨M,hM⟩ := off_short_old_snoc_of_last (a::K) t hh
     rw [hM] at hK hLen
-    simp only [List.length_append,List.length_singleton,List.length_nil] at hLen
+    simp only [List.length_append,List.length_singleton] at hLen
     refine ⟨M,hK,by omega,?_⟩
-    simp only [List.cons_append,List.length_cons,List.length_append,List.length_singleton,List.length_nil]
+    simp only [List.cons_append,List.length_cons,List.length_append,List.length_nil]
     omega
 
 /-- Shared-exit layout removes the repeated closing start and
@@ -82,8 +82,8 @@ theorem off_short_old_actual_shared_compact_line
       simpa [List.cons_append,List.append_assoc] using hLen
     refine ⟨t,M,hs,?_,?_,hm⟩
     · rw [hs,List.dropLast_append_cons]
-      simp only [List.dropLast_single,List.append_nil]
-    · simp only [List.cons_append,List.length_cons,List.length_append,List.length_singleton,List.length_nil] at hm
+      simp only [List.dropLast_singleton,List.append_nil]
+    · simp only [List.cons_append,List.length_cons,List.length_append,List.length_nil] at hm
       omega
 
 end

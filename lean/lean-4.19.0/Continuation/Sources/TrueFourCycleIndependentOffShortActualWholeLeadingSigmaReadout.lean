@@ -48,16 +48,16 @@ theorem off_short_actual_whole_leading_row_sigma_readout
   apply Finset.sum_congr rfl
   intro b hb
   by_cases hOk : B≤k ∧ k+1+a+b≤J ∧ a≤L ∧ b≤L
-  · rw [offShortActualLeadingSigmaCellSum,dif_pos hOk]
+  · rw [offShortActualLeadingSigmaCellSum,dite_eq_left hOk]
     let E := offShortActualCompatibleSigmaEquiv N d k B L J a b G base τ e hSort hComplete
       hOk.1 hOk.2.1 hD hOk.2.2.1 hOk.2.2.2
-    letI : Fintype (OffShortNativeCompatibleSigma N d a b k G τ e) := Fintype.ofEquiv _ E.symm
+    let : Fintype (OffShortNativeCompatibleSigma N d a b k G τ e) := Fintype.ofEquiv _ E.symm
     let F (z : offShortActualOrderedLengthCell N d k B L J a b G base τ e hSort) :=
       offShortActualNativeLeadingWeight h k z.val
     have hSum := E.sum_comp F
     rw [Finset.univ_eq_attach,Finset.sum_attach] at hSum
     exact hSum.symm
-  · rw [offShortActualLeadingSigmaCellSum,dif_neg hOk]
+  · rw [offShortActualLeadingSigmaCellSum,dite_eq_right hOk]
     apply Finset.sum_eq_zero
     intro z hz
     exfalso

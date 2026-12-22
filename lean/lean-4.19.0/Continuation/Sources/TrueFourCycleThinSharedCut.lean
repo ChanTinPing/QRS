@@ -64,7 +64,7 @@ theorem off_thin_shared_cut_distinct_last_exits (P A B : DegreeGateWord)
     · have hA : P.length < (P ++ (σ,e)::A).length := by simp
       have hB : P.length < (P ++ (σ,f)::B).length := by simp
       refine ⟨hA,hB,?_⟩
-      simp [degreeGateAncestorAt,List.take_append_of_le_length,
+      simp [degreeGateAncestorAt,
         List.getElem_append_right (Nat.le_refl _)]
   · rintro ⟨hA,hB,hEq⟩
     have hPrefix := congrArg Prod.fst hEq

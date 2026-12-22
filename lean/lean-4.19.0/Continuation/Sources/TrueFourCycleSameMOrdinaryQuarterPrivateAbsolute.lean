@@ -75,7 +75,7 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
     by_cases hu : u=v
     · subst v
       rfl
-    · simp only [A,ordinaryThickAdjacencyGram,signedCenter,if_neg hu,if_neg (Ne.symm hu),prefixAdjacency_symm G u v]
+    · simp only [A,ordinaryThickAdjacencyGram,signedCenter,ite_eq_right hu,ite_eq_right (Ne.symm hu),prefixAdjacency_symm G u v]
   have hLS (u v : Fin n) : L u v=L v u := by
     simp only [L,E,W,ordinary_native_private_symm n base G u v,prefixAdjacency_symm G u v]
   have hOcc (v : Fin n) : (∑ u,W v u)=(U v).card := by
@@ -96,7 +96,7 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
       simp [hAD,W,prefixAdjacency,sq_nonneg]
     · change (signedCenter W p u v)^2≤_
       unfold signedCenter
-      rw [if_neg hu,sub_zero]
+      rw [ite_eq_right hu,sub_zero]
       rcases hW u v with hw|hw <;> rw [hw] <;> nlinarith only [hp.le]
   have hAfter (u v : Fin n) : ((A+L) u v)^2≤4*W u v+p^2 := by
     by_cases hu : u=v
@@ -104,7 +104,9 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
       rw [Matrix.add_apply,hAD,hLD,add_zero]
       simp [W,prefixAdjacency,sq_nonneg]
     · have hBA : (A+L) u v=W u v+L u v-p := by
-        simp only [Matrix.add_apply,A,ordinaryThickAdjacencyGram,signedCenter,if_neg hu,sub_zero,W]
+        rw [Matrix.add_apply]
+        change signedCenter W p u v + L u v = _
+        rw [signedCenter,ite_eq_right hu,sub_zero]
         ring
       rw [hBA]
       have hr := abs_le.mp (hE u v)
@@ -177,7 +179,7 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
     · subst v
       simp [hAD]
     · change |signedCenter W p u v|≤2
-      simp only [signedCenter,if_neg hu,sub_zero]
+      simp only [signedCenter,ite_eq_right hu,sub_zero]
       rcases hW u v with hw|hw <;> rw [hw] <;> exact abs_le.mpr ⟨by linarith [hp1,hp.le],by linarith [hp1,hp.le]⟩
   have hRowSq (A' : Matrix (Fin n) (Fin n) ℝ) (f : ℝ) (hf : f∈Set.Icc 0 4)
       (hA' : ∀ u v,(A' u v)^2≤f*W u v+p^2) (u : Fin n) :
@@ -232,7 +234,6 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
       rw [←hk2]
       unfold α
       field_simp [hk0.ne']
-      ring
     have hCost : 4*α*(2*h+6*h+h)=36*P*k := by
       calc
         _ = 36*(α*h) := by ring
@@ -240,7 +241,7 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
     rw [hCost] at hMove
     calc
       _ = |(signedSquare B u v-signedSquare A u v)+signedSquare A u v| := by ring_nf
-      _ ≤ |signedSquare B u v-signedSquare A u v|+|signedSquare A u v| := abs_add _ _
+      _ ≤ |signedSquare B u v-signedSquare A u v|+|signedSquare A u v| := abs_add_le _ _
       _ ≤ _ := by linarith only [hMove,hSq u v hu]
   have hBrow := hRowSq B 4 (by norm_num) hAfter
   have hBD (v : Fin n) : |signedSquare B v v|≤16*d := by
@@ -271,7 +272,7 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
       rcases hW u v with hw|hw
       · simp [hw]
       · simpa only [hw,mul_one] using hα1)
-    exact (abs_add _ _).trans (by linarith only [hSizeA u v,hLt])
+    exact (abs_add_le _ _).trans (by linarith only [hSizeA u v,hLt])
   have hBackRow (u : Fin n) : effectiveProxyRowSquare ((B+(-L)) u)≤16*d := by
     rw [hBack]
     exact hRowSq A 1 (by norm_num) (by simpa only [one_mul] using hBefore) u
@@ -313,14 +314,15 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
     by_cases hu : u=v
     · subst v
       simp [signedCenter,nativePrefixGradientField,hAD,hLD,Matrix.add_apply]
-    · unfold A ordinaryThickAdjacencyGram L E
-      simp only [Matrix.add_apply,signedCenter,if_neg hu,sub_zero,W]
+    · rw [Matrix.add_apply]
+      change _ = R₀ * (signedCenter W p u v + (nativePrefixGradientField n G base u v / R₀ - W u v))
+      simp only [signedCenter,ite_eq_right hu,sub_zero]
       have H : R₀*p=ordinaryNominalCenter n := by unfold R₀; exact div_mul_cancel₀ _ hp.ne'
       rw [show R₀*(prefixAdjacency G u v-p+
           (nativePrefixGradientField n G base u v/R₀-prefixAdjacency G u v)) =
           nativePrefixGradientField n G base u v-R₀*p by field_simp [hR₀.ne']; ring,H]
   unfold ordinaryPrivateC4 ordinaryThickRawScore
-  rw [hCenter,ordinary_signedC4_scale]
+  rw [hCenter,ordinary_signedC4_scale (fun u v => (A+L) u v) R₀]
   change R₀^4*Q≤512*P^3*N^(11/8:ℝ) at price
   have hLow : signedC4 A-Q≤signedC4 B := by
     simpa only [Q,M,l,show (2:ℝ)^2=4 by norm_num] using lower
@@ -338,7 +340,7 @@ theorem ordinary_private_quarter_absolute_from_supported_gram (n r : ℕ) (hn : 
           (pow_nonneg (zero_le_one.trans hP) 3)) (Real.rpow_nonneg hN0.le _))
     apply (le_sub_iff_add_le).mpr
     rw [add_comm]
-    exact (add_le_add_left (neg_le_neg hFull) _).trans (by simpa only [sub_eq_add_neg] using hf)
+    exact (add_le_add_right (neg_le_neg hFull) _).trans (by simpa only [sub_eq_add_neg] using hf)
   · nlinarith only [hb,hPay,price]
 
 #print axioms ordinary_private_quarter_absolute_from_supported_gram

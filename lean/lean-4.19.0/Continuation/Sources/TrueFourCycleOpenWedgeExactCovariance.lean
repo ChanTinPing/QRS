@@ -42,8 +42,8 @@ theorem scan_cons_unused_resource (d : Edge) (g : Graph) (ls : List Offer)
         hErase (T.b,T.c) (by simp [Offer.edges]),
         hErase (T.a,T.c) (by simp [Offer.edges])]
     by_cases hE : Eligible g T
-    · rw [scan,if_pos (hEl.mpr hE),scan,if_pos hE,hRm,ih _ hR]
-    · rw [scan,if_neg (fun hh=>hE (hEl.mp hh)),scan,if_neg hE,ih _ hR]
+    · rw [scan,ite_eq_left (hEl.mpr hE),scan,ite_eq_left hE,hRm,ih _ hR]
+    · rw [scan,ite_eq_right (fun hh=>hE (hEl.mp hh)),scan,ite_eq_right hE,ih _ hR]
 
 theorem physical_root_cons_unused_eq {m : ℕ} {S : Finset Offer}
     (lab : Fin m≃S) (g : Graph) (d e : Edge) (hNo : ∀ T∈S,d∉T.edges)
@@ -82,8 +82,8 @@ theorem root_cov_eq_physical_passive_dummy_braces {m : ℕ} {os : List Offer}
   have hB : F 1=physicalRootFunction lab g b t₂ := physical_root_cons_unused_eq lab g d b hNo hb t₂
   have hD : F 2=fun _=>1 := physical_root_cons_unused_one lab g d hNo t₃
   have hConst : rootTripleConnected clockMeasure (F 0) (F 1) (F 2)=rootCov clockMeasure (F 0) (F 1) := by
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-    letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin m) clockMeasure) := by
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin m) clockMeasure) := by
       unfold PriorityClockLaw.clockMeasure
       infer_instance
     rw [hD]

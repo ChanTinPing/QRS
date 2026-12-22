@@ -107,7 +107,8 @@ theorem effective_mixed_occupied_positive_face_long
     have hh : 0 ≤ min U V := le_min hU hV
     unfold K q
     have hf (s : ℝ) : HasDerivAt (fun t : ℝ=>-t) (-1) s := by
-      simpa using (hasDerivAt_id s).neg
+      change HasDerivAt ((-id) : ℝ → ℝ) (-1) s
+      exact (hasDerivAt_id s).neg
     have hS := intervalIntegral.integral_comp_mul_deriv (a:=0) (b:=min U V)
       (f:=fun s : ℝ=>-s) (f':=fun _=>(-1:ℝ)) (g:=Real.exp) (fun s _=>hf s)
       continuous_const.continuousOn Real.continuous_exp

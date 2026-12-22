@@ -23,7 +23,7 @@ theorem independent_off_bit_sum_bad_conjunction {X : Type*}
     by_cases ha : A w <;> by_cases hb : B w <;> by_cases hc : C w <;> simp [ha,hb,hc]
   rw [eq]
   exact (finite_prob_or_bound D _ _).trans
-    (add_le_add_right (finite_prob_or_bound D _ _) _)
+    (add_le_add_left (finite_prob_or_bound D _ _) _)
 
 def independentOffPrefixLaw (n : ℕ) :=
   prefixLaw (physicalCompleteOffers n) (lowerCommonSteps n) (physicalCompleteGraph n)
@@ -83,7 +83,7 @@ theorem independent_off_native_lower_tail_from_separate_forecasts
       funext w
       exact Bool.decide_congr Iff.rfl
     rw [hEvents]
-    simpa only [A, B, C, not_le] using
+    simpa only [A, B, C, not_le, independentOffPrefixLaw] using
       independent_off_bit_sum_bad_conjunction (independentOffPrefixLaw n) A B C
 
 end

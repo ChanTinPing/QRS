@@ -88,7 +88,7 @@ theorem old_registered_two_edge_focus_is_decoded
       intro h
       have heq : (i,false)=(i,true) := L.birth_code_injective h
       exact Bool.noConfusion (congrArg Prod.snd heq)
-    simp [Finset.card_insert_of_not_mem, hNe]
+    simp [Finset.card_insert_of_notMem, hNe]
 
 variable {g : Graph} {Root : Type*} {B B' : ℕ}
 

@@ -34,7 +34,7 @@ theorem off_short_alias_joined_rim_injective
         have ha : a=y := by simpa [hR] using hm
         have ha' : a'=y := by simpa [hR'] using hm'
         have hT : W=W' := by simpa [hR,hR'] using h2
-        simp [hR,hR',ha,ha',hT]
+        simp [ha,ha',hT]
   exact ⟨h1,by simpa only [List.reverse_reverse] using congrArg List.reverse h3⟩
 
 end JSP960.TrueFourCycle

@@ -17,15 +17,15 @@ theorem off_native_guarded_dial_continuous (T : Finset Offer) (good : ℕ→Grap
   | zero =>
     intro i g
     by_cases h : good i g
-    · simpa only [guardedHostMean,if_pos h] using hF g
-    · simpa only [guardedHostMean,if_neg h] using
+    · simpa only [guardedHostMean,ite_eq_left h] using hF g
+    · simpa only [guardedHostMean,ite_eq_right h] using
         (continuous_const : Continuous (fun _ : ℝ=>(0:ℝ)))
   | succ j ih =>
     intro i g
     by_cases h : good i g
-    · simp only [guardedHostMean,if_pos h]
-      exact (continuous_finset_sum _ (fun t _=>ih (i+1) (removeOffer g t))).div_const _
-    · simpa only [guardedHostMean,if_neg h] using
+    · simp only [guardedHostMean,ite_eq_left h]
+      exact (continuous_finsetSum _ (fun t _=>ih (i+1) (removeOffer g t))).div_const _
+    · simpa only [guardedHostMean,ite_eq_right h] using
         (continuous_const : Continuous (fun _ : ℝ=>(0:ℝ)))
 
 /-- Dial integration commutes with the literal finite stopped
@@ -41,9 +41,9 @@ theorem off_native_guarded_dial_Fubini (T : Finset Offer) (good : ℕ→Graph→
   | succ j ih =>
     intro i g
     by_cases h : good i g
-    · simp only [guardedHostMean,if_pos h]
+    · simp only [guardedHostMean,ite_eq_left h]
       rw [intervalIntegral.integral_div]
-      rw [intervalIntegral.integral_finset_sum (fun t _=>
+      rw [intervalIntegral.integral_finsetSum (fun t _=>
         (off_native_guarded_dial_continuous T good F hF j (i+1) (removeOffer g t)).intervalIntegrable _ _)]
       exact congrArg (fun u : ℝ=>u / ((liveProposals T g).card:ℝ))
         (Finset.sum_congr rfl (fun t _=>ih (i+1) (removeOffer g t)))

@@ -91,7 +91,7 @@ theorem adjacent_open_static_bad_words {L : ℕ}
     · simp only [h,true_and]
       exact adjacent_fixed_static_repeat_of_split A z hd hEntry i.val (j.val-i.val-1) (L-j.val) L
         (by omega) i j rfl (by omega)
-    · simp only [h,false_and,if_false,sum_const_zero]
+    · simp only [h,false_and,ite_false,sum_const_zero]
       positivity
   have hC (i j : Fin (L+1)) : (∑ w : Fin L→I,if Function.Injective (Fin.cons (α:=fun _ : Fin (L+1)=>I) z w) ∧
       i.val+1<j.val ∧ ¬(i.val=0 ∧ j.val=L) ∧ chord ((Fin.cons (α:=fun _ : Fin (L+1)=>I) z w) i) ((Fin.cons (α:=fun _ : Fin (L+1)=>I) z w) j)
@@ -102,9 +102,9 @@ theorem adjacent_open_static_bad_words {L : ℕ}
           (by omega) (by omega) i j rfl (by omega))
       split
       · rename_i hw
-        rw [if_pos ⟨hw.1,hw.2.2.2⟩]
+        rw [ite_eq_left ⟨hw.1,hw.2.2.2⟩]
       · exact ite_nonneg (hF w) le_rfl
-    · simp only [h,false_and,and_false,if_false,sum_const_zero]
+    · simp only [h,false_and,and_false,ite_false,sum_const_zero]
       positivity
   exact (adjacent_free_word_pair_union (fun w=>Fin.cons (α:=fun _ : Fin (L+1)=>I) z w) F hF chord hR hC).trans_eq (by ring)
 

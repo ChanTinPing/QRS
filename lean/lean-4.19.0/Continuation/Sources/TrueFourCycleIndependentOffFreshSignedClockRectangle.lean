@@ -40,11 +40,11 @@ theorem off_fresh_signed_clock_rect_eq
     dsimp [f]
     fun_prop
   change (∫ u in (0:ℝ)..S,(-offFreshArmTaylor K (S-u))*offFreshArmTaylor J u)=_
-  rw [hFun,intervalIntegral.integral_finset_sum (fun j _ =>
-    (continuous_finset_sum _ (fun m _=>hf j m)).intervalIntegrable _ _)]
+  rw [hFun,intervalIntegral.integral_finsetSum (fun j _ =>
+    (continuous_finsetSum _ (fun m _=>hf j m)).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl
   intro j _
-  rw [intervalIntegral.integral_finset_sum (fun m _=>(hf j m).intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_finsetSum (fun m _=>(hf j m).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl
   intro m _
   unfold f

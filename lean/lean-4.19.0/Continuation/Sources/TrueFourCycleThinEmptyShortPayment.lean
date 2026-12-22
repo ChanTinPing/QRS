@@ -52,7 +52,7 @@ theorem off_thin_empty_short_bill (r L a b : ℕ) (base : Offer) :
       (show offDeepEta≤1/2 by norm_num [offDeepEta]) i hi').2.2.1
     have hh := (Real.rpow_pos_of_pos (by exact_mod_cast (show 0<N by omega)) _).trans_le hLo
     change 0<(lowerCommonM₀ N-3*(i:ℝ))*wheelCutDensity N (lowerCommonM₀ N) i/6
-    positivity
+    exact div_pos (mul_pos hMass hh) (by norm_num)
   have hCont (G : Graph) : Continuous (F G) := by
     unfold F offNativeRetainedDialScore
     simp only [mul_div_assoc]

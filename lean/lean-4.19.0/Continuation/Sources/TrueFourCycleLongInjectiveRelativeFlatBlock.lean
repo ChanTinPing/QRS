@@ -46,7 +46,7 @@ theorem longInjective_relative_flat_block
     rw [hStep,Matrix.add_apply,Matrix.add_apply]
     calc
       _ ≤ |(K*(K^(m+1)-R^(m+1)-P)) i j|+|(K*P-P) i j|+|(P*R^(m+1)) i j| :=
-        (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+        (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
       _ ≤ L*(2*ε*c*(m:ℝ)*L^m)+ε*c+ε*c*L^m := add_le_add (add_le_add hFirst' (hKP i j)) hLast
       _ ≤ 2*ε*c*((m+1:ℕ):ℝ)*L^(m+1) := by
         have hPow : (1:ℝ)≤L^m := one_le_pow₀ hL

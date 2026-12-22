@@ -74,8 +74,8 @@ theorem off_fresh_native_two_suffix_same_end
       degreeGateWordEnd (degreeGateOrderedState e) W) :
     ∃ v, (offFreshNativeSuffixWalk e i V x).getLast?=some v ∧
       (offFreshNativeSuffixWalk e j W y).getLast?=some v ∧
-      (offFreshNativeSuffixWalk e i V x).Chain' (offFreshPhysicalLink G a) ∧
-      (offFreshNativeSuffixWalk e j W y).Chain' (offFreshPhysicalLink G a) ∧
+      (offFreshNativeSuffixWalk e i V x).IsChain (offFreshPhysicalLink G a) ∧
+      (offFreshNativeSuffixWalk e j W y).IsChain (offFreshPhysicalLink G a) ∧
       degreeGateWordEnd (degreeGateOrderedState e) V=canonicalEdge a v := by
   have hVS := (degree_gate_oriented_take_allowed T e p V i hV).2
   have hWS := (degree_gate_oriented_take_allowed T e p W j hW).2

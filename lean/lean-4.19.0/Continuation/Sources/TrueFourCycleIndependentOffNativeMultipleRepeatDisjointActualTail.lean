@@ -12,7 +12,7 @@ open JSP960.TerminalDegreeAdaptive
 open scoped Classical BigOperators Topology Interval
 noncomputable section
 
-private def offNativeMultiDisjointDepthReady (equal : Bool) (L N i D : ℕ) (base : Offer) : Prop :=
+def offNativeMultiDisjointDepthReady (equal : Bool) (L N i D : ℕ) (base : Offer) : Prop :=
     ∀ d≥D+offShortReleaseCutoff L N+1,∀ dial∈Icc (0:ℝ) 1,
     guardedHostMean (physicalCompleteOffers N) (offShortReleaseGood N)
       (fun G=>offNativeMultiDisjointStoppedScore equal N d L base G dial)
@@ -52,18 +52,18 @@ theorem off_native_multi_disjoint_actual_absolute_tail
     hSum off_short_release_actual_guard_failure ε hε
   · intro N i G
     unfold F offNativeMultiDisjointActualScore
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro u _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro a _
     let d := offNativeMultiDisjointDepth equal L N i base
     let A := offNativeMultiDisjointActualRoster equal N d (k+a) (k+(u-k-a)) k G base
     change Continuous (fun dial => offNativeRetainedDialScore N d G A (offShortReleaseActualGradient N base G) dial)
-    simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-      ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-        (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1))
+    simp only [offNativeRetainedDialScore,mul_div_assoc]
+    exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+      (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1)
   · filter_upwards [off_native_multi_disjoint_actual_stopped_all equal L base,
       off_short_release_actual_gradient_bound,off_short_release_deep_guard_live_lower,
       off_short_release_actual_harmonic_grid,eventually_ge_atTop (12:ℕ)] with N hMom hGrad hLive hGrid hN
@@ -72,7 +72,7 @@ theorem off_native_multi_disjoint_actual_absolute_tail
     have hReady : ∃ D,offNativeMultiDisjointDepthReady equal L N i D base := hMom i hi.le
     have hd : Classical.choose hReady+offShortReleaseCutoff L N+1≤d := by
       unfold d offNativeMultiDisjointDepth
-      rw [dif_pos hReady]
+      rw [dite_eq_left hReady]
     have hWidth := Classical.choose_spec hReady d hd dial hDial
     have hc : 0≤C N i := by unfold C offShortReleaseGradientBound bflSignedWeight; positivity
     let h := wheelCutDensity N (lowerCommonM₀ N) i

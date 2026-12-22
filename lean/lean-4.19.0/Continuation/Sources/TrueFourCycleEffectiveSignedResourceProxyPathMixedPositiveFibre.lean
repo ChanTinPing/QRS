@@ -58,7 +58,7 @@ theorem effective_proxy_mixed_positive_fibre {X : Type*} [Fintype X]
           (mul_le_mul_of_nonneg_left
             (add_le_add (mul_le_mul_of_nonneg_right hα (hp x))
               (mul_le_mul_of_nonneg_right hβ (hq x))) he).trans_eq (by ring)
-      exact (add_le_add_right H _).trans_eq (by ring)
+      exact (add_le_add_left H _).trans_eq (by ring)
 
 #print axioms effective_proxy_mixed_positive_fibre
 end

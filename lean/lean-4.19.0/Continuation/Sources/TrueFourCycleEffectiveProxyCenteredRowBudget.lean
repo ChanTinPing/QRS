@@ -32,7 +32,7 @@ theorem effective_proxy_centered_square_row {V : Type*} [Fintype V]
     _ = (2*U)*(∑ b : V,M a b)+2*(Fintype.card V:ℝ)*q^2 := by
       simp only [sum_add_distrib,←mul_sum,sum_const,card_univ,nsmul_eq_mul]
       ring
-    _ ≤ _ := add_le_add_right (mul_le_mul_of_nonneg_left (hR a) (by positivity)) _
+    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left (hR a) (by positivity)) _
 
 /-- The difference of two centered fields uses the raw marginal delta
 when q is common. Symmetry and zero diagonal survive that centering. -/

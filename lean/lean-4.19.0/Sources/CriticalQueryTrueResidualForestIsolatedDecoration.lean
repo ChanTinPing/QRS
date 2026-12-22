@@ -97,18 +97,18 @@ theorem forest_sample_isolated_decoration_sandwich {n : ℕ} [NeZero n]
   · apply sum_le_sum
     intro g _
     by_cases hg : forestInducedTape G g
-    · simp only [if_pos hg,sliceMean_smul,forest_decorated_finish_slice_linear]
+    · simp only [ite_eq_left hg,sliceMean_smul,forest_decorated_finish_slice_linear]
       rw [mul_left_comm lo]
       exact mul_le_mul_of_nonneg_left (hC g hg).1 (hW g)
-    · simp only [if_neg hg,mul_zero]
+    · simp only [ite_eq_right hg,mul_zero]
       simp [sliceMean]
   · apply sum_le_sum
     intro g _
     by_cases hg : forestInducedTape G g
-    · simp only [if_pos hg,sliceMean_smul,forest_decorated_finish_slice_linear]
+    · simp only [ite_eq_left hg,sliceMean_smul,forest_decorated_finish_slice_linear]
       rw [mul_left_comm hi]
       exact mul_le_mul_of_nonneg_left (hC g hg).2 (hW g)
-    · simp only [if_neg hg,mul_zero]
+    · simp only [ite_eq_right hg,mul_zero]
       simp [sliceMean]
 
 end

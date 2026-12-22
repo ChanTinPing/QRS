@@ -20,7 +20,7 @@ theorem cone_closure_avoids_actual_frontiers
     (v : ℕ) (xs : Fin (L+1)↪ℕ) (hv : ∀ i,v≠xs i) (hL : 2≤L)
     (dir : Bool) (p : Fin (L+1)) :
     conePathClosure xs∉directionalFrontier dir v xs p := by
-  cases dir <;> simp only [directionalFrontier,Bool.false_eq_true,if_false,if_true,
+  cases dir <;> simp only [directionalFrontier,Bool.false_eq_true,ite_false,ite_true,
     coneForwardReach,coneBackwardReach]
   all_goals
     intro h

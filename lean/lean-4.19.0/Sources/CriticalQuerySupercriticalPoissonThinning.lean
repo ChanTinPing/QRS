@@ -26,7 +26,7 @@ theorem native_poisson_split_factor (μ x : ℝ) (a b : ℕ) :
   calc
     _ = Real.exp (-μ) * (μ^a*μ^b*x^a*(1-x)^b) / ((a.factorial:ℝ)*b.factorial) := by
       field_simp
-      linear_combination (Real.exp (-μ)*μ^a*μ^b*x^a*(1-x)^b)*h0
+      linear_combination (μ^a*μ^b*x^a*(1-x)^b)*h0
     _ = _ := by rw [←hExp]; ring
 
 theorem native_poisson_thinning_one_mass (μ x : ℝ) (a : ℕ) :

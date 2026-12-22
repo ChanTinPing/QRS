@@ -78,9 +78,9 @@ theorem restore_actual_single_gate_axis_bound (n : ℕ) (hn : 12≤n) (G : Graph
     refine (mul_le_mul_of_nonneg_left ?_ hQ.le).trans_eq (mul_one _)
     unfold signedCenter
     by_cases huv : u=v
-    · rw [if_pos huv,sub_self,sub_zero]
+    · rw [ite_eq_left huv,sub_self,sub_zero]
       exact hA₁ u v
-    · rw [if_neg huv,sub_zero]
+    · rw [ite_eq_right huv,sub_zero]
       have hAu := (le_abs_self (A u v)).trans (hA₁ u v)
       exact abs_le.mpr ⟨by linarith only [hA u v,hRatio],by linarith only [hAu,hf0]⟩
   have hPair (u v w : Fin n) : |X u v*X v w|≤Q^2 := by

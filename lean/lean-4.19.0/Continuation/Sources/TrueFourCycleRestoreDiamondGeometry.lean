@@ -61,7 +61,7 @@ theorem restore_pair_of_two_labels_unique (V : Finset ℕ) (hV : V.card ≤ 2)
     · exact ha
     · exact hb
   have hC : ({a,b} : Finset ℕ).card = 2 := by
-    rw [card_insert_of_not_mem (by simpa only [mem_singleton] using hab.ne),card_singleton]
+    rw [card_insert_of_notMem (by simpa only [mem_singleton] using hab.ne),card_singleton]
   rw [←hC] at hV
   have hSet := Finset.eq_of_subset_of_card_le hAB hV
   rw [←hSet] at hc hd

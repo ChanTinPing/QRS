@@ -24,7 +24,6 @@ theorem degree_gate_mass_grid_scaled_four (m C : ℝ) (j : ℕ)
   refine (mul_le_mul_of_nonneg_left hS (by positivity)).trans_eq ?_
   dsimp [p]
   field_simp [hm.ne',hj.ne']
-  ring
 
 theorem degree_gate_mass_grid_scaled_square_interval (m C : ℝ) (j k : ℕ)
     (hm : 0<m) (hC : 0≤C) (hjk : j≤k) (hk : 0≤m-3*(k:ℝ)) :
@@ -47,7 +46,6 @@ theorem degree_gate_mass_grid_scaled_square_interval (m C : ℝ) (j k : ℕ)
   refine (mul_le_mul_of_nonneg_left hS (by positivity)).trans_eq ?_
   dsimp [p]
   field_simp [hm.ne']
-  ring
 
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy
 

@@ -77,24 +77,24 @@ theorem eventually_real_tetra_disabled_ordinary_exterior_loss :
   · by_cases hSeed : tetraNamedSeed (V i).val⊆(host g h).toFinset
     · have hOK := And.intro hGood hSeed
       have hChosen := Classical.choose_spec (hHost (host g h) T₀ (V i) (hG h hGood) hSeed (roots i) (t i))
-      simp only [dif_pos hOK,tetraExteriorPrefixMarkerEvent,if_pos hGood,cfg]
-      rw [dif_pos hOK]
+      simp only [dite_eq_left hOK,tetraExteriorPrefixMarkerEvent,cfg]
+      rw [dite_eq_left hOK]
       refine le_of_eq (Finset.sum_congr rfl (fun u _=>?_))
       have hRootEq := funext hChosen.1
       have hGood' : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h := hGood
-      rw [hChosen.2,hRootEq,if_pos hGood']
+      rw [hChosen.2,hRootEq,ite_eq_left hGood']
     · have hNo : ¬(traceGood (nativeC4Strong n) 0 g h ∧
           tetraNamedSeed (V i).val⊆(host g h).toFinset) := fun p=>hSeed p.2
       change ¬(traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h ∧
         tetraNamedSeed (V i).val⊆(host (physicalCompleteGraph n) h).toFinset) at hNo
-      simp only [dif_neg hNo]
+      simp only [dite_eq_right hNo]
       exact Finset.sum_nonneg (fun _ _=>ENNReal.toReal_nonneg)
   · have hNo : ¬(traceGood (nativeC4Strong n) 0 g h ∧
         tetraNamedSeed (V i).val⊆(host g h).toFinset) := fun p=>hGood p.1
     change ¬traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h at hGood
     change ¬(traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h ∧
       tetraNamedSeed (V i).val⊆(host (physicalCompleteGraph n) h).toFinset) at hNo
-    simp only [dif_neg hNo,tetraExteriorPrefixMarkerEvent,if_neg hGood,measure_empty,
+    simp only [dite_eq_right hNo,tetraExteriorPrefixMarkerEvent,ite_eq_right hGood,measure_empty,
       ENNReal.toReal_zero,Finset.sum_const_zero,le_refl]
 
 end

@@ -55,9 +55,13 @@ theorem off_short_native_compatible_graft_mem
     rw [List.length_cons,hV] at h
     exact Nat.add_right_cancel h
   have hfW : DegreeGateWordOfferOK T f.val d z.2.1.1 τ := by
-    simpa only [hgF,hM,hτ] using (degree_gate_direct_roster_spec T d g none m.1 m.2).mp hm
+    have h := (degree_gate_direct_roster_spec T d g none m.1 m.2).mp hm
+    rw [hgF,hM,hτ] at h
+    exact h
   have hfV : DegreeGateWordOfferOK T f.val d z.2.1.2 τ := by
-    simpa only [hgF,hN,←hSame,hτ] using (degree_gate_direct_roster_spec T d g none n.1 n.2).mp hn
+    have h := (degree_gate_direct_roster_spec T d g none n.1 n.2).mp hn
+    rw [hgF,hN,←hSame,hτ] at h
+    exact h
   have hVdepth : z.2.1.2.length<d-k := by omega
   have hfW' : DegreeGateWordOfferOK T f.val (d-D.val.length) ((Q.terminal,Q.leftStart)::Q.left) τ := by
     rw [hU,D.property.1]
@@ -78,14 +82,14 @@ theorem off_short_native_compatible_graft_mem
     (by simpa only [hU,hV'] using fun h=>(Nat.lt_irrefl 1) ((hCut' 1).mp h))
     (by simpa only [offShortTrueNonnested,hU,hV',p.property.2] using hGeom.2)
     (by simpa only [hU,hV'] using hCard)
-    (by simpa only [offShortActualLocalStart,hU,hV'] using D.property.2.2)
+    (by rw [hU,hV']; exact D.property.2.2)
   apply Finset.mem_filter.mpr
   refine ⟨?_,?_,?_⟩
   · simpa only [D.property.1,hU,hV',offShortNativeCompatibleGraft] using hOrig
   · change (((D.val.reverse.map OffNativeTrunkStep.flip).map OffNativeTrunkStep.raw) ++ z.2.1.1).length = k+1+a
-    simp [D.property.1,hW,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+    simp [D.property.1,hW,Nat.add_comm,Nat.add_left_comm]
   · change (((D.val.reverse.map OffNativeTrunkStep.flip).map OffNativeTrunkStep.raw) ++ z.2.1.2).length = k+1+b
-    simp [D.property.1,hV,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+    simp [D.property.1,hV,Nat.add_comm,Nat.add_left_comm]
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

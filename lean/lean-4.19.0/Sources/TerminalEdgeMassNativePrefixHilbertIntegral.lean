@@ -31,10 +31,10 @@ theorem degree_gate_hilbert_integral_family {α τ : Type*} [Fintype α]
     (hBound : ∀ t∈Set.Icc 0 s,(∑ j∈T,‖F j t‖^2)≤B) :
     (∑ j∈T,‖∫ t in (0:ℝ)..s,F j t‖^2)≤s^2*B := by
   refine (sum_le_sum (fun j hj=>degree_gate_euclidean_integral_square s hs (F j) (hF j hj))).trans ?_
-  rw [←mul_sum,←intervalIntegral.integral_finset_sum
+  erw [←mul_sum,←intervalIntegral.integral_finsetSum
     (fun i hi=>((hF i hi).norm.pow 2).intervalIntegrable 0 s)]
   have hCont : Continuous (fun t=>∑ i∈T,‖F i t‖^2) :=
-    continuous_finset_sum _ (fun i hi=>(hF i hi).norm.pow 2)
+    continuous_finsetSum _ (fun i hi=>(hF i hi).norm.pow 2)
   have hInt := integral_mono_on (μ:=volume) hs (hCont.intervalIntegrable 0 s)
     (show IntervalIntegrable (fun _ : ℝ=>B) volume 0 s from continuous_const.intervalIntegrable _ _) hBound
   exact (mul_le_mul_of_nonneg_left hInt hs).trans_eq (by

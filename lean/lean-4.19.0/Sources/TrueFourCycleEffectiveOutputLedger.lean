@@ -1,6 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -48,7 +52,7 @@ theorem effective_closing_support_cancels_flat {V : Type*} [Fintype V]
     _ ≤ (N*h)*(B/N) := by
       rw [nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_right hJ (div_nonneg hB hN.le)
-    _ = B*h := by field_simp; ring
+    _ = B*h := by field_simp
 
 #print axioms effective_output_ledger
 #print axioms effective_closing_support_cancels_flat

@@ -13,7 +13,7 @@ def higherPaletteStep {A : Type*} (B : Set A) (a b : A) : Prop :=
   a=b ∨ a∈B ∧ b∈B
 
 theorem higher_palette_step_trans {A : Type*} (B : Set A) :
-    Transitive (higherPaletteStep B) := by
+    ∀ ⦃a b c⦄, higherPaletteStep B a b → higherPaletteStep B b c → higherPaletteStep B a c := by
   intro a b c ha hb
   rcases ha with rfl|⟨ha,hb₁⟩
   · exact hb

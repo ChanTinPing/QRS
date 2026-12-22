@@ -84,8 +84,8 @@ theorem eventually_adjacent_open_native_retained_short_rows {a v : ℝ}
   obtain ⟨K,law,hK,hPriv,hProb,hCont,hLaw,hCells⟩ := hNative r hist hStrong hGood hHost
   refine ⟨K,law,hK,hPriv,hProb,hCont,hLaw,?_⟩
   intro hG hN u i
-  letI : ∀ e,IsProbabilityMeasure (law e) := hProb
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ e,IsProbabilityMeasure (law e) := hProb
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let I := effectivePhysicalSpoke g u
   let S := adjacentOpenActualShortLengths n
   let N := (n:ℝ)
@@ -130,7 +130,7 @@ theorem eventually_adjacent_open_native_retained_short_rows {a v : ℝ}
     exact mul_nonneg (by positivity) (hP L x)
   have hCov (L : ℕ) (_ : L∈S) (x : AdjacentOpenStarWord g u L) :
       |adjacentOpenPathCovariance (ν L x) 1 1|≤P L x := by
-    letI : ∀ k,IsProbabilityMeasure (ν L x k) := by intro k; cases k <;> infer_instance
+    let : ∀ k,IsProbabilityMeasure (ν L x k) := by intro k; cases k <;> infer_instance
     exact adjacent_open_path_covariance_le_positive_probe (ν L x)
   have hRow := adjacent_open_retained_row_debt g u hD₀.ne' hG law 1 1 S
     (fun L hL=>(hShort L hL).1) i (adjacentOpenPhysicalMissingPair g u i)
@@ -143,8 +143,8 @@ theorem eventually_adjacent_open_native_retained_short_rows {a v : ℝ}
         |(∑ L∈S,∑ x,adjacentOpenNativePhysicalShortCell (D:=D) hist hG hN u i j L x)-
           adjacentOpenCommonRetainedHead n g u law i j| else 0 := by
     by_cases hj : adjacentOpenPhysicalMissingPair g u i j
-    · rw [if_pos hj,if_pos hj,adjacent_open_actual_short_head_physical_sum hD₀.ne' hist hG hN hLengths u i j hj.1]
-    · rw [if_neg hj,if_neg hj]
+    · rw [ite_eq_left hj,ite_eq_left hj,adjacent_open_actual_short_head_physical_sum hD₀.ne' hist hG hN hLengths u i j hj.1]
+    · rw [ite_eq_right hj,ite_eq_right hj]
   simp_rw [hEq]
   let W (L : ℕ) (x : Fin L→I) : AdjacentOpenStarWord g u L := Fin.cons i x
   have hh : _ ≤ ∑ L∈S,∑ x : Fin L→I,F L (W L x) := hRow
@@ -160,7 +160,7 @@ theorem eventually_adjacent_open_native_retained_short_rows {a v : ℝ}
       (∑ x : Fin L→I,if Function.Injective (W L x) ∧ adjacentOpenPhysicalChord (W L x)
         then P L (W L x) else 0)≤
       adjacentOpenCommonShortBill D U L*(42*((L+1:ℕ):ℝ)^2)/D := by
-    simpa only [adjacentOpenPhysicalChord,List.mem_toFinset] using hb.2.1
+    simpa only [adjacentOpenPhysicalChord,List.mem_toFinset] using! hb.2.1
   have hCsum : (∑ x : Fin L→I,|C L (W L x)|)≤8/D := hb.2.2
   unfold adjacentOpenCommonShortDebt
   simp only [F,R,sum_add_distrib,←mul_sum]

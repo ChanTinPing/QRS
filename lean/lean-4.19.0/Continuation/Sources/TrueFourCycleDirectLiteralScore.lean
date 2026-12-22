@@ -106,7 +106,6 @@ theorem native_direct_literal_expected_cells (n : ℕ)
       apply le_of_eq
       apply Finset.sum_congr rfl
       intro h _
-      change Q.weight h*(if good h then score v S h else 0)=_
       by_cases hg : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h <;>
         simp [score,good,hg,Q]
     _ ≤ _ := by

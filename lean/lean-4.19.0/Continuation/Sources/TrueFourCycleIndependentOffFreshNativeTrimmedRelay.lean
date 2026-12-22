@@ -39,12 +39,12 @@ theorem off_fresh_native_trimmed_shared_relay
   have hP₁ : List.IsPrefix [(t,l)] m'.1 := List.prefix_append _ _
   have hP₂ : List.IsPrefix [(t,l)] n'.1 := List.prefix_append _ _
   by_cases h : 0<C ([],t) ∧ C ([],t)≤s
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have J := off_fresh_native_shared_root_relay T d e p C s t l r ht hPair
       hDistinct m' n' hP₁ hP₂ h.1 h.2
     unfold offFreshNativeMixedBit
     simpa only [m',n',H,off_fresh_two_toggle_prepend] using J
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hl : l∈degreeGateFirstChildren e t := by rw [hPair]; simp
     have hM : DegreeGateBelowCandidate e t m' := Or.inr ⟨l,hl,hP₁⟩
     have hN : DegreeGateBelowCandidate e t n' := Or.inr ⟨l,hl,hP₂⟩

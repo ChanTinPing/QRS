@@ -33,8 +33,6 @@ theorem exact_suffix_edge_mass_functional (n : ℕ) (T : Finset Offer) (g : Grap
   intro lab d
   apply integral_priority_with_label lab
   intro e x hx
-  change F (phaseEdgeCount n d g (fun i => (lab i).val)  x) =
-      F (nativeTerminalEdgeMassScore n (suffixTerminal T g (e.trans lab)) )
   unfold phaseEdgeCount c4PhaseOutput nativeTerminalEdgeMassScore suffixTerminal terminalGraph
   rw [phase_order_on_priority_chamber (fun i => (lab i).val) x e hx]
   rfl

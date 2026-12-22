@@ -19,13 +19,13 @@ def directRawGood {os : List Offer} (k : ℕ) (x : OfferType os→ℝ) : Prop :=
 theorem direct_raw_offer_walk_typed {os : List Offer} (k : ℕ) (x : OfferType os→ℝ)
     (h : rawOfferWalkWithin os.toFinset (forwardNamedPrio x) k) :
     ∃ ls : List (OfferType os),ls.length=k ∧
-      ls.Chain' (fun a b=>OfferAdj a.val b.val) ∧ ls.Pairwise (fun a b=>x b<x a) := by
+      ls.IsChain (fun a b=>OfferAdj a.val b.val) ∧ ls.Pairwise (fun a b=>x b<x a) := by
   obtain ⟨ls,hLen,hMem,hChain,hTime⟩ := h
   let lift (T : {T // T∈ls}) : OfferType os := ⟨T.val,hMem T.val T.property⟩
   let out := ls.attach.map lift
   have hOut : out.map Subtype.val=ls := by simp [out,lift,List.map_map,Function.comp_def]
   refine ⟨out,by simpa only [List.length_map] using (congrArg List.length hOut).trans hLen,?_,?_⟩
-  · rw [←hOut,List.chain'_map] at hChain
+  · rw [←hOut,List.isChain_map] at hChain
     exact hChain
   · rw [List.pairwise_map]
     rw [←List.attach_map_subtype_val ls,List.pairwise_map] at hTime
@@ -41,9 +41,9 @@ theorem direct_raw_failure_local (os : List Offer) (k row : ℕ) (hk : 0<k) (hr 
       (os.toFinset.card:ℝ)*(6*(row:ℝ))^k/(k.factorial:ℝ) := by
   classical
   intro μ
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let F : Set (OfferType os→ℝ) := {x | ∃ ls : List (OfferType os),ls.length=k ∧
-      ls.Chain' (fun a b=>OfferAdj a.val b.val) ∧ ls.Pairwise (fun a b=>x b<x a)}
+      ls.IsChain (fun a b=>OfferAdj a.val b.val) ∧ ls.Pairwise (fun a b=>x b<x a)}
   have hS : {x | ¬directRawGood k x}≤ᵐ[μ] F := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os) clockMeasure,
       iid_clock_coordinates_unit (I:=OfferType os)] with x hI hU

@@ -122,7 +122,7 @@ theorem longInjective_accepted_middle_tail
     obtain ⟨D⟩ := H
     let a := ENNReal.ofReal b
     have ha : a.toReal=b := ENNReal.toReal_ofReal hb.1
-    letI : Fact (a≤1) := ⟨by simpa [a] using ENNReal.ofReal_le_ofReal hb.2⟩
+    let : Fact (a≤1) := ⟨by simpa [a] using ENNReal.ofReal_le_ofReal hb.2⟩
     have hStep := longInjective_actual_middle_step_bound n (d i) (q i) D.D (by omega)
       G (sharedBFLD n i) K D.δ D.ρ (Select i G) (grad i G) a
       D.hLower D.hUpper D.hD D.hδ₀ D.hδ₁ D.hρ₀ D.hρ₁ D.hLive D.hGrad D.hRows

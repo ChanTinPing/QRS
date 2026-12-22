@@ -91,7 +91,7 @@ theorem side_actual_cutoff_jump_tail {k N : ℕ} (F : ForwardSideFan k)
     by_cases hQ : Q H
     · have hP : ∃ w,P w H := side_actual_jump_bad_implies_pin F root B hB H hQ.1 hQ.2
       simp [hQ,hP]
-    · simp only [hQ,if_false]
+    · simp only [hQ,ite_false]
       split <;> norm_num
   change guardedHostMean T good (fun H => if Q H then (1:ℝ) else 0) n 0 g ≤ _*C
   refine (guardedHostMean_mono T good _ _ hDom n 0 g).trans

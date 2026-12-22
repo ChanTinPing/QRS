@@ -7,15 +7,14 @@ namespace JSP960.TrueFourCycle
 open MeasureTheory Finset
 open scoped BigOperators
 noncomputable section
-set_option linter.unnecessarySeqFocus false
 
 theorem effective_left_spoke_none {L : ℕ} (marks : Fin L→ℝ) (k : ℕ) (t : ℝ)
     (i : Fin (L+1)) : effectiveLeftDeadline marks k t (.inl i)=none ↔ k < i.val := by
-  by_cases h : i.val = 0 <;> by_cases hk : i.val ≤ k <;> simp [effectiveLeftDeadline,h,hk] <;> omega
+  by_cases h : i.val = 0 <;> by_cases hk : i.val ≤ k <;> simp [effectiveLeftDeadline,h,hk]; omega
 
 theorem effective_left_side_none {L : ℕ} (marks : Fin L→ℝ) (k : ℕ) (t : ℝ)
     (i : Fin L) : effectiveLeftDeadline marks k t (.inr i)=none ↔ k ≤ i.val := by
-  by_cases h : i.val < k <;> simp [effectiveLeftDeadline,h] <;> omega
+  by_cases h : i.val < k <;> simp [effectiveLeftDeadline,h]; omega
 
 theorem effective_right_spoke_none {L : ℕ} (marks : Fin L→ℝ) (k : ℕ) (t : ℝ)
     (i : Fin (L+1)) : effectiveRightDeadline marks k t (.inl i)=none ↔ i.val+k<L := by

@@ -55,7 +55,7 @@ theorem actual_mixed_capped_numeric_geometry
   have hOldMem : L.extra ⊆ K := hEx ▸ hBefore
   have hUnion : L.extra ∪ new = K := Finset.union_sdiff_of_subset hOldMem
   have hk : L.extra.card+new.card=q := by
-    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff hOldMem, hK]
+    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff_of_subset hOldMem, hK]
     have hh := Finset.card_le_card hOldMem
     omega
   have hJ : L.extra.card < q := hEx ▸ hPrev
@@ -130,7 +130,9 @@ theorem actual_mixed_capped_numeric_geometry
   refine ⟨(L.retainedBirths M).card,L.extra.card,new.card,code,G,M,E,hJ,hk,hMC,?_,?_,hBounds.1⟩
   · rw [hUnion] at hCode
     exact hCode
-  · simpa only [hK] using hBounds.2
+  · calc
+      E.card = seed.card + K.card + 2 * ((L.retainedBirths M).card + 1) := hBounds.2
+      _ = _ := by rw [hK]
 
 end
 end JSP960.TrueFourCycle

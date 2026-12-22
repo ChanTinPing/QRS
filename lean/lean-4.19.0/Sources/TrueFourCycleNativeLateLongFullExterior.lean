@@ -45,7 +45,7 @@ theorem eventually_canonical_native_long_full_exterior (W : ℝ) :
           actualNativeLongNamedEffectivePrefixMass n T (k.val+1) v y.val.val
             (canonicalNativeLongNamedCfg n T (k.val+1) v y.val.val (tt k y)) else 0) := by
     intro k
-    split <;> simp_all only [if_pos,if_neg,zero_add,Finset.sum_add_distrib]
+    split <;> simp_all only [zero_add,Finset.sum_add_distrib]
   have h := Finset.sum_congr rfl (fun k (_ : k∈(Finset.univ : Finset (Fin A)))=>hSplit k)
   rw [h,Finset.sum_add_distrib,two_mul]
   exact add_le_add ho hn

@@ -63,7 +63,7 @@ theorem paid_effective_word_probe_one
   | nil => rfl
   | cons a as ih =>
     obtain ⟨hA,hAs⟩ := h
-    simp only [List.length_cons,effectivePathProbe,hA,pathBoolWeight,if_true,ih hAs,mul_one]
+    simp only [List.length_cons,effectivePathProbe,hA,pathBoolWeight,ite_true,ih hAs,mul_one]
 
 theorem effective_two_active_path_flips_pay_both_prefixes
     (D₁ D₂ : ℝ) (pre₁ l₁ r₁ pre₂ l₂ r₂ : List EffectivePathStep) (s t : ℝ)

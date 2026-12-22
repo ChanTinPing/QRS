@@ -30,7 +30,7 @@ theorem closure_full_catalogue_width
     rw [←hE,hRows]
     exact hW f
   · have hEmpty : C.offers e=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro u hu
       have hMem := (mem_physicalCatalog (d::g) S hw' u e).mp hu
       exact h (List.mem_toFinset.mpr (eligible_iff_edges.mp (hw u.val u.property) _ (mem_faceEdges.mp hMem)))

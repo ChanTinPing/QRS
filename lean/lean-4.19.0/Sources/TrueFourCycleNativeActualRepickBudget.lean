@@ -15,7 +15,7 @@ noncomputable section
 variable {L : ℕ}
 
 theorem consecutive_cone_droplast_is_interval (dir : Bool) (xs : List (Fin L))
-    (hChain : xs.Chain' (fun i j=>if dir then j.val=i.val+1 else i.val=j.val+1)) :
+    (hChain : xs.IsChain (fun i j=>if dir then j.val=i.val+1 else i.val=j.val+1)) :
     ∃ lo hi : ℕ, ∀ i : Fin L,i∈xs.dropLast ↔ lo ≤ i.val ∧ i.val ≤ hi := by
   classical
   cases xs with
@@ -35,7 +35,7 @@ theorem consecutive_cone_droplast_is_interval (dir : Bool) (xs : List (Fin L))
         simp only [List.dropLast_eq_take,List.getElem_take]
       have hDP : (a::as).dropLast.length=len := by simp [len]
       cases dir
-      · have hCh : (a::as).Chain' (fun i j=>i.val=j.val+1) := by simpa using hChain
+      · have hCh : (a::as).IsChain (fun i j=>i.val=j.val+1) := by simpa using hChain
         have idx (j : ℕ) (hj : j<(a::as).length) : (a::as)[j].val+j=a.val := by
           cases j with
           | zero => simp
@@ -63,7 +63,7 @@ theorem consecutive_cone_droplast_is_interval (dir : Bool) (xs : List (Fin L))
           have hI := idx j (by simp only [List.length_cons]; dsimp [len] at hj; omega)
           have hJ : j=a.val-i.val := rfl
           omega
-      · have hCh : (a::as).Chain' (fun i j=>j.val=i.val+1) := by simpa using hChain
+      · have hCh : (a::as).IsChain (fun i j=>j.val=i.val+1) := by simpa using hChain
         have idx (j : ℕ) (hj : j<(a::as).length) : (a::as)[j].val=a.val+j := by
           cases j with
           | zero => simp
@@ -93,7 +93,7 @@ theorem actual_cone_incoming_repick_at_most_three_per_job
     {J : Type*} [Fintype J] [LinearOrder J]
     (v : ℕ) (vs : Fin (L+1)↪ℕ) (hv : ∀ i,v≠vs i)
     (dir : J→Bool) (jobs : J→List (Fin L))
-    (hRoute : ∀ j,(jobs j).Chain' (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
+    (hRoute : ∀ j,(jobs j).IsChain (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
     let allGates := Finset.univ.biUnion (fun j=>(jobs j).toFinset)
     ∃ (S : Finset (Fin L)) (pick : S→J),
       (allGates\S).card≤3*Fintype.card J ∧
@@ -116,7 +116,7 @@ theorem actual_cone_incoming_repick_at_most_three_per_job
       (hCovered i.val (Finset.mem_sdiff.mp i.property).1))).2
   have hRole (i : S) : role i.val=dir (pick i) := by
     unfold role canonicalRepickDir
-    rw [dif_pos (hCovered i.val (Finset.mem_sdiff.mp i.property).1)]
+    rw [dite_eq_left (hCovered i.val (Finset.mem_sdiff.mp i.property).1)]
   refine ⟨S,pick,?_,hPick,?_⟩
   · have hDrop : (allGates\avail).card≤Fintype.card J := reachable_gates_missing_incoming_card_le jobs
     have hSeams : (coneSeamDrop avail role).card≤2*Fintype.card J :=

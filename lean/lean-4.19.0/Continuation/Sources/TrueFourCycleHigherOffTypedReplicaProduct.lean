@@ -61,7 +61,7 @@ theorem higher_off_typed_replica_centered_integral {O : Type*} [Fintype O] (s : 
     ∫ x : O→ℝ,(∏ i,(A i x-(∫ y,A i y ∂(PriorityClockLaw.clockMeasure μ))))
       ∂(PriorityClockLaw.clockMeasure μ) := by
   let ν : Measure (O→ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   let G := fun z : (O→ℝ)×(Fin s→O→ℝ) => ∏ i,(A i z.1-A i (z.2 i))
   have hG : Measurable G := by
     unfold G
@@ -86,7 +86,7 @@ theorem higher_off_bounded_typed_replica_integral {O : Type*} [Fintype O] (s : �
     ∫ x : O→ℝ,(∏ i,(A i x-(∫ y,A i y ∂(PriorityClockLaw.clockMeasure μ))))
       ∂(PriorityClockLaw.clockMeasure μ) := by
   let ν : Measure (O→ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   apply higher_off_typed_replica_centered_integral s μ A hMeas
   · intro i
     apply (integrable_const (1:ℝ)).mono' (hMeas i).aestronglyMeasurable
@@ -105,7 +105,7 @@ theorem higher_off_bounded_typed_replica_integral {O : Type*} [Fintype O] (s : �
       have h01Bound (i : Fin s) : |A i z.1-A i (z.2 i)|≤(1:ℝ) :=
         abs_le.mpr ⟨by linarith [(h01 i z.1).1,(h01 i (z.2 i)).2],
           by linarith [(h01 i z.1).2,(h01 i (z.2 i)).1]⟩
-      simpa using Finset.prod_le_prod (s:=Finset.univ)
+      simpa using Finset.prod_le_prod₀ (s:=Finset.univ)
         (g:=fun _ : Fin s=>(1:ℝ)) (fun _ _=>abs_nonneg _) (fun i _=>h01Bound i))
 
 #print axioms higher_off_bounded_typed_replica_integral

@@ -41,13 +41,13 @@ theorem effective_proxy_duplicate_exterior_phase_steps {I : Type*}
     have h₀ : j.succ=effectiveProxyDuplicateRightSlot p k q i.castSucc := by
       apply Fin.ext
       simp only [j,L,EffectiveProxyDuplicateLength,effectiveProxyDuplicateRightSlot,
-        Fin.val_rev,Fin.val_succ,Fin.coe_castSucc,Fin.coe_castLE,Fin.coe_castAdd]
+        Fin.val_rev,Fin.val_succ,Fin.val_castSucc,Fin.val_castLE,Fin.val_castAdd]
       have := i.isLt
       omega
     have h₁ : j.castSucc=effectiveProxyDuplicateRightSlot p k q i.succ := by
       apply Fin.ext
       simp only [j,L,EffectiveProxyDuplicateLength,effectiveProxyDuplicateRightSlot,
-        Fin.val_rev,Fin.val_succ,Fin.coe_castSucc,Fin.coe_castLE,Fin.coe_castAdd]
+        Fin.val_rev,Fin.val_succ,Fin.val_castSucc,Fin.val_castLE,Fin.val_castAdd]
       omega
     change effectiveLinkPhaseRate D z * effectiveLifetimeTransition m r
         (effectiveLinkPhysicalTime D z) (P j.succ) (P j.castSucc) =

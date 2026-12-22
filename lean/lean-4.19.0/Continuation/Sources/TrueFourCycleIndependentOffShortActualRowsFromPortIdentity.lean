@@ -20,7 +20,7 @@ theorem off_short_actual_rows_from_port_readout {v : ℝ} (hv : 0<v) :
       let T := liveProposals (physicalCompleteOffers N) G
       let hw : ∀ τ∈T,Eligible G τ := fun _ h=> (Finset.mem_filter.mp h).2
       let K (u : ℝ) : Matrix (CutEdge G) (CutEdge G) ℝ := fun e f =>
-        (exp ℝ ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e
+        (exp ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e
       ∀ (M d : ℕ) (A : Finset DegreeGateHostMarkedObject) (b q : ℝ)
         (R L : ℕ→CutEdge G→ℝ) (ρ : CutEdge G→ℝ),
         0≤S → 0≤q →

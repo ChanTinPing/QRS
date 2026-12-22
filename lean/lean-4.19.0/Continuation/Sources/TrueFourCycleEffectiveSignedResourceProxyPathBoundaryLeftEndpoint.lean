@@ -70,12 +70,12 @@ theorem effective_proxy_left_empty_endpoint_matrix
       rw [effective_proxy_label_right_step_reverse hk P m r hSym]
       have h₀ : j.succ.rev=i.castSucc.castSucc := by
         apply Fin.ext
-        simp only [j,Fin.val_rev,Fin.val_succ,Fin.coe_castLE,Fin.coe_castSucc]
+        simp only [j,Fin.val_rev,Fin.val_succ,Fin.val_castLE,Fin.val_castSucc]
         have := i.isLt
         omega
       have h₁ : j.castSucc.rev=i.succ.castSucc := by
         apply Fin.ext
-        simp only [j,Fin.val_rev,Fin.val_succ,Fin.coe_castLE,Fin.coe_castSucc]
+        simp only [j,Fin.val_rev,Fin.val_succ,Fin.val_castLE,Fin.val_castSucc]
         have := i.isLt
         omega
       change effectiveLifetimeTransition m r (φ z)
@@ -109,7 +109,7 @@ theorem effective_proxy_left_empty_endpoint_matrix
   change (∑ P,G P)=_
   rw [←e.sum_comp G]
   simp_rw [hOne]
-  rw [←Finset.mul_sum,←intervalIntegral.integral_finset_sum (fun x _=>hI x)]
+  rw [←Finset.mul_sum,←intervalIntegral.integral_finsetSum (fun x _=>hI x)]
   refine congrArg (fun z=>offLifetimeTail (m v) t*z) ?_
   apply intervalIntegral.integral_congr
   intro z _

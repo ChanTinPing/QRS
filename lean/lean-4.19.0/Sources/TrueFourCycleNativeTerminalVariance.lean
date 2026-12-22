@@ -91,7 +91,7 @@ theorem eventually_native_terminal_C4_variance_at_endpoint :
   have hQ0 : 0≤Q := by unfold Q; positivity
   have hB : 0≤nativeTerminalRepivotSum n T g := Finset.sum_nonneg fun i _ =>
     integral_nonneg (fun _ => sq_nonneg _)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have h := actual_suffix_c4_variance_from_cascade n d g (fun j => (lab j).val) clockMeasure hp hP1 hD0 hQ0
     hG.degree hG.codegree cost (fun _ => le_rfl)
   change nativeTerminalC4Variance n T g p≤

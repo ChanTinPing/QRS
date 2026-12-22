@@ -73,7 +73,7 @@ theorem native_c4_distinct_cycle_literal_rim (n : ℕ) (T : Finset Offer) (g : G
       bit (decide (edge x.val y.val∈H))-p := by
     rw [native_c4_mask_eq_sorted n H hH]
     unfold centeredAdjacency
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
     rfl
   obtain ⟨hab,_,had,hbc,_,hcd⟩ := h
   unfold cycleWeight
@@ -111,7 +111,7 @@ theorem true_c4_mean_rim_restore_and_exterior (n : ℕ) (T : Finset Offer) (g : 
     apply Finset.sum_congr rfl
     intro d _
     by_cases h : distinctCycle a b c d
-    · simp only [V,if_pos h]
+    · simp only [V,ite_eq_left h]
       exact native_c4_distinct_cycle_literal_rim n T g p hG r a b c d h
     · simp [V,h]
   unfold mean cycleFold
@@ -127,7 +127,7 @@ theorem true_c4_mean_rim_restore_and_exterior (n : ℕ) (T : Finset Offer) (g : 
           nativeRimRestoreTerm T g p a b c d+nativeRimIndependentOff T g p a b c d+
             nativeRimAdjacentOff T g p a b c d+nativeRimHigherOff T g p a b c d else 0) := by
     by_cases h : distinctCycle a b c d
-    · simp only [V,if_pos h]
+    · simp only [V,ite_eq_left h]
       exact native_rim_internal_off_split T g p a b c d
     · simp [V,h]
   simp only [hS]

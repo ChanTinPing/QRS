@@ -46,14 +46,15 @@ theorem effective_proxy_native_cone_spokes
     apply xs.injective
     rw [←hf i,←hf j,H]
   · intro j D
-    unfold effectivePhysicalLink
-    simp only [Function.Embedding.coeFn_mk,hf]
     have hJ : xs j.castSucc≠xs j.succ := by
       intro H
       have H' := congrArg Fin.val (xs.injective H)
       change j.val = j.val + 1 at H'
       omega
-    simp [hJ,hRi j]
+    exact (show effectivePhysicalLink g u D (f j.castSucc) (f j.succ) = D⁻¹ from by
+      unfold effectivePhysicalLink
+      rw [hf, hf]
+      simp [hJ,hRi j])
 
 theorem effective_proxy_simple_word_preterminal_ne {I : Type*} (k : ℕ)
     (w : Fin (k+3)↪I) :

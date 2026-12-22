@@ -60,7 +60,7 @@ private theorem higher_off_accepted_prefix_abs_rate_from_cells
         simpa only [t,mul_assoc] using mul_le_mul_of_nonneg_left (hCap w hgw) hε.le).trans
         ((le_div_iff₀ hCp).mp hw))
   apply hMark.trans
-  apply add_le_add_left
+  apply add_le_add_right
   calc
     _ ≤ (K*(n:ℝ)^(121/100:ℝ))/t := div_le_div_of_nonneg_right hPaid ht.le
     _ = _ := by

@@ -28,7 +28,7 @@ theorem effective_finite_ordered_arm_mass_succ {k : ℕ}
     change ‖if EffectiveOrderedMarkWindow x (k+1) a b then ∏ i,w i (x i) else 0‖≤1
     split
     · rw [Real.norm_eq_abs,Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>hB i (x i))
+      exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>hB i (x i))
     · simp
   let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (k+1)=>ℝ) 0
   have hPres := measurePreserving_piFinSuccAbove μ (0 : Fin (k+1))
@@ -52,7 +52,7 @@ theorem effective_finite_ordered_arm_mass_succ {k : ℕ}
   change (∫ xs,M (e.symm (z,xs)) ∂μ')=_
   simp_rw [hh]
   by_cases h1 : a<z ∧ z<b
-  · simp only [h1,if_true,M,effective_ordered_arm_window_cons,true_and,
+  · simp only [h1,ite_true,M,effective_ordered_arm_window_cons,true_and,
       Fin.prod_univ_succ,Fin.cons_zero,Fin.cons_succ,effectiveOrderedArmMass]
     rw [←MeasureTheory.integral_const_mul]
     apply MeasureTheory.integral_congr_ae
@@ -62,7 +62,7 @@ theorem effective_finite_ordered_arm_mass_succ {k : ℕ}
         ¬EffectiveOrderedMarkWindow (Fin.cons z xs) (k+1) a b :=
       fun h=>h1 ⟨(effective_ordered_arm_window_cons z xs a b).mp h |>.1,
         (effective_ordered_arm_window_cons z xs a b).mp h |>.2.1⟩
-    simp only [M,hh',if_false,if_neg h1,MeasureTheory.integral_zero]
+    simp only [M,hh',ite_false,ite_eq_right h1,MeasureTheory.integral_zero]
 
 theorem effective_ordered_phase_volume (k : ℕ) {S a b : ℝ}
     (ha : 0≤a) (hab : a≤b) (hb : b≤S) :
@@ -70,7 +70,7 @@ theorem effective_ordered_phase_volume (k : ℕ) {S a b : ℝ}
       (fun _ _=>(1:ℝ)) a b = (b-a)^k/(k.factorial:ℝ) := by
   induction k generalizing b with
   | zero =>
-    simp [effectiveOrderedArmMass,EffectiveOrderedMarkWindow,EffectiveOrderedMarkPrefix,Measure.real,Measure.pi_univ]
+    simp [effectiveOrderedArmMass,EffectiveOrderedMarkWindow,EffectiveOrderedMarkPrefix,Measure.real]
   | succ k ih =>
     rw [effective_finite_ordered_arm_mass_succ _ _ (fun _=>measurable_const)
       (fun _ _=>by norm_num)]
@@ -82,8 +82,8 @@ theorem effective_ordered_phase_volume (k : ℕ) {S a b : ℝ}
             (fun _ _=>(1:ℝ)) a z) := by
       funext z
       by_cases hs : z∈Ioo a b
-      · rw [Set.indicator_of_mem hs,if_pos (show a<z ∧ z<b from hs),one_mul]
-      · rw [Set.indicator_of_not_mem hs,if_neg (show ¬(a<z ∧ z<b) from hs)]
+      · rw [Set.indicator_of_mem hs,ite_eq_left (show a<z ∧ z<b from hs),one_mul]
+      · rw [Set.indicator_of_notMem hs,ite_eq_right (show ¬(a<z ∧ z<b) from hs)]
     have hSub : Ioo a b ⊆ Icc 0 S := fun _ hz=>⟨ha.trans hz.1.le,hz.2.le.trans hb⟩
     rw [hFn,MeasureTheory.integral_indicator measurableSet_Ioo,Measure.restrict_restrict_of_subset hSub,
       ←integral_Ioc_eq_integral_Ioo,←intervalIntegral.integral_of_le hab]

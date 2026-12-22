@@ -55,7 +55,7 @@ theorem effective_proxy_noninduced_word_charge
         exact List.mem_toFinset.mpr (hC x)
       · exact List.mem_toFinset.mpr
           (effective_physical_closed_path_wheel_live N k g D hSort hN x.val e h)
-    rw [hostSeedIndicator,if_pos (fun e he => List.mem_toFinset.mp (hE he))]
+    rw [hostSeedIndicator,ite_eq_left (fun e he => List.mem_toFinset.mp (hE he))]
   refine effective_proxy_sum_embedded_indicator ι
     (fun w=>hostSeedIndicator (effectiveWheelChordEdges w) g) ?_ hLive hK f hF
   intro w
@@ -100,12 +100,12 @@ theorem effective_proxy_actual_occupied_chord_positive_bill
   apply effective_proxy_noninduced_word_charge N k g D hSort hN (by positivity : 0≤(8*(1+2*D)^129)*(D⁻¹)^(k+2)) f
   intro z
   rw [abs_of_nonneg (hNN z)]
-  letI : ∀ x : effectivePhysicalSpoke g z.val.1,IsProbabilityMeasure (law x.val) :=
+  let : ∀ x : effectivePhysicalSpoke g z.val.1,IsProbabilityMeasure (law x.val) :=
     fun x=>inferInstanceAs (IsProbabilityMeasure (law x.val))
-  letI : ∀ x y : effectivePhysicalSpoke g z.val.1,
+  let : ∀ x y : effectivePhysicalSpoke g z.val.1,
       IsProbabilityMeasure (effectiveProxyFullRimLaw g z.val.1 law x y) :=
     fun x y=>effectiveProxyFullRimLaw_isProbability _ _ _ _ _
-  letI : ∀ i,IsProbabilityMeasure (ν z i) := fun i=>by unfold ν;infer_instance
+  let : ∀ i,IsProbabilityMeasure (ν z i) := fun i=>by unfold ν;infer_instance
   apply effective_proxy_uniform_positive_word_amplitude hD (ν z) ht hs
   intro i t' ht'
   cases i with

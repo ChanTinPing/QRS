@@ -64,7 +64,7 @@ theorem fillClockEmbedding_comp {Q Q' : Type*} (emb : Q↪Q') (x : Q→ℝ) :
   funext q
   unfold Function.comp fillClockEmbedding
   have hh : ∃ u,emb u=emb q := ⟨q,rfl⟩
-  rw [dif_pos hh,emb.injective (Classical.choose_spec hh)]
+  rw [dite_eq_left hh,emb.injective (Classical.choose_spec hh)]
 
 set_option maxHeartbeats 2000000 in
 theorem finite_owned_open_cone_first_alias_support [DecidableEq Rep]

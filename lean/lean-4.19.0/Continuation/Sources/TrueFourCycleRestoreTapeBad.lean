@@ -64,7 +64,7 @@ theorem restore_one_bank_zero_or_paid {n : ℕ} (a b c d : Fin n)
     (mixedTrace P k (restoreRimJobs R.edges k x))
   by_cases hS : s=∅
   · exact Or.inl hS
-  · have hp : 1≤s.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hS)
+  · have hp : 1≤s.card := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hS)
     exact Or.inr ⟨hGate.1,hGate.2.2 (fun _=>0),hp⟩
 
 /-- On a clock chart preserving the original one-bank marginal, the

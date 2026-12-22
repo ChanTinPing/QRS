@@ -79,7 +79,7 @@ theorem eventually_fixed_native_double_marginal :
       let g := host G h
       let full := suffixCatalog T g
       have hLive : live⊆within roots g.toFinset := by
-        by_contra! hNo
+        by_contra hNo
         change 0<(if live⊆within roots g.toFinset then _ else 0) at hd
         simp [hNo] at hd
       have hEdge : e∈g.toFinset := (Finset.mem_filter.mp (hLive he)).1
@@ -115,7 +115,7 @@ theorem eventually_fixed_native_double_marginal :
             (native_no_pivot_in_suffix g A.pivot hA) (native_no_pivot_in_suffix g B.pivot hB)
           unfold full g at hOff
           unfold g at hLive
-          have hz : d h=0 := by simp only [d,if_pos hLive,hOff,sub_self,abs_zero]
+          have hz : d h=0 := by simp only [d,ite_eq_left hLive,hOff,sub_self,abs_zero]
           exact False.elim ((ne_of_gt hd) hz))
   have expand (X : NativeNonincidentTemplate n roots e live)
       (HX : ∀ h : PrefixTrace H,good h→NativeTerminalEndpoint n nativeC4CutA T (host G h))
@@ -135,7 +135,7 @@ theorem eventually_fixed_native_double_marginal :
         rw [X.rootsEq]
         exact Finset.union_subset hL.2.1 (native_pivot_faceEdges_within _ _ _ hL.2.2 X.pivIn)
       have hK' : X.config _ (HX h hL.1) he' hL.2.1 hL.2.2=K :=
-        Option.some.inj (by simpa only [cfg,dif_pos hL] using hK)
+        Option.some.inj (by simpa only [cfg,dite_eq_left hL] using hK)
       subst K
       exact ⟨hg,hL.2.2,he',hf',hS,hDif⟩
     · simp [cfg,hL] at hK
@@ -145,8 +145,8 @@ theorem eventually_fixed_native_double_marginal :
       (j : Fintype (ClockWithout off)) (U V : PrefixTrace H→(ClockWithout off→ℝ)→Prop) (h : ∀ w x,U w x→V w x) :
       mixedClockMass Q (fun _=>@PriorityClockLaw.clockMeasure _
         (@Subtype.fintype I (fun u=>u≠off) (fun u=>@instDecidableNot (u=off) (Classical.propDecidable _)) _)
-        clockMeasure) U ≤
-      mixedClockMass Q (fun _=>@PriorityClockLaw.clockMeasure _ j clockMeasure) V := by
+        clockMeasure) (fun w=>{x | U w x}) ≤
+      mixedClockMass Q (fun _=>@PriorityClockLaw.clockMeasure _ j clockMeasure) (fun w=>{x | V w x}) := by
     rw [Subsingleton.elim j
       (@Subtype.fintype I (fun u=>u≠off) (fun u=>@instDecidableNot (u=off) (Classical.propDecidable _)) _)]
     unfold mixedClockMass

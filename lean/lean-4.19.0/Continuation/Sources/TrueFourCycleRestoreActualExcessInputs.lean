@@ -58,8 +58,15 @@ theorem restore_registered_one_bank_gate_tail (A : ℝ) :
           ≤(n:ℝ)^(-A) := by
   filter_upwards [eventually_higher_off_actual_masked_clock_tail A] with n h
   intro a b c d w hw L
-  dsimp only [L]
-  rw [restore_external_suffix_eq_registered_roster]
+  let Bound (os : List Offer) : Prop :=
+    ((PriorityClockLaw.clockMeasure clockMeasure)
+      {x : OfferType os × Fin 1→ℝ | ¬higherOffTerminalClockGate (nativeTerminalDepth n) x}).toReal
+        ≤(n:ℝ)^(-A)
+  change Bound L
+  have hL : L = higherOffNativeRoster (physicalCompleteOffers n)
+      (host (physicalCompleteGraph n) w) (restoreRimVertices a b c d) :=
+    restore_external_suffix_eq_registered_roster _ _ _ _ _ _
+  rw [hL]
   exact h w hw (restoreRimVertices a b c d) (restore_rim_labels_card a b c d) 1 (by omega) (by norm_num)
 
 /-- The only prefix dichotomy used for the first-excess integral is the
@@ -92,7 +99,7 @@ theorem eventually_restore_literal_packet_on_guard :
   intro w hw hF
   have h : traceGood (nativeC4Strong n) 0 g w ∧ restoreRimSeed (host g w) a b c d=F := ⟨hw,hF⟩
   unfold cfg
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact ⟨_,rfl⟩
 
 end

@@ -332,7 +332,7 @@ theorem literal_old_paid_bank_chronology_and_actual_rows_physical_parent
   have hAgree := actual_old_logical_scopes_agree_on_same_type_in_each_retained_phase hinit seed seen ban D hD hB
     J x select hGet (fun _ hA=>(hRoot' _ hA).1) (fun _ hA=>(hRoot' _ hA).2)
     hCanon hAll hBan old hOld hClean j b (c T) a (o T) hbRead htRead hSameType
-  change job.get (o U)<J[(phase (owner T)).val].get (o T)
+  change job.get (o U)<(J.get (phase (owner T))).get (o T)
   rw [hOwner]
   exact hAgree ▸ hOrder
 

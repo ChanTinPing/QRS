@@ -65,7 +65,7 @@ theorem native_warning_surviving_vertex_sends (t : ℕ) (u v : V)
         (((nativePeelNeighbours G u).erase v).filter (fun w=>nativePeelWarning G d t w u=true))=
         (((nativePeelNeighbours G u).filter (fun w=>nativePeelWarning G d t w u=true)).erase v) := by
       ext w
-      simp [and_assoc,and_left_comm]
+      simp [and_assoc]
     rw [he]
     have hC := pred_card_le_card_erase (s:=(nativePeelNeighbours G u).filter
        (fun w=>nativePeelWarning G d t w u=true)) (a:=v)
@@ -86,7 +86,7 @@ theorem native_warning_neighbor_matches_survivor (t : ℕ) (u v : V)
     simp only [nativePeelWarning,decide_eq_true_eq] at h
     have he : (((nativePeelNeighbours G v).erase u).filter (fun w=>nativePeelWarning G d t w v=true))=F.erase u := by
       ext w
-      simp [F,and_assoc,and_left_comm]
+      simp [F,and_assoc]
     rw [he] at h
     have hc := card_erase_add_one hm
     refine mem_filter.mpr ⟨mem_univ _,?_⟩

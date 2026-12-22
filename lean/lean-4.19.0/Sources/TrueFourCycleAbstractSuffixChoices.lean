@@ -43,11 +43,13 @@ theorem mem_suffixWords_iff (row : List A → Finset A)
     | nil => simp [suffixWords,respectsSuffix,Finset.mem_biUnion]
     | cons x w =>
       simp only [suffixWords,respectsSuffix,Finset.mem_biUnion,Finset.mem_map,
-        Function.Embedding.coeFn_mk,List.cons.injEq,ih]
+        ih]
       constructor
-      · rintro ⟨z,hz,w',hw,rfl,rfl⟩
+      · rintro ⟨z,hz,w',hw,he⟩
+        change z :: w' = x :: w at he
+        obtain ⟨rfl,rfl⟩ := List.cons.inj he
         exact ⟨hz,hw⟩
-      · exact fun h => ⟨x,h.1,w,h.2,rfl,rfl⟩
+      · exact fun h => ⟨x,h.1,w,h.2,rfl⟩
 
 theorem suffixWords_card_le (row : List A → Finset A) (B : ℕ)
     (hRow : ∀ pre, (row pre).card ≤ B)
@@ -110,7 +112,7 @@ theorem mixed_prefix_and_abstract_suffix_mass
     obtain ⟨_,hxw⟩ := mem_iUnion.mp hw
     exact hSupport j h w x hxw
   · intro j h hh hok
-    letI : IsFiniteMeasure (clock h) := hFinite h
+    let : IsFiniteMeasure (clock h) := hFinite h
     calc
       _ ≤ ∑ w ∈ S j h, (clock h (covers j h w)).toReal :=
         measureReal_biUnion_finset_le _ _

@@ -4,7 +4,7 @@ public import TrueFourCycleEffectiveSignedResourceProxyPathLogSquareTail
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
-open Set Finset MeasureTheory
+open Set Finset
 open scoped BigOperators
 noncomputable section
 
@@ -23,7 +23,7 @@ theorem effective_proxy_shifted_positive_phase_tail
   have hEq : ((s ×ˢ t).filter fun p=>p.1+p.2+o≤M)=
       ((s ×ˢ t).filter fun p=>p.1+p.2≤M-o) := by
     ext p
-    simp only [mem_filter]
+    simp only [Finset.mem_filter]
     constructor <;> rintro ⟨hp,H⟩ <;> exact ⟨hp,by omega⟩
   have hBound (p : ℕ×ℕ) (hp : p∈s ×ˢ t) :
       |f p|≤effectiveFactorialLengthWeight (C*U) (C*V) p := by

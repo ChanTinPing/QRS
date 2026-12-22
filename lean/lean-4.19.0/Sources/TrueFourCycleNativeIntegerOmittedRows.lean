@@ -25,7 +25,7 @@ theorem omitted_row_uniform_upper_from_perturbed_catalog
     (n : ℕ) {D r δ B P : ℝ}
     (hD : 0<D) (hr0 : 0<r) (hr : r≤1/4) (hδ : 0≤δ) (hB : 0≤B) (hP : 0≤P)
     (hE : ∀ s∈Icc 0 (normalizedFinalTime D),
-      ‖NormedSpace.exp ℝ ((-s) • physicalTransition g os.toFinset hw D)‖≤P)
+      ‖NormedSpace.exp ((-s) • physicalTransition g os.toFinset hw D)‖≤P)
     (hCount : ∀ e,(((physicalCatalog g os.toFinset hw).offers e).card:ℝ)/D≤B)
     (hForce : ∀ e,|1-(((physicalCatalog g os.toFinset hw).offers e).card:ℝ)/D|≤δ)
     (hMin : ∀ e,2≤((physicalCatalog g os.toFinset hw).offers e).card)
@@ -66,7 +66,7 @@ theorem eventually_banned_omitted_rows_from_base_semigroup {a : ℝ} (ha : 0<a) 
       ∀ D δ J P : ℝ,x^a≤D→D≤x→0≤δ→δ≤x^(-a)→0≤J→J≤x^(a/4)→
         0≤P→P≤x^(a/16)→
         (∀ s∈Icc 0 (normalizedFinalTime D),
-          ‖NormedSpace.exp ℝ ((-s) • physicalTransition g full _hwF D)‖≤P) →
+          ‖NormedSpace.exp ((-s) • physicalTransition g full _hwF D)‖≤P) →
         (∀ e : CutEdge g,((incidence (full\sub.toFinset) e.val).card:ℝ)≤J) →
         (∀ e : CutEdge g,|((incidence full e.val).card:ℝ)-D|≤δ*D) →
         ∀ n : ℕ,8*Real.exp 1*D≤n →

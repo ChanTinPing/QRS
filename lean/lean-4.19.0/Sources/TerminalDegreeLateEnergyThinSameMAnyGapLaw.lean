@@ -43,7 +43,7 @@ theorem actual_static_sameM_TV_one_of_prefix_law_C4_gap
   intro r hr
   apply mul_le_mul_of_nonneg_left _ ((t4RankN n).weight_nonneg r hr)
   by_cases hh : nativeC4PrefixSuffixMeanRatio n r<2+δ'
-  · have h : nativeC4PrefixSuffixMeanRatio n r<2+δ := hh.trans_le (add_le_add_left (min_le_left δ 1) 2)
+  · have h : nativeC4PrefixSuffixMeanRatio n r<2+δ := hh.trans_le (add_le_add_right (min_le_left δ 1) 2)
     simp [bit,hh,h]
   · simp [bit,hh]; split <;> norm_num
 

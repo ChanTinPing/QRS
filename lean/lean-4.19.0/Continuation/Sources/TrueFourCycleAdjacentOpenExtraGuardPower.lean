@@ -37,7 +37,7 @@ theorem native_adjacent_open_tail_of_guarded_power
   refine native_adjacent_open_tail_of_remaining_debts Z ?_ ?_ ε hε
   · intro δ hδ
     have hPow : Tendsto (fun n : ℕ=>C*(n:ℝ)^(-σ)) atTop (𝓝 0) := by
-      simpa only [mul_zero] using
+      simpa only [mul_zero] using!
         ((tendsto_rpow_neg_atTop hσ).comp
           (tendsto_natCast_atTop_atTop (R:=ℝ))).const_mul C
     have hSmall := hPow.eventually (eventually_lt_nhds hδ)
@@ -55,13 +55,13 @@ theorem native_adjacent_open_tail_of_guarded_power
       intro h _ hh
       by_cases hg : keep n h=true
       · have hz : δ*(n:ℝ)^(3/2:ℝ)≤C*(n:ℝ)^(3/2-σ) := by
-          simpa only [Z,if_pos hg] using of_decide_eq_true hh
+          simpa only [Z,ite_eq_left hg] using of_decide_eq_true hh
         exact (not_le_of_gt he hz).elim
       · simp [Bool.eq_false_of_not_eq_true hg]
   · filter_upwards [hB] with n hN
     intro h hh
     by_cases hg : keep n h=true
-    · simpa only [Z,if_pos hg] using hN h hh hg
+    · simpa only [Z,ite_eq_left hg] using hN h hh hg
     · have hF : 0≤F n h := abs_nonneg _
       have hR : 0≤nativeAdjacentGenuineTransferDebt n h := abs_nonneg _
       change F n h≤4*(nativeAdjacentGenuineTransferDebt n h+Z n h)

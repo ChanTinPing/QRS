@@ -81,7 +81,7 @@ theorem eventually_restore_actual_cell_mean_comparison :
     have hg : traceGood (nativeC4Strong n) 0 g w := hK'.1
     have hEq : A w={y | restorePaidExcess a b c d T (host g w) F F.card D η R y} := by
       ext y
-      simp only [A,hg,true_and,hR,Set.mem_setOf_eq]
+      simp only [A,hg,true_and,hR,Set.mem_ofPred_eq]
       constructor
       · rintro ⟨R',hE,hPaid⟩
         exact (Option.some.inj hE).symm ▸ hPaid

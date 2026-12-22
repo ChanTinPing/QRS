@@ -35,11 +35,11 @@ theorem eventually_annealed_native_edge_mass_variance {u a : ℝ} (hu : 0<u) (ha
   have hOne (h : PrefixTrace H) :
       (if keep h then nativeTerminalEdgeVariance n T (host g h) else 0)≤ (1/2:ℝ)*S+F h := by
     by_cases hk : keep h
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have hC := hRep T (host g h) (hKeep h hk).2
       refine (native_terminal_edge_variance_le_repivot n T (host g h)).trans ?_
-      exact (mul_le_mul_of_nonneg_left hC (by norm_num : (0:ℝ)≤1/2)).trans_eq (by dsimp [F,S,N]; rw [if_pos hk]; ring)
-    · simp only [F,if_neg hk,add_zero]
+      exact (mul_le_mul_of_nonneg_left hC (by norm_num : (0:ℝ)≤1/2)).trans_eq (by dsimp [F,S,N]; rw [ite_eq_left hk]; ring)
+    · simp only [F,ite_eq_right hk,add_zero]
       positivity
   have hN : 2≤N := by change (2:ℝ)≤(n:ℝ); exact_mod_cast hn
   have hN0 : 0<N := by linarith
@@ -61,7 +61,7 @@ theorem eventually_annealed_native_edge_mass_variance {u a : ℝ} (hu : 0<u) (ha
       Finset.sum_le_sum (fun h hh => mul_le_mul_of_nonneg_left (hOne h) (Q.weight_nonneg h hh))
     _ = (1/2:ℝ)*S+(∑ h∈Q.outcomes,Q.weight h*F h) := by
       simp only [mul_add,Finset.sum_add_distrib,←Finset.sum_mul,Q.total,one_mul]
-    _ ≤ (1/2:ℝ)*S+N^(-12:ℝ) := add_le_add_left hHigh' _
+    _ ≤ (1/2:ℝ)*S+N^(-12:ℝ) := add_le_add_right hHigh' _
     _ ≤ _ := by change (1/2:ℝ)*S+N^(-12:ℝ)≤S; linarith only [hR]
 
 #print axioms eventually_annealed_native_edge_mass_variance

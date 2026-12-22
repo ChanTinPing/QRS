@@ -55,9 +55,11 @@ theorem degree_late_arbitrary_cut_local_cavity_min_fuel {a η : ℝ} (ha : 0<a) 
   have hR := hr.eventually (Iio_mem_nhds (show (0:ℝ)<1/4 by norm_num))
   have hγ : Tendsto (fun N : ℕ=>Real.exp ((N:ℝ)^(-a/4))/(1-(N:ℝ)^(-a/4))) atTop (𝓝 1) := by
     have hr' : Tendsto (fun N : ℕ=>(N:ℝ)^(-a/4)) atTop (𝓝 0) := by
-      simpa only [neg_div] using hr
-    simpa only [Real.exp_zero,sub_zero,div_one] using (Real.continuous_exp.continuousAt.tendsto.comp hr').div
+      simpa only [neg_div, Function.comp_def] using hr
+    have hQuotient := (Real.continuous_exp.continuousAt.tendsto.comp hr').div
       (tendsto_const_nhds.sub hr') (by norm_num : (1:ℝ)-0≠0)
+    rw [Real.exp_zero, sub_zero, div_one] at hQuotient
+    exact hQuotient
   have hg := hγ.eventually (Iio_mem_nhds (show (1:ℝ)<26/25 by norm_num))
   filter_upwards [hsem,hSt,hLog,hD4,hR,hg,eventually_ge_atTop (12:ℕ)] with N hSem hSmall hLogN hDN hRN hG hn
   intro g os hw x H D ε hPool hsort hbound hrow hwheel Root iF iD iN d minFuel hd B
@@ -91,7 +93,7 @@ theorem degree_late_arbitrary_cut_local_cavity_min_fuel {a η : ℝ} (ha : 0<a) 
       hC hFr hMin ?_ (by norm_num) (by norm_num)
       (by simpa only [Set.mem_Iio] using hG) (by change 2*r<3*r; linarith) ?_⟩
   · have hB : (B:ℝ)/D≤2 := (div_le_iff₀ hD0).mpr (Nat.floor_le (by positivity))
-    exact (add_le_add_right (mul_le_mul_of_nonneg_left (add_le_add_left
+    exact (add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add_right
       (mul_le_mul_of_nonneg_right hB (by positivity)) _) (by positivity)) _).trans_lt hBd.2.2.2.2
   · change 3*r≤1
     linarith

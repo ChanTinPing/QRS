@@ -59,7 +59,7 @@ theorem off_short_native_nested_injective_no_intervening_birth
   by_contra hne
   have hp := (hMono p (degreeGateBirthParent u) W hW).2 hne
   rw [degree_gate_child_top t p hChild] at hp
-  exact hp.not_le hLe
+  exact not_le_of_gt hp hLe
 
 /-- Direct readout of the immediate-child parent omission; the
 prefix may be arbitrary, but the candidate type equals the last

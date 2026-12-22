@@ -71,7 +71,7 @@ theorem effective_proxy_actual_square_rate_small {v : ℝ}
       _ = _ := by rw [Real.rpow_one];ring
   calc
     _ ≤ 6*N^(1/1000+7/8:ℝ)+8910*N^(-(3*sharedCutEta/2):ℝ)*N^(1+4*v) := by
-      apply add_le_add_left
+      apply add_le_add_right
       rw [mul_assoc 8910 (effectiveLinkPhysicalProfile D 1)]
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hMid (by norm_num : (0:ℝ)≤8910)) (Real.rpow_nonneg hn0.le _)

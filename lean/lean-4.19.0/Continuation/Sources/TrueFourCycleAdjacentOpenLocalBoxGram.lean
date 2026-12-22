@@ -30,8 +30,8 @@ theorem adjacent_open_masked_local_box_swap {n : ℕ}
       (∑ d∈openWedgeFourthLabels w.v w.a w.c,if nativeAdjacentOpenMask G w d then f d else 0)≤E := by
     refine (Finset.sum_le_sum (g:=f) (fun d _=>?_)).trans ?_
     · by_cases hM : nativeAdjacentOpenMask G w d
-      · rw [if_pos hM]
-      · rw [if_neg hM]
+      · rw [ite_eq_left hM]
+      · rw [ite_eq_right hM]
         exact abs_nonneg _
     · exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         (fun d _ _=>abs_nonneg _)).trans (h w)

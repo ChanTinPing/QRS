@@ -24,7 +24,7 @@ theorem vertexColour_seed_iff {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
   unfold vertexColour
   by_cases h : x ∈ L.initial
   · simp [h]
-  · simp only [h,if_false,false_iff]
+  · simp only [h,ite_false,false_iff]
     split <;> simp
 
 theorem vertexColour_at_birth {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
@@ -33,7 +33,7 @@ theorem vertexColour_at_birth {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
   classical
   unfold vertexColour
   have hi : ∃ j, L.label j = L.label i := ⟨i,rfl⟩
-  rw [if_neg (birth_label_not_initial L i),dif_pos hi]
+  rw [ite_eq_right (birth_label_not_initial L i),dite_eq_left hi]
   have h := L.labelInj (Classical.choose_spec hi)
   rw [h]
 
@@ -105,7 +105,7 @@ def actualOrdinaryColourGeometry {m : ℕ} (L : BirthLog m) (T : Offer)
     (h0 : L.extra = ∅) (hI : L.initial = faceVerts T) (hS : L.seed = faceEdges T)
     (d : SeedTag L.seed) : OrdinaryColourGeometry ℕ (SeedTag L.seed) where
   Adj x y := edge x y ∈ L.ordinary
-  symm := by intro x y h; simpa [edge_comm y x] using h
+  symm := ⟨fun x y h => by simpa [edge_comm y x] using h⟩
   seeds := L.initial
   colour := vertexColour L h0 d
   ends := fun a => edgeEnds a.val

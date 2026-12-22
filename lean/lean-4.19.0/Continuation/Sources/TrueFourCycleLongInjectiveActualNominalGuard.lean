@@ -28,7 +28,7 @@ theorem longInjective_trace_good_add_sublist
     | none => exact List.Sublist.refl _
     | some t =>
       simp only [JSP960.BookSingleSurvival.PrefixMixture.advance, removeOffer]
-      letI : BEq Edge := instBEqEdge_removalProcess
+      let : BEq Edge := instBEqEdge_removalProcess
       exact (List.erase_sublist (α:=Edge)).trans
         ((List.erase_sublist (α:=Edge)).trans (List.erase_sublist (α:=Edge)))
 
@@ -137,7 +137,7 @@ theorem longInjective_native_nominal_trace_guard (base : Offer) :
       (fun x=> ((!U x) || (U x && !V x)) || (V x && !W x)) (by
         intro x _ hx; cases hU : U x <;> cases hV : V x <;> simp_all)
     exact hSplit.trans ((finite_prob_or_bound P _ _).trans
-      ((add_le_add_right (finite_prob_or_bound P _ _) _).trans
+      ((add_le_add_left (finite_prob_or_bound P _ _) _).trans
         (by dsimp only [Function.comp_apply]; linarith only [hS,hB,hW])))
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

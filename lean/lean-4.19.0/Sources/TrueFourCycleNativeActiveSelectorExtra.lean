@@ -80,7 +80,7 @@ theorem actual_selector_disagreement_and_active_effective_flip_pay_joint_extra
   have hI := selector_mismatch_with_declared_active_mark_forces_joint_extra hinit hOld hCa hSubset
     hCanon hAll hRoots ban hBan r₁ r₂ h₁ h₂ hw₁ hw₂ hLocal hB hDepth hNewDepth ho hPath
     (hRaw.trans hSame.symm) (fun h=>hDistinct (h.trans hTarget))
-  exact ⟨d,p,mark,hPath,hTarget,hLength,Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hI)⟩
+  exact ⟨d,p,mark,hPath,hTarget,hLength,Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hI)⟩
 
 end
 end JSP960.TrueFourCycle

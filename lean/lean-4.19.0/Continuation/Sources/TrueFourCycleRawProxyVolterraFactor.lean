@@ -1,7 +1,10 @@
 module
 
 -- Unverified source: no absolute-continuity assumptions on the error density.
-public import Mathlib
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-! A continuous-history integrating factor. The source enters as an
@@ -28,8 +31,8 @@ theorem raw_proxy_volterra_factor (y k : ℝ→ℝ) (hy : Continuous y) (hk : Co
       (hk.mul hy).continuousAt).const_add B
   have hP (s : ℝ) :
       HasDerivAt P (Real.exp (-K s)*(k s*(y s-Z s))) s := by
-    have h := ((hK s).neg.exp).mul (hZ s)
-    convert h using 1
+    have hNegK : HasDerivAt (fun x => -K x) (-k s) s := (hK s).neg
+    convert hNegK.exp.mul (hZ s) using 1
     ring
   have hAnti : AntitoneOn P (Icc (0:ℝ) u) := by
     refine antitoneOn_of_deriv_nonpos (convex_Icc _ _)

@@ -23,7 +23,10 @@ theorem higher_off_same_native_bin_roster {n : ℕ} (T : Finset Offer) (G : Grap
     have hM : U∈(suffixCatalog T G).toFinset := List.mem_toFinset.mpr hU
     rw [show (suffixCatalog T G).toFinset=liveProposals T G by simp [suffixCatalog]] at hM
     exact (Finset.mem_filter.mp hM).1
-  simp [higherOffInternalMask, hT, nativeRimInternal, higherOffSeen]
+  apply Bool.eq_iff_iff.mpr
+  simp only [nativeRimInternal, Bool.not_eq_true', decide_eq_true_eq, decide_eq_false_iff_not]
+  exact not_congr ⟨fun h => (Finset.mem_filter.mp h).2,
+    fun h => Finset.mem_filter.mpr ⟨hT, h⟩⟩
 
 theorem higher_off_native_bin_passive {n : ℕ} (T : Finset Offer) (G : Graph)
     (v : HigherOffTuple n) (seed : Finset Edge) (hSeed : seed=within (higherOffSeen v) G.toFinset)

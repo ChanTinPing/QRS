@@ -80,7 +80,7 @@ theorem off_short_fresh_actual_removed_column
       (if k<B then A k else 0)+(if J<k+1+a+b then A k else 0)+Z k := by
     by_cases hHead : k<B
     · simp only [offShortFreshActualRemovedWords,show ¬B≤k by omega,false_and,not_false_eq_true,
-        Finset.filter_true_of_mem (fun _ _=>True.intro),if_pos hHead]
+        Finset.filter_true_of_mem (fun _ _=>True.intro),ite_eq_left hHead]
       change A k ≤ _
       have hZ : 0≤Z k := mul_nonneg hq (mul_nonneg (by positivity) (degree_gate_fork_mass_pos h hh' a b (k+1)))
       have hA : 0≤A k := Finset.sum_nonneg fun e _=>mul_nonneg (by positivity) (hPos k)
@@ -88,7 +88,7 @@ theorem off_short_fresh_actual_removed_column
     · by_cases hUpper : J<k+1+a+b
       · simp only [offShortFreshActualRemovedWords,show ¬k+1+a+b≤J by omega,and_false,
           false_and,not_false_eq_true,Finset.filter_true_of_mem (fun _ _=>True.intro),
-          if_neg hHead,if_pos hUpper,zero_add]
+          ite_eq_right hHead,ite_eq_left hUpper,zero_add]
         change A k ≤ A k+Z k
         have : 0≤Z k := mul_nonneg hq (mul_nonneg (by positivity) (degree_gate_fork_mass_pos h hh' a b (k+1)))
         linarith
@@ -103,7 +103,7 @@ theorem off_short_fresh_actual_removed_column
           exact Finset.mem_filter.mpr ⟨hW,⟨j,
             (off_short_old_label_lt_length W s j hj').trans_eq
               (off_short_true_back_to_root_legal hw e k s W hW).1,hj'⟩⟩
-        simp only [if_neg hHead,if_neg hUpper,zero_add]
+        simp only [ite_eq_right hHead,ite_eq_right hUpper,zero_add]
         unfold Z
         rw [←off_short_fresh_actual_port_bad_bank_card hw s k,Nat.cast_sum,Finset.sum_mul,Finset.mul_sum]
         exact Finset.sum_le_sum fun e _=>

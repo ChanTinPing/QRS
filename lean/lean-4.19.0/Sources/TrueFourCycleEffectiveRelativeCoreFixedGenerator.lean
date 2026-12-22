@@ -35,7 +35,7 @@ theorem effective_core_zero_initial_fixed_duhamel {V : Type*}
     (hZ : ContinuousOn z (Icc 0 S)) (hF : ContinuousOn F (Icc 0 S))
     (h0 : z 0=0)
     (hDeriv : ∀ s∈Ioo 0 S,HasDerivAt z (A (z s)+F s) s)
-    (hOp : ∀ s∈Icc 0 S,‖NormedSpace.exp ℝ (s • A)‖≤P)
+    (hOp : ∀ s∈Icc 0 S,‖NormedSpace.exp (s • A)‖≤P)
     (hErr : ∀ s∈Icc 0 S,‖F s‖≤E) :
     ‖z S‖≤P*S*E := by
   have h := degree_gate_signed_duhamel_residual A z (fun _=>0) (fun _=>0) F S P E

@@ -25,7 +25,7 @@ theorem effective_proxy_duplicate_length_bill
     | zero => simp
     | succ n ih =>
       rw [Finset.sum_range_succ]
-      refine (add_le_add_right ih _).trans ?_
+      refine (add_le_add_left ih _).trans ?_
       rw [pow_succ y n]
       have hp : 0≤y^n := pow_nonneg hy _
       have hx : 0≤y^n*y*(1-2*y) := mul_nonneg (mul_nonneg hp hy) (by linarith)

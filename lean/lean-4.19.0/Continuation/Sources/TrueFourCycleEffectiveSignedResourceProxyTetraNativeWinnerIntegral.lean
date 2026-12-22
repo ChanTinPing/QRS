@@ -25,7 +25,7 @@ theorem effective_tetra_native_zero_win_integral
       (1-effectiveProxyTetraRival1 P R x-effectiveProxyTetraRival1 P W x+
         effectiveProxyTetraRival2 P R W x) := by
   intro Ω
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let E := {w : ((Fin 3→ℝ)×(TetraPortKey→ℝ)) | winsGate tetraGreedyResources w.1 w.2 0 ∧ w.1 0<t}
   let F := effectiveTetraWinnerSet ∩ {w : (ℝ×ℝ×ℝ)×EffectiveTetraOtherLives | w.1.1<t}
   let G := Prod.map (fun x : Fin 3→ℝ=>(x 0,x 1,x 2)) effectiveTetraForgetOwnSeed
@@ -45,7 +45,6 @@ theorem effective_tetra_native_zero_win_integral
     exact (Measure.ae_prod_iff_ae_ae hEvt).2 (Filter.Eventually.of_forall (fun _=>hSeal))
   have hEq : E =ᵐ[Ω] G⁻¹'F := by
     filter_upwards [hs] with w hw
-    apply propext
     change (_ ∧ w.1 0<t) ↔ (_ ∧ w.1 0<t)
     constructor
     · rintro ⟨h,g⟩

@@ -26,15 +26,15 @@ theorem effective_occupied_abs_integral_le (μ : Measure X) (M : Matrix I I ℝ)
     _ = ∫ x,effectiveOccupiedAbs M (A x) ∂μ := by
       simp_rw [←MeasureTheory.integral_const_mul]
       unfold effectiveOccupiedAbs
-      rw [MeasureTheory.integral_finset_sum univ]
+      rw [MeasureTheory.integral_finsetSum univ]
       · apply Finset.sum_congr rfl
         intro i _
-        rw [MeasureTheory.integral_finset_sum univ]
+        rw [MeasureTheory.integral_finsetSum univ]
         exact fun j _=>(hA i j).abs.const_mul _
       · intro i _
-        exact integrable_finset_sum _ (fun j _=>(hA i j).abs.const_mul _)
+        exact integrable_finsetSum _ (fun j _=>(hA i j).abs.const_mul _)
     _ ≤ _ := integral_mono_ae
-      (integrable_finset_sum _ fun i _=>integrable_finset_sum _ fun j _=>(hA i j).abs.const_mul _)
+      (integrable_finsetSum _ fun i _=>integrable_finsetSum _ fun j _=>(hA i j).abs.const_mul _)
       hB h
 
 #print axioms effective_occupied_abs_integral_le

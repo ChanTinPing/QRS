@@ -22,7 +22,7 @@ theorem effective_proxy_signed_word_cut_zero {L : ℕ} (hL : 0<L)
   constructor
   · intro hW
     unfold effectiveProxySignedWordCut
-    simp only [if_true, sum_filter]
+    simp only [ite_true, sum_filter]
     have hA (k : Fin (L+1)) : ¬effectiveProxySpokeIndexHead L d₀ d₂ k :=
       fun hk => (not_lt_of_ge hW) (h₁ k hk)
     have hB (j : Fin L) : ¬effectiveProxyFaceIndexHead L d₁ j :=
@@ -30,7 +30,7 @@ theorem effective_proxy_signed_word_cut_zero {L : ℕ} (hL : 0<L)
     simp [hA,hB]
   · intro hW
     unfold effectiveProxySignedWordCut
-    simp only [Bool.false_eq_true,if_false,sum_filter]
+    simp only [Bool.false_eq_true,ite_false,sum_filter]
     have hA (k : Fin (L+1)) : effectiveProxySpokeIndexHead L d₀ d₂ k :=
       by
         by_contra hk

@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveMeetingMatrixRecovered
+import Mathlib.Tactic.NoncommRing
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -48,7 +49,7 @@ theorem effective_positive_word_relative (ls : List (Matrix I I ℝ × Matrix I 
       conv_lhs => rw [H]
       refine (abs_add_le _ _).trans ?_
       rw [abs_of_nonneg (hcn i j)]
-      exact (add_le_add_right (hRel c hc i j) _).trans_eq (by ring)
+      exact (add_le_add_left (hRel c hc i j) _).trans_eq (by ring)
     have hP₀ (i j : I) : 0≤(c.2*B₀) i j := by
       rw [Matrix.mul_apply]
       exact Finset.sum_nonneg (fun k _=>mul_nonneg (hcn i k) (hP k j))

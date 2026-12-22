@@ -23,7 +23,7 @@ theorem ordinary_distinct_gradient_budget (A S : V→V→ℝ)
       |∑ j,if i≠a ∧ i≠b ∧ j≠a ∧ j≠b ∧ i≠j then A a i*A i j*A j b else 0|
         ≤S a i*K := by
     by_cases hi : i=b
-    · simp only [hi,ne_eq,not_true_eq_false,false_and,and_false,if_false,sum_const_zero,abs_zero]
+    · simp only [hi,ne_eq,not_true_eq_false,false_and,and_false,ite_false,sum_const_zero,abs_zero]
       exact mul_nonneg (hS a b) hK
     · refine (abs_sum_le_sum_abs _ _).trans ?_
       calc
@@ -77,7 +77,7 @@ theorem ordinary_distinct_c4_jump_budget (A B S : V→V→ℝ)
   have hT' : |signedC4 B-signedC4 A-(1/2:ℝ)*W|≤(3/4:ℝ)*K*L^2 := hT
   have hTriangle : |signedC4 B-signedC4 A|≤
       |signedC4 B-signedC4 A-(1/2:ℝ)*W|+|(1/2:ℝ)*W| := by
-    convert abs_add (signedC4 B-signedC4 A-(1/2:ℝ)*W) ((1/2:ℝ)*W) using 1
+    convert abs_add_le (signedC4 B-signedC4 A-(1/2:ℝ)*W) ((1/2:ℝ)*W) using 1
     ring
   have hSum := hTriangle.trans (add_le_add hT' hLin)
   linarith only [hSum]
@@ -97,7 +97,7 @@ theorem ordinary_supported_envelope_rows (W : V→V→ℝ) (a q d h : ℝ)
   · intro i
     change (∑ j, (a*W i j+q))≤_
     rw [sum_add_distrib,←mul_sum,sum_const,nsmul_eq_mul,card_univ]
-    exact add_le_add_right (mul_le_mul_of_nonneg_left (hRow i) ha) _
+    exact add_le_add_left (mul_le_mul_of_nonneg_left (hRow i) ha) _
   · intro i j hij
     have hCol : (∑ k,W k j)≤d := by simpa only [hSym j] using hRow j
     have hPt (k : V) :
@@ -111,7 +111,7 @@ theorem ordinary_supported_envelope_rows (W : V→V→ℝ) (a q d h : ℝ)
     linarith only [h1,h2,h3]
   · intro i j k l
     have hb (u v : V) : S u v≤a+q := by
-      exact add_le_add_right (by simpa only [mul_one] using mul_le_mul_of_nonneg_left (hW u v).2 ha) q
+      exact add_le_add_left (by simpa only [mul_one] using mul_le_mul_of_nonneg_left (hW u v).2 ha) q
     have hP (u v : V) : 0≤S u v := add_nonneg (mul_nonneg ha (hW u v).1) hq
     rw [pow_two]
     exact mul_le_mul (hb j k) (hb l i) (hP _ _) (add_nonneg ha hq)

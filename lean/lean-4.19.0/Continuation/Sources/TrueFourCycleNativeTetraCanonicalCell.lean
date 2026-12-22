@@ -195,14 +195,14 @@ theorem eventually_actual_native_canonical_tetra_cell :
         unfold nativeTetraCanonicalOwnCell nativeTetraCanonicalEffectiveCell
           nativeTetraDisabledFullExteriorAtPrefix
         dsimp only
-        rw [if_pos hGood,dif_pos hT,if_pos ⟨hGood,hT⟩,dif_pos ⟨hG,hV⟩,
-          dif_pos ⟨hGood,hLive⟩]
+        rw [ite_eq_left hGood,dite_eq_left hT,ite_eq_left ⟨hGood,hT⟩,dite_eq_left ⟨hG,hV⟩,
+          dite_eq_left ⟨hGood,hLive⟩]
         have hR' : (fun i=>nativeSeedScanRoot all (2*q) hT (roots i))=
             fun i=>nativeTerminalRoot (g:=G) (os:=os) (2*q)
               ⟨(roots i).val,hLive ((nativeTetraCanonicalEdgeRoots T z hz hTB roots i).property)⟩ :=
           hStart.symm.trans hExtRoot
         rw [hR'] at hLocal
-        exact hLocal.trans (add_le_add_left hRawCost _)
+        exact hLocal.trans (add_le_add_right hRawCost _)
       · have hBad : ¬ (NativeTerminalEndpoint n nativeC4CutA all G ∧
             (OwnedMarkedCore.tetra z.val).valid T G (roots 0).val) := fun hh=>hV hh.2
         simpa [nativeTetraCanonicalOwnCell,nativeTetraCanonicalEffectiveCell,g,G,all,hGood,hT,

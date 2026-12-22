@@ -74,12 +74,12 @@ theorem off_fresh_native_exponent_is_pooled_length
                   DegreeGateSharedIndex L R i from by simp [off_fresh_shared_index_succ],hk]
               omega
             have hLow := ih (L,a) (R,b) (k-1) (by simpa using hm) (by simpa using hn)
-              (by simp only [Prod.fst,List.length_cons] at hkm ⊢; omega)
-              (by simp only [Prod.fst,List.length_cons] at hkn ⊢; omega)
+              (by simp only [List.length_cons] at hkm ⊢; omega)
+              (by simp only [List.length_cons] at hkn ⊢; omega)
               hCut
-            simp only [offFreshNativeSignedExponent,if_pos rfl,Prod.fst,List.length_cons]
+            simp only [offFreshNativeSignedExponent,List.length_cons]
             rw [hLow]
-            simp only [Prod.fst,if_true]
+            simp only [ite_true]
             omega
           · have hOne : k=1 := by
               have hNot : ¬ DegreeGateSharedIndex ((t,l)::L) ((t,r)::R) 1 := by

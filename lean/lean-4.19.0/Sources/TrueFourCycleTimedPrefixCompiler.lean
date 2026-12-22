@@ -54,7 +54,7 @@ theorem compile_timed_prefix_uses_full_lane_before_marks
       (timedEarly ls t).filterMap (timedBareCore root P ls) := by
   have hSub : (timedEarly ls t).Sublist ls := List.filter_sublist
   rw [timed_core_compile root P _ (hSort.sublist hSub)]
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro e he
   have ht : e.1 < t := of_decide_eq_true ((List.mem_filter.mp he).2)
   have h := privateTimedBefore_nested P ls ht.le

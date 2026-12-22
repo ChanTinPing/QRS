@@ -22,6 +22,18 @@ local instance : DecidableEq Offer := Classical.decEq _
 variable {Root : Type*} {g : Graph} {os : List Offer} {B L d : ℕ}
 local instance (ban : Finset Offer) : DecidableEq (ScopeKeys g os B ban Bool) := Classical.decEq _
 
+private theorem combined_exterior_payment_depth
+    (L b s old fresh retained deep : ℕ)
+    (hNamed : L ≤ old+fresh+114) (hDepth : b+s-443 ≤ retained+deep) :
+    L+b+s-557 ≤ old+retained+fresh+deep := by
+  apply Nat.sub_le_iff_le_add.mpr
+  calc
+    L+b+s = L+(b+s) := Nat.add_assoc _ _ _
+    _ ≤ (old+fresh+114)+(retained+deep+443) :=
+      Nat.add_le_add hNamed (Nat.sub_le_iff_le_add.mp hDepth)
+    _ = old+retained+fresh+deep+(114+443) := by ac_rfl
+    _ = _ := rfl
+
 set_option maxHeartbeats 26000000 in
 theorem literal_actual_long_chart_admits_a_single_paid_plan_physical_parent
     (hinit : ∀ T∈os,Eligible g T)
@@ -137,7 +149,7 @@ theorem literal_actual_long_chart_admits_a_single_paid_plan_physical_parent
   have hDepth := tetra_exterior_fixed_payment_depth M.card b s S.card l w.length hM (hb ▸ hOldBudget) hS
   have hK : Fintype.card K=(deepPrivateSlots l w.length).card := Fintype.card_coe _
   rw [hK]
-  omega
+  exact combined_exterior_payment_depth L b s old.card fresh.card S.card _ hNamedBudget hDepth
 
 end
 end JSP960.TrueFourCycle

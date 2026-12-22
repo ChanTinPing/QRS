@@ -32,7 +32,7 @@ theorem recordedConeRoute.nonfinal_port_has_invocation
   | cons z ls ih =>
     obtain ⟨j,o⟩ := z
     obtain ⟨hi,hK,hTail⟩ := hR
-    simp only [List.map_cons,List.dropLast_cons₂] at hA
+    simp only [List.map_cons,List.dropLast_cons_cons] at hA
     rcases List.mem_cons.mp hA with rfl|hA'
     · exact ⟨r,o,j,hi,hK,hPar,hFocus⟩
     · have ho := (hCh.invoked_face_known P hi).1

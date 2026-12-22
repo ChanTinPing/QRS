@@ -101,7 +101,7 @@ theorem actual_six_grouped_brace_disagreement_has_a_real_old_alias_after_clean_s
     rfl
   have hBad : ∃ j,trueBit j≠eff j := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hD ((congrArg sixSignedScore (funext h)).trans hSc.symm)
   let job (j : Fin 6) : MixedJob (Address Root g os B) (Call Root g os B) ℝ :=
     ⟨fun o=>x (sc o,(sixSelectorMode j).pick phys (raw pivot) o.2),

@@ -45,14 +45,14 @@ theorem effective_proxy_native_opposite_partition_all_lengths
         fun h₂=>hop (propext ⟨fun _=>h₂,fun _=>h⟩)
       have hp₁ : V L v xs ∧ coneSpoke v xs (Fin.last L)=(roots 1).val := ⟨hv,h.symm⟩
       have hn₂ : ¬(V L v xs ∧ coneSpoke v xs (Fin.last L)=(roots 2).val) := fun H=>hn H.2.symm
-      rw [if_pos hv,if_pos hp₁,if_neg hn₂,add_zero]
+      rw [ite_eq_left hv,ite_eq_left hp₁,ite_eq_right hn₂,add_zero]
     · have hy : (roots 2).val=coneSpoke v xs (Fin.last L) := by
         refine Classical.byContradiction ?_
         intro hn
         exact hop (propext ⟨fun hh=>False.elim (h hh),fun hh=>False.elim (hn hh)⟩)
       have hn₁ : ¬(V L v xs ∧ coneSpoke v xs (Fin.last L)=(roots 1).val) := fun H=>h H.2.symm
       have hp₂ : V L v xs ∧ coneSpoke v xs (Fin.last L)=(roots 2).val := ⟨hv,hy.symm⟩
-      rw [if_pos hv,if_neg hn₁,if_pos hp₂,zero_add]
+      rw [ite_eq_left hv,ite_eq_right hn₁,ite_eq_left hp₂,zero_add]
   · simp [hv]
 
 #print axioms effective_proxy_native_opposite_partition_all_lengths

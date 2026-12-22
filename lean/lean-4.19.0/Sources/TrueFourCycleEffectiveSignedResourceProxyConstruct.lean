@@ -89,7 +89,7 @@ theorem effective_proxy_clipped_field_picard_data (row : I→Finset T) (l r : I�
     · apply continuousOn_pi.mpr
       intro e
       apply ContinuousOn.neg
-      apply continuousOn_finset_sum
+      apply continuousOn_finsetSum
       intro q _
       exact ((((hL e q).mul (hL (l e q) q)).mul (hL (r e q) q)).add (hΨc e q)).add ((hL e q).mul (hCc e q))
     · apply continuousOn_pi.mpr

@@ -72,7 +72,7 @@ theorem effective_proxy_static_word_one_pin (A : Matrix I I ℝ) (L k : ℕ) (hk
     | zero =>
       rw [effectiveWalkPinAt]
       by_cases hh : u=b
-      · rw [if_pos hh,effective_proxy_static_word_entry]
+      · rw [ite_eq_left hh,effective_proxy_static_word_entry]
         simp [hh]
       · simp [hh]
     | succ k =>

@@ -23,7 +23,7 @@ def eraseMarkers (s : SeenMarkers Q K E) : Seen Q K := fun k => (s k).map Prod.f
 theorem eraseMarkers_remember [DecidableEq K] (s : SeenMarkers Q K E) (k : K) (q : Q) (e : E) :
     eraseMarkers (rememberMarker s k q e) = remember (eraseMarkers s) k q := by
   funext j
-  by_cases hj : j=k <;> simp [eraseMarkers,rememberMarker,remember,Function.update_apply,hj]
+  by_cases hj : j=k <;> simp [eraseMarkers,rememberMarker,remember,hj]
 
 def stripAlias : (A⊕((Q×E)×(Q×E)))→(A⊕(Q×Q))
   | .inl a => .inl a
@@ -48,9 +48,9 @@ theorem stopped_queryProgram_exact [DecidableEq Q] [DecidableEq K] (kind : Q→K
       rcases z with ⟨r,d⟩
       have hOld : eraseMarkers s (kind q)=some r := by simp [eraseMarkers,hS]
       by_cases hR : r=q
-      · simp only [stopWithMarkers,hS,hR,if_true,queryProgram,Eager.bind,stopBeforeConflict,
+      · simp only [stopWithMarkers,hS,hR,ite_true,queryProgram,Eager.bind,stopBeforeConflict,
           hOld,ih]
-      · simp only [stopWithMarkers,hS,hR,if_false,queryProgram,Eager.bind,stopBeforeConflict,
+      · simp only [stopWithMarkers,hS,hR,ite_false,queryProgram,Eager.bind,stopBeforeConflict,
           hOld,stripAlias]
 
 theorem marked_stopped_reads_noConflict [DecidableEq Q] [DecidableEq K] (kind : Q→K) (get : Q→V)

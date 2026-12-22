@@ -43,7 +43,7 @@ theorem pivotDiff_eq_tailReplica_leftDiff {d : ℕ} (i : Fin d)
   · apply congrArg F
     funext j
     unfold hybrid
-    rw [if_pos j.isLt,tailReplicaTape_apply]
+    rw [ite_eq_left j.isLt,tailReplicaTape_apply]
     change x (j,if j.val < i.val+1 then false else true) =
       x (j,if i < j then true else false)
     by_cases h : i<j
@@ -54,7 +54,7 @@ theorem pivotDiff_eq_tailReplica_leftDiff {d : ℕ} (i : Fin d)
   · apply congrArg F
     funext j
     unfold hybrid
-    rw [if_pos j.isLt,pointSwap_apply,tailReplicaTape_apply]
+    rw [ite_eq_left j.isLt,pointSwap_apply,tailReplicaTape_apply]
     by_cases h : j=i
     · subst j
       simp [pointSwapIndex,tailReplicaSwap]
@@ -77,7 +77,7 @@ theorem rootCov_efronStein {d : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ
     rootCov μ F F ≤ (1/2:ℝ)*∑ i : Fin d,
       ∫ x,(leftDiff i F x)^2 ∂(PriorityClockLaw.clockMeasure μ) := by
   let ν : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   rw [rootCov_eq_pivots μ F F hF hF hA hBound hBound]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
   apply Finset.sum_le_sum
@@ -97,7 +97,7 @@ theorem rootCov_efronStein {d : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ
   have hProd : Integrable (fun x => f x*g x) ν := by
     apply integrate_bounded_real ν (hMi.mul hMj) ((2*A)^2)
     intro x
-    rw [abs_mul,pow_two]
+    rw [Pi.mul_apply,abs_mul,pow_two]
     exact mul_le_mul (hFi x) (hGj x) (abs_nonneg _) (by positivity)
   have hEqual : (∫ x,(g x)^2 ∂ν)=(∫ x,(f x)^2 ∂ν) := by
     have he := (tail_replica_preserving μ i).integral_comp
@@ -118,7 +118,7 @@ theorem clock_centered_square_eq_cov {d : ℕ} (μ : Measure ℝ) [IsProbability
     (hBound : ∀ x, |F x|≤A) :
     (∫ x,(F x-rootMean μ F)^2 ∂(PriorityClockLaw.clockMeasure μ)) = rootCov μ F F := by
   let ν : Measure (Fin d → ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   let c := rootMean μ F
   have hFInt := integrate_bounded_real ν hF A hBound
   have hSq : Integrable (fun x => (F x)^2) ν := by
@@ -134,7 +134,7 @@ theorem clock_centered_square_eq_cov {d : ℕ} (μ : Measure ℝ) [IsProbability
   change (∫ x,(F x)^2-2*c*F x+c^2 ∂ν) =
     (∫ x,(F x)^2-2*c*F x ∂ν)+(∫ _ : Fin d → ℝ,c^2 ∂ν) at hAdd
   rw [hAdd,hSub,integral_const_mul,integral_const]
-  simp only [measureReal_univ_eq_one,one_smul,rootCov,rootMean,c,ν]
+  simp only [probReal_univ,rootCov,rootMean,c,ν]
   simp_rw [pow_two]
   ring
 

@@ -31,8 +31,8 @@ private theorem timedBatch_congr_on_emitted_reads
           apply h o v (List.mem_cons_of_mem _ ho) hv
           intro k hk
           simp [timedBatch,hw,hb,reads_append,hsub k hk]
-        simp only [timedBatch,hw,if_true,←he,hb,if_false,ht]
-      · simp only [timedBatch,hw,if_true,←he,hb]
+        simp only [timedBatch,hw,ite_true,←he,hb,ht]
+      · simp only [timedBatch,hw,ite_true,←he,hb]
     · have ht : timedBatch x c t ls = timedBatch y c t ls := by
         apply ih
         intro o v ho hv hsub

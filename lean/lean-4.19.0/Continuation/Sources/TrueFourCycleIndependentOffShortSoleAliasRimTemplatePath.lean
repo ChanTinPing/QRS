@@ -41,7 +41,7 @@ theorem off_short_alias_nodup_path_card (L : List ℕ) (hL : L.Nodup) :
         rcases le_total a b with h|h
         · exact hNot (by simpa [edge,min_eq_left h] using hV.1)
         · exact hNot (by simpa [edge,max_eq_left h] using hV.2)
-      rw [offShortAliasRimPathEdges,Finset.card_insert_of_not_mem hNew,ih hTail]
+      rw [offShortAliasRimPathEdges,Finset.card_insert_of_notMem hNew,ih hTail]
       simp
 
 /-- Path list has no closing edge when there are at least three

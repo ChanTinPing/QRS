@@ -15,15 +15,15 @@ theorem effective_ordered_mark_prefix_iff_local {L k : ℕ} (m : Fin L→ℝ) (t
   constructor
   · intro h j hj
     by_cases h0 : j.val=0
-    · rw [effectivePreviousFinMark,dif_pos h0]
+    · rw [effectivePreviousFinMark,dite_eq_left h0]
       exact h.1 j hj
-    · rw [effectivePreviousFinMark,dif_neg h0]
+    · rw [effectivePreviousFinMark,dite_eq_right h0]
       exact h.2 _ j (by change j.val-1<j.val; omega) hj
   · intro h
     have hAll (j : ℕ) (hL : j<L) (hj : j<k) :
         m ⟨j,hL⟩ < t ∧ ∀ i : Fin L,i.val<j→m ⟨j,hL⟩ < m i := by
       induction j using Nat.strong_induction_on with
-      | h j ih =>
+      | ind j ih =>
         by_cases hj0 : j=0
         · subst j
           have H := h ⟨0,hL⟩ hj
@@ -36,7 +36,7 @@ theorem effective_ordered_mark_prefix_iff_local {L k : ℕ} (m : Fin L→ℝ) (t
           have hc : m ⟨j,hL⟩ < m p := by
             have H := h ⟨j,hL⟩ hj
             change m ⟨j,hL⟩ < (if _ : j=0 then t else m p) at H
-            simpa only [dif_neg hj0] using H
+            simpa only [dite_eq_right hj0] using H
           have hP := ih p.val hpj p.isLt hp
           refine ⟨hc.trans hP.1,fun i hi=>?_⟩
           by_cases he : i.val=p.val

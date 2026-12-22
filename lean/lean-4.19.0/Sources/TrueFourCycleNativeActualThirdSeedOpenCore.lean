@@ -21,7 +21,9 @@ private theorem seed_ancestor_of_retained_ordinary_root
   obtain ⟨_,b,hb,hPath⟩ := Finset.mem_filter.mp hA
   have hB : b=x := Finset.mem_singleton.mp hb
   subst b
-  exact ⟨ha,hPath.swap.mono (fun z y hz=>⟨hz.2.1,hz.1,Finset.not_mem_empty _,Finset.not_mem_empty _,hz.2.2⟩)⟩
+  exact ⟨ha,Relation.ReflTransGen.mono (r := Function.swap L.asResourceForest.step)
+      (p := L.asResourceForest.upOutside ∅)
+      (fun z y hz => ⟨hz.2.1, hz.1, Finset.notMem_empty _, Finset.notMem_empty _, hz.2.2⟩) x a hPath.swap⟩
 
 private theorem trim_arm_link_lifts_actual {m : ℕ} (L : BirthLog m) (R : ℕ)
     (hP : ∀ i,pivotResource (trimBirthLog L R) i∈(trimBirthLog L R).ordinary)
@@ -96,15 +98,15 @@ theorem actual_third_seed_arm_open_or_tetrahedral
     · rw [faceVerts_card]
       simp [hav.symm,hvy,hay]
   have hAsc := ordinaryAnchorLink_simple_from_rank_zero hv ha P.rest P.edges P.simple
-  have rankTail (b : ℕ) (l : List ℕ) (hB : (b::l).Chain' (ascendingAnchorLink A.asEnrollment v))
+  have rankTail (b : ℕ) (l : List ℕ) (hB : (b::l).IsChain (ascendingAnchorLink A.asEnrollment v))
       (z : ℕ) (hz : z∈l) : A.rank b<A.rank z := by
     induction l generalizing b with
     | nil => exact (List.not_mem_nil hz).elim
     | cons t p ih =>
-      have h₁ := (List.chain'_cons.mp hB).1.2
+      have h₁ := (List.isChain_cons_cons.mp hB).1.2
       rcases List.mem_cons.mp hz with rfl|hZ
       · exact h₁
-      · exact h₁.trans (ih t (List.chain'_cons.mp hB).2 hZ)
+      · exact h₁.trans (ih t (List.isChain_cons_cons.mp hB).2 hZ)
   have hNoY : y∉a::P.rest := by
     intro hY
     rcases List.mem_cons.mp hY with e|hY
@@ -129,7 +131,7 @@ theorem actual_third_seed_arm_open_or_tetrahedral
       rw [he,hp,List.getLast?_cons_cons,List.getLast?_singleton,Option.some.injEq] at hEnd
       rw [he,hp] at hAsc
       subst b
-      have hL : ascendingAnchorLink A.asEnrollment v a x := (List.chain'_cons.mp hAsc).1
+      have hL : ascendingAnchorLink A.asEnrollment v a x := (List.isChain_cons_cons.mp hAsc).1
       have hL' : ascendingAnchorLink L.asEnrollment v a x := trim_arm_link_lifts_actual L R hP hL
       apply Or.inr
       apply short_third_seed_arm_has_alternate_exceptional_face offers hS hT hv ha hyR hvy hay hxy hL' hUV

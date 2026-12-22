@@ -29,10 +29,16 @@ theorem actual_rank_C4_error_tail_of_native_independent_off
   · simpa [prefixC4Sector,prefixC4SectorTarget] using
       (original_jsp960_restore_eight_thirds_absolute_tail η hη)
   · simpa [prefixC4Sector,prefixC4SectorTarget] using (hIndependent η hη)
-  · simpa [prefixC4Sector,prefixC4SectorTarget,prefixNaturalAdjacentOff,
-      prefixAdjacentTrueNormalized] using (native_adjacent_true_local_box_tail η hη)
-  · simpa [prefixC4Sector,prefixC4SectorTarget,prefixNaturalHighOrOppositeOff,
-      prefixHigherOffNormalized] using (higher_off_native_normalized_abs_tail η hη)
+  · refine (native_adjacent_true_local_box_tail η hη).congr' (Eventually.of_forall fun n => ?_)
+    apply congrArg (prob (prefixLaw (physicalCompleteOffers n) (lowerCommonSteps n) (physicalCompleteGraph n)))
+    funext w
+    apply Bool.decide_congr
+    simp [prefixC4Sector,prefixC4SectorTarget,prefixNaturalAdjacentOff,prefixAdjacentTrueNormalized]
+  · refine (higher_off_native_normalized_abs_tail η hη).congr' (Eventually.of_forall fun n => ?_)
+    apply congrArg (prob (prefixLaw (physicalCompleteOffers n) (lowerCommonSteps n) (physicalCompleteGraph n)))
+    funext w
+    apply Bool.decide_congr
+    simp [prefixC4Sector,prefixC4SectorTarget,prefixNaturalHighOrOppositeOff,prefixHigherOffNormalized]
 
 #print axioms actual_rank_C4_error_tail_of_native_independent_off
 end

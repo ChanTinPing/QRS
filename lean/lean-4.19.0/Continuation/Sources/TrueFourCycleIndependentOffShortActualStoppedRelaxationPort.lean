@@ -25,7 +25,7 @@ def offShortActualStopRelaxationPortCost
      (∑ W∈A.filter (fun W=>B≤W.length ∧ W.length+1+a+b≤J ∧
        ¬∀ j,¬offFreshActualBadLabelAt s W j),m W)
 
-set_option maxHeartbeats 620000 in
+set_option maxHeartbeats 1200000 in
 /-- All three actual sublist costs on one stopped prefix, with the
 native normalized port count and the existing stopped rejection law.
 Only the head/upper/old fees appear, not the exponential tail. -/
@@ -81,7 +81,9 @@ theorem off_short_actual_stopped_rejected_port_full_price
       _ ≤ ∑ p∈(P G).attach, ((c*h⁻¹^(1+a+b))*D+
             q*(∑ k∈range (J+1),((offShortActualLocalRejectedWords N d a b G p k).card:ℝ)*
               degreeGateForkMass h a b (k+1) 1)) := by
-        refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset (fun p=>p.val∈offShortCleanLocalPorts N d a b G) (P G).attach) ?_
+        have hSub : ((P G).attach.filter (fun p=>p.val∈offShortCleanLocalPorts N d a b G)) ⊆
+            (P G).attach := Finset.filter_subset _ _
+        refine Finset.sum_le_sum_of_subset_of_nonneg hSub ?_
         intro p _ _
         have hf (k : ℕ) := degree_gate_fork_mass_pos h (by linarith) a b (k+1)
         refine add_nonneg ?_ (mul_nonneg hq (Finset.sum_nonneg (fun k _=>mul_nonneg (Nat.cast_nonneg _) (hf k))))

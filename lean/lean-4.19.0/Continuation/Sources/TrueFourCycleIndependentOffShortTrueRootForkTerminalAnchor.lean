@@ -58,7 +58,7 @@ theorem off_short_root_fork_actual_terminal_anchor
     have ht := edge_mem_faceEdges_iff.mp hE
     intro x hx
     obtain ⟨j,hj,rfl⟩ := mem_image.mp hx
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,Finset.mem_insert,Finset.mem_singleton] at hj
+    simp only [offExposeEndpoints,degreeGateBirthParent,Finset.mem_insert,Finset.mem_singleton] at hj
     rcases hj with rfl|rfl
     · exact ht.1
     · exact ht.2.1

@@ -79,7 +79,7 @@ theorem effective_proxy_signed_physical_common_actual {a v : ℝ}
     eventually_ge_atTop (1:ℕ)] with n hLong hBand hRepeat hIndep hUScale hNum hn
   intro r g hg all os D Γ hHost J K hK hPr hOp hWheel hChord law hLI hLawC hLaw
     U hU t c' Z X Y S hSort F A B C H
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   have hD : 1≤D := hNum.1
   have hD₀ : 0<D := zero_lt_one.trans_le hD
   have hn1 : (1:ℝ)≤n := by exact_mod_cast hn
@@ -137,7 +137,7 @@ theorem effective_proxy_signed_physical_common_actual {a v : ℝ}
       let k := L-2
       let A' := (univ : Finset (Fin (k+3))).filter (fun j=>¬effectiveProxySpokeIndexHead (k+2) d₀ d₂ j)
       let B' := (univ : Finset (Fin (k+2))).filter (fun j=>¬effectiveProxyFaceIndexHead (k+2) d₁ j)
-      simpa only [effectiveProxySignedWordCut,Bool.false_eq_true,if_false,k,A',B'] using
+      simpa only [effectiveProxySignedWordCut,Bool.false_eq_true,ite_false,k,A',B'] using
         (effective_proxy_signed_selected_physical_word u hD hU hκ (show 0<k+2 by omega)
           (hPower L hL) law hTail w A' B').2.2)
     hLongMass
@@ -154,7 +154,7 @@ theorem effective_proxy_signed_physical_common_actual {a v : ℝ}
       next hh =>
         have hX := (effective_proxy_signed_retained_cost_poly hZ hU.1 hUZ hD hc W s (k+2)
           (hSize.trans (mul_le_mul_of_nonneg_left hSq hc))).1
-        rw [if_pos hh] at hX
+        rw [ite_eq_left hh] at hX
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right hX (show 0≤Y by positivity)) hD₀.le) hQ
       next _ => positivity)

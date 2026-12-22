@@ -32,7 +32,7 @@ private theorem raw_marginal_on_physical_list (g : Graph) (os full : List Offer)
     · simp [forwardNamedPrio,hT]
   have hA : MeasurableSet A := (opened_order_measurable_fibers os _ hB t).event (fun L => e ∈ (scan g L).1)
   rw [raw_marginal_on_ambient full.toFinset os.toFinset hS g e t]
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hEq : ∀ᵐ x ∂μ,offSurvival os.toFinset.toList (rosterClock full.toFinset x) g e t =
       A.indicator (fun _=>1) x := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType full) clockMeasure] with x hx
@@ -43,7 +43,7 @@ private theorem raw_marginal_on_physical_list (g : Graph) (os full : List Offer)
       intro U hu V hv he
       have Hu := hS (Finset.mem_toList.mp hu)
       have Hv := hS (Finset.mem_toList.mp hv)
-      simp only [forwardNamedPrio,dif_pos Hu,dif_pos Hv] at he
+      simp only [forwardNamedPrio,dite_eq_left Hu,dite_eq_left Hv] at he
       exact congrArg Subtype.val (hx he)
     have hs := direct_opened_order_eq_for_set os.toFinset.toList os _ t
       (Finset.nodup_toList _) hO hi (by intro u; simp)
@@ -53,7 +53,7 @@ private theorem raw_marginal_on_physical_list (g : Graph) (os full : List Offer)
     · have h' : e∈(scan g (openedOrder os (forwardNamedPrio x) t)).1 := h
       simp [Set.indicator_of_mem h,pind,h']
     · have h' : e∉(scan g (openedOrder os (forwardNamedPrio x) t)).1 := h
-      simp [Set.indicator_of_not_mem h,pind,h']
+      simp [Set.indicator_of_notMem h,pind,h']
   rw [integral_congr_ae hEq,integral_indicator hA]
   simp [Measure.real,μ,A]
 
@@ -88,7 +88,7 @@ theorem native_direct_proxy_difference_budget (n : ℕ) (V : Finset ℕ)
   let onA := nativeNonincidentMask full V A
   let onB := nativeNonincidentMask full V B
   let μ : Measure (OfferType os→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsFiniteMeasure μ := by dsimp [μ, PriorityClockLaw.clockMeasure]; infer_instance
+  let : IsFiniteMeasure μ := by dsimp [μ, PriorityClockLaw.clockMeasure]; infer_instance
   let p := fun x : OfferType os→ℝ=>forwardNamedPrio x
   have hO : os.Nodup := (Finset.nodup_toList _).filter _
   have hOff : off=os.filter (fun U=>decide (U≠A ∧ U≠B)) :=
@@ -97,8 +97,7 @@ theorem native_direct_proxy_difference_budget (n : ℕ) (V : Finset ℕ)
   have hB : onB=os.filter fun U=>decide (U≠A) := (native_double_mask_one_face full V A B hne hAv hBv).2
   have hOffA : off=onA.filter (fun U=>decide (U≠A)) := by
     rw [hOff,hA,List.filter_filter]
-    congr 1; funext U
-    by_cases ha : U=A <;> by_cases hb : U=B <;> simp [ha,hb]
+    congr 1
   have hOffB : off=onB.filter (fun U=>decide (U≠B)) := by
     rw [hOff,hB,List.filter_filter]
     congr 1; funext U
@@ -120,7 +119,7 @@ theorem native_direct_proxy_difference_budget (n : ℕ) (V : Finset ℕ)
   have hh := actual_coupled_survival_marginal_change μ C E hMC hME
   let U : Set (OfferType os→ℝ) := directChangeOnClock g onA off p s e
   let W : Set (OfferType os→ℝ) := directChangeOnClock g onB off p s e
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hAE : (((C\E)∪(E\C)) : Set (OfferType os→ℝ)) ≤ᵐ[μ]
       ((U∪W) : Set (OfferType os→ℝ)) := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os) clockMeasure] with x hx
@@ -129,7 +128,7 @@ theorem native_direct_proxy_difference_budget (n : ℕ) (V : Finset ℕ)
       intro T hT U hU h
       have ht := List.mem_toFinset.mpr hT
       have hu := List.mem_toFinset.mpr hU
-      simp only [p,forwardNamedPrio,dif_pos ht,dif_pos hu] at h
+      simp only [p,forwardNamedPrio,dite_eq_left ht,dite_eq_left hu] at h
       exact congrArg Subtype.val (hx h)
     have hD : differsOn e (scan g (openedOrder os (p x) s)).1
         (scan g (openedOrder off (p x) s)).1 := he

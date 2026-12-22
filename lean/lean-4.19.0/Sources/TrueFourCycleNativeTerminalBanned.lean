@@ -36,8 +36,7 @@ theorem eventually_native_terminal_banned_private {a : ℝ} (ha : 0<a)
     (tendsto_natCast_atTop_atTop : Tendsto (fun k : ℕ => (k:ℝ)) atTop atTop)).eventually_ge_atTop (J:ℝ)
   filter_upwards [eventually_sharedIntegerCut_banned_singleton ha haε,
     eventually_sharedIntegerCut_banned_pair ha haε,hGrowing] with N hS hP hJ
-  intro g os B k x H m₀ D hinit hPool hCanon hBound hRows hWheel hk hkB
-  intro ban hb
+  intro g os B k x H m₀ D hinit hPool hCanon hBound hRows hWheel hk hkB ban hb
   dsimp only
   let S := trimOffers os ban
   have hSub : S.toFinset⊆os.toFinset := fun _ he =>

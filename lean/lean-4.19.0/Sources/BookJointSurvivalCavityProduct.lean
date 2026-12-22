@@ -48,7 +48,7 @@ theorem private_candidate_hit_integral {X Y : Type*} [MeasurableSpace X] [Measur
   · have he : Prod.mk s ⁻¹' candidateHitSet L R t = ∅ := by
       ext z
       simp [candidateHitSet,hs]
-    rw [he,measure_empty,Set.indicator_of_not_mem (show s ∉ Iio t from hs)]
+    rw [he,measure_empty,Set.indicator_of_notMem (show s ∉ Iio t from hs)]
 
 /-- No independence is asserted for real scanned types. In the private
 product indexed by whole candidate blocks, no enabled successful child

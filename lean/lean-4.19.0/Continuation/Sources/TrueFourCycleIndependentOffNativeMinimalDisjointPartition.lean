@@ -46,12 +46,12 @@ private theorem off_native_minimal_literal_attachment_cases
     have hEq : p=s := off_native_literal_first_repeat_unique C X hGeo.1 hGeo.2.1 hTop p s hp ht
     exact ((hOpp s).mp hExtra) (hEq ▸ hOrd)
 
-private def offNativeMinimalCanonicalCover (N d : ℕ) (G : Graph) (base : Offer)
+def offNativeMinimalCanonicalCover (N d : ℕ) (G : Graph) (base : Offer)
     (z : DegreeGateHostMarkedObject) : DegreeGateCoverChart :=
   degreeGateLayers (liveProposals (physicalCompleteOffers N) G)
     (degreeGateCoverStart z.1.1 z.1.2 base) d
 
-private theorem off_native_minimal_canonical_tree (N d : ℕ) (G : Graph) (base : Offer)
+theorem off_native_minimal_canonical_tree (N d : ℕ) (G : Graph) (base : Offer)
     (z : DegreeGateHostMarkedObject) :
     DegreeGateTreeChart (offNativeMinimalCanonicalCover N d G base z) :=
   degree_gate_tree_layers _ _ (degree_gate_tree_start z.1.1 z.1.2 base) d

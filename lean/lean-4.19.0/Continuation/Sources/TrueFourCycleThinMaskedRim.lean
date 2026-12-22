@@ -60,7 +60,7 @@ theorem off_thin_masked_split_footprint
       have hR : (Q.reverse++[s]).length=b := by simp; omega
       rw [hR] at h
       simpa using h
-    · simp [List.reverse_append,List.append_assoc]
+    · simp [List.reverse_append]
   | succ a =>
     cases b with
     | zero =>

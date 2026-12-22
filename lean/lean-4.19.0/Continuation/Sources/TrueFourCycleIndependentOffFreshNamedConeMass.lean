@@ -28,7 +28,7 @@ theorem off_fresh_named_cone_failure_mass
     (hDec : ∀ x, (fun i=>offFreshNamedBranchFlatten C d e a x (f.symm i))∈A ↔
       x∉C.gatedHit d e a s) :
     (Measure.pi ν) A = 1-C.gatedRegularHit μ d e a s := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let F := (fun x i=>offFreshNamedBranchFlatten C d e a x (f.symm i))
   have hP := off_fresh_named_branch_flatten_measure C μ d e a
   have hP' : MeasurePreserving (offFreshNamedBranchFlatten C d e a)
@@ -48,7 +48,7 @@ theorem off_fresh_named_cone_failure_mass
     exact hRe.comp hP'
   rw [←hMap.measure_preimage hA.nullMeasurableSet]
   have hPre : F ⁻¹' A = (C.gatedHit d e a s)ᶜ := Set.ext hDec
-  letI : IsProbabilityMeasure (offFreshOrdinaryMarkLaw C μ d e a) := by
+  let : IsProbabilityMeasure (offFreshOrdinaryMarkLaw C μ d e a) := by
     unfold offFreshOrdinaryMarkLaw
     infer_instance
   rw [hPre,measure_compl (measurable_gated_hit C d e a s) (measure_ne_top _ _),measure_univ,

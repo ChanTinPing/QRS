@@ -33,13 +33,13 @@ theorem off_fresh_moving_degree_residual_exact (A : V→V→ℝ) (h : ℝ)
       d y+((Fintype.card V:ℝ)-1)*h+(∑ z,err y z) := by
     simp_rw [off_fresh_codeg_error_assemble A h hDiag]
     simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-      Finset.sum_ite_eq,Finset.mem_univ,if_true]
+      Finset.sum_ite_eq,Finset.mem_univ,ite_true]
     ring
   have hRight : (∑ y,signedSquare A x y*d y)=
       (d x-h)*d x+h*(∑ y,d y)+(∑ y,err x y*d y) := by
     simp_rw [off_fresh_codeg_error_assemble A h hDiag]
     simp only [add_mul,Finset.sum_add_distrib,←Finset.mul_sum,ite_mul,zero_mul,
-      Finset.sum_ite_eq,Finset.mem_univ,if_true]
+      Finset.sum_ite_eq,Finset.mem_univ,ite_true]
     rfl
   have hLeft : (∑ y,A x y*(∑ z,signedSquare A y z))=
       (∑ y,A x y*d y)+d x*(((Fintype.card V:ℝ)-1)*h)+
@@ -122,7 +122,7 @@ theorem off_fresh_moving_degree_from_all_pair_errors [Nonempty V]
       linarith only [hBal,hT,hL,ha])
   apply off_fresh_moving_degree_scalar hp (hd x) hε hh hSmall
   rw [abs_mul,abs_of_pos (mul_pos hN hh)] at hs
-  apply (mul_le_mul_left (mul_pos hN hh)).mp
+  apply (mul_le_mul_iff_right₀ (mul_pos hN hh)).mp
   calc
     _ ≤ _ := hs
     _ = N*h*(ε*(d x+p)+(d x)/h) := by field_simp [hh.ne']; ring

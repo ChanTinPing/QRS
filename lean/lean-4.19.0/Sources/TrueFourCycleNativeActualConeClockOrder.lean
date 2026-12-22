@@ -58,7 +58,7 @@ theorem recordedConeRoute.strict_clock_word
     {seen : Finset ℕ} (hCh : Chronology P seen xs)
     {r c : C} {ls : List (Fin L×O)} (hR : recordedConeRoute P τ xs r ls c)
     (i : Fin L) (hPar : (P.data r).parent=some (τ i)) :
-    (i::ls.map Prod.fst).Chain' (fun a b=>prio (τ b)<prio (τ a)) := by
+    (i::ls.map Prod.fst).IsChain (fun a b=>prio (τ b)<prio (τ a)) := by
   induction ls generalizing r i with
   | nil => simp
   | cons z ls ih =>
@@ -66,14 +66,14 @@ theorem recordedConeRoute.strict_clock_word
     obtain ⟨hi,ht,hR⟩ := hR
     have hClock := (actual_timed_invocation_before_parent_mark P prio fuel r₀ t hStart (hSub hi)).2 _ hPar
     have hP := (P.childParent r o (hCh.invoked_face_known P hi).1).trans (congrArg some ht)
-    exact List.chain'_cons.mpr ⟨ht ▸ hClock,ih hR j hP⟩
+    exact List.isChain_cons_cons.mpr ⟨ht ▸ hClock,ih hR j hP⟩
 
 theorem repicked_clock_subword_strict
     (p : Fin L→V) {xs ys : List (Fin L)}
-    (hX : xs.Chain' (fun a b=>p b<p a)) (hY : ys<+xs) :
+    (hX : xs.IsChain (fun a b=>p b<p a)) (hY : ys<+xs) :
     ys.Pairwise (fun a b=>p b<p a) := by
-  letI : IsTrans (Fin L) (fun a b=>p b<p a) := ⟨fun _ _ _ h₁ h₂=>h₂.trans h₁⟩
-  exact List.chain'_iff_pairwise.mp (hX.sublist hY)
+  let : IsTrans (Fin L) (fun a b=>p b<p a) := ⟨fun _ _ _ h₁ h₂=>h₂.trans h₁⟩
+  exact List.isChain_iff_pairwise.mp (hX.sublist hY)
 
 end
 end JSP960.TrueFourCycle

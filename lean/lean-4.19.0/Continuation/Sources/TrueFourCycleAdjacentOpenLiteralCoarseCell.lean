@@ -54,10 +54,10 @@ theorem eventually_adjacent_open_literal_coarse_cell :
   dsimp only at hV
   have hT : faceEdges w.triangle=conePathSeed w.v.val xs :=
     (hV.mpr hLive).2.2.2.2.1
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ j,IsProbabilityMeasure (μ j) := fun _=>by unfold μ;infer_instance
-  letI : ∀ i,IsProbabilityMeasure (b i) := fun _=>by unfold b;infer_instance
-  letI : ∀ i,IsProbabilityMeasure (ν i) := fun i=>native_effective_port_life_probability _ _ _
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ j,IsProbabilityMeasure (μ j) := fun _=>by unfold μ;infer_instance
+  let : ∀ i,IsProbabilityMeasure (b i) := fun _=>by unfold b;infer_instance
+  let : ∀ i,IsProbabilityMeasure (ν i) := fun i=>native_effective_port_life_probability _ _ _
   have hM : ∀ᵐ z ∂Measure.pi μ,∀ j,z j∈Set.Icc (0:ℝ) 1 :=
     (iid_clock_coordinates_unit (I:=Fin L)).mono (fun _ hw j=>⟨(hw j).1.le,(hw j).2⟩)
   have hν (i : EffectivePathLifeKey L) (t : ℝ) (ht : t∈Set.Icc (0:ℝ) 1) :

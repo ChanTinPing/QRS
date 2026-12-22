@@ -109,8 +109,8 @@ theorem long_named_catalogued_event_admits_fixed_cell
   unfold longNamedCataloguedEvent
   rw [hD]
   dsimp only
-  rw [dif_pos hBound]
-  exact if_pos h
+  rw [dite_eq_left hBound]
+  exact ite_eq_left h
 
 end
 end JSP960.TrueFourCycle

@@ -47,7 +47,7 @@ theorem actual_initial_paid_series_polynomial
   have hVal : Real.exp (Real.exp 1*(N*p^2*α+3*D*α))≤(1+2*D)^1440 := by
     refine (Real.exp_le_exp.mpr hB).trans_eq ?_
     rw [show (1440:ℝ)*Real.log (1+2*D)=((1440:ℕ):ℝ)*Real.log (1+2*D) by norm_num,
-      Real.exp_nat_mul,Real.exp_log (show 0<1+2*D by positivity)]
+      Real.exp_natCast_mul,Real.exp_log (show 0<1+2*D by positivity)]
   have hA := initial_external_price_series hN hp (show 0≤3*D by positivity) hα0
     (show 0≤C*D^3 by positivity) hR E M K
   refine hA.trans ?_

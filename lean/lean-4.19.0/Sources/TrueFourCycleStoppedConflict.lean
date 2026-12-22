@@ -66,7 +66,7 @@ theorem stopped_read_consistent (kind : O → K) (P : Program O V A)
     | some p =>
       by_cases h : p = o
       · subst p
-        simp only [stopBeforeConflict,hs,if_true,Program.run]
+        simp only [stopBeforeConflict,hs,ite_true,Program.run]
         obtain ⟨hC,hN⟩ := ih (get o) s
         exact consistent_cons kind s s o _
           (fun q h => (Option.some.inj (hs.symm.trans h)).symm) hs (fun _ _ => rfl) hC hN
@@ -84,7 +84,7 @@ theorem stopped_reads_prefix (kind : O → K) (P : Program O V A)
         ih (get o) (remember s (kind o) o)
     | some p =>
       by_cases h : p = o
-      · simpa only [stopBeforeConflict,hs,h,if_true,Program.run,List.prefix_cons_inj] using ih (get o) s
+      · simpa only [stopBeforeConflict,hs,h,ite_true,Program.run,List.prefix_cons_inj] using ih (get o) s
       · simp [stopBeforeConflict,hs,h,Program.run]
 
 theorem stopped_conflict_next_read (kind : O → K) (P : Program O V A)
@@ -114,10 +114,10 @@ theorem stopped_conflict_next_read (kind : O → K) (P : Program O V A)
         exact ⟨hType,hNe,by simpa only [List.cons_append,List.prefix_cons_inj] using hPref⟩
       | some b =>
         by_cases hb : b = q
-        · simp only [stopBeforeConflict,hs,hb,if_true,Program.run] at h ⊢
+        · simp only [stopBeforeConflict,hs,hb,ite_true,Program.run] at h ⊢
           obtain ⟨hType,hNe,hPref⟩ := ih (get q) s hS h hS
           exact ⟨hType,hNe,by simpa only [List.cons_append,List.prefix_cons_inj] using hPref⟩
-        · simp only [stopBeforeConflict,hs,hb,if_false,Program.run,Sum.inr.injEq,Prod.mk.injEq] at h
+        · simp only [stopBeforeConflict,hs,hb,ite_false,Program.run,Sum.inr.injEq,Prod.mk.injEq] at h
           obtain ⟨rfl,rfl⟩ := h
           exact ⟨hS _ _ hs,hb,by simp [stopBeforeConflict,hs,hb,Program.run]⟩
   exact hGen hValid
@@ -139,7 +139,7 @@ theorem continuous_stopped_conflict_exact
   let C := stopBeforeConflict kind (fun _ => none) P
   have h := continuous_signed_exact_of_measurable_fibers μ kind C score hPhysical hLogical
   simpa only [physicalSigned,logicalSigned,C,
-    (stopped_read_consistent kind P (fun _ => none) _).2,if_true] using h
+    (stopped_read_consistent kind P (fun _ => none) _).2,ite_true] using h
 
 end
 end JSP960.TrueFourCycle

@@ -41,7 +41,9 @@ theorem off_native_marked_coefficient_swap
       tauto
     have hl' : (l,t)∈degreeGateDirectRoster (liveProposals (physicalCompleteOffers N) G) d e none := hl
     have hr' : (r,t)∈degreeGateDirectRoster (liveProposals (physicalCompleteOffers N) G) d e none := hr
-    simp only [degreeGateNativeMarkedCoefficient,offNativeSwapMarks,Equiv.coe_fn_mk,dif_pos hl',dif_pos hr']
+    change degreeGateNativeMarkedCoefficient N d G s a (e,(r,l),t) =
+      degreeGateNativeMarkedCoefficient N d G s a (e,(l,r),t)
+    simp only [degreeGateNativeMarkedCoefficient,dite_eq_left hl',dite_eq_left hr']
     change degreeGateMean (degreeGateDelta J (degreeGateDelta I (degreeGateDirectPay T d e none s)))
       ((A.erase J).erase I).toList ∅ a =
       degreeGateMean (degreeGateDelta I (degreeGateDelta J (degreeGateDirectPay T d e none s)))

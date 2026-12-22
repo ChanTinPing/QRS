@@ -38,7 +38,7 @@ theorem effective_proxy_ordered_face_pair_reconstruct
   have h2 : f∉({c,d}:Finset Edge) := by simp [hc'.2.symm,hd'.2.symm]
   have h3 : e∉({f,c,d}:Finset Edge) := by simp [hNe,hc'.1.symm,hd'.1.symm]
   have hX : ({e,f,c,d}:Finset Edge).card=4 := by
-    rw [card_insert_of_not_mem h3,card_insert_of_not_mem h2,card_insert_of_not_mem h1,
+    rw [card_insert_of_notMem h3,card_insert_of_notMem h2,card_insert_of_notMem h1,
       card_singleton]
   have h := card_le_card hD
   omega

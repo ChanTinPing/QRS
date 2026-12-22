@@ -27,13 +27,13 @@ theorem t4_rank_mean_degree_eq_marginal (n : ℕ) (hn : 2≤n) :
     have he : canonicalEdge x.val y.val=edge x.val y.val := rfl
     by_cases h : x=y
     · simp [h,forestAdjMatrix]
-    · simp only [forestAdjMatrix,removalSimpleGraph,h,true_and,if_false,not_false_eq_true,
+    · simp only [forestAdjMatrix,removalSimpleGraph,true_and,ite_false,not_false_eq_true,
         bit,t4SeedHit_spec,singleton_subset_iff,List.mem_toFinset,he, ne_eq,h,true_and]
   have hInner (x y : Fin n) :
       ∑ r∈D.outcomes,D.weight r*forestAdjMatrix (removalSimpleGraph n (A r)) x y = if x=y then 0 else μ := by
     by_cases h : x=y
     · simp [hAdj,h]
-    · simp only [hAdj,h,if_false]
+    · simp only [hAdj,h,ite_false]
       change t4OriginalPositive n {edge x.val y.val}=μ
       exact t4_singleton_mass_constant n _ _ _ _ x.isLt y.isLt (by omega) (by omega)
         (fun hh=>h (Fin.ext hh)) (by decide)
@@ -76,7 +76,7 @@ theorem t4_greedy_mean_degree_lower (u : ℝ) (hu : 0<u) :
       (actualRankTerminal (physicalCompleteOffers n) (physicalCompleteGraph n) r)) =
         greedyMean (physicalCompleteOffers n) (removalDegreeReward n)
           (physicalCompleteGraph n).length (physicalCompleteGraph n) := by
-    simpa only [Finset.toList_toFinset] using rankOutcome_mean_eq_greedy
+    simpa only [Finset.toList_toFinset] using! rankOutcome_mean_eq_greedy
       (Fintype.equivFin (JSP960.BookSingleSurvival.Catalog.OfferType (physicalCompleteOffers n).toList)).symm
       (Finset.nodup_toList _) (physicalCompleteGraph n) (Finset.nodup_toList _)
       (removalDegreeReward n) (physicalCompleteGraph n).length le_rfl

@@ -94,7 +94,7 @@ theorem effective_proxy_actual_retained_near_unit
     calc
       _ ≤ (Real.exp ε)^(2*L+1:ℕ) := pow_le_pow_left₀ (by linarith)
         (by unfold κ;simpa only [add_comm] using Real.add_one_le_exp ε) _
-      _ = Real.exp (((2*L+1:ℕ):ℝ)*ε) := by rw [Real.exp_nat_mul]
+      _ = Real.exp (((2*L+1:ℕ):ℝ)*ε) := by rw [Real.exp_natCast_mul]
       _ ≤ _ := by rw [←Real.exp_log (by norm_num : 0<(2:ℝ))]; exact Real.exp_le_exp.mpr hS
 
 #print axioms effective_proxy_actual_retained_near_unit

@@ -58,12 +58,12 @@ theorem adjacent_local_centered_eq_private_signed_center {n : ℕ} (g : Graph)
   · simp [adjacentLocalCentered,signedCenter,adjacentNativePrivateAdjacency,h]
   · by_cases hG : edge i.val j.val∈g.toFinset
     · have hG' : canonicalEdge i.val j.val∈g.toFinset := hG
-      simp only [adjacentLocalCentered,signedCenter,adjacentNativePrivateAdjacency,if_neg h,
-        dif_pos hG,dif_pos (show i≠j ∧ canonicalEdge i.val j.val∈g.toFinset from ⟨h,hG'⟩),sub_zero]
+      simp only [adjacentLocalCentered,signedCenter,adjacentNativePrivateAdjacency,ite_eq_right h,
+        dite_eq_left hG,dite_eq_left (show i≠j ∧ canonicalEdge i.val j.val∈g.toFinset from ⟨h,hG'⟩),sub_zero]
       rfl
     · have hG' : canonicalEdge i.val j.val∉g.toFinset := hG
-      simp only [adjacentLocalCentered,signedCenter,adjacentNativePrivateAdjacency,if_neg h,
-        dif_neg hG,dif_neg (show ¬(i≠j ∧ canonicalEdge i.val j.val∈g.toFinset) from fun h=>hG' h.2),sub_zero]
+      simp only [adjacentLocalCentered,signedCenter,adjacentNativePrivateAdjacency,ite_eq_right h,
+        dite_eq_right hG,dite_eq_right (show ¬(i≠j ∧ canonicalEdge i.val j.val∈g.toFinset) from fun h=>hG' h.2),sub_zero]
 
 #print axioms adjacent_raw_proxy_private_survival_eq_suffix
 #print axioms adjacent_local_centered_eq_private_signed_center

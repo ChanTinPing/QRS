@@ -56,8 +56,8 @@ theorem declared_core_clean_raw_fiber_integral_error_le_effective_exterior
       ∑ u∈X,(μ (effectiveCoreExteriorEvent hinit seed seen ban phys localOrd q r t u)).toReal := by
   classical
   intro Q K raw num Js P guard G f X ν μ
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let E := (scopedCatalogueAnswerHistory (logicalEffectiveCatalog ban) seed ban q Js).stopAtMarkerGuard guard []
   let score (u : EffectiveScopedBase g os B ban) (y : Q→ℝ) :=
     activePassiveBrace (num u) (f 0) (f 1) (f 2) (ordinalMasterTape num y)
@@ -76,7 +76,7 @@ theorem declared_core_clean_raw_fiber_integral_error_le_effective_exterior
   have hM (u) : Measurable (score u) :=
     (measurable_activePassiveBrace (num u) _ _ _
       (measurable_routedBraceScore ..) (measurable_routedBraceScore ..)
-      (measurable_routedBraceScore ..)).comp (measurable_pi_lambda _ (fun _=>measurable_pi_apply _))
+      (measurable_routedBraceScore ..)).comp (Measurable.of_eval (fun _=>measurable_pi_apply _))
   have hF (j : Fin 3) (ys : Fin d→ℝ) : f j ys=0 ∨ f j ys=1 := by
     unfold f routedBraceScore
     cases routedBraceBit ban num q (r j) (t j) ys <;> simp [pathBoolWeight]
@@ -98,16 +98,16 @@ theorem declared_core_clean_raw_fiber_integral_error_le_effective_exterior
         rintro ⟨a,ha⟩
         rw [hy] at ha
         cases ha
-      simp only [completedIndicator,hy,one_mul,Set.indicator_of_mem hN]
+      simp only [completedIndicator,one_mul,Set.indicator_of_mem hN]
     · have hN : y∉badᶜ := fun h=>h ⟨a,hy⟩
-      simp only [completedIndicator,hy,zero_mul,Set.indicator_of_not_mem hN,Finset.sum_const_zero]
+      simp only [completedIndicator,zero_mul,Set.indicator_of_notMem hN,Finset.sum_const_zero]
   have hMeas : Measurable (fun y=>completedIndicator (E.run y).2 * ∑ u∈X,score u y) := by
     rw [hEq]
     exact Finset.measurable_sum _ (fun u _=>(hM u).indicator hb.compl)
   have hPush := integral_map hL.aemeasurable
     (hMeas.aestronglyMeasurable : AEStronglyMeasurable _ (Measure.map Left ν))
   rw [hL.map_eq,hEq] at hPush
-  rw [←hPush,integral_finset_sum _ (fun u _=>(hI u).indicator hb.compl),←Finset.sum_sub_distrib]
+  rw [←hPush,integral_finsetSum _ (fun u _=>(hI u).indicator hb.compl),←Finset.sum_sub_distrib]
   refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum ?_)
   intro u hu
   have hRaw : raw u=T := (Finset.mem_filter.mp hu).2

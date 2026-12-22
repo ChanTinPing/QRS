@@ -33,14 +33,14 @@ theorem strict_prior_eq_physical_masked_order
     exact hKept u
   have hPerm := (List.perm_ext_iff_of_nodup hN (openedOrder_nodup hRetained clock s)).mpr hM
   let rel (a b : Offer) := priority a<priority b ∨ a=b
-  letI : IsAntisymm Offer rel := ⟨by
+  let : Std.Antisymm rel := ⟨by
     intro a b hab hba
     rcases hab with hab|hab
     · rcases hba with hba|hba
       · exact False.elim ((lt_asymm hab) hba)
       · exact hba.symm
     · exact hab⟩
-  apply List.eq_of_perm_of_sorted (r:=rel) hPerm
+  refine List.Perm.eq_of_pairwise' (r:=rel) ?_ ?_ hPerm
   · exact (hSort.filter _).imp Or.inl
   · apply (openedOrder_sorted hRetained clock hClock s).imp_of_mem
     intro a b ha hb hab

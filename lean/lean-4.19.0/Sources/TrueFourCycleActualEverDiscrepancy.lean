@@ -2,6 +2,7 @@ module
 
 public import TrueFourCycleActiveIncidenceBudget
 public import TrueFourCycleTrueSharedClockOrder
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 /-! The physical variable entering the late-noise argument is the
@@ -41,14 +42,14 @@ theorem ever_delete_difference_exact_union (G : Finset E × Finset E)
           (Finset.union_subset Finset.subset_union_left hIn)
       change actualDeleteDifference G ∪ (actualDeleteDifference G' ∪ _) = _
       rw [←Finset.union_assoc,hEq]
-      simp only [actualActiveDeleteTrace,if_pos hA,usedDeleteFaces_cons,Finset.union_assoc,G']
+      simp only [actualActiveDeleteTrace,ite_eq_left hA,usedDeleteFaces_cons,Finset.union_assoc]
     · have hIncl : actualDeleteDifference G' ⊆ actualDeleteDifference G := by
         simpa [G',hA] using hU
       have hEq : actualDeleteDifference G ∪ actualDeleteDifference G'=actualDeleteDifference G :=
         Finset.union_eq_left.mpr hIncl
       change actualDeleteDifference G ∪ (actualDeleteDifference G' ∪ _) = _
       rw [←Finset.union_assoc,hEq]
-      simp [actualActiveDeleteTrace,hA,G']
+      simp [actualActiveDeleteTrace,hA]
 
 
 theorem physical_ever_cost_bound {d : ℕ}
@@ -67,7 +68,7 @@ theorem physical_ever_cost_bound {d : ℕ}
   have hCard : U.card≤V.card := by
     apply Finset.card_le_card_of_injOn (rawPhysicalFinEdge n)
     · intro q hq
-      simpa only [U,V,F,G,Finset.mem_union,Finset.mem_sdiff,
+      simpa only [U,V,F,G,Finset.mem_coe,Finset.mem_union,Finset.mem_sdiff,
         mem_c4_phase_host_physical_iff n A hA,mem_c4_phase_host_physical_iff n B hB] using hq
     · exact (rawPhysicalFinEdge_injective n).injOn
   have hDis : Disjoint (F\G) (G\F) := by
@@ -97,7 +98,7 @@ theorem c4_resampled_ever_cost_measurable {d : ℕ} (g : Graph) (label : Fin d �
     fun x uv => decide (x uv.1≤x uv.2)
   have hcmp : MeasurableFibers cmp := by
     intro v
-    simp only [cmp,funext_iff,Set.setOf_forall]
+    simp only [cmp,funext_iff,Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro uv
     cases h : v uv
@@ -119,7 +120,7 @@ theorem c4_resampled_ever_cost_cap {d : ℕ} (g : Graph) (label : Fin d → Offe
   have hL : L.length=d+1 := by
     unfold L trueResampleSchedule twoClockOrder
     rw [List.length_map,(List.mergeSort_perm _ _).length_eq]
-    simp [twoClockRoster,Nat.add_comm]
+    simp [twoClockRoster]
   have ha : A.length≤d+1 := by
     rw [←hL]
     exact (actualActiveDeleteTrace_sublist (g.toFinset,g.toFinset) L).length_le
@@ -137,7 +138,7 @@ attribute [local instance] c4Sym2Fintype
 
 theorem actual_suffix_c4_variance_from_ever_discrepancy
     (n d : ℕ) (g : Graph) (hg : g.Nodup) (hCanon : Canonical g)
-    (label : Fin d → Offer) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (label : Fin d → Offer) (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     {p Δ Q : ℝ} (hp : 0≤p) (hp1 : p≤1) (hΔ : 0≤Δ) (hQ : 0≤Q)
     (hDeg : ∀ a,observedDegree (terminalEdgeMask (c4PhaseHost n g)) a≤Δ)
     (hCodeg : ∀ a b,a≠b →
@@ -155,7 +156,7 @@ theorem actual_suffix_c4_variance_from_ever_discrepancy
   apply actual_suffix_c4_variance_from_cascade n d g label μ hp hp1 hΔ hQ hDeg hCodeg budget
   intro i
   let ν : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have intSq {f : RawTwoTape d → ℝ} (hM : Measurable f) {b : ℝ}
       (hf : ∀ x,|f x|≤b) : Integrable (fun x => (f x)^2) ν := by
     apply integrate_bounded_real ν (hM.pow_const 2) (b^2)

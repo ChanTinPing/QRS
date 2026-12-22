@@ -33,9 +33,7 @@ theorem effective_proxy_signed_neutral_forcing {E T : Type*} [Fintype E]
     refine (hδ e q hq).trans ((mul_le_mul_of_nonneg_left h3 (by positivity)).trans_eq ?_)
     unfold ε
     field_simp [hd.ne',hSQ.ne']
-    calc
-      _ = 78*p*D*(Real.sqrt D)^2 := by ring
-      _ = _ := by rw [Real.sq_sqrt hd.le]; ring
+    linear_combination (78 * p) * (Real.sq_sqrt hd.le)
   have hEx : Real.exp u≤2*Real.sqrt D := by
     have h2 := (Real.exp_le_exp.mpr (show 2*u≤2*degreeGateNormHorizon D by linarith only [hu.2]))
     rw [effective_proxy_phase_left_exp hd,show Real.exp (2*u)=(Real.exp u)^2 by rw [sq,←Real.exp_add]; congr 1; ring] at h2
@@ -55,7 +53,7 @@ theorem effective_proxy_signed_neutral_forcing {E T : Type*} [Fintype E]
       |∑ q∈row e,(Real.exp (2*u)/D)*((Ψ e q+L e q*C e q)/m e)|≤
         |∑ q∈row e,F e q|+ε*(∑ q∈row e,|G e q|) := by
     rw [sum_congr rfl (hDecomp e),sum_add_distrib]
-    refine (abs_add_le _ _).trans (add_le_add_left ((Finset.abs_sum_le_sum_abs _ _).trans ?_) _)
+    refine (abs_add_le _ _).trans (add_le_add_right ((Finset.abs_sum_le_sum_abs _ _).trans ?_) _)
     rw [mul_sum]
     exact sum_le_sum (fun q hq=>by rw [abs_mul]; exact mul_le_mul_of_nonneg_right (hErr e q hq) (abs_nonneg _))
   refine (sum_le_sum (fun e _=>hRow e)).trans ?_

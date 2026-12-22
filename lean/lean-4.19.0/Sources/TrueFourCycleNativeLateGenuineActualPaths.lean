@@ -116,9 +116,6 @@ theorem genuine_nonzero_six_pullback_has_two_actual_marked_paths
     rw [scoped_six_actual_answer_list]
     apply congrArg List.ofFn
     funext j
-    change (timed (fun (o : Address Root g os B) =>
-      y (logicalMarkerOf seed ban o,(sixSelectorMode j).pick phys T o.2))
-      catalog nextCall q (r (sixSelectorRoot j)) (t (sixSelectorRoot j))).2=_
     congr 2
     funext o
     change x (scopedReplayClockPhysical ban (predictableScopedReplayClock seed ban o

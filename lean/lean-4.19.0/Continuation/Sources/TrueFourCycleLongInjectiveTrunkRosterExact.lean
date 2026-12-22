@@ -65,14 +65,28 @@ theorem longInjective_last_birth_roster_iff (T : Finset Offer)
   | zero =>
     cases W with
     | nil =>
-      change ([],t)∈(longInjectiveTrunkOffers T e p Old).map _↔_
+      rw [longInjectiveLastBirthRoster,mem_map]
+      change (∃ a ∈ longInjectiveTrunkOffers T e p Old, (([] : DegreeGateWord),a) = ([],t)) ↔ _
       simp [longInjectiveRawLastBirths,longInjectiveRawBirths,degreeGatePhysicalWordLabels,
         longInjectiveTrunkOffers,degreeGateAllowedWord,degreeGateWordEnd,degreeGateWordLast,
-        mem_map,mem_filter]
-    | cons a W => simp [longInjectiveLastBirthRoster,mem_map]
+        mem_filter]
+    | cons a W =>
+      apply iff_of_false _ (by simp)
+      intro h
+      rw [longInjectiveLastBirthRoster] at h
+      obtain ⟨u,_,hu⟩ := mem_map.mp h
+      change (([] : DegreeGateWord),u) = (a::W,t) at hu
+      cases (Prod.mk.inj hu).1
   | succ k ih =>
     cases W with
-    | nil => simp [longInjectiveLastBirthRoster,mem_biUnion,mem_map]
+    | nil =>
+      apply iff_of_false _ (by simp)
+      intro h
+      rw [longInjectiveLastBirthRoster] at h
+      obtain ⟨a,_,hA⟩ := mem_biUnion.mp h
+      obtain ⟨⟨W,u⟩,_,hu⟩ := mem_map.mp hA
+      change (a::W,u) = ([],t) at hu
+      cases (Prod.mk.inj hu).1
     | cons a W =>
       have hM : (a::W,t)∈longInjectiveLastBirthRoster T (k+1) e p Old ↔
           a∈longInjectiveTrunkSteps T e p Old ∧

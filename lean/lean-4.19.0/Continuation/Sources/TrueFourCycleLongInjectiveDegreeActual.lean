@@ -110,7 +110,7 @@ theorem eventually_longInjective_actual_degrees (q : ℝ) :
       (fun z hz=>?_) H s).trans ?_
     · obtain ⟨hi,u,hu,hU⟩ := hz
       exact ⟨hi,u,hu,by rw [hInd u hu]; exact hU⟩
-    · simpa only [Finset.card_range] using hSum
+    · simpa only [Finset.card_range] using! hSum
   refine hHit.trans ?_
   calc
     _ ≤ ∑ _j∈Finset.range (H+1), 2*x^(-(q+2)) := sum_le_sum fun j hj =>

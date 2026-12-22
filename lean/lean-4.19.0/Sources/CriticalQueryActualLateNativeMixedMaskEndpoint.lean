@@ -20,7 +20,7 @@ theorem native_mask_triangle_count_by_edge_footprint (R : Finset V) (M S : Finse
     have ht := hS htS
     obtain ⟨hes,hec⟩ := mem_powersetCard.mp het
     have hc := (mem_powersetCard.mp ht).2
-    have hc1 : (t\e).card=1 := by rw [card_sdiff hes,hc,hec]
+    have hc1 : (t\e).card=1 := by rw [card_sdiff_of_subset hes,hc,hec]
     obtain ⟨u,hu⟩ := card_eq_one.mp hc1
     have he1 : insert u e=t := by
       have he1 := sdiff_union_of_subset hes

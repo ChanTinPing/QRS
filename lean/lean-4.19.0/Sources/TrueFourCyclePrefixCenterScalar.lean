@@ -31,18 +31,17 @@ theorem nominal_center_div_model_close {N p h : ℝ} (hN : 0<N) (hp : 0<p) (hh :
     unfold c
     rw [div_pow,Real.sq_sqrt (by positivity : 0≤N/2)]
     field_simp
-    ring
   have hX : x^2=1+1/(2*h) := by
     unfold x
     rw [div_pow,div_pow,hc2,hr2,div_inv_eq_mul]
     field_simp [hp.ne',hN.ne',hh.ne']
-    linear_combination (2+4*h)*he
+    linear_combination (1+2*h)*he
   have hOne : 1≤x := by
     nlinarith only [hX,hx,show 0≤1/(2*h) by positivity]
   have hAbs : |x-1|≤1/(2*h) := by
     rw [abs_of_nonneg (sub_nonneg.mpr hOne)]
     nlinarith only [hX,hOne,sq_nonneg (x-1)]
-  have H : c/R-p=p*(x-1) := by unfold x; field_simp; ring
+  have H : c/R-p=p*(x-1) := by unfold x; field_simp
   rw [H,abs_mul,abs_of_pos hp,div_eq_mul_inv]
   simpa only [one_div] using mul_le_mul_of_nonneg_left hAbs hp.le
 

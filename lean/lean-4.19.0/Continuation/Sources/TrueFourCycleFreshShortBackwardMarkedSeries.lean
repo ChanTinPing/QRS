@@ -11,7 +11,7 @@ noncomputable section
 
 theorem off_fresh_short_positive_exp_partial (x : ℝ) (hx : 0≤x) (L : ℕ) :
     (∑ k∈Finset.range L, x^k/(k.factorial:ℝ))≤Real.exp x := by
-  have hSum := expSeries_div_hasSum_exp (𝕂:=ℝ) x
+  have hSum := expSeries_div_hasSum_exp x
   rw [←Real.exp_eq_exp_ℝ] at hSum
   rw [←hSum.tsum_eq]
   exact hSum.summable.sum_le_tsum _ (fun k _=>div_nonneg (pow_nonneg hx _) (by positivity))
@@ -26,7 +26,7 @@ theorem off_fresh_short_tagged_exp_partial (x : ℝ) (hx : 0≤x) (L : ℕ) :
     rw [Nat.factorial_succ,Nat.cast_mul,pow_succ]
     have hP : (0:ℝ)<(k.factorial:ℝ) := by positivity
     have hQ : (0:ℝ)<((k+1:ℕ):ℝ) := by positivity
-    field_simp [hP.ne',hQ.ne']; ring
+    field_simp [hP.ne',hQ.ne']
   simp only [Nat.cast_zero,zero_mul,zero_div,add_zero,hEq,←Finset.mul_sum]
   exact mul_le_mul_of_nonneg_left (off_fresh_short_positive_exp_partial x hx L) hx
 

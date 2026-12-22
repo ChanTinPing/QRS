@@ -68,7 +68,7 @@ private theorem eventually_adjacent_open_static_row_power {a : ℝ} (ha : 0<a) :
   calc
     _ ≤ (Real.exp δ)^L := pow_le_pow_left₀ (by positivity)
       (by simpa only [add_comm] using Real.add_one_le_exp δ) _
-    _ = Real.exp ((L:ℝ)*δ) := by rw [Real.exp_nat_mul]
+    _ = Real.exp ((L:ℝ)*δ) := by rw [Real.exp_natCast_mul]
     _ ≤ 2 := (Real.exp_le_exp.mpr hCut).trans_eq (Real.exp_log (by norm_num))
 
 set_option maxHeartbeats 7500000 in
@@ -113,10 +113,10 @@ theorem eventually_adjacent_open_static_physical_debts {a : ℝ} (ha : 0<a) :
     exact List.mem_toFinset.mp y.val.property
   have hSupport (x y : I) (hh : edge (l x).val (l y).val∉g) : W.weight x y=0 := by
     dsimp only [W,A,effectivePhysicalLink]
-    rw [if_neg (fun h=>hh (List.mem_toFinset.mp h.2))]
+    rw [ite_eq_right (fun h=>hh (List.mem_toFinset.mp h.2))]
   have hC (x y : I) (hxy : y≠x) :
       (∑ j : I,if target x j then W.weight y j else 0)≤20*D⁻¹ := by
-    simpa only [Nat.cast_ofNat] using adjacent_real_spoke_restricted_landing_row g hg.canonical v l hv W
+    simpa only [Nat.cast_ofNat] using! adjacent_real_spoke_restricted_landing_row g hg.canonical v l hv W
       (inv_nonneg.mpr hD.le) hE hSupport 20 hTriple x y hxy
   refine ⟨(effective_proxy_coarse_open_word_mass A hA hRow L z).trans hPow,?_⟩
   have hBad := adjacent_open_static_bad_words (L:=L) W z target (inv_nonneg.mpr hD.le)

@@ -38,7 +38,7 @@ theorem forest_actual_chord_box_at_late_scale (r k p N d u ε δ : ℝ)
     have hh : k/N≤r/(r^2/8) :=
       div_le_div_of_nonneg_right hkr hN.le |>.trans
         (div_le_div_of_nonneg_left hr0.le (by positivity) hNR)
-    have he : r/(r^2/8)=8*(1/r) := by field_simp; ring
+    have he : r/(r^2/8)=8*(1/r) := by field_simp
     rw [he] at hh
     simp only [div_eq_mul_inv,one_mul] at *
     linarith only [hh,h1R]

@@ -100,7 +100,7 @@ theorem effective_native_anchor_polylog {a v : ℝ}
     have h6 : 3*ε*((Δ:ℝ)*h⁻¹)≤6*ε :=
       (mul_le_mul_of_nonneg_left hCap (by positivity)).trans_eq (by ring)
     exact (add_le_add hW h6).trans hNum
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hI : (Fintype.card (effectivePhysicalSpoke g u):ℝ)≤N := by
     exact_mod_cast effective_physical_spoke_card_le N g u hSort hBounds
   have hD := effective_physical_ratio_dyson g T hw hPool hSort hBounds hΔ h hh u θ hC
@@ -119,7 +119,7 @@ theorem effective_native_anchor_polylog {a v : ℝ}
       linarith only [hP]
     have hΔt : 0≤β-α := sub_nonneg.mpr hαβ
     have hBase0 : 0≤1+2*(β-α)*((1+3*ε)*((Δ:ℝ)*h⁻¹)+2) := by positivity
-    exact add_le_add_right (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hBase0 hBase J) (by positivity)) 2
+    exact add_le_add_left (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hBase0 hBase J) (by positivity)) 2
   exact ⟨fun j=>(hD.1 j).trans hMono,fun j=>(hD.2 j).trans hMono⟩
 
 #print axioms effective_native_anchor_polylog

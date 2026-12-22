@@ -14,14 +14,14 @@ omit [DecidableEq I] in
 theorem effective_resource_l1_continuous (f : ℝ→EuclideanSpace ℝ I) (hf : Continuous f) :
     Continuous (fun t=>effectiveResourceL1 (f t)) := by
   unfold effectiveResourceL1
-  exact continuous_finset_sum _ (fun i _=>(((PiLp.proj (𝕜:=ℝ) 2 (fun _ : I=>ℝ) i).continuous).comp hf).abs)
+  exact continuous_finsetSum _ (fun i _=>(((PiLp.proj (𝕜:=ℝ) 2 (fun _ : I=>ℝ) i).continuous).comp hf).abs)
 
 omit [DecidableEq I] in
 theorem effective_resource_l1_interval_integral (f : ℝ→EuclideanSpace ℝ I) (hf : Continuous f)
     {a b : ℝ} (hab : a≤b) :
     effectiveResourceL1 (∫ t in a..b,f t)≤∫ t in a..b,effectiveResourceL1 (f t) := by
   unfold effectiveResourceL1
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · apply Finset.sum_le_sum
     intro j _
     change |(PiLp.proj (𝕜:=ℝ) 2 (fun _ : I=>ℝ) j) (∫ t in a..b,f t)|≤_
@@ -51,13 +51,14 @@ theorem effective_resource_forced_l1_bound (B : EffectiveEucEnd I) (W : ℝ→Ef
     (hz : ∀ t,HasDerivAt z (f t-W t (z t)) t) {a b P δ : ℝ}
     (hab : a≤b) (hP : 0≤P)
     (hKernel : ∀ t∈Set.Icc a b,∀ j,
-      columnAbs (effectiveOperatorMatrix (exp ℝ ((t-b) • B))) j≤P)
+      columnAbs (effectiveOperatorMatrix (exp ((t-b) • B))) j≤P)
     (hErr : ∀ t∈Set.Icc a b,∀ j,columnAbs (effectiveOperatorMatrix (W t-B)) j≤δ) :
     effectiveResourceL1 (z b) ≤ P*(effectiveResourceL1 (z a) +
        ∫ t in a..b,(effectiveResourceL1 (f t)+δ*effectiveResourceL1 (z t))) := by
-  let F := fun t : ℝ=>exp ℝ ((t-b) • B)
+  let F := fun t : ℝ=>exp ((t-b) • B)
   let H := fun t=>f t-(W t-B) (z t)
   let G := fun t=>F t (H t)
+  let : NormedAlgebra ℚ (EffectiveEucEnd I) := NormedAlgebra.restrictScalars ℚ ℝ _
   have hFc : Continuous F := exp_continuous.comp ((continuous_id.sub continuous_const).smul continuous_const)
   have hzc : Continuous z := continuous_iff_continuousAt.mpr (fun t=>(hz t).continuousAt)
   have hGc : Continuous G := hFc.clm_apply (hf.sub ((hW.sub continuous_const).clm_apply hzc))
@@ -70,7 +71,7 @@ theorem effective_resource_forced_l1_bound (B : EffectiveEucEnd I) (W : ℝ→Ef
     have hSub : effectiveResourceL1 (H t)≤effectiveResourceL1 (f t)+effectiveResourceL1 ((W t-B) (z t)) := by
       simpa only [H,sub_eq_add_neg,effective_resource_l1_neg] using
         effective_resource_l1_add (f t) (-((W t-B) (z t)))
-    exact hSub.trans (add_le_add_left (effective_resource_apply_l1 (W t-B) (z t) (hErr t ht)) _)
+    exact hSub.trans (add_le_add_right (effective_resource_apply_l1 (W t-B) (z t) (hErr t ht)) _)
   rw [hE]
   refine (effective_resource_l1_add _ _).trans ?_
   refine (add_le_add (effective_resource_apply_l1 (F a) _ (hKernel a ⟨le_rfl,hab⟩))
@@ -79,7 +80,7 @@ theorem effective_resource_forced_l1_bound (B : EffectiveEucEnd I) (W : ℝ→Ef
     continuous_const.mul ((effective_resource_l1_continuous f hf).add
       (continuous_const.mul (effective_resource_l1_continuous z hzc)))
   rw [mul_add,←intervalIntegral.integral_const_mul]
-  exact add_le_add_left (intervalIntegral.integral_mono_on hab
+  exact add_le_add_right (intervalIntegral.integral_mono_on hab
     ((effective_resource_l1_continuous G hGc).intervalIntegrable a b)
     (hCont.intervalIntegrable a b) hB) _
 

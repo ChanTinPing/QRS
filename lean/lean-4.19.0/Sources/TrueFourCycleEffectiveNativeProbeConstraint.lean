@@ -17,7 +17,7 @@ theorem effective_earlier_probe_mark_cons_succ (a : EffectivePathStep)
   cases j with
   | zero => simp [effectiveEarlierProbeMark]
   | succ j =>
-    rw [effectiveEarlierProbeMark,effectiveEarlierProbeMark,dif_neg (by omega),dif_neg (by omega)]
+    rw [effectiveEarlierProbeMark,effectiveEarlierProbeMark,dite_eq_right (by omega),dite_eq_right (by omega)]
     rfl
 
 theorem effective_native_prefix_local_constraints (ls : List EffectivePathStep) (t : ℝ)

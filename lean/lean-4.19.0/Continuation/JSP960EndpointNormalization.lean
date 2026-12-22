@@ -13,7 +13,7 @@ private theorem four_cycle_count (n : ℕ) :
     (n : ℝ) * (n - 1) * (n - 2) * (n - 3) / 8 = 3 * (n.choose 4 : ℝ) := by
   by_cases hn : 3 ≤ n
   · have h := congrArg (fun m : ℕ => (m : ℝ)) (Nat.descFactorial_eq_factorial_mul_choose n 4)
-    simp only [show 4 = 3 + 1 from rfl, Nat.descFactorial_succ, Nat.descFactorial_one,
+    simp only [show 4 = 3 + 1 from rfl, Nat.descFactorial_succ,
       Nat.cast_mul, Nat.cast_sub hn, Nat.cast_sub (show 2 ≤ n by omega),
       Nat.cast_sub (show 1 ≤ n by omega), Nat.cast_ofNat] at h
     norm_num [Nat.factorial] at h

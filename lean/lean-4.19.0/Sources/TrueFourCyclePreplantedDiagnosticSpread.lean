@@ -26,7 +26,7 @@ theorem preplanted_path_plus_diagnostic_card {L b : ℕ} (v : ℕ) (xs : Fin (L+
     (hF : f ∉ conePathCore v xs ∪ outside) :
     (preplantedPathPlusDiagnostic v xs outside f).card = 3+2*(L-1+b)+2 := by
   unfold preplantedPathPlusDiagnostic
-  rw [Finset.card_insert_of_not_mem hF,Finset.card_union_of_disjoint hOut,
+  rw [Finset.card_insert_of_notMem hF,Finset.card_union_of_disjoint hOut,
     conePathCore_card v xs hv hL,hCard]
   omega
 

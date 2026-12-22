@@ -37,13 +37,13 @@ theorem longInjective_actual_selected_has_root
   intro w hw
   by_cases H : ∀ f : CutEdge G,f.val.1≤f.val.2
   · unfold longInjectiveActualSelectedRootRoster at hw
-    rw [dif_pos H] at hw
+    rw [dite_eq_left H] at hw
     obtain ⟨e,_,he⟩ := mem_biUnion.mp hw
     have ht : e.val∈(physicalCompleteGraph N).toFinset.filter (fun f=>f∈G) :=
       mem_filter.mpr ⟨hComp e.property,List.mem_toFinset.mp e.property⟩
     rw [longInjective_actual_oriented_long_has_root N d B L J G base e H ht he]
     exact List.mem_toFinset.mp e.property
-  · rw [longInjectiveActualSelectedRootRoster,dif_neg H] at hw
+  · rw [longInjectiveActualSelectedRootRoster,dite_eq_right H] at hw
     simp at hw
 
 theorem longInjective_actual_selected_root_filter
@@ -56,7 +56,7 @@ theorem longInjective_actual_selected_root_filter
   have ht (f : CutEdge G) : f.val∈(physicalCompleteGraph N).toFinset.filter (fun f=>f∈G) :=
     mem_filter.mpr ⟨hComp f.property,List.mem_toFinset.mp f.property⟩
   unfold longInjectiveActualSelectedRootRoster
-  rw [dif_pos hS]
+  rw [dite_eq_left hS]
   ext w
   constructor
   · intro hw

@@ -65,7 +65,6 @@ theorem restore_homogeneous_amplitude_lower (D : ℝ) (hD : (10:ℝ)^10≤D) :
   apply (le_of_mul_le_mul_right ?_ (pow_pos hw 5))
   have hLeft : (999/1000:ℝ)*((4/3:ℝ)*(1/w)^5)*w^5=(999/1000:ℝ)*(4/3) := by
     field_simp [hw.ne']
-    ring
   have hRight : restoreHomogeneousDiamondAmplitude D*w^5=r^4*a := by
     unfold restoreHomogeneousDiamondAmplitude r a
     ring

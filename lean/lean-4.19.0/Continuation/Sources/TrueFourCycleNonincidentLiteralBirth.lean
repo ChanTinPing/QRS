@@ -52,7 +52,10 @@ theorem nonincident_literal_birth_support
       · exact (visit P c o).left_mem
       · exact (visit P c o).right_mem
     exact hBefore c o hMem (by simpa only [hPivot.trans hEq] using hFace)
-  exact nonincident_cross_edge_adds_one B i y hy hPar (by simpa only [hi] using hXY)
+  exact nonincident_cross_edge_adds_one B i y hy hPar (by
+    change edge (B.label i) y ∈ g.toFinset
+    rw [hi]
+    exact hXY)
 
 end
 end JSP960.TrueFourCycle

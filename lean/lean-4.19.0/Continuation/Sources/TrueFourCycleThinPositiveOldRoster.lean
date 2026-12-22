@@ -69,9 +69,14 @@ theorem off_thin_fork_short_retained_mem (J L : ℕ) (w : OffThinForkLayout) :
     w∈offThinForkShortRetained J L ↔
       offThinForkTotal w+1≤J ∧ w.2.1≤L ∧ w.2.2≤L := by
   rcases w with ⟨k,a,b⟩
-  simp only [offThinForkShortRetained,offThinForkTriangle,offThinForkBox,
-    offThinForkTotal,Finset.mem_filter,Finset.mem_product,Finset.mem_range]
-  omega
+  rw [offThinForkShortRetained, Finset.mem_filter, offThinForkTriangle, Finset.mem_filter]
+  constructor
+  · exact fun h => ⟨h.1.2,h.2⟩
+  · rintro ⟨h,hshort⟩
+    change k+a+b+1 ≤ J at h
+    exact ⟨⟨Finset.mem_product.mpr ⟨Finset.mem_range.mpr (show k < J by omega),
+      Finset.mem_product.mpr ⟨Finset.mem_range.mpr (show a < J by omega),
+        Finset.mem_range.mpr (show b < J by omega)⟩⟩, h⟩, hshort⟩
 
 def offThinPositiveOldBank (N d : ℕ) (G : Graph) (base : Offer)
     (W : Finset OffThinForkLayout) : Finset DegreeGateHostMarkedObject :=

@@ -41,7 +41,7 @@ theorem effective_two_role_sources_occupied_bound (g : Graph) (T : Finset Offer)
           2*Q*|g' (B t).1 (B t).2.1.1 (B t).2.1.2|) := by
       apply Finset.sum_le_sum
       intro t _
-      refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+      refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
       rw [abs_mul]
       exact mul_le_mul_of_nonneg_right (hb t) (abs_nonneg _)
     _ ≤ _ := by

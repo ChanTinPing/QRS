@@ -17,7 +17,7 @@ theorem effective_tetra_tail_window_cont (μ : Measure ℝ)
     Continuous (effectiveTetraTailWindow μ) := by
   have hC : Continuous (fun x : ℝ=>min 1 (max 0 x)) :=
     continuous_const.min (continuous_const.max continuous_id)
-  apply continuous_iff_continuousOn_univ.mpr
+  apply continuousOn_univ.mp
   exact h.comp hC.continuousOn (fun x _=>⟨le_min zero_le_one (le_max_left _ _),min_le_left _ _⟩)
 
 theorem effective_tetra_tail_window_eq (μ : Measure ℝ) :
@@ -32,7 +32,7 @@ theorem effective_tetra_seed_condition_tail_continuous
     (fun x=>offLifetimeTail μ (max x t)/offLifetimeTail μ t) from
       funext (effective_tetra_seed_condition_tail μ)]
   have hC : Continuous (fun x : ℝ=>max x t) := continuous_id.max continuous_const
-  exact (h.comp hC.continuousOn
+  exact (h.comp (hC.continuousOn (s := Icc 0 1))
     (fun x hx=>⟨hx.1.trans (le_max_left x t),max_le hx.2 ht.2⟩)).div_const _
 
 #print axioms effective_tetra_seed_condition_tail_continuous

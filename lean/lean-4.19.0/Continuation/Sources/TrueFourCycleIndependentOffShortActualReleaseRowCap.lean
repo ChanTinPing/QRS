@@ -38,7 +38,7 @@ theorem off_short_release_actual_trunk_row {N : ℕ} (hN : 12≤N) (i : ℕ) (G 
       if e.val∈faceEdges τ.val then 2 else 0 := by
     by_cases he : e∈physicalFace G T hw τ
     · have hv : e.val∈faceEdges τ.val := (mem_physicalFace G T hw τ e).mp he
-      simp only [he,hv,true_and,if_true,←Finset.sum_filter]
+      simp only [he,hv,true_and,ite_true,←Finset.sum_filter]
       have hF : (Finset.univ.filter (fun j=>j∈physicalFace G T hw τ ∧ j≠e))=
           (physicalFace G T hw τ).erase e := by
         ext j; simp [and_comm]

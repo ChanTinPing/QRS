@@ -58,7 +58,7 @@ theorem OwnedMarkedCore.size_identity {T : Offer} {g : Graph} {first : Edge} {F 
   | tetra x =>
     rcases h with ⟨hx,hA⟩
     have hS : (insert x (faceVerts T)).card=4 := by
-      rw [Finset.card_insert_of_not_mem hx,faceVerts_card]
+      rw [Finset.card_insert_of_notMem hx,faceVerts_card]
     simp only [OwnedMarkedCore.support,hA,hS]
     rw [tetraNamedSeed_card _ hS]
 
@@ -80,7 +80,7 @@ theorem OwnedMarkedCore.support_injective_on_valid
       rcases hJ with ⟨hL,hV,_,_,_,_,_⟩
       have hc := congrArg Finset.card hS
       change (insert x (faceVerts T)).card=(conePathVertices v xs).card at hc
-      rw [Finset.card_insert_of_not_mem hx,faceVerts_card,conePathVertices_card v xs hV] at hc
+      rw [Finset.card_insert_of_notMem hx,faceVerts_card,conePathVertices_card v xs hV] at hc
       omega
   | cone v L xs =>
     rcases hF with ⟨hL,hV,_,hSeed,hCore,hFirst,τ,ht⟩
@@ -89,7 +89,7 @@ theorem OwnedMarkedCore.support_injective_on_valid
       rcases hJ with ⟨hy,_⟩
       have hc := congrArg Finset.card hS
       change (conePathVertices v xs).card=(insert y (faceVerts T)).card at hc
-      rw [Finset.card_insert_of_not_mem hy,faceVerts_card,conePathVertices_card v xs hV] at hc
+      rw [Finset.card_insert_of_notMem hy,faceVerts_card,conePathVertices_card v xs hV] at hc
       omega
     | cone w M ys =>
       rcases hJ with ⟨hM,hW,_,hSeed',hCore',hFirst',_,_⟩

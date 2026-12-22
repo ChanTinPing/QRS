@@ -37,14 +37,14 @@ theorem degree_gate_physical_first_hit_force (g : Graph) (T : Finset Offer)
   have heL : e.val≠l.val := fun hh=>H.2.1 (Subtype.ext hh)
   have heR : e.val≠r.val := fun hh=>H.2.2.1 (Subtype.ext hh)
   have hLR : l.val≠r.val := fun hh=>H.2.2.2 (Subtype.ext hh)
-  have hZe (i : CutEdge g) : z i.val=(Z i).v 0 := dif_pos i.property
-  have hJe (i : CutEdge g) : J i.val=(Z i).d 0 := dif_pos i.property
+  have hZe (i : CutEdge g) : z i.val=(Z i).v 0 := dite_eq_left i.property
+  have hJe (i : CutEdge g) : J i.val=(Z i).d 0 := dite_eq_left i.property
   have hYe (i : CutEdge g) : y i.val q.val=(Y i q).v 0 := by
     dsimp [y,degreeGateLiftCutFace,degreeGateLiftCutEdge]
-    rw [dif_pos i.property,dif_pos q.property]
+    simp only [i.property, q.property, ite_true]
   have hDe (i : CutEdge g) : D i.val q.val=degreeGateLogDenomD (Y i q).v (Y i q).d 0 := by
     dsimp [D,degreeGateLiftCutFace,degreeGateLiftCutEdge]
-    rw [dif_pos i.property,dif_pos q.property]
+    simp only [i.property, q.property, ite_true]
   have hV : Real.exp ((C.degreeGateParameterBranchExponent Z Y e q).v 0)=
       b e.val*W q.val*(1-y e.val q.val) := by
     dsimp only [W,b]

@@ -55,7 +55,7 @@ theorem effective_proxy_actual_local_seed_envelopes {v : ℝ}
     effective_proxy_mixed_retained_tail 4,native_terminal_integer_bounds,
     eventually_ge_atTop (1:ℕ)] with n hPaths hTet hAbs hTail hNum hn
   intro r h g all T D os Γ hGood hg hHost K hK law hLI hLaw c W P A
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   have hD : 0<D := zero_lt_one.trans_le hNum.1
   have hc : 0≤c := effective_proxy_native_short_coefficient_nonneg
   have hW : 0≤W := mul_nonneg hc (sq_nonneg _)
@@ -121,7 +121,7 @@ theorem effective_proxy_actual_local_seed_envelopes {v : ℝ}
         _ ≤ _ := (mul_le_mul_of_nonneg_right hCard (by positivity)).trans_eq (by ring)
     have hAbs' := hAbs V hV
     have hAdd (f b c : ℝ) : |f|≤|f-(b+c)|+|b|+|c| := by
-      have H := (abs_add_le (f-(b+c)) (b+c)).trans (add_le_add_left (abs_add_le b c) _)
+      have H := (abs_add_le (f-(b+c)) (b+c)).trans (add_le_add_right (abs_add_le b c) _)
       rw [show f-(b+c)+(b+c)=f by ring] at H
       exact H.trans_eq (by ring)
     constructor

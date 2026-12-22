@@ -93,7 +93,7 @@ theorem actual_long_fresh_mixed_rows_admit_one_decoded_bank
     exact fpin.injective (congrArg Prod.fst ((hSite j).trans (h.trans (hSite k).symm)))
   · rintro (i|i) f h
     · have he : τ i.val=f := Sum.inl.inj h
-      letI : DecidableEq (OfferType os × Bool) := Classical.decEq _
+      let : DecidableEq (OfferType os × Bool) := Classical.decEq _
       exact Finset.mem_image.mpr ⟨i,Finset.mem_univ _,congrArg (fun z=>(z,select (dir i) (.inl (τ i.val)))) he⟩
     · cases h
   · intro j

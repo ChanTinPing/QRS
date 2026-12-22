@@ -45,7 +45,7 @@ theorem first_hit_preseen_one_increases_excess_two
   rw [hMa,hMb] at hN
   change (seen∪{y}).card+_=seen.card+_ at hN
   have hSize : (seen∪{y}).card = seen.card+1 := by
-    rw [show seen∪{y} = insert y seen by ext x; simp [or_comm], Finset.card_insert_of_not_mem hy]
+    rw [show seen∪{y} = insert y seen by ext x; simp, Finset.card_insert_of_notMem hy]
   rw [hSize] at hN
   change seed.card+_+A.extra.card=seed.card+_+B.extra.card at hB
   change B.extra.card=A.extra.card+2

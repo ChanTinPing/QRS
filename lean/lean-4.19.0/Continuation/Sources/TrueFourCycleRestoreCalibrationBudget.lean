@@ -61,9 +61,7 @@ theorem restore_benchmark_quartic_dimensional_scale
       have hPow : n^(3/2:ℝ)*n^(1/2:ℝ)=n^2 := by
         rw [←Real.rpow_add hn,←Real.rpow_natCast n 2]
         norm_num
-      calc
-        _ = (n^(3/2:ℝ)*n^(1/2:ℝ))*(n^2*p^5) := by rw [hPow]; ring
-        _ = _ := by ring
+      exact hPow.symm.trans (mul_comm _ _)
 
 end
 end JSP960.TrueFourCycle

@@ -40,7 +40,7 @@ theorem effective_proxy_shared_mark_cut_sum {L : ℕ} (f : Fin (L+1)→Fin (L+1)
     apply sum_eq_zero
     intro l _
     have H : (0:Fin (L+1)).val+l.val≠L+1 := by simp only [Fin.val_zero,zero_add];omega
-    rw [if_neg H]
+    rw [ite_eq_right H]
   rw [hZero,zero_add]
   apply sum_congr rfl
   intro j _
@@ -48,7 +48,7 @@ theorem effective_proxy_shared_mark_cut_sum {L : ℕ} (f : Fin (L+1)→Fin (L+1)
   · have H : j.succ.val+j.rev.succ.val=L+1 := by
       simp only [Fin.val_succ,Fin.val_rev]
       omega
-    rw [if_pos H]
+    rw [ite_eq_left H]
   · intro l _ hl
     have H : j.succ.val+l.val≠L+1 := by
       intro he
@@ -56,7 +56,7 @@ theorem effective_proxy_shared_mark_cut_sum {L : ℕ} (f : Fin (L+1)→Fin (L+1)
       apply Fin.ext
       simp only [Fin.val_succ,Fin.val_rev] at *
       omega
-    rw [if_neg H]
+    rw [ite_eq_right H]
   · simp
 
 #print axioms effective_proxy_spoke_cut_sum

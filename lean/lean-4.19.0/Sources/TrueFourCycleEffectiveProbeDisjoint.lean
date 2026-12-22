@@ -22,7 +22,6 @@ theorem effective_mark_comparator_for_disjoint_factor_prefixes {L k l : ℕ} (h 
   · intro x y hXY
     have hRev (i : Fin L) (hi : i.val<l) : x i.rev=y i.rev := by
       apply hXY
-      change ¬ i.rev.val < k
       rw [Fin.val_rev]
       omega
     unfold effectiveRightMarkWeight
@@ -47,7 +46,7 @@ theorem effective_joint_disjoint_weight {L k l : ℕ} (h : k+l<L) (t s : ℝ)
   by_cases hx : EffectiveOrderedMarkPrefix x k t
   · by_cases hy : EffectiveOrderedMarkPrefix (fun i=>x i.rev) l s
     · simp only [effectiveJointMarkWeight,effectiveLeftMarkWeight,effectiveRightMarkWeight,
-        hx,hy,and_self,if_true,←prod_mul_distrib]
+        hx,hy,and_self,ite_true,←prod_mul_distrib]
       exact prod_congr rfl (fun i _=>effectiveDeadline_tail_disjoint
         (effective_disjoint_probe_lifetime_domains h x t s i))
     · simp [effectiveJointMarkWeight,effectiveLeftMarkWeight,effectiveRightMarkWeight,hx,hy]

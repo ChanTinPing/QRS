@@ -64,8 +64,9 @@ theorem higher_off_canonical_jobs_price_inputs {Root : Type*} {g : Graph} {os : 
   have hG (i : Fin jobs.length) : (jobs.get i).get =
       (fun o => rawReplicaPriority os x (slot i) o.2.val) := by
     have hE : jobs.get i = higherOffPhysicalJob roots x (Fin.cast len i) := by
-      simp [jobs,higherOffPhysicalJobs,List.get_eq_getElem]
-      congr 1
+      change (List.ofFn (higherOffPhysicalJob roots x)).get i = _
+      erw [List.get_ofFn]
+      rfl
     rw [hE]
     rfl
   have hRaw (i : Fin jobs.length) :=

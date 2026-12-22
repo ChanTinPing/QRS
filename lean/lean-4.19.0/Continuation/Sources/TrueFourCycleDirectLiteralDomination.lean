@@ -133,7 +133,7 @@ theorem native_direct_literal_product_dominated (n : ℕ) (p b : ℝ)
     have hE₂ : e∈X.bd.edges := by apply List.mem_toFinset.mp; rw [X.bd_edges,he]; simp
     have hP := direct_raw_versus_reference F (nativeDirectOffRoster n V h).toFinset
       X.ac X.bd X.distinct_inc g hg e hE₁ hE₂ (t:=1) le_rfl
-    exact ⟨hP.1,hP.2.trans (add_le_add_left (hNI j) _)⟩
+    exact ⟨hP.1,hP.2.trans (add_le_add_right (hNI j) _)⟩
   have hEmpty j (hj : live j=false) : m j=0 ∧ z j=0 := by
     have hE : labelledOrdinaryRimEdge v.val j∉g := by
       have hE : ¬labelledOrdinaryRimEdge v.val j∈g.toFinset := of_decide_eq_false hj

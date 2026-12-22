@@ -28,7 +28,7 @@ local instance {R : Type*} {g : Graph} {os : List Offer} {B : ℕ} :
     DecidableEq (Address R g os B) := Classical.decEq _
 local notation "Addr" => Address (HostEdge g) g (trimOffers os ban) B
 local instance (w : List Addr) : Fintype {a // a∈w} :=
-  Fintype.ofFinset w.toFinset (fun _=>List.mem_toFinset)
+  Fintype.ofFinset (p := {a | a ∈ w}) w.toFinset (fun _=>List.mem_toFinset)
 local instance (a : Addr) : DecidablePred (fun q=>q∈Cone a) := Classical.decPred _
 
 set_option maxHeartbeats 6800000 in
@@ -106,7 +106,7 @@ theorem actual_stopped_mixed_named_private_paid_cell_bound_at_tags
     have hUnit (j : P₁) : t j∈Icc (0:ℝ) 1 := by
       have hJ := h.2 j.val
       change (if hj : j.val∈old then oldPin y ⟨j.val,hj⟩ else t ⟨j.val,hj⟩)∈Icc (0:ℝ) 1 at hJ
-      simpa only [dif_neg j.property] using hJ
+      simpa only [dite_eq_right j.property] using hJ
     have hX := mixed_actual_new_named_and_private_gate_mass_product_at_tags ban hw tag e a hA ter q hQ hK
       D hD hC hS (t∘slot) (fun j=>hUnit (slot j))
     have hLeft : (∏ i : I,failMass (addr i) q (hor (y,t) i))=
@@ -120,7 +120,7 @@ theorem actual_stopped_mixed_named_private_paid_cell_bound_at_tags
     have hRight : (∏ j : J⊕K,weightENN D (t (slot j)))=
         ∏ j : P₁,if j.val∈new then weightENN D (t j) else 1 := by
       have hV : ∀ j : P₁,j.val∈new := fun j=>Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,j.property⟩
-      simp only [hV,if_true]
+      simp only [hV,ite_true]
       exact Fintype.prod_equiv slot _ _ (by intro j; rfl)
     rw [hLeft,one_mul,←hRight]
     exact hX

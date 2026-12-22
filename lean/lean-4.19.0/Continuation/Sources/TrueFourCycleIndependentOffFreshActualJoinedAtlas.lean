@@ -75,7 +75,7 @@ theorem off_fresh_actual_joined_atlas_chart
   have hList : (F.map S.φ).Nodup := by
     have hF : F=(0::1::P)++(A++B) := by simp [F,List.append_assoc]
     rw [hF,List.map_append]
-    exact List.nodup_append.mpr ⟨hTrunk,hArms,hSep⟩
+    exact List.nodup_append'.mpr ⟨hTrunk,hArms,hSep⟩
   have hFormal : F.Nodup := off_fresh_list_nodup_of_paint S.φ F hList
   have hMap := (List.nodup_map_iff_inj_on hFormal).mp hList
   have hNo : c∉F := fun hc => hBC (hMap b hb c hc hPaint)

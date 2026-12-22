@@ -86,7 +86,7 @@ theorem off_native_minimal_ordinary_actual_stopped_one (equal : Bool) (L : ℕ) 
   have hq : 0≤q := by unfold q degreeGateModelQ; positivity
   have hA : 0≤A := by unfold A; positivity
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
   have hw : w.toReal=dial := ENNReal.toReal_ofReal hDial.1
   let F (G : Graph) := ((offNativeMinimalOrdinaryActualRoster equal N d l r k G base).card:ℝ)
   refine (off_fresh_short_guarded_host_mono_at_terminal (physicalCompleteOffers N)
@@ -140,7 +140,9 @@ theorem off_native_minimal_ordinary_actual_stopped_one (equal : Bool) (L : ℕ) 
         unfold A
         rw [hFork,mul_pow,div_pow,hZr,div_eq_mul_inv]
         field_simp [hZp.ne']
-        ring
+        have hPow : h^u*(h⁻¹)^u=1 := by
+          rw [←mul_pow,mul_inv_cancel₀ hp.ne',one_pow]
+        linear_combination (q*B*S^u*C*12)*hPow
       _ ≤ _ := by
         have hRatio : h/(Z:ℝ)≤1 := (div_le_iff₀ hZp).mpr (by simpa only [one_mul] using hZh)
         have hFinal : 0≤12*C*q*(N:ℝ)*(((2:ℝ)^(k+1)*((u:ℝ)+1)^6)*B*

@@ -36,7 +36,7 @@ def nativeStaticFiberUniform (V : Type*) [Fintype V] [DecidableEq V]
   (((univ : Finset (NativeStaticCarrier V)).filter
     (fun H => nativeStaticSize V H = nativeStaticSize V G)).card : ℝ)⁻¹
 
-private theorem nativeStaticFiberUniform_nonneg (V : Type*) [Fintype V] [DecidableEq V]
+theorem nativeStaticFiberUniform_nonneg (V : Type*) [Fintype V] [DecidableEq V]
     (G : NativeStaticCarrier V) : 0 ≤ nativeStaticFiberUniform V G :=
   inv_nonneg.mpr (Nat.cast_nonneg _)
 
@@ -54,7 +54,7 @@ theorem nativeStatic_matchedWeight (V : Type*) [Fintype V] [DecidableEq V]
     simp only [mem_filter, mem_univ, true_and]
     exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
 
-private theorem nativeStaticFiberUniform_total (V : Type*) [Fintype V] [DecidableEq V]
+theorem nativeStaticFiberUniform_total (V : Type*) [Fintype V] [DecidableEq V]
     (m : ↥(nativeStaticFeasibleSizes V)) :
     (∑ G ∈ (univ : Finset (NativeStaticCarrier V)).filter
       (fun H => nativeStaticSize V H = m), nativeStaticFiberUniform V G) = 1 := by
@@ -104,7 +104,7 @@ theorem nativeStatic_matchedOverlap_eq (V : Type*) [Fintype V] [DecidableEq V] :
       1 - nativeSameMTV V := by
   rw [nativeSameMTV_eq_common, sub_sub_cancel]
   simp only [JSP960.FiberMixture.overlap, weightedTest, nativeStatic_matchedWeight,
-    staticCommonMass, bit, ite_true, mul_one]
+    staticCommonMass, ite_true]
 
 /-- The existing matched-edge-count limit implies the limit for arbitrary
 probability weights on the nonempty static fibers. The matched limit is the
@@ -131,7 +131,7 @@ theorem nativeStaticMixture_tv_one_of_nativeSameMTV
       (nativeStaticMixtureLaw (W n) (w n) (hw n) (hW n)) =
       1 - JSP960.FiberMixture.overlap (p n) (fun G => w n (size n G) * c n G) := by
     rw [finiteTV_eq_one_sub_overlap]
-    simp only [overlapProb, JSP960.FiberMixture.overlap, actualPhysicalStaticLaw_fullWeight,
+    simp only [overlapProb, JSP960.FiberMixture.overlap,
       nativeStaticMixtureLaw_fullWeight, p, c, size, bit, ite_true, mul_one]
     simp [fullWeight, actualPhysicalStaticLaw]
   simpa only [hTV, sub_zero] using (hLimit.const_sub 1)

@@ -162,7 +162,7 @@ private theorem off_thin_physical_middle_atomic_mass (N d q J : ℕ) (G : Graph)
   apply sum_le_sum
   intro l _
   unfold degreeGateMiddleSector degreeGateNativeSectorAbs
-  split_ifs <;> simp only [sum_empty,le_refl,F]
+  split_ifs <;> simp only [sum_empty,le_refl]
 
 theorem off_thin_physical_middle_any_selection_rate
     (N d q L : ℕ) (G : Graph) (h : ℝ) (hn : 3≤N)

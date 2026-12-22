@@ -75,10 +75,10 @@ theorem actual_nonincident_prefix_three_case_budget
       apply Or.inr
       apply Set.mem_iUnion.mpr
       refine ⟨j,?_⟩
-      have hFC : x∈F ℓ b c h := by simpa [F,hK] using hF'
+      have hFC : x∈F ℓ b c h := by simpa only [F,hK] using! hF'
       change x∈shape j h
       unfold shape
-      rw [if_pos (show j.2.val≤j.1.val from hBL)]
+      rw [ite_eq_left (show j.2.val≤j.1.val from hBL)]
       exact ⟨c,hFC,hg,hS,hLo⟩
   · intro j hj h
     simp [shape,not_le_of_gt hj]
@@ -91,7 +91,7 @@ theorem actual_nonincident_prefix_three_case_budget
       (fun h _ x hx=>by
         change x∈shape j h at hx
         unfold shape at hx
-        rw [if_pos hj] at hx
+        rw [ite_eq_left hj] at hx
         exact hx) (hSpread _ _ hL hB hj)
     intro c h hh
     cases hK : cfg h with

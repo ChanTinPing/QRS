@@ -38,14 +38,14 @@ theorem chosen_fourth_const_mul {V : Type*} [Fintype V] [DecidableEq V]
   unfold chosenFourthSum
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun d _=>?_)
-  cases h : keep d <;> simp [h]
+  cases keep d <;> simp
 
 theorem abs_chosen_fourth_le {V : Type*} [Fintype V] [DecidableEq V]
     (v a c : V) (keep : V→Bool) (f : V→ℝ) :
     |chosenFourthSum v a c keep f|≤∑ d ∈ openWedgeFourthLabels v a c,|f d| := by
   unfold chosenFourthSum
   refine (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum (fun d _=>?_))
-  cases h : keep d <;> simp [h,abs_nonneg]
+  cases keep d <;> simp [abs_nonneg]
 
 set_option maxHeartbeats 2000000 in
 theorem adjacent_grouped_bridge
@@ -81,17 +81,17 @@ theorem adjacent_grouped_bridge
         refine Finset.sum_le_sum (fun d hd=>?_)
         cases h : keep i d
         · rw [abs_mul]
-          simp only [h,Bool.false_eq_true,if_false]
+          simp only [Bool.false_eq_true,ite_false]
           exact (mul_le_mul_of_nonneg_right (abs_sub _ _) (abs_nonneg _)).trans
             (le_add_of_nonneg_left (mul_nonneg (abs_nonneg _) (abs_nonneg _)))
-        · simp [h,hAgree i d hd h,abs_mul]
+        · simp [hAgree i d hd h,abs_mul]
       _ = |J i-K i| * (∑ d∈openWedgeFourthLabels (v i) (a i) (c i),|P i d|)+
            (∑ d∈openWedgeFourthLabels (v i) (a i) (c i),
              if keep i d then 0 else (|off i d|+|K i|) * |P i d|) := by
         rw [Finset.sum_add_distrib,Finset.mul_sum]
       _ ≤ _ := by
         rw [mul_comm C]
-        exact add_le_add_right (mul_le_mul_of_nonneg_left (hPass i) (abs_nonneg _)) _
+        exact add_le_add_left (mul_le_mul_of_nonneg_left (hPass i) (abs_nonneg _)) _
   have hDiff : |target-forward|≤C*(∑ i,|J i-K i|)+residue := by
     have hDF : target-forward =
         ∑ i,∑ d∈openWedgeFourthLabels (v i) (a i) (c i),(off i d-K i)*P i d := by

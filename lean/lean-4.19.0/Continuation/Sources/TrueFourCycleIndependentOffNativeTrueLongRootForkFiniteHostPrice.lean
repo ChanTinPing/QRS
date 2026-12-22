@@ -64,7 +64,6 @@ theorem off_long_root_finite_host_price
     rw [←hScale]
     unfold n
     field_simp [hh.ne']
-    ring
   have hCellAbs (p xs : ℕ×ℕ) :
       V p*((offLongRootOrientedFibre N p.1 p.2 G xs.1 xs.2).card:ℝ)=Q*|W p| * n p xs := by
     have H := congrArg abs (hCell p xs)
@@ -126,7 +125,7 @@ theorem off_long_root_finite_host_price
           have H := abs_add_le ((∑ p∈P,Q*((-1:ℝ)^(p.1+p.2)*degreeGateForkMass h p.1 p.2 0 1)*
             ((offLongRootOrientedFibre N p.1 p.2 G xs.1 xs.2).card:ℝ))-Q*μ xs*T) (Q*μ xs*T)
           rw [sub_add_cancel] at H
-          exact H.trans (add_le_add_right e _)
+          exact H.trans (add_le_add_left e _)
         refine hA.trans ?_
         rw [←Finset.mul_sum,abs_mul,abs_of_nonneg (mul_nonneg hQ (hRoot xs hxs).2.1)]
         have hμ := (hRoot xs hxs).2.2

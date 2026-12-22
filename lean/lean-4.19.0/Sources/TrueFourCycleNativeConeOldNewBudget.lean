@@ -15,14 +15,14 @@ noncomputable section
 variable {L : ℕ}
 
 theorem consecutive_cone_is_interval (dir : Bool) (xs : List (Fin L))
-    (hChain : xs.Chain' (fun i j=>if dir then j.val=i.val+1 else i.val=j.val+1)) :
+    (hChain : xs.IsChain (fun i j=>if dir then j.val=i.val+1 else i.val=j.val+1)) :
     ∃ lo hi : ℕ,∀ i : Fin L,i∈xs ↔ lo ≤ i.val ∧ i.val ≤ hi := by
   cases xs with
   | nil => exact ⟨1,0,by intro i; simp; omega⟩
   | cons a as =>
     have hPos : 0<(a::as).length := by simp
     cases dir
-    · have hCh : (a::as).Chain' (fun i j=>i.val=j.val+1) := by simpa using hChain
+    · have hCh : (a::as).IsChain (fun i j=>i.val=j.val+1) := by simpa using hChain
       have idx (j : ℕ) (hj : j<(a::as).length) : (a::as)[j].val+j=a.val := by
         cases j with
         | zero => simp
@@ -49,7 +49,7 @@ theorem consecutive_cone_is_interval (dir : Bool) (xs : List (Fin L))
         have hI := idx j hj
         have hj' : j=a.val-i.val := rfl
         omega
-    · have hCh : (a::as).Chain' (fun i j=>j.val=i.val+1) := by simpa using hChain
+    · have hCh : (a::as).IsChain (fun i j=>j.val=i.val+1) := by simpa using hChain
       have idx (j : ℕ) (hj : j<(a::as).length) : (a::as)[j].val=a.val+j := by
         cases j with
         | zero => simp
@@ -102,7 +102,7 @@ theorem isolatedOrdinalBoundary_card (lo hi : ℕ) :
 theorem union_cone_exterior_border_card
     {J : Type*} [Fintype J]
     (dir : J→Bool) (jobs : J→List (Fin L))
-    (hRoute : ∀ j,(jobs j).Chain' (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
+    (hRoute : ∀ j,(jobs j).IsChain (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
     (coneExteriorBorder (Finset.univ.biUnion (fun j=>(jobs j).toFinset))).card≤2*Fintype.card J := by
   classical
   choose lo hi hh using (fun j=>consecutive_cone_is_interval (dir j) (jobs j) (hRoute j))
@@ -143,7 +143,7 @@ theorem joint_cone_old_new_port_budget
     {J : Type*} [Fintype J] [LinearOrder J]
     (v : ℕ) (vs : Fin (L+1)↪ℕ) (hv : ∀ i,v≠vs i)
     (dir : J→Bool) (jobs : J→List (Fin L))
-    (hRoute : ∀ j,(jobs j).Chain' (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
+    (hRoute : ∀ j,(jobs j).IsChain (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
     let W := Finset.univ.biUnion (fun j=>(jobs j).toFinset)
     ∃ (old : Finset (Fin L)) (pick : old→J),
       ((W\old)∪coneExteriorBorder W).card≤5*Fintype.card J ∧

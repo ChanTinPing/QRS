@@ -44,7 +44,7 @@ theorem effective_native_mixed_duplicate_finite_occupied {a v : ℝ}
   refine ⟨τ,M,hM,?_⟩
   intro u S θ W F Mask U V hU hV hUS hVS n E
   obtain ⟨hW,hF,hEnt,hFrow,hWrow,hFlat,hMask,hMass,hNum⟩ := hUse u
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   let p := 1+(N:ℝ)^(-η)
   let c := 1+((K+1:ℕ):ℝ)*10^(K+1:ℕ)
   let cR := (Fintype.card (effectivePhysicalSpoke g u):ℝ)
@@ -91,7 +91,7 @@ theorem effective_native_mixed_duplicate_finite_occupied {a v : ℝ}
       _ = _ := by ring
   have hE : 0≤E := by unfold E; positivity
   change 2*(B*E+B)*(4/h*p*U*V)+_≤_
-  apply add_le_add_right
+  apply add_le_add_left
   calc
     2*(B*E+B)*(4/h*p*U*V) = 2*B*(E+1)*(4/h*p*U*V) := by ring
     _ ≤ 2*((4*h)*c*Real.exp (U+V))*(E+1)*(4/h*2*U*V) := by gcongr

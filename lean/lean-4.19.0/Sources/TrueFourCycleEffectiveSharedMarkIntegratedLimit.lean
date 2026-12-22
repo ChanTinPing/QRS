@@ -47,12 +47,12 @@ theorem effective_signed_meeting_integrated_limit
   let w := Real.sqrt (Fintype.card I : ℝ)*(P*H*Q)
   have hw : 0≤w := by dsimp [w,P,Q]; positivity
   have hY (K : ℕ) : Continuous (Y K) := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro i _
     exact (effective_ordered_dyson_joint_continuous l F _ hF continuous_const i).comp
       (continuous_id.prodMk continuous_const)
   have hZ (K : ℕ) : Continuous (Z K) := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro j _
     exact (effective_ordered_dyson_joint_continuous r G _ hG continuous_const j).comp
       (continuous_id.prodMk continuous_const)
@@ -79,7 +79,7 @@ theorem effective_signed_meeting_integrated_limit
     have hSupp : ∀ᵐ z ∂effectiveClock, z∈Ioc (0:ℝ) 1 := ae_restrict_mem measurableSet_Ioc
     filter_upwards [hSupp] with z hz
     by_cases htz : z<t ∧ z<s
-    · rw [if_pos htz,hSum,Real.norm_eq_abs]
+    · rw [ite_eq_left htz,hSum,Real.norm_eq_abs]
       have ht' : |t-z|≤1 := by rw [abs_of_nonneg (sub_nonneg.mpr htz.1.le)]; linarith [hz.1]
       have hs' : |s-z|≤1 := by rw [abs_of_nonneg (sub_nonneg.mpr htz.2.le)]; linarith [hz.1]
       have hYu := (effective_ordered_dyson_partial_norm l z t F hF hU hUF K).trans
@@ -95,14 +95,14 @@ theorem effective_signed_meeting_integrated_limit
             (norm_nonneg _) (by dsimp [P]; positivity))
       exact (effective_operator_entry_control _ _ _).trans
         (mul_le_mul_of_nonneg_left hPQ (Real.sqrt_nonneg _))
-    · simpa only [if_neg htz,norm_zero] using hw
+    · simpa only [ite_eq_right htz,norm_zero] using hw
   · filter_upwards [] with z
     by_cases htz : z<t ∧ z<s
-    · simp only [if_pos htz]
+    · simp only [ite_eq_left htz]
       have h := effective_signed_meeting_rectangle_limit l r z t s F G (C z) hF hG hU hV hUF hVG
       exact ((continuous_apply v).continuousAt.tendsto.comp
         ((continuous_apply u).continuousAt.tendsto.comp h))
-    · simp only [if_neg htz]
+    · simp only [ite_eq_right htz]
       exact tendsto_const_nhds
 
 #print axioms effective_signed_meeting_integrated_limit

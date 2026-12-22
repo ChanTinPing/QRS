@@ -62,7 +62,7 @@ theorem isolated_seed_cannot_supply_either_of_two_distinct_active_pivots
     False := by
   have seedSelf (d : Edge) (hd : d∈L.seed) : registryAncestor L d d :=
     ⟨Finset.mem_union_left _ hd,L.ordinaryWithin (Finset.mem_union_left _ hd),
-      Finset.not_mem_empty _,Relation.ReflTransGen.refl⟩
+      Finset.notMem_empty _,Relation.ReflTransGen.refl⟩
   have faceSide (o : O) (ho : o∈p₁++p₂) (e : Edge) (he : e∈faceEdges (P.kind o))
       (f : Edge) (hf : f∈faceEdges (P.kind o)) :
       registryAncestor L e a↔registryAncestor L f a :=

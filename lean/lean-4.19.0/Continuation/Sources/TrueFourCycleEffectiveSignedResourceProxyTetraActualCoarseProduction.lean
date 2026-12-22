@@ -62,10 +62,10 @@ theorem effective_proxy_tetra_actual_cell_coarse_production :
   let P (e : HostEdge G) := nativeEffectivePortLifeLaw (os:=os) (B:=2*q) ban d e
   change ∀ e : HostEdge G,ContinuousOn (offLifetimeTail (P e)) (Set.Icc 0 1) ∧ _
   intro e
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  haveI : IsProbabilityMeasure (P e) := by
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  have : IsProbabilityMeasure (P e) := by
     unfold P nativeEffectivePortLifeLaw PriorityClockLaw.clockMeasure
-    exact isProbabilityMeasure_map (measurable_effective_port_life_on_block ban e d).aemeasurable
+    infer_instance
   refine ⟨fun t ht=>(effective_life_tail_continuous_at_no_atom (P e)
     (native_effective_port_life_no_atom_below_two ban d e (ht.2.trans_lt (by norm_num)))).continuousWithinAt,?_⟩
   intro t ht

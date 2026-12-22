@@ -65,7 +65,7 @@ theorem actual_old_equal_raw_keys_have_equal_predictable_keys
     have hT' : o.2.val=p.2.val := congrArg Subtype.val hT
     by_cases ho' : o.2.val∈ban
     · have hp' : p.2.val∈ban := hT' ▸ ho'
-      simp [predictableScopedReplayClock,ho',hp',hT,hS]
+      simp [predictableScopedReplayClock,hp',hT,hS]
     · have hp' : p.2.val∉ban := hT' ▸ ho'
       obtain ⟨e,hE,_,_,_⟩ := actual_old_offcore_clock_has_predictable_origin hinit h hc hl hCanon hAll
         hRoots ban hBan hClean r₁ h₁ hw₁ hLocal₁ hB hDepth₁ ho ho'

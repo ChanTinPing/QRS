@@ -86,13 +86,13 @@ theorem actual_native_cone_cfg_error_le_roster_cost [Fintype Root]
   have hP (i : Fin 3) : (y.r i).parent=none := (y.roots i).2.2
   unfold NativeConeCfg.effectiveScore nativeConeCellCost
   by_cases hShort : q<4*L
-  · rw [if_pos hShort,if_pos hShort,sub_zero,
+  · rw [ite_eq_left hShort,ite_eq_left hShort,sub_zero,
       declared_effective_brace_sum_is_native_covariance ban phys localOrd q y.r y.t]
     exact actual_pre_stable_passive_cone_covariance_le_factorial y.init ban v xs hV y.tau y.tauVerts
       y.ban_iff_named (by omega) y.e₂ y.h2 (y.r 0) (y.r 1) (y.r 2) hF₀ hF₁ (hP 0) (hP 1)
       (y.singleFocus 0) (y.singleFocus 1) hF₂ (hP 2) (y.singleFocus 2)
       q (L/3) (by omega) (by omega) (y.t 0) (y.t 1) (y.t 2)
-  · rw [if_neg hShort,if_neg hShort]
+  · rw [ite_eq_right hShort,ite_eq_right hShort]
     let d := q/2-1
     have hD : d+1=q/2 := by dsimp [d]; omega
     have hDepth : d+1+L≤q := by omega

@@ -22,9 +22,9 @@ local instance (P : Prop) : Decidable P := Classical.propDecidable P
 theorem native_raw_physical_marginal_continuousAt (S : Finset Offer) (g : Graph)
     (e : Edge) (t : ℝ) : ContinuousAt (rawResourceMarginal S g e) t := by
   let μ : Measure (S→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let F (s : ℝ) (x : S→ℝ) := offSurvival S.toList (rosterClock S x) g e s
   have hNo : ∀ᵐ x ∂μ,∀ i,x i≠t := by
     rw [ae_all_iff]
@@ -49,7 +49,7 @@ theorem native_raw_physical_marginal_continuousAt (S : Finset Offer) (g : Graph)
       apply List.filter_congr
       intro U hU
       have hu := Finset.mem_toList.mp hU
-      simp only [rosterClock,dif_pos hu]
+      simp only [rosterClock,dite_eq_left hu]
       exact Bool.decide_congr (by simpa only [not_lt] using not_congr (hs ⟨U,hu⟩))
     unfold F offSurvival
     rw [hOrder]
@@ -76,7 +76,7 @@ theorem eventually_native_effective_half_brace_continuousAt_below_two :
   classical
   filter_upwards [eventually_native_canonical_effective_cone_time_continuousAt] with n hCone
   intro T r hr h w hw
-  apply tendsto_finset_sum
+  apply tendsto_finsetSum
   intro C _
   cases C with
   | cone v L xs => exact hCone T L v xs r h w hw

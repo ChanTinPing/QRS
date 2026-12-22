@@ -24,8 +24,8 @@ theorem off_fresh_two_real_link_arms_admit_in_one_atlas
     (A B : DegreeGateWord) (base τ : Offer) (L R : List ℕ)
     (hAnchorF : OffFreshFormalFocus S a x f) (hAnchorG : OffFreshFormalFocus S a y g)
     (hA : degreeGateResourceAddress S hs f hf=A) (hB : degreeGateResourceAddress S hs g hg=B)
-    (hL : (x::L).Chain' (offFreshPhysicalLink G (S.φ a)))
-    (hR : (y::R).Chain' (offFreshPhysicalLink G (S.φ a)))
+    (hL : (x::L).IsChain (offFreshPhysicalLink G (S.φ a)))
+    (hR : (y::R).IsChain (offFreshPhysicalLink G (S.φ a)))
     (hLv : L.getLast?.getD x=v) (hRv : R.getLast?.getD y=v) (hRne : R≠[])
     (hNativeL : (A++offFreshReverseWord (S.φ a) (offFreshTotalFace (S.φ a) base) x L,τ)∈
       degreeGateDirectRoster T d e p)

@@ -36,7 +36,7 @@ theorem weighted_path_delete_coincidences (B : V → V → ℝ) (h0 : ∀ a, B a
   · have hac : a ≠ c := fun h => hcd (h.symm.trans had)
     have hbd : b ≠ d := fun h => hab (had.trans h.symm)
     have hdc : d ≠ c := Ne.symm hcd
-    simp [distinctCycle,had,hac,hbd,hdc]
+    simp [distinctCycle,had,hbd,hdc]
   by_cases hac : a=c <;> by_cases hbd : b=d <;>
     simp [distinctCycle,hab,hbc,hcd,had,hac,hbd]
 

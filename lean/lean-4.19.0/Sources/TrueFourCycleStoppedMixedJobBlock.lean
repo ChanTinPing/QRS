@@ -57,7 +57,7 @@ theorem stopped_prefix_own_job_block
   have hLen : (l++[a]).length ≤ block.length := by
     have he := hOne.length_le
     have hf := congrArg List.length hR
-    simp only [block,List.length_take,List.length_append,List.length_cons,List.length_singleton,List.length_nil] at he hf ⊢
+    simp only [block,List.length_take,List.length_append,List.length_cons,List.length_nil] at he hf ⊢
     omega
   obtain ⟨suf,hs⟩ := List.prefix_of_prefix_length_le hOne hBlockPrefix hLen
   exact ⟨suf,by simpa only [List.append_assoc,List.singleton_append] using hs.symm⟩

@@ -9,10 +9,10 @@ open JSP960.TerminalInvariants JSP960.RemovalProcess
 open scoped Classical
 noncomputable section
 
-private def offShortAliasSigmaLexEdges (σ : Offer) : Finset (Lex Edge) :=
+def offShortAliasSigmaLexEdges (σ : Offer) : Finset (Lex Edge) :=
   (faceEdges σ).map toLex.toEmbedding
 
-private theorem off_short_alias_sigma_lex_edges_card (σ : Offer) :
+theorem off_short_alias_sigma_lex_edges_card (σ : Offer) :
     (offShortAliasSigmaLexEdges σ).card = 3 := by
   rw [offShortAliasSigmaLexEdges, Finset.card_map, faceEdges_card]
 
@@ -26,6 +26,7 @@ def offShortAliasSigmaPivotCode (σ : Offer) (e : Edge) (he : e∈faceEdges σ) 
 theorem off_short_alias_sigma_pivot_injective (σ : Offer)
     (e f : Edge) (he : e∈faceEdges σ) (hf : f∈faceEdges σ)
     (h : offShortAliasSigmaPivotCode σ e he=offShortAliasSigmaPivotCode σ f hf) : e=f := by
+  unfold offShortAliasSigmaPivotCode at h
   have hEq := ((offShortAliasSigmaLexEdges σ).orderIsoOfFin
     (off_short_alias_sigma_lex_edges_card σ)).symm.injective h
   exact toLex.injective (congrArg Subtype.val hEq)

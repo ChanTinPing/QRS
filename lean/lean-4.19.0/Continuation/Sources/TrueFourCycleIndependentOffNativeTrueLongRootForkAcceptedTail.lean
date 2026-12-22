@@ -31,7 +31,7 @@ theorem off_long_root_stopped_const_bound
   | succ j ih =>
     intro i G
     by_cases h : good i G
-    · simp only [guardedHostMean,if_pos h]
+    · simp only [guardedHostMean,ite_eq_left h]
       calc
         _ ≤ (∑ _t∈liveProposals T G,p)/((liveProposals T G).card:ℝ) :=
           div_le_div_of_nonneg_right (Finset.sum_le_sum (fun t _=>ih (i+1) (removeOffer G t))) (by positivity)
@@ -40,6 +40,7 @@ theorem off_long_root_stopped_const_bound
           by_cases hz : ((liveProposals T G).card:ℝ)=0
           · simp [hz,hp]
           · field_simp [hz]
+            exact le_rfl
     · simpa [guardedHostMean,h] using hp
 
 /-- Stopping and dial integration for the original accepted grid,
@@ -65,15 +66,15 @@ theorem off_long_root_actual_accepted_tail_of_price
   · intro N i G
     unfold offLongRootActualScore
     split
-    · apply continuous_finset_sum _
+    · apply continuous_finsetSum _
       intro p _
       let R := offNativeTrueLongRootForkRoster N (depth N i) L p.1 p.2 G base
       change Continuous (fun dial =>
         offNativeRetainedDialScore N (depth N i) G R (offShortReleaseActualGradient N base G) dial)
-      simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-        ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-          (off_native_retained_signed_dial_continuous N (depth N i) G R
-            (offShortReleaseActualGradient N base G) 1))
+      simp only [offNativeRetainedDialScore,mul_div_assoc]
+      exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+        (off_native_retained_signed_dial_continuous N (depth N i) G R
+          (offShortReleaseActualGradient N base G) 1)
     · exact continuous_const
   · filter_upwards [hPrice] with N hN
     intro i hi a ha

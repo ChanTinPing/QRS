@@ -75,7 +75,7 @@ def offShortActualInfiniteKernelRow
   let hw : ∀ τ∈T,Eligible G τ := fun _ h=>(mem_filter.mp h).2
   let S := degreeGateNormHorizon h
   ∫ u in (0:ℝ)..S,∑ f : CutEdge G,
-    (exp ℝ ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e *
+    (exp ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e *
       (∑ m∈range (2*L+1),(-u)^m*offShortActualLocalField N d L G h m f)
 
 end

@@ -44,7 +44,7 @@ theorem effective_proxy_forecast_canonical_rootPay
     change canonicalEdge u v∈g at he
     have he' : canonicalEdge e.1 e.2∈g := hE.symm ▸ he
     unfold degreeGatePhysicalRootPay
-    rw [if_pos he',if_pos he]
+    rw [ite_eq_left he',ite_eq_left he]
     rw [degree_gate_cover_limit_is_paired_root e.1 e.2 base g T hw he' τ K hK,
       degree_gate_cover_limit_is_paired_root u v base g T hw he τ K hK]
     have hSame : (⟨canonicalEdge e.1 e.2,List.mem_toFinset.mpr he'⟩ : CutEdge g) =
@@ -52,7 +52,7 @@ theorem effective_proxy_forecast_canonical_rootPay
     rw [hSame]
   · have he' : canonicalEdge e.1 e.2∉g := fun h=>he (hE ▸ h)
     unfold degreeGatePhysicalRootPay
-    rw [if_neg he',if_neg he]
+    rw [ite_eq_right he',ite_eq_right he]
 
 theorem effective_proxy_forecast_private_row_is_predictor
     (n : ℕ) (g : Graph) (base : Offer)
@@ -72,18 +72,18 @@ theorem effective_proxy_forecast_private_row_is_predictor
     _ = ∑ v,if v∈A then lateDegreeRootPay n base g u v else 0 := by
       refine sum_congr rfl fun v _=> ?_
       by_cases h : v∈A
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         unfold nativePrefixGradientField lateDegreeRootPay
-        rw [if_neg ((hs v).mp h).1]
+        rw [ite_eq_right ((hs v).mp h).1]
         exact effective_proxy_forecast_canonical_rootPay n g base hLive u.val v.val
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         by_cases huv : u=v
         · simp [nativePrefixGradientField,huv]
         have hNo : canonicalEdge u.val v.val∉g := fun H=>h ((hs v).mpr ⟨huv,H⟩)
         have hPay := effective_proxy_forecast_canonical_rootPay n g base hLive u.val v.val
         unfold nativePrefixGradientField
-        rw [if_neg huv,hPay]
-        exact if_neg hNo
+        rw [ite_eq_right huv,hPay]
+        exact ite_eq_right hNo
     _ = _ := by
       rw [←sum_filter]
       apply sum_congr (by ext v; simp) (fun _ _=>rfl)
@@ -111,7 +111,7 @@ theorem effective_proxy_native_forecast_row_energy_exact
   classical
   intro A Q q
   let N := (n:ℝ)
-  letI : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
   have hN : 2≤N := by unfold N; exact_mod_cast hn
   have h0 : N≠0 := by linarith
   have h1 : N-1≠0 := by linarith
@@ -126,15 +126,16 @@ theorem effective_proxy_native_forecast_row_energy_exact
     have hf : (∑ u,Q u)=2*degreeGateEdgeMassScore n base g := by linarith only [hMass]
     unfold terminalVectorMean q effectiveProxyForecastAtHost
     rw [Fintype.card_fin,hf]
-    change _ = _
+    let S := degreeGateEdgeMassScore n base g
+    let M := nativeTerminalEdgeMassMean n (physicalCompleteOffers n) g
+    change (2*S)/N-(N-1)*(2*M/(N*(N-1)))=(2/N)*(S-M)
     field_simp [h0,h1]
-    ring
   simp only [hRow]
   rw [terminal_vector_energy_minimum Q ((N-1)*q),hMean]
   unfold degreeGateNativeSuffixMeanBias
-  rw [sq_abs]
-  change _=_
-  field_simp [h0]
+  rw [sq_abs,Fintype.card_fin]
+  unfold N
+  field_simp [show (n:ℝ) ≠ 0 from h0]
   ring
 
 end

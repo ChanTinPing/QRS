@@ -114,13 +114,13 @@ theorem actual_decoded_old_and_new_chronological_chamber_mass
     hRoot hWord hCap hCanon hAll hBan preplant enlargedSeen roots hEnlarged hRoots assayBan hAssay
     hAssayInternal read accept pin hPin oldKey hKey hKeyGone dummy pick addr hAddr d k κ β hPrice
   have hMeas : Measurable oldPin := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     exact measurable_pi_apply (⟨pin j,hPin j⟩ : {o : O // o∈read})
   have hF := actual_stopped_mixed_named_private_paid_cell_bound ban old slot G hG read pass hw
     tag e a hA ter q hQ hK κ hκ (β^old.card) hC hS key oldPin hMeas
   apply hF
-  simpa only [Fintype.card_coe] using hMap
+  simpa only [Fintype.card_coe,PriorityClockLaw.clockMeasure] using hMap
 
 end
 end JSP960.TrueFourCycle

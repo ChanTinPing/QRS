@@ -51,9 +51,9 @@ theorem off_long_root_positive_repeat_tape_slices {I : Type*}
       (L.drop (a+b+2)).length=c := by
   intro L y
   have hL : L.length=j := by simp [L]
-  have ha : L[a]?=some y := by simp only [L,y,List.getElem?_ofFn,dif_pos (show a<j by omega)]
+  have ha : L[a]?=some y := by simp only [L,y,List.getElem?_ofFn,dite_eq_left (show a<j by omega)]
   have hab : L[a+b+1]?=some y := by
-    simpa only [L,y,List.getElem?_ofFn,dif_pos (show a+b+1<j by omega)] using congrArg some h.symm
+    simpa only [L,y,List.getElem?_ofFn,dite_eq_left (show a+b+1<j by omega)] using congrArg some h.symm
   refine ⟨off_long_root_split_two_positions L a b y ha hab,?_,?_,?_⟩
   · rw [List.length_take,hL]; omega
   · rw [List.length_take,List.length_drop,hL]; omega

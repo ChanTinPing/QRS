@@ -71,12 +71,12 @@ theorem effective_shared_spoke_fixed_length_signed_clipped
       effective_physical_clock_clip_continuous.comp continuous_snd
     have hMax : Continuous (fun z : ℝ×ℝ=>offLifetimeTail (m w)
         (max (effectivePhysicalClockClip z.1) (effectivePhysicalClockClip z.2))) :=
-      continuous_iff_continuousOn_univ.mpr ((hM w).comp (hc₁.max hc₂).continuousOn
+      continuousOn_univ.mp ((hM w).comp (hc₁.max hc₂).continuousOn
         (fun z _=>⟨(effective_physical_clock_clip_mem z.1).1.trans (le_max_left _ _),
           max_le (effective_physical_clock_clip_mem z.1).2 (effective_physical_clock_clip_mem z.2).2⟩))
     have hMin : Continuous (fun z : ℝ×ℝ=>offLifetimeTail (m w)
         (min (effectivePhysicalClockClip z.1) (effectivePhysicalClockClip z.2))) :=
-      continuous_iff_continuousOn_univ.mpr ((hM w).comp (hc₁.min hc₂).continuousOn
+      continuousOn_univ.mp ((hM w).comp (hc₁.min hc₂).continuousOn
         (fun z _=>⟨le_min (effective_physical_clock_clip_mem z.1).1 (effective_physical_clock_clip_mem z.2).1,
           (min_le_left _ _).trans (effective_physical_clock_clip_mem z.1).2⟩))
     have hCov : Continuous (fun z : ℝ×ℝ=>effectivePathSpokeCov (m w) (effectivePhysicalClockClip z.1) (effectivePhysicalClockClip z.2)) :=
@@ -94,9 +94,9 @@ theorem effective_shared_spoke_fixed_length_signed_clipped
     have hE : E x y w = {z : ℝ×ℝ | z.1<t ∧ z.2<s}.indicator (fun z=>((-1:ℝ)^L*K)*term x y w z) := by
       funext z
       by_cases hz : z.1<t ∧ z.2<s
-      · exact (if_pos hz).trans (indicator_of_mem (show z∈{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
+      · exact (ite_eq_left hz).trans (indicator_of_mem (show z∈{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
           (fun z=>((-1:ℝ)^L*K)*term x y w z)).symm
-      · exact (if_neg hz).trans (indicator_of_not_mem (show z∉{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
+      · exact (ite_eq_right hz).trans (indicator_of_notMem (show z∉{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
           (fun z=>((-1:ℝ)^L*K)*term x y w z)).symm
     rw [hE]
     exact hi.indicator hCond
@@ -124,7 +124,7 @@ theorem effective_shared_spoke_fixed_length_signed_clipped
           effectiveArmOrderedConvolution (effectiveWalkStep W v y) b s := hRight
       have ha' := effective_physical_clock_clip_eq ⟨ha.1.le,ha.2⟩
       have hb' := effective_physical_clock_clip_eq ⟨hb.1.le,hb.2⟩
-      simp only [E,hab,and_self,if_true,hLL,hRR,term,K]
+      simp only [E,hab,and_self,ite_true,hLL,hRR,term,K]
       rw [ha',hb']
       ring
     · simp [E,hab]
@@ -136,19 +136,19 @@ theorem effective_shared_spoke_fixed_length_signed_clipped
   have hSum (x : X) (y : Y) :
       (∑ w : I,∫ z,E x y w z ∂effectiveClock.prod effectiveClock) =
       ∫ z,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock :=
-    (integral_finset_sum univ (fun w _=>hI x y w)).symm
+    (integral_finsetSum univ (fun w _=>hI x y w)).symm
   have hSumX (y : Y) :
       (∑ x : X,∫ z,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock) =
       ∫ z,∑ x : X,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock :=
-    (integral_finset_sum univ (fun x _=>integrable_finset_sum univ (fun w _=>hI x y w))).symm
+    (integral_finsetSum univ (fun x _=>integrable_finsetSum univ (fun w _=>hI x y w))).symm
   simp_rw [hSum,hSumX]
-  rw [←integral_finset_sum univ
-    (fun y _=>integrable_finset_sum univ (fun x _=>integrable_finset_sum univ (fun w _=>hI x y w))),
+  rw [←integral_finsetSum univ
+    (fun y _=>integrable_finsetSum univ (fun x _=>integrable_finsetSum univ (fun w _=>hI x y w))),
     ←integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with z
   by_cases hz : z.1<t ∧ z.2<s
-  · simp only [E,hz,and_self,if_true]
+  · simp only [E,hz,and_self,ite_true]
     have hFac : (∑ y : Y,∑ x : X,∑ w : I, (-1:ℝ)^L*K*term x y w z) =
         ((-1:ℝ)^L*K)*(∑ y : Y,∑ x : X,∑ w : I,term x y w z) := by
       simp_rw [Finset.mul_sum]

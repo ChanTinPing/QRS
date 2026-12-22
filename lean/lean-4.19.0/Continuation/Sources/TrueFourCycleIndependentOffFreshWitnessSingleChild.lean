@@ -54,7 +54,7 @@ theorem off_fresh_single_child_full_witness
       simp [offFreshCompleteConeRoster,hOff]
   have hF := hW Q hQ
   have hDepth : d+1-Q.1.length-1=d-o.1.length-1 := by
-    simp only [Q,A,degreeGatePrependCandidate,List.singleton_append,Prod.fst,List.length_cons]
+    simp only [Q,A,List.singleton_append,List.length_cons]
     omega
   have hEnd : degreeGateWordEnd e Q.1=degreeGateWordEnd r o.1 :=
     degree_gate_word_end_append e A o.1

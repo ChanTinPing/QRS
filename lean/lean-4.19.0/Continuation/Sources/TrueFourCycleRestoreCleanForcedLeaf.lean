@@ -70,7 +70,7 @@ theorem restore_clean_forced_leaf (off : Offer→Bool)
     cases j with
     | zero => exact (hNo trivial).elim
     | succ j =>
-      simp only [restoreForcedTimed,hR,Bool.false_eq_true,if_false,Prod.snd,hS,false_and]
+      simp only [restoreForcedTimed,hR,Bool.false_eq_true,ite_false,hS,false_and]
 
 end
 end JSP960.TrueFourCycle

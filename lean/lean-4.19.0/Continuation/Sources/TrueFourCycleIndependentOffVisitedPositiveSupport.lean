@@ -48,7 +48,7 @@ theorem off_native_actual_visited_positive_edge
       apply Finset.mem_insert_of_mem
       apply Finset.mem_biUnion.mpr
       refine ⟨t,hBirth',?_⟩
-      rcases hR with hR|hR <;> simp [degreeGateBirthChild,hR]
+      rcases hR with hR|hR <;> simp [hR]
     exact ⟨r,hr,hPos,hAddr.trans hW,hPaint.trans hEnd.symm⟩
 
 #print axioms off_native_actual_visited_positive_edge

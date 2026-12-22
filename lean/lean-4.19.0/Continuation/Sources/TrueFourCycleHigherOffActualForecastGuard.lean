@@ -52,7 +52,8 @@ theorem higher_off_native_actual_forecast_window (n : ℕ) (hn : 2≤n) (G : Gra
       have hN := of_decide_eq_false hB
       exact ⟨le_of_not_gt (fun h=>hN (Or.inl h)),le_of_not_gt (fun h=>hN (Or.inr h))⟩
     · have hB := of_decide_eq_true hGood
-      simpa only [good,Bool.not_not] using hB
+      simp only [good,Bool.not_not]
+      exact hB
   have hq : nativePrefixMeanDensity n G = 2*mean D X/((n:ℝ)*((n:ℝ)-1)) := by
     unfold nativePrefixMeanDensity
     rw [hm]
@@ -63,19 +64,18 @@ theorem higher_off_native_actual_forecast_window (n : ℕ) (hn : 2≤n) (G : Gra
     convert hBand.1 using 1
     unfold higherOffWindowLow
     field_simp
-    ring
   have hU : mean D X≤(2:ℝ)*(n:ℝ)*Real.sqrt n := by
     apply hBand.2.trans
     unfold higherOffWindowHigh
     have hN : (n:ℝ)⁻¹*(n:ℝ)^2=n := by
-      field_simp [hn0.ne']; ring
+      field_simp [hn0.ne']
     rw [hN]
     nlinarith only [mul_le_mul_of_nonneg_left hs1 hn0.le]
   constructor
   · apply (le_div_iff₀ hc).mpr
-    apply (mul_le_mul_right hs).mp
+    apply (mul_le_mul_iff_left₀ hs).mp
     calc
-      _ = (1/2:ℝ)*((n:ℝ)*((n:ℝ)-1)) := by field_simp [hs.ne']; ring
+      _ = (1/2:ℝ)*((n:ℝ)*((n:ℝ)-1)) := by field_simp [hs.ne']
       _ ≤ (7/10:ℝ)*((n:ℝ)*((n:ℝ)-1)) :=
         mul_le_mul_of_nonneg_right (by norm_num) hc.le
       _ = (2*((7/20:ℝ)*((n:ℝ)-1)*Real.sqrt n))*Real.sqrt n := by
@@ -84,7 +84,7 @@ theorem higher_off_native_actual_forecast_window (n : ℕ) (hn : 2≤n) (G : Gra
       _ ≤ _ := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hL (by norm_num)) hs.le
   · apply (div_le_iff₀ hc).mpr
-    apply (mul_le_mul_right hs).mp
+    apply (mul_le_mul_iff_left₀ hs).mp
     calc
       _ ≤ (2*((2:ℝ)*(n:ℝ)*Real.sqrt n))*Real.sqrt n :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hU (by norm_num)) hs.le

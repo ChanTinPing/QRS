@@ -72,7 +72,7 @@ theorem restore_one_diag_pathwise_packed_exact
     rw [restore_prior_eq_full _ _ _ hOffTime] at hR
     change bit (decide (e i∈(scan g (restoreExterior off L)).1))=_
     rw [Bool.decide_congr hR,Bool.decide_and]
-    cases hb : live i <;> simp [hb]
+    cases hb : live i <;> simp
   change restoreLiteralOrderScore g q a b c d L =
     restoreRimTwoIncrement q _ _ _ _ _ _ _
   change restoreLiteralOrderScore g q a b c d L =

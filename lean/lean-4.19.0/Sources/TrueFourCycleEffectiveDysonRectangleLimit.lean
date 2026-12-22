@@ -32,7 +32,7 @@ theorem effective_signed_arm_matrix_partial_sums
       effectiveOperatorMatrix (orderedLinkDyson right a F (fun _=>1) j b))
       atTop (𝓝 (effectiveOperatorMatrix (effectiveOrderedEvolution right a F b))) := by
   have h := (effective_ordered_dyson_summable right a F hF hB hFb b).hasSum.tendsto_sum_nat
-  simpa only [Function.comp_def,effective_operator_matrix_sum] using
+  simpa only [Function.comp_def,effective_operator_matrix_sum,effectiveOrderedEvolution] using
     ((effective_operator_matrix_continuous (I:=I)).continuousAt.tendsto.comp h)
 
 theorem effective_signed_meeting_rectangle_limit

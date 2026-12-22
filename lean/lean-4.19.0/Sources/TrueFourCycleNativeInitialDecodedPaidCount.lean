@@ -63,12 +63,12 @@ theorem decoded_paid_mark_count_from_named_private_losses
   let P := decodedInitialPrivateKept ban v vs code
   let N := decodedInitialKept v vs code.2.1
   have hNC : (Finset.univ \ N).card+N.card=L := by
-    rw [Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
     have h := Finset.card_le_univ N
     rw [Fintype.card_fin] at h
     omega
   have hPC : (Finset.univ \ P).card+P.card=k := by
-    rw [Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
     have h := Finset.card_le_univ P
     rw [Fintype.card_fin] at h
     omega

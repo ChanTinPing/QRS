@@ -13,7 +13,7 @@ noncomputable section
 
 structure OrdinaryColourGeometry (V K : Type*) [DecidableEq V] where
   Adj : V → V → Prop
-  symm : Symmetric Adj
+  symm : Std.Symm Adj
   seeds : Finset V
   colour : V → Option K
   ends : K → Finset V
@@ -74,7 +74,7 @@ theorem third_seed_can_only_close_through_own_endpoints {x z v : V} {k : K}
     (hn : z ∉ G.ends k) (h₁ : G.Adj x v) (h₂ : G.Adj z v) :
     v ∈ G.ends k := by
   rcases G.branch_rule x v k h₁ hx with h | h
-  · rcases G.branch_rule v z k (G.symm h₂) h with h' | h'
+  · rcases G.branch_rule v z k (G.symm.symm _ _ h₂) h with h' | h'
     · exact (Option.some_ne_none k (h'.symm.trans hz)).elim
     · exact (hn h'.2).elim
   · exact h.2

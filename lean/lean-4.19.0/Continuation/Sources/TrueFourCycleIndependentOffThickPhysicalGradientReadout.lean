@@ -32,7 +32,7 @@ theorem off_thick_physical_gradient_readout
           if a=b then nativeDegreeScale N/(N:ℝ)/Q else 0)) =
         nativePrefixGradientField N G base a b-(nativeDegreeScale N/(N:ℝ)-
           if a=b then nativeDegreeScale N/(N:ℝ) else 0)
-      rw [if_neg h,if_neg h,sub_zero,sub_zero,←sub_div,mul_div_cancel₀ _ hQ.ne']
+      rw [ite_eq_right h,ite_eq_right h,sub_zero,sub_zero,←sub_div,mul_div_cancel₀ _ hQ.ne']
   let S := (univ : Finset (Fin N)).sigma (offThickPhysicalDirections N G)
   let g (q : Σ _ : Fin N,Fin N) :=
     |signedGradient (fun a b=>Q*W a b) q.2 q.1|
@@ -54,7 +54,7 @@ theorem off_thick_physical_gradient_readout
     have hC : canonicalEdge e.val.2 e.val.1=e.val := by
       exact Prod.ext (min_eq_right he.1.le) (max_eq_left he.1.le)
     have hNe : (f e).1≠(f e).2 := fun heq=>he.1.ne (congrArg Fin.val heq).symm
-    exact if_pos ⟨hNe,by change canonicalEdge e.val.2 e.val.1∈G; rw [hC]; exact List.mem_toFinset.mp e.property⟩
+    exact ite_eq_left ⟨hNe,by change canonicalEdge e.val.2 e.val.1∈G; rw [hC]; exact List.mem_toFinset.mp e.property⟩
   have hAlias (e : {e // e∈G.toFinset}) :
       |ordinaryPhysicalGradient N base (nativeDegreeScale N/(N:ℝ)) G e.val|=g (f e) := by
     unfold g

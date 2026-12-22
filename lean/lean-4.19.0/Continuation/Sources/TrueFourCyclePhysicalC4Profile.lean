@@ -20,12 +20,12 @@ theorem physical_c4_matrix_pointwise (n : ℕ) (g : Graph) (f : CutEdge g→ℝ)
     {z : ℝ} (hz : ∀ e,f e≤z) (u v : Fin n) :
     twoSidePhysicalMatrix n g f u v≤z*prefixAdjacency g u v := by
   by_cases h : u≠v ∧ canonicalEdge u.val v.val∈g.toFinset
-  · simpa only [twoSidePhysicalMatrix,dif_pos h,prefixAdjacency,
-      if_pos (show u≠v ∧ canonicalEdge u.val v.val∈g from ⟨h.1,List.mem_toFinset.mp h.2⟩),mul_one]
+  · simpa only [twoSidePhysicalMatrix,dite_eq_left h,prefixAdjacency,
+      ite_eq_left (show u≠v ∧ canonicalEdge u.val v.val∈g from ⟨h.1,List.mem_toFinset.mp h.2⟩),mul_one]
       using hz ⟨canonicalEdge u.val v.val,h.2⟩
   · have h' : ¬(u≠v ∧ canonicalEdge u.val v.val∈g) :=
       fun H=>h ⟨H.1,List.mem_toFinset.mpr H.2⟩
-    simp only [twoSidePhysicalMatrix,dif_neg h,prefixAdjacency,if_neg h',mul_zero,le_refl]
+    simp only [twoSidePhysicalMatrix,dite_eq_right h,prefixAdjacency,ite_eq_right h',mul_zero,le_refl]
 
 theorem physical_c4_difference_rows (n : ℕ) (g : Graph) (f k : CutEdge g→ℝ)
     (hf : ∀ e,0≤f e) (hk : ∀ e,0≤k e) (u : Fin n) :
@@ -86,10 +86,10 @@ theorem physical_c4_weighted_profile
     have h0 := physical_c4_matrix_nonneg n g f (fun e=>(hf e).1) u v
     by_cases hUV : u=v
     · subst v
-      simpa only [A,signedCenter,if_true,two_side_physical_matrix_diag,sub_self,sub_zero,abs_zero] using
+      simpa only [A,signedCenter,ite_true,two_side_physical_matrix_diag,sub_self,sub_zero,abs_zero] using
         add_nonneg (mul_nonneg ha (hX u u).1) hb
     · change |twoSidePhysicalMatrix n g f u v-(q-if u=v then q else 0)|≤_
-      rw [if_neg hUV,sub_zero]
+      rw [ite_eq_right hUV,sub_zero]
       refine (abs_sub _ _).trans ?_
       rw [abs_of_nonneg h0,abs_of_nonneg hq]
       exact add_le_add hm hq'
@@ -100,7 +100,7 @@ theorem physical_c4_weighted_profile
   have hBx : N*b=4*S := by
     unfold b
     rw [←hS₂]
-    field_simp [hS.ne']; ring
+    field_simp [hS.ne']
   have hRows : ∀ u : Fin n,(∑ v,twoSidePhysicalMatrix n g f u v)≤6*S := by
     intro u
     calc
@@ -148,7 +148,7 @@ theorem physical_c4_weighted_profile
       _ ≤ a^2*(2*h)+(a*b)*(6*N*p)+N*b^2 := by
         have hRows' : (∑ w,X u w)+(∑ w,X w v)≤6*N*p := by
           linarith only [hRow u,hCol]
-        exact add_le_add_right
+        exact add_le_add_left
           (add_le_add (mul_le_mul_of_nonneg_left (hCode u v huv) (sq_nonneg a))
             (mul_le_mul_of_nonneg_left hRows' (mul_nonneg ha hb))) _
       _ = 72 := by

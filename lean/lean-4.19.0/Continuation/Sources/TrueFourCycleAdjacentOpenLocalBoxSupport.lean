@@ -31,12 +31,12 @@ theorem adjacent_local_centered_absolute {n : ℕ} (G : Graph) (m : CutEdge G→
   · by_cases he : edge i.val j.val∈G.toFinset
     · have hNb : j∈adjacentLocalLiveNbr G i :=
         Finset.mem_filter.mpr ⟨Finset.mem_univ _,hEq,he⟩
-      simp only [adjacentLocalCentered,if_neg hEq,dif_pos he,if_pos hNb]
+      simp only [adjacentLocalCentered,ite_eq_right hEq,dite_eq_left he,ite_eq_left hNb]
       have h := hM ⟨edge i.val j.val,he⟩
       exact (abs_sub _ _).trans (by rw [abs_of_nonneg h.1,abs_of_nonneg hc]; linarith only [h.2])
     · have hNb : j∉adjacentLocalLiveNbr G i :=
         fun hh=>he (Finset.mem_filter.mp hh).2.2
-      simp only [adjacentLocalCentered,if_neg hEq,dif_neg he,if_neg hNb,zero_sub,abs_neg,
+      simp only [adjacentLocalCentered,ite_eq_right hEq,dite_eq_right he,ite_eq_right hNb,zero_sub,abs_neg,
         abs_of_nonneg hc,add_zero,le_refl]
 
 theorem adjacent_local_same_center_diff {n : ℕ} (G : Graph)
@@ -48,11 +48,11 @@ theorem adjacent_local_same_center_diff {n : ℕ} (G : Graph)
   · by_cases he : edge i.val j.val∈G.toFinset
     · have hNb : j∈adjacentLocalLiveNbr G i :=
         Finset.mem_filter.mpr ⟨Finset.mem_univ _,hEq,he⟩
-      simpa only [adjacentLocalCentered,if_neg hEq,dif_pos he,if_pos hNb,sub_sub_sub_cancel_right] using
+      simpa only [adjacentLocalCentered,ite_eq_right hEq,dite_eq_left he,ite_eq_left hNb,sub_sub_sub_cancel_right] using
         h ⟨edge i.val j.val,he⟩
     · have hNb : j∉adjacentLocalLiveNbr G i :=
         fun hh=>he (Finset.mem_filter.mp hh).2.2
-      simp only [adjacentLocalCentered,if_neg hEq,dif_neg he,if_neg hNb,sub_self,abs_zero,le_refl]
+      simp only [adjacentLocalCentered,ite_eq_right hEq,dite_eq_right he,ite_eq_right hNb,sub_self,abs_zero,le_refl]
 
 #print axioms adjacent_local_same_center_diff
 end

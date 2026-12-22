@@ -107,8 +107,8 @@ theorem adjacent_open_retained_row_debt
       (if Keep b then |(∑ L∈S,∑ x,A b L x)-(∑ L∈S,∑ x : I b L,H L x.val)| else 0)≤
       ∑ L∈S,if Keep b then (∑ x : I b L,Q L x.val) else 0 := by
     by_cases hb : Keep b
-    · simpa only [if_pos hb] using hEach b hb
-    · simp only [if_neg hb,sum_const_zero,le_refl]
+    · simpa only [ite_eq_left hb] using hEach b hb
+    · simp only [ite_eq_right hb,sum_const_zero,le_refl]
   refine (sum_le_sum fun b _=>hGuard b).trans ?_
   rw [sum_comm]
   apply sum_le_sum
@@ -119,8 +119,8 @@ theorem adjacent_open_retained_row_debt
   apply sum_le_sum
   intro x _
   by_cases hx : Keep (effectiveWalkTarget a x)
-  · rw [if_pos hx]
-  · rw [if_neg hx]
+  · rw [ite_eq_left hx]
+  · rw [ite_eq_right hx]
     exact hQ L (Fin.cons a x)
 
 #print axioms adjacent_open_retained_row_debt

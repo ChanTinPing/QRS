@@ -34,10 +34,10 @@ theorem off_fresh_native_single_arm_relay
   unfold offFreshNativeSingleBit
   rw [degree_gate_signed_single_root T d e p C s t ht m' hm']
   by_cases hv : 0<C ([],t) ∧ C ([],t)≤s
-  · rw [if_pos hv,degree_gate_signed_single_child T d e C s t l r hPair hDistinct m' hp hv.1 hv.2]
+  · rw [ite_eq_left hv,degree_gate_signed_single_child T d e C s t l r hPair hDistinct m' hp hv.1 hv.2]
     simp only [m',H,off_fresh_one_toggle_prepend]
     ring
-  · rw [if_neg hv]
+  · rw [ite_eq_right hv]
     have hNe : ([],t)≠m' := fun he=>by rw [←he] at hp; simp at hp
     have hQ (a : Bool) : degreeGateOneMarkClock C m' a ([],t)=C ([],t) :=
       degree_gate_one_mark_clock_inactive C m' _ _ hNe

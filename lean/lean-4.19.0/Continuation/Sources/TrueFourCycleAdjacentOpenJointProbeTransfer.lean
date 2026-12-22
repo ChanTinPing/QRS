@@ -60,9 +60,9 @@ theorem adjacent_marked_lifetime_weight_integrable {I X : Type*} [Fintype I] [Me
       (if guard x then ∏ i,effectiveDeadlineTail (ν i) (effectiveDeadlineMerge (d x i) (e x i))
         else 0) = ((Measure.pi ν) (Prod.mk x ⁻¹' A)).toReal := by
     by_cases hX : guard x
-    · simp only [if_pos hX]
+    · simp only [ite_eq_left hX]
       symm
-      simpa only [A,preimage_setOf_eq,hX,true_and] using
+      simpa only [A,preimage_ofPred_eq,hX,true_and] using
         (effectiveDeadline_pi_mass ν (d x) (e x))
     · simp [A,hX]
   simp_rw [hRead]
@@ -81,7 +81,7 @@ theorem adjacent_open_joint_probe_relative {L : ℕ}
     let A := EffectiveJointProbeEvent (L:=L) k l t s
     |((P.prod (Measure.pi μ)) A).toReal-((P.prod (Measure.pi ν)) A).toReal|≤
       ((1+ε)^Fintype.card (EffectivePathLifeKey L)-1)*((P.prod (Measure.pi ν)) A).toReal := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro P A
   let guard (x : Fin L→ℝ) :=
     EffectiveOrderedMarkPrefix x k t ∧ EffectiveOrderedMarkPrefix (fun i=>x i.rev) l s

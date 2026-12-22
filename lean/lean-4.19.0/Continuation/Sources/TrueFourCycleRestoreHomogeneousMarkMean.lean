@@ -10,7 +10,7 @@ noncomputable section
 
 theorem restore_clock_benchmark_square_integrable (D : ℝ) (hD : 0<D) :
     Integrable (fun t=>benchmark D t ^ 2) clockMeasure := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hI := restore_clock_benchmark_integrable D hD
   refine (integrable_const (1:ℝ)).mono' (hI.aestronglyMeasurable.pow 2) ?_
   filter_upwards [show ∀ᵐ t : ℝ ∂clockMeasure,t∈Ioc (0:ℝ) 1 from by
@@ -43,7 +43,7 @@ theorem restore_homogeneous_chord_mark_integral (D : ℝ) (hD : 0<D) :
       (∫ ts : ℝ×ℝ,benchmark D (max ts.1 ts.2) ∂μ)=
         2*(∫ s in (0:ℝ)..1,s*benchmark D s) := by
   intro μ
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hC : ContinuousOn (benchmark D) (Icc (0:ℝ) 1) := by
     unfold benchmark
     apply ContinuousOn.inv₀
@@ -97,7 +97,7 @@ theorem restore_homogeneous_mark_score_mean {X : Type*} [MeasurableSpace X]
     cases hU' : onL
     · simp [L,hU']
     · have hh := hU hU'
-      simp only [hU',if_true,L]
+      simp only [hU',ite_true,L]
       refine ⟨((hh.integrable_comp hI.aestronglyMeasurable).mpr hI).mul_const _,?_⟩
       rw [integral_mul_const]
       have hh' : (∫ x,h (u x) ∂ν)=∫ t,h t ∂clockMeasure := by
@@ -108,7 +108,7 @@ theorem restore_homogeneous_mark_score_mean {X : Type*} [MeasurableSpace X]
     cases hV' : onR
     · simp [R,hV']
     · have hh := hV hV'
-      simp only [hV',if_true,R]
+      simp only [hV',ite_true,R]
       refine ⟨((hh.integrable_comp hI.aestronglyMeasurable).mpr hI).mul_const _,?_⟩
       rw [integral_mul_const]
       have hh' : (∫ x,h (v x) ∂ν)=∫ t,h t ∂clockMeasure := by
@@ -118,7 +118,7 @@ theorem restore_homogeneous_mark_score_mean {X : Type*} [MeasurableSpace X]
   have hP' : Integrable P ν ∧ (∫ x,P x ∂ν)=(if onL && onR then restoreHomogeneousDiamondAmplitude D else 0) := by
     by_cases hB : onL && onR
     · have hh := hP hB
-      simp only [P,hB,if_true]
+      simp only [P,hB,ite_true]
       refine ⟨((hh.integrable_comp hJ.1.aestronglyMeasurable).mpr hJ.1).const_mul _,?_⟩
       rw [integral_const_mul]
       have hh' : (∫ x,benchmark D (max (u x) (v x)) ∂ν)=

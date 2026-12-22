@@ -26,7 +26,7 @@ theorem effective_tetra_literal_winner_geometry (x y z : ℝ) :
     by_cases h : y<x <;> simp [effectiveTetraEarlierLeft,h]
   have hR : (c,d,e)∈effectiveTetraEarlierRight x z ↔ z<x ∧ z<d ∧ z<e := by
     by_cases h : z<x <;> simp [effectiveTetraEarlierRight,h]
-  simp only [effectiveTetraLiteralWinner,mem_setOf_eq,mem_prod,mem_Ioi,mem_compl_iff,
+  simp only [effectiveTetraLiteralWinner,mem_ofPred_eq,mem_prod,mem_Ioi,mem_compl_iff,
     mem_union,hL,hR]
   constructor
   · rintro ⟨ha,hb,H,J⟩

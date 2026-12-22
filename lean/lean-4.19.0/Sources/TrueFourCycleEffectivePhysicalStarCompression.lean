@@ -33,10 +33,10 @@ theorem effective_physical_star_mean_entry
   simp only [resourceOpEuclidean, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
     OneHom.coe_mk, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
     resourceEuclidean_coord, maxStarMean_coord, resourceEuclidean_symm_coord,
-    graphStarMark, e.property, if_true]
+    graphStarMark, e.property, ite_true]
   classical
   rw [effective_physical_star_degree g hsorted u]
-  simp [EuclideanSpace.single_apply, f.property]
+  simp [PiLp.single_apply, f.property]
 
 theorem effective_physical_star_discrepancy
     (g : Graph) (os : Finset Offer) (hw : ∀ a∈os, Eligible g a)
@@ -65,7 +65,8 @@ theorem effective_physical_star_discrepancy
     rw [effective_physical_link_on_spokes g os hw hpool hsorted D u,
       effective_physical_star_mean_entry g hsorted u]
     rfl
-  simpa only [EuclideanSpace.norm_eq, hCoordinates, Real.norm_eq_abs, sq_abs, vectorTwoNorm]
+  have hY (i : effectivePhysicalSpoke g u) : y.ofLp i = x i := rfl
+  simpa only [EuclideanSpace.norm_eq, hCoordinates, hY, Real.norm_eq_abs, sq_abs, vectorTwoNorm, T]
     using hL
 
 #print axioms effective_physical_star_discrepancy

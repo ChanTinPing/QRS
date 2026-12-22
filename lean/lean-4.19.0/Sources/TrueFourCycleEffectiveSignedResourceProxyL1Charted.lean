@@ -21,7 +21,7 @@ theorem effective_proxy_l1_charted_endpoint (g : Graph) (T : Finset Offer)
     (hr : 0≤r) (hr₁ : r≤1) (hB : 0≤B)
     (hsmall : (384/D)≤1/2 ∧ P*(36*r+4*δ)+2*P*24*(384/D)≤1/2)
     (hRows : ∀ e : CutEdge g,((edgeHitChoices T e.val).card:ℝ)≤2*D)
-    (hFix : ∀ u∈Set.Icc 0 S,‖exp ℝ ((-u) • physicalTransition g T hw D)‖≤P)
+    (hFix : ∀ u∈Set.Icc 0 S,‖exp ((-u) • physicalTransition g T hw D)‖≤P)
     (α : ℝ→CutEdge g→CutFace T→ℝ)
     (hα : ∀ e q,Continuous (fun u=>α u e q))
     (hαBand : ∀ u e q,e∈physicalFace g T hw q→|α u e q-1|≤δ)
@@ -52,17 +52,17 @@ theorem effective_proxy_l1_charted_endpoint (g : Graph) (T : Finset Offer)
     apply (PiLp.continuousLinearEquiv 2 ℝ (fun _ : CutEdge g=>ℝ)).symm.continuous.comp
     apply continuous_pi
     intro e
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro q _
     split_ifs
     · refine (continuous_const.mul (hα e q)).mul ?_
       apply Continuous.sub _ (continuous_const.add (hz' e))
-      exact continuous_finset_prod _ (fun j _=>continuous_const.add (hZc j q))
+      exact continuous_finsetProd _ (fun j _=>continuous_const.add (hZc j q))
     · exact continuous_const
   have hf : Continuous f := ((hW.clm_apply hz).sub hRaw).sub hG
   have hY : Continuous Y := by
     unfold Y
-    refine (continuous_finset_sum _ fun q _=>continuous_finset_sum _ fun e _=>((hZc e q).sub (hz' e)).abs).div_const D
+    refine (continuous_finsetSum _ fun q _=>continuous_finsetSum _ fun e _=>((hZc e q).sub (hz' e)).abs).div_const D
   have hY₀ (u : ℝ) (_ : u∈Set.Icc 0 S) : 0≤Y u :=
     div_nonneg (sum_nonneg fun q _=>sum_nonneg fun e _=>abs_nonneg _) hD.le
   have hDer (u : ℝ) (hu : u∈Set.Ioo 0 S) : HasDerivAt z (f u-W u (z u)) u := by
@@ -78,7 +78,7 @@ theorem effective_proxy_l1_charted_endpoint (g : Graph) (T : Finset Offer)
     effective_proxy_l1_forcing_budget g T hw hD hr hr₁ α (Z u) (z u) (G u) (hZ u hu) (hαCap u hu)
       hRows (hForce u hu)
   have hK (u : ℝ) (hu : u∈Set.Icc 0 S) (j : CutEdge g) :
-      columnAbs (effectiveOperatorMatrix (exp ℝ ((-u) • F))) j≤P := hOp.2.1 u hu j
+      columnAbs (effectiveOperatorMatrix (exp ((-u) • F))) j≤P := hOp.2.1 u hu j
   have hE (u : ℝ) (_ : u∈Set.Icc 0 S) (j : CutEdge g) :
       columnAbs (effectiveOperatorMatrix (W u-F)) j≤4*δ := by
     simpa only [show (2:ℝ)*2=4 by norm_num] using hOp.2.2 u j

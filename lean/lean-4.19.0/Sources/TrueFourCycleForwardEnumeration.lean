@@ -180,7 +180,8 @@ theorem forwardWordChoices_length
     obtain ⟨a,_,ha⟩ := Finset.mem_biUnion.mp h
     obtain ⟨vs,hv,hEq⟩ := Finset.mem_map.mp ha
     subst word
-    simp [ih _ _ hv]
+    change vs.length + 1 = n + 1
+    exact congrArg (· + 1) (ih _ _ hv)
 
 def forwardMergeArms (prio : Offer→ℝ) :
     List Offer → List Offer → List (ForwardArm×Offer)

@@ -34,7 +34,7 @@ theorem higher_off_rank_cell_abs_le_bad_clock_mass
       (Measure.pi (fun _ : I=>ν) rawBad).toReal+
       (Measure.pi (fun _ : I=>ν) excessTwo).toReal := by
   let μ : Measure (I→ℝ) := Measure.pi (fun _ : I=>ν)
-  letI : IsFiniteMeasure μ := by unfold μ; infer_instance
+  let : IsFiniteMeasure μ := by unfold μ; infer_instance
   have hCancel := higher_off_adaptive_clock_swap_cancels_low ν plan low f hPlanMeas
     hPlanInv hStable hGate hNeg
   have hDebt := higher_off_absolute_integral_after_low_swap μ low hLow f

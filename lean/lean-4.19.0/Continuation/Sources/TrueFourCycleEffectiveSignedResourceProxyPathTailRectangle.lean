@@ -31,7 +31,7 @@ theorem effective_proxy_extended_deadline_rectangle {I : Type*} [Fintype I]
     ((Measure.pi ν)
       {x : I→ℝ | ∀ i, x i∈effectiveDeadlineSet (l i) ∧
         x i∈effectiveDeadlineSet (r i)}).toReal := by
-  letI : ∀ i, IsProbabilityMeasure (effectiveProxyPortTailExtension (ν i)) :=
+  let : ∀ i, IsProbabilityMeasure (effectiveProxyPortTailExtension (ν i)) :=
     fun i=>effectiveProxyPortTailExtension_probability (ν i)
   rw [effectiveDeadline_pi_mass,effectiveDeadline_pi_mass]
   refine Finset.prod_congr rfl fun i _=>effective_proxy_extended_deadline_tail _ _ ?_

@@ -57,7 +57,6 @@ theorem effective_proxy_signed_actual_centre_caps
   have hC := effective_proxy_signed_centre_norm_bounds R (fun x=>fun z=>Real.exp (-z)*θ x.val z)
     (A:=2*n) (B:=2) (by positivity) (by norm_num)
     hRow hCol (fun e z hz=>hm e.val z hz) (fun e z _=>by
-      dsimp only
       rw [mul_comm (Real.exp (-z))]
       exact mul_le_mul_of_nonneg_right (hBand e.val z).2 (Real.exp_nonneg _))
   have hExp : Real.exp S≤n := by

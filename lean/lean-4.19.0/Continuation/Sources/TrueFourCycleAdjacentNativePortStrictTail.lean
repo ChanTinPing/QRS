@@ -22,8 +22,8 @@ theorem native_private_port_no_physical_atom
     (nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d e) {t}=0 := by
   classical
   let O := Address Unit g (trimOffers os ban) B
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let f : (O→ℝ)→ℝ := effectivePortLifeOnBlock ban e d
   let μ := Measure.pi (fun _ : O=>clockMeasure)
   let q (a : O) : Set (O→ℝ) := (fun x : O→ℝ=>x a) ⁻¹' {t}

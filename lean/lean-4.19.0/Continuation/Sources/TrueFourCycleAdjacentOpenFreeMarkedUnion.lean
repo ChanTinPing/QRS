@@ -1,7 +1,10 @@
 module
 
 -- Source-only: union over actual positions after collapsing the last-endpoint fibres.
-public import Mathlib
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -36,17 +39,17 @@ theorem adjacent_free_word_pair_union {L : ℕ} (label : W→Fin (L+1)→I)
     have hPoint (w : W) :
         (if p w then weight w else 0)≤∑ i,∑ j,if E i j w then weight w else 0 := by
       by_cases hw : p w
-      · rw [if_pos hw]
+      · rw [ite_eq_left hw]
         obtain ⟨i,j,h⟩ := hEvent w hw
         calc
-          _ = (if E i j w then weight w else 0) := (if_pos h).symm
+          _ = (if E i j w then weight w else 0) := (ite_eq_left h).symm
           _ ≤ ∑ z,if E i z w then weight w else 0 :=
-            Finset.single_le_sum (f:=fun z=>if E i z w then weight w else 0) (fun z _=>ite_nonneg (hW w) le_rfl) (mem_univ j)
+            Finset.single_le_sum (f:=fun z=>if E i z w then weight w else 0) (fun z _=>(by split <;> first | exact hW w | exact le_rfl)) (mem_univ j)
           _ ≤ _ := Finset.single_le_sum
             (f:=fun j=>∑ z,if E j z w then weight w else 0)
-            (fun j _=>Finset.sum_nonneg (fun z _=>ite_nonneg (hW w) le_rfl)) (mem_univ i)
-      · rw [if_neg hw]
-        exact Finset.sum_nonneg (fun i _=>Finset.sum_nonneg (fun j _=>ite_nonneg (hW w) le_rfl))
+            (fun j _=>Finset.sum_nonneg (fun z _=>(by split <;> first | exact hW w | exact le_rfl))) (mem_univ i)
+      · rw [ite_eq_right hw]
+        exact Finset.sum_nonneg (fun i _=>Finset.sum_nonneg (fun j _=>(by split <;> first | exact hW w | exact le_rfl)))
     calc
       _≤∑ w,∑ i,∑ j,if E i j w then weight w else 0 := Finset.sum_le_sum (fun w _=>hPoint w)
       _=_ := by

@@ -63,7 +63,7 @@ theorem forward_named_jobs_ban
     ((List.ofFn (forwardNamedJob key caller x)).map ForwardPaidJob.markKind).toFinset =
       forwardNamedBan key := by
   ext T
-  simp [forwardNamedBan,List.mem_map,List.mem_ofFn,ForwardPaidJob.markKind,forwardNamedJob]
+  simp [forwardNamedBan,List.mem_ofFn,ForwardPaidJob.markKind,forwardNamedJob]
 
 theorem forward_named_jobs_time
     {Root : Type*} {g : Graph} {os : List Offer} {m B : ℕ}

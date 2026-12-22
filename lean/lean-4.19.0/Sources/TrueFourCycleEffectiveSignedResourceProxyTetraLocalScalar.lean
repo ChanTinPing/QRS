@@ -41,7 +41,7 @@ theorem effective_proxy_tetra_contrast_of_first_and_two_gates
       have h := (abs_sub (-xyz+x+xy) (x*xy)).trans
         (add_le_add (hLin.trans (div_le_div_of_nonneg_right
           (mul_le_mul_of_nonneg_left (hEx u hu) (by norm_num)) (by positivity))) (show |x*xy|≤x*xy by rw [abs_of_nonneg hX']))
-      exact (h.trans (add_le_add_left h12 _)).trans_eq (by ring)
+      exact (h.trans (add_le_add_right h12 _)).trans_eq (by ring)
     have hP : a*b*c≤(2*Real.exp (-u))*(2*Real.exp (-v))*(2*Real.exp (-v)) :=
       mul_le_mul (mul_le_mul hA.2 hB.2 hB.1 (by positivity)) hC.2 hC.1 (by positivity)
     exact (mul_le_mul hP hBr (abs_nonneg _) (by positivity)).trans_eq (by ring)
@@ -54,7 +54,7 @@ theorem effective_proxy_tetra_contrast_of_first_and_two_gates
       have h := (abs_sub (-Δ+s+t) (s*t)).trans
         (add_le_add (hNeu.trans (div_le_div_of_nonneg_right
           (mul_le_mul_of_nonneg_left (hEx v hv) (by norm_num)) (by positivity))) (show |s*t|≤s*t by rw [abs_of_nonneg hST']))
-      exact (h.trans (add_le_add_left h12 _)).trans_eq (by ring)
+      exact (h.trans (add_le_add_right h12 _)).trans_eq (by ring)
     refine (mul_le_mul (mul_le_mul hB.2 hC.2 hC.1 (by positivity)) hBr (abs_nonneg _) (by positivity)).trans_eq ?_
     have H : Real.exp (2*v)*(Real.exp (-v))^2=1 := by
       rw [sq,←Real.exp_add,←Real.exp_add,show 2*v+(-v+ -v)=0 by ring,Real.exp_zero]

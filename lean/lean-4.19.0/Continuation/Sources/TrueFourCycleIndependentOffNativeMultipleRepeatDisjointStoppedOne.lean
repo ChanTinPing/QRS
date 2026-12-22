@@ -86,7 +86,7 @@ theorem off_native_multi_disjoint_actual_stopped_one (equal : Bool) (L : ℕ) (b
   have hq : 0≤q := by unfold q degreeGateModelQ; positivity
   have hA : 0≤A := by unfold A; positivity
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
   have hw : w.toReal=dial := ENNReal.toReal_ofReal hDial.1
   let F (G : Graph) := ((offNativeMultiDisjointActualRoster equal N d l r k G base).card:ℝ)
   refine (off_fresh_short_guarded_host_mono_at_terminal (physicalCompleteOffers N)
@@ -138,7 +138,9 @@ theorem off_native_multi_disjoint_actual_stopped_one (equal : Bool) (L : ℕ) (b
         unfold A
         rw [hFork,mul_pow,div_pow,hZr,div_eq_mul_inv]
         field_simp [hZp.ne']
-        ring
+        have hPow : h^u*(h⁻¹)^u=1 := by
+          rw [←mul_pow,mul_inv_cancel₀ hp.ne',one_pow]
+        linear_combination (q*B*S^u*C*12)*hPow
       _ ≤ _ := by
         have hS : 0≤S := (degree_gate_normal_horizon_pos h hp).le
         have hc : 0≤12*C*q*(N:ℝ)*((2:ℝ)^(u+1)*B*((S*((Z:ℝ)/h))^u/(u.factorial:ℝ))) := by
@@ -148,7 +150,7 @@ theorem off_native_multi_disjoint_actual_stopped_one (equal : Bool) (L : ℕ) (b
           have hsq : h^2 ≤ (Z:ℝ)^2 := pow_le_pow_left₀ hp.le hZh 2
           calc
             h/(Z:ℝ)^2 ≤ h/h^2 := div_le_div_of_nonneg_left hp.le (sq_pos_of_pos hp) hsq
-            _ = h⁻¹ := by field_simp [hp.ne']; ring
+            _ = h⁻¹ := by field_simp [hp.ne']
         simpa only [C,B,mul_assoc] using mul_le_mul_of_nonneg_left hRatio hc
 
 end

@@ -30,8 +30,8 @@ theorem restore_private_interaction_at_marks (life : Fin 4→ℝ) (chord t s : �
     have h₂ : s<life 2 := hs.trans_lt (hL 2)
     have h₃ : s<life 3 := hs.trans_lt (hL 3)
     simp [restorePrivateLeft,restorePrivateRight,h₀,h₁,h₂,h₃,true_and,
-      restoreRealBit,if_pos (hL 0),if_pos (hL 1),if_pos (hL 2),if_pos (hL 3),
-      one_mul,hL,max_lt_iff,Bool.and_eq_true,decide_eq_true_eq]
+      restoreRealBit,
+      hL,max_lt_iff,Bool.and_eq_true,decide_eq_true_eq]
   · have hn : ¬(1<life 0 ∧ 1<life 1 ∧ 1<life 2 ∧ 1<life 3) := by
       rintro ⟨h₀,h₁,h₂,h₃⟩
       exact hL (fun i=>by fin_cases i; exacts [h₀,h₁,h₂,h₃])

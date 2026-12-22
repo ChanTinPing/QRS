@@ -60,7 +60,7 @@ theorem actual_initial_paid_chart_all_ranked_chambers
   let Q := ScopeKeys g os B ban Rep
   let μ := PriorityClockLaw.clockMeasure (I:=Q) clockMeasure
   let O := RankCompatibleRouteOrders (m:=m) color rank
-  letI : Fintype O := Subtype.fintype _
+  let : Fintype O := Subtype.fintype _
   let E (σ : O) : Set (Q→ℝ) := {x |
     StrictMono (mark x∘σ.val) ∧ (∀ j,mark x j∈Icc (0:ℝ) 1) ∧
     ∀ j,privateRowPass (retainedSideCatalog {ter (c j).root} (c j)) q (mark x (src j)) (bank x j)}
@@ -95,7 +95,7 @@ theorem actual_initial_paid_chart_all_ranked_chambers
         rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
       _ ≤ _ := by
         rw [mul_assoc]
-        apply mul_le_mul_right'
+        apply mul_le_mul_left
         exact_mod_cast hCo
 
 end

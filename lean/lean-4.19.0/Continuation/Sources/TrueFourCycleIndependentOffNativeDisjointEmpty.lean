@@ -32,8 +32,7 @@ theorem off_native_injective_disjoint_empty
     A.card=2 → B.card=2 → A∪B⊆U →
     (A∪B).image C.φ ⊆ ({τ.a,τ.b,τ.c}:Finset ℕ) →
     offNativeExposureSector C hs t u ht hu tip k cutoff nested ≠ .injectiveDisjoint := by
-  intro e f L R U A B hA hB hU hPaint
-  intro hSector
+  intro e f L R U A B hA hB hU hPaint hSector
   change offSecondSector nested (decide ((A∩B).Nonempty))
     (decide (A.image C.φ=B.image C.φ)) (decide (tip∈U.image C.φ))
     (U.card-(U.image C.φ).card) ((L.length-k)+(R.length-k)) cutoff=.injectiveDisjoint at hSector
@@ -43,7 +42,7 @@ theorem off_native_injective_disjoint_empty
   have hFour : (A∪B).card=4 := by
     rw [Finset.card_union_of_disjoint hDisj,hA,hB]
   have hThree : ({τ.a,τ.b,τ.c}:Finset ℕ).card≤3 := by
-    simp [Finset.card_insert_of_not_mem,ne_of_lt τ.ab,ne_of_lt τ.bc,ne_of_lt (τ.ab.trans τ.bc)]
+    simp [Finset.card_insert_of_notMem,ne_of_lt τ.ab,ne_of_lt τ.bc,ne_of_lt (τ.ab.trans τ.bc)]
   have hImage (S : Finset ℕ) :
       @Finset.image ℕ ℕ (Classical.decEq ℕ) C.φ S = S.image C.φ := by
     ext v

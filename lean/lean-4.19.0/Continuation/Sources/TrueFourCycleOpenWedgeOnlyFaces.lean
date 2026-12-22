@@ -69,7 +69,7 @@ theorem only_declared_faces_contain_no_fake_closure
   have hA := every_virtual_open_path_face_meets_anchor a xs ha T hFace hNo
   have hNotEmpty : ((faceVerts T) \ {a}).Nonempty := by
     apply Finset.card_pos.mp
-    rw [Finset.card_sdiff (Finset.singleton_subset_iff.mpr hA),faceVerts_card,Finset.card_singleton]
+    rw [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr hA),faceVerts_card,Finset.card_singleton]
     decide
   obtain ⟨x,hx⟩ := hNotEmpty
   obtain ⟨hxT,hxa⟩ := Finset.mem_sdiff.mp hx

@@ -26,8 +26,8 @@ theorem timedBatch_reaches_selected_if_reached_earlier_reject
     have captureHead (h : v<t) :
         (Action.invoke c o::(A o v).1)<+(timedBatch A c t ((o,v)::rest)).1 := by
       cases hA : (A o v).2
-      · simp only [timedBatch,h,if_true,hA,Bool.false_eq_true,if_false]
-        exact (List.prefix_append _ _).sublist.cons₂ _
+      · simp only [timedBatch,h,ite_true,hA,Bool.false_eq_true,ite_false]
+        exact (List.prefix_append _ _).sublist.cons_cons _
       · simp [timedBatch,h,hA]
     rcases List.mem_cons.mp ha with hSame|hAfter
     · obtain ⟨rfl,rfl⟩ := Prod.mk.inj hSame
@@ -36,7 +36,7 @@ theorem timedBatch_reaches_selected_if_reached_earlier_reject
       have ht : v<t := hv.trans hu
       have hb := hEarlier (o,v) List.mem_cons_self hv (captureHead ht)
       have hEmbed : (timedBatch A c t rest).1 <+ (timedBatch A c t ((o,v)::rest)).1 := by
-        simp only [timedBatch,ht,if_true,hb,Bool.false_eq_true,if_false]
+        simp only [timedBatch,ht,ite_true,hb,Bool.false_eq_true,ite_false]
         exact (List.sublist_append_right _ _).cons _
       have hFin := ih hAfter (List.pairwise_cons.mp hStrict).2
         (fun z hz ht hCap => hEarlier z (List.mem_cons_of_mem _ hz) ht (hCap.trans hEmbed))

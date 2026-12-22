@@ -29,7 +29,7 @@ theorem forest_union_pair_overlap_budget {ι : Type*} [DecidableEq ι]
         (mem_insert_of_mem hj) (fun hij=>hi (hij.symm ▸ hj)))).trans_eq (by
           rw [sum_const,nsmul_eq_mul]; rfl))
     have hc := card_union_add_card_inter (U i) (I.biUnion U)
-    rw [sum_insert hi,biUnion_insert,card_insert_of_not_mem hi]
+    rw [sum_insert hi,biUnion_insert,card_insert_of_notMem hi]
     have hp : I.card^2*B+I.card*B≤(I.card+1)^2*B := by
       rw [←add_mul]
       apply Nat.mul_le_mul_right
@@ -66,7 +66,7 @@ theorem forest_isolation_hole_card (G : SimpleGraph V) [DecidableRel G.Adj]
     intro x hx
     obtain ⟨y,hy,hA⟩ := mem_biUnion.mp (mem_sdiff.mp hx).1
     exact mem_sdiff.mpr ⟨(mem_filter.mp hA).1,(mem_sdiff.mp hx).2⟩
-  rw [he,card_sdiff hN,card_sdiff hT]
+  rw [he,card_sdiff_of_subset hN,card_sdiff_of_subset hT]
 
 theorem forest_isolation_blocked_degree_error (G : SimpleGraph V) [DecidableRel G.Adj]
     (H T : Finset V) (d σ : ℝ) (B : ℕ)
@@ -159,7 +159,7 @@ theorem forest_isolation_external_log_ratio
     refine (abs_add_le _ _).trans ?_
     have hC : 0≤m*s*d*s/(N*N₀) := by unfold m s; positivity
     rw [abs_mul,abs_of_nonneg hm,abs_of_nonneg hC]
-    exact add_le_add_right (mul_le_mul_of_nonneg_left hB' hm) _
+    exact add_le_add_left (mul_le_mul_of_nonneg_left hB' hm) _
   have hInd := forest_hypergeom_log_atom p hp0 hp'
   have hInd' : |m*s*Real.log (1-p)+m*s*p|≤2*m*s*p^2 := by
     rw [←mul_add,abs_mul,abs_of_nonneg (by unfold m s; positivity)]

@@ -78,7 +78,8 @@ private theorem physical_singleton_survival_value
     unfold callMass
     rw [physical_eager_probability_of_disjoint hw (q+1) c hc hCap t ht,
       physicalTapePass]
-    simp only [c,rootCall,Finset.prod_singleton,tape_survival_root _ _ _ _ ht]
+    simp only [c,rootCall,Finset.prod_singleton]
+    exact tape_survival_root (physicalCatalog g os.toFinset hw) (q+1) e t ht
 
 /-- The root tag changes only the names of independent private clocks,
 not the underlying physical singleton assay. -/

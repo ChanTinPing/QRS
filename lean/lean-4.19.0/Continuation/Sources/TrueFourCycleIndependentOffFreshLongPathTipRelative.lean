@@ -59,7 +59,7 @@ theorem off_fresh_long_path_tip_relative {ι : Type*}
     refine hAU.trans ((div_le_iff₀ hD).mpr ?_)
     calc
       _ ≤ ((1+7*δ)*(1-δ))*M := mul_le_mul_of_nonneg_right hPolyH hM
-      _ = ((1+7*δ)*(M/d))*((1-δ)*d) := by field_simp [hd.ne']; ring
+      _ = ((1+7*δ)*(M/d))*((1-δ)*d) := by field_simp [hd.ne']
       _ ≤ _ := mul_le_mul_of_nonneg_left hDlo (by positivity)
   have hLower : (1-7*δ)*(M/d)≤A := by
     by_cases hsg : 0≤1-7*δ
@@ -67,7 +67,7 @@ theorem off_fresh_long_path_tip_relative {ι : Type*}
       calc
         _ ≤ ((1-7*δ)*(M/d))*((1+δ)*d) := mul_le_mul_of_nonneg_left hDhi
           (mul_nonneg hsg (div_nonneg hM hd.le))
-        _ = ((1-7*δ)*(1+δ))*M := by field_simp [hd.ne']; ring
+        _ = ((1-7*δ)*(1+δ))*M := by field_simp [hd.ne']
         _ ≤ _ := mul_le_mul_of_nonneg_right hPolyL hM
     · apply le_trans _ (le_trans (by positivity : (0:ℝ)≤(1-δ)^2*M/D) hAL)
       exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hsg) (div_nonneg hM hd.le)

@@ -23,7 +23,7 @@ theorem raw_proxy_shifted_product_abs {q w : ℝ} (hq : q∈Icc (0:ℝ) 1)
   have h₁ := raw_proxy_reference_pair_bound hq hw (hy 0).1 (hx 2).1 (hy 0).2 (hx 2).2
   have h₂ := raw_proxy_reference_pair_bound hq hw (hy 0).1 (hy 1).1 (hy 0).2 (hy 1).2
   rw [hEq]
-  refine (abs_add _ _).trans ((add_le_add_right (abs_add _ _) _).trans ?_)
+  refine (abs_add_le _ _).trans ((add_le_add_left (abs_add_le _ _) _).trans ?_)
   rw [abs_mul (x 0-y 0) (x 1*x 2),abs_mul (x 1-y 1) (y 0*x 2),
     abs_mul (x 2-y 2) (y 0*y 1),
     abs_of_nonneg (mul_nonneg (hx 1).1 (hx 2).1),
@@ -52,7 +52,7 @@ theorem raw_proxy_total_gate_shift_drift {T : Type*} [Fintype T]
     let C := triadicSide (σ T 0)+triadicSide (σ T 1)+triadicSide (σ T 2)
     have hC : |C|≤3 := by
       unfold C
-      refine (abs_add _ _).trans ((add_le_add_right (abs_add _ _) _).trans ?_)
+      refine (abs_add_le _ _).trans ((add_le_add_left (abs_add_le _ _) _).trans ?_)
       rw [hSign,hSign,hSign]
       norm_num
     change -P*C≤_

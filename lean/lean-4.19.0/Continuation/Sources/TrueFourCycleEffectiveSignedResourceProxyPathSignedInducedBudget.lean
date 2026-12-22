@@ -57,9 +57,9 @@ theorem effective_proxy_signed_common_piece_sum {I : Type*} (S : Finset I)
       apply sum_le_sum
       intro i hi
       apply mul_le_mul_of_nonneg_left _ (hw i hi)
-      exact (abs_sub _ _).trans (add_le_add_right
-        ((abs_add_le _ _).trans (add_le_add_right
-          ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)) _)) _)
+      exact (abs_sub _ _).trans (add_le_add_left
+        ((abs_add_le _ _).trans (add_le_add_left
+          ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) _)) _)
     _ ≤ _ := by
       simp only [mul_add,sum_add_distrib]
       exact add_le_add (add_le_add (add_le_add (add_le_add hA hB) hC) hD) hR

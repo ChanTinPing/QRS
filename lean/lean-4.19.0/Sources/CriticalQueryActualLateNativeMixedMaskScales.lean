@@ -73,7 +73,6 @@ theorem native_mixed_mask_log_polynomial (S : Finset V) (M : Finset (Finset V))
       24*N^β*(N^α)^2*(C*N^(-1/2:ℝ))^5+4*N^β*N^α*(C*N^(-1/2:ℝ))^4 := by
     simpa only [←mul_assoc] using add_le_add h5 h4
   apply ht.trans_eq
-  change 24*N^β*(N^α)^2*(C*N^(-1/2:ℝ))^5+4*N^β*N^α*(C*N^(-1/2:ℝ))^4=_
   rw [mul_pow,mul_pow,←Real.rpow_mul_natCast hN.le,←Real.rpow_mul_natCast hN.le,←Real.rpow_mul_natCast hN.le]
   have h1' : N^β*N^(α*(2:ℕ))*N^((-1/2:ℝ)*(5:ℕ))=N^(β+2*α-5/2) := by
     rw [←Real.rpow_add hN,←Real.rpow_add hN]

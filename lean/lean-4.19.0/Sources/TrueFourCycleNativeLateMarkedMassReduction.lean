@@ -37,7 +37,7 @@ theorem completed_six_score_is_kept_full_answer
   | inr a =>
     have hn : get∉{x : Q→V | hasCompleted (G.run x).2} := by
       simp [h,hasCompleted]
-    simp only [completedSixScore,h,Set.indicator_of_not_mem hn]
+    simp only [completedSixScore,h,Set.indicator_of_notMem hn]
   | inl b =>
     have hd : get∈{x : Q→V | hasCompleted (G.run x).2} := by
       simp [h,hasCompleted]
@@ -52,10 +52,10 @@ theorem sixSignedScore_abs_le_one (z : Fin 6→Bool) : |sixSignedScore z|≤1 :=
     ring
   rw [hRewrite,abs_mul]
   have h₁ : |pathBoolWeight (z 0)-pathBoolWeight (z 1)|≤1 := by
-    cases h0 : z 0 <;> cases h1 : z 1 <;> simp [pathBoolWeight,h0,h1]
+    cases h0 : z 0 <;> cases h1 : z 1 <;> simp [pathBoolWeight]
   have h₂ : |pathBoolWeight (z 2)*pathBoolWeight (z 4)-pathBoolWeight (z 3)*pathBoolWeight (z 5)|≤1 := by
     cases h2 : z 2 <;> cases h3 : z 3 <;> cases h4 : z 4 <;> cases h5 : z 5 <;>
-      simp [pathBoolWeight,h2,h3,h4,h5]
+      simp [pathBoolWeight]
   simpa only [one_mul] using mul_le_mul h₁ h₂ (abs_nonneg _) zero_le_one
 
 set_option maxHeartbeats 10500000 in
@@ -94,8 +94,8 @@ theorem actual_full_raw_fiber_transfer_error_is_two_marked_failed_masses
       (μ trueBad).toReal+∑ u∈Finset.univ.filter (fun u=>raw u=T),(μ (effBad u)).toReal := by
   classical
   intro Q K raw num Js P guard U G E f μ phy log φ ψ trueBad effBad
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let J := Finset.univ.filter (fun u=>raw u=T)
   let trueDone := {x : Tape Q K ℝ | hasCompleted (G.run (phy x)).2}
   let effDone := {x : Tape Q K ℝ | hasCompleted (E.run (log x)).2}
@@ -129,7 +129,7 @@ theorem actual_full_raw_fiber_transfer_error_is_two_marked_failed_masses
   have hψ u : Measurable (ψ u) := by
     have h ψj : Measurable (f ψj) := measurable_routedBraceScore ban num q (r ψj) (t ψj)
     exact (measurable_activePassiveBrace (num u) _ _ _ (h 0) (h 1) (h 2)).comp
-      (measurable_pi_lambda _ (fun _=>measurable_pi_apply _))
+      (Measurable.of_eval (fun _=>measurable_pi_apply _))
   have hφ₁ (x : Tape Q K ℝ) : |φ x|≤1 := sixSignedScore_abs_le_one _
   have hF (i : Fin 3) (v : Fin d→ℝ) : f i v=0 ∨ f i v=1 := by
     unfold f routedBraceScore
@@ -148,7 +148,7 @@ theorem actual_full_raw_fiber_transfer_error_is_two_marked_failed_masses
     hCanon hAll hBan phys localOrd T q hLen hCap r t hFocus hStart hSup
   have hClean :
       (∫ x,trueDone.indicator φ x ∂μ)=∑ u∈J,(∫ x,effDone.indicator (ψ u) x ∂μ) := by
-    rw [←integral_finset_sum J (fun u _=>hi u)]
+    rw [←integral_finsetSum J (fun u _=>hi u)]
     have hg : (fun x=>completedSixScore (G.run (phy x)))=trueDone.indicator φ := by
       funext x
       exact completed_six_score_is_kept_full_answer U guard (phy x)
@@ -157,10 +157,10 @@ theorem actual_full_raw_fiber_transfer_error_is_two_marked_failed_masses
       cases hx : (E.run (log x)).2 with
       | inl b =>
         have hm : x∈effDone := by simp [effDone,hx,hasCompleted]
-        simp only [completedIndicator,hx,one_mul,Set.indicator_of_mem hm]
+        simp only [completedIndicator,one_mul,Set.indicator_of_mem hm]
       | inr a =>
         have hm : x∉effDone := by simp [effDone,hx,hasCompleted]
-        simp only [completedIndicator,hx,zero_mul,Set.indicator_of_not_mem hm,Finset.sum_const_zero]
+        simp only [completedIndicator,zero_mul,Set.indicator_of_notMem hm,Finset.sum_const_zero]
     change (∫ x,completedSixScore (G.run (phy x)) ∂μ)=
       ∫ x,completedIndicator (E.run (log x)).2*(∑ u∈J,ψ u x) ∂μ at he
     rw [hg] at he

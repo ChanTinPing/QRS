@@ -119,11 +119,11 @@ theorem eventually_adjacent_open_actual_interior_tail {a v : ℝ}
   apply sum_congr rfl
   intro y _
   by_cases h : adjacentOpenPhysicalMissingPair g u x y
-  · simp only [M,if_pos h,one_mul,adjacentOpenEndpointWeighted,Matrix.sub_apply]
+  · simp only [M,ite_eq_left h,one_mul,adjacentOpenEndpointWeighted,Matrix.sub_apply]
     rw [abs_sub_comm]
     rw [mul_sub,sub_mul]
     rfl
-  · simp only [M,if_neg h,zero_mul]
+  · simp only [M,ite_eq_right h,zero_mul]
 
 #print axioms eventually_adjacent_open_actual_interior_tail
 end

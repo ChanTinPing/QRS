@@ -33,7 +33,7 @@ theorem off_thin_native_empty_sector_score (N d L : ℕ) (G : Graph) (base : Off
   rw [off_thin_original_bank_score]
   have hEmpty : (offThinOriginalBank N d G).filter
       (offThinRetainedSectorSelect N d L G base .injectiveDisjoint)=∅ := by
-    apply eq_empty_iff_forall_not_mem.mpr
+    apply eq_empty_iff_forall_notMem.mpr
     intro z hz
     obtain ⟨h,_,hTag⟩ := mem_filter.mp hz
     obtain ⟨hE,_,hZ⟩ := (off_thin_original_bank_mem N d G z).mp h

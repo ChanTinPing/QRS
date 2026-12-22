@@ -38,7 +38,7 @@ theorem off_short_old_reroot_actual_defect_anchor
     intro hAB
     have hA : t.a∈B := hAB ▸ (by simp [A,offExposeEndpoints,degreeGateBirthParent])
     have hB : t.b∈B := hAB ▸ (by simp [A,offExposeEndpoints,degreeGateBirthParent])
-    simp only [B,offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,
+    simp only [B,offExposeEndpoints,degreeGateBirthParent,
       Finset.mem_insert,Finset.mem_singleton] at hA hB
     rcases hA with hA|hA <;> rcases hB with hB|hB
     · exact t.ab.ne (hA.trans hB.symm)

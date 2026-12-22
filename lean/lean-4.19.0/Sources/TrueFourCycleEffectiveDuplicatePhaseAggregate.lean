@@ -32,9 +32,9 @@ theorem effective_ordered_phase_measure_real (k : ℕ) {S : ℝ} (hS : 0≤S) :
       apply integral_congr_ae
       filter_upwards [] with x
       by_cases hx : x∈E
-      · rw [indicator_of_mem hx,if_pos (show EffectiveOrderedMarkWindow x k 0 S from hx)]
+      · rw [indicator_of_mem hx,ite_eq_left (show EffectiveOrderedMarkWindow x k 0 S from hx)]
         simp
-      · rw [indicator_of_not_mem hx,if_neg (show ¬EffectiveOrderedMarkWindow x k 0 S from hx)]
+      · rw [indicator_of_notMem hx,ite_eq_right (show ¬EffectiveOrderedMarkWindow x k 0 S from hx)]
     _ = _ := by
       simpa only [sub_zero] using effective_ordered_phase_volume k (S:=S) (a:=0) (b:=S)
         le_rfl hS le_rfl

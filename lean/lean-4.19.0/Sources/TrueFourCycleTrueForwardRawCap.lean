@@ -39,8 +39,8 @@ theorem activeTaggedDeleteTrace_sublist (f : I → SharedDeleteMark E)
   | nil => rfl
   | cons q L ih =>
     by_cases h : acceptLeft G.1 (f q) ≠ acceptRight G.2 (f q)
-    · simpa only [activeTaggedDeleteTrace,if_pos h] using (ih _).cons_cons q
-    · simpa only [activeTaggedDeleteTrace,if_neg h] using (ih _).cons q
+    · simpa only [activeTaggedDeleteTrace,ite_eq_left h] using (ih _).cons_cons q
+    · simpa only [activeTaggedDeleteTrace,ite_eq_right h] using (ih _).cons q
 
 def tagActiveOrdinal (f : I → SharedDeleteMark E) (G : Finset E × Finset E)
     (L : List I) (i : Fin (actualActiveDeleteTrace G (L.map f)).length) : I :=
@@ -56,7 +56,6 @@ theorem tagActiveOrdinal_matches (f : I → SharedDeleteMark E) (G : Finset E ×
   rw [List.length_map] at hLen
   have hi : i.val < (activeTaggedDeleteTrace f G L).length := hLen.symm ▸ i.isLt
   have h := congrArg (fun l : List (SharedDeleteMark E) => l[i.val]?) (activeTaggedDeleteTrace_map f G L)
-  dsimp only at h
   rw [List.getElem?_map,List.getElem?_eq_getElem hi,List.getElem?_eq_getElem i.isLt] at h
   exact Option.some.inj h
 
@@ -81,11 +80,11 @@ theorem actual_ancestry_last_mark (H : Finset E) (L : List (SharedDeleteMark E))
 
 theorem actual_ancestry_parent_chain (H : Finset E) (L : List (SharedDeleteMark E))
     (i : Fin (actualActiveDeleteTrace (H,H) L).length) :
-    (actualActiveAncestry H L i).Chain' (fun a b => actualActiveParent H L b=some a) := by
+    (actualActiveAncestry H L i).IsChain (fun a b => actualActiveParent H L b=some a) := by
   cases h : actualActiveParent H L i with
   | none => rw [actualActiveAncestry,h]; simp
   | some j =>
-    rw [actualActiveAncestry,h,List.chain'_append]
+    rw [actualActiveAncestry,h,List.isChain_append]
     refine ⟨actual_ancestry_parent_chain H L j,by simp,?_⟩
     intro a ha b hb
     rw [actual_ancestry_last_mark] at ha
@@ -125,7 +124,7 @@ theorem twoClockOrder_strict_raw {d : ℕ} (i : Fin d) (x : RawTwoTape d)
   let L := twoClockOrder i x
   have hle : L.Pairwise (fun u v => x u ≤ x v) := by
     simpa only [L,twoClockOrder,decide_eq_true_eq] using
-      (List.sorted_mergeSort (le := fun u v => decide (x u ≤ x v))
+      (List.pairwise_mergeSort (le := fun u v => decide (x u ≤ x v))
         (fun a b c hab hbc => decide_eq_true (le_trans (of_decide_eq_true hab) (of_decide_eq_true hbc)))
         (fun a b => by simp [le_total]) (twoClockRoster i))
   have hn : L.Pairwise (· ≠ ·) :=
@@ -175,10 +174,10 @@ theorem actual_forward_ancestry_under_original_raw_cap {d D : ℕ}
     have hjx : ((tag j).1,false)=tag j := Prod.ext rfl (hNonpivot j hj).symm
     have hkx : ((tag k).1,false)=tag k := Prod.ext rfl (hNonpivot k hk).symm
     rwa [hjx,hkx]
-  have hLink : ls.Chain' (fun U T => ∃ e∈faceEdges U,e∈faceEdges T) := by
+  have hLink : ls.IsChain (fun U T => ∃ e∈faceEdges U,e∈faceEdges T) := by
     have hPath := actual_ancestry_parent_chain H marks a
     rw [hT] at hPath
-    rw [List.chain'_map]
+    rw [List.isChain_map]
     apply hPath.tail.imp
     intro j k hJK
     obtain ⟨_,he⟩ := actual_active_parent_certificate H marks k j hJK
@@ -186,8 +185,8 @@ theorem actual_forward_ancestry_under_original_raw_cap {d D : ℕ}
     exact Finset.not_disjoint_iff.mp he
   have hDescending : ls.reverse.Pairwise (fun U T => prio T < prio U) :=
     List.pairwise_reverse.mpr hAscending
-  have hReverseLink : ls.reverse.Chain' (fun U T => ∃ e∈faceEdges U,e∈faceEdges T) := by
-    rw [List.chain'_reverse]
+  have hReverseLink : ls.reverse.IsChain (fun U T => ∃ e∈faceEdges U,e∈faceEdges T) := by
+    rw [List.isChain_reverse]
     exact hLink.imp (fun U T h => by obtain ⟨e,h₁,h₂⟩ := h; exact ⟨e,h₂,h₁⟩)
   change (actualActiveAncestry H marks a).length≤D
   rw [hT,List.length_cons]

@@ -138,13 +138,13 @@ theorem actual_left_cone_shallow_named_difference_forces_ordered_prefix
   intro i
   have hu : i.val<L := i.isLt.trans_le hDL
   have hu' : i.val-1<L := (Nat.sub_le _ _).trans_lt hu
-  have hV₀ : u i.val=x (.inl (τ ⟨i.val,hu⟩)) := by unfold u; rw [dif_pos hu]
-  have hV₁ : u (i.val-1)=x (.inl (τ ⟨i.val-1,hu'⟩)) := by unfold u; rw [dif_pos hu']
+  have hV₀ : u i.val=x (.inl (τ ⟨i.val,hu⟩)) := by unfold u; rw [dite_eq_left hu]
+  have hV₁ : u (i.val-1)=x (.inl (τ ⟨i.val-1,hu'⟩)) := by unfold u; rw [dite_eq_left hu']
   have hRes := hResult i.val i.isLt
   rw [hV₀] at hRes
   by_cases h : i.val=0
-  · simpa only [if_pos h] using hRes
-  · simpa only [if_neg h,hV₁] using hRes
+  · simpa only [ite_eq_left h] using hRes
+  · simpa only [ite_eq_right h,hV₁] using hRes
 
 end
 end JSP960.TrueFourCycle

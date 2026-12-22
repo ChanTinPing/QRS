@@ -75,7 +75,7 @@ theorem eventually_native_tetra_effective_disabled_roster :
   have he (i : Fin n) (p : T i) : step i (e i p)=cfg i p := by
     unfold step
     let hh : ∃ q,e i q=e i p := ⟨p,rfl⟩
-    rw [dif_pos hh,(e i).injective (Classical.choose_spec hh)]
+    rw [dite_eq_left hh,(e i).injective (Classical.choose_spec hh)]
   refine le_trans ?_ (h T₀ V step)
   apply Finset.sum_le_sum
   intro i _

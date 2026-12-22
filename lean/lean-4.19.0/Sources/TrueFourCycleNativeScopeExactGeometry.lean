@@ -36,7 +36,7 @@ theorem AnnotatedProgram.marker_completion_is_exact [DecidableEq Q] [DecidableEq
     | some b =>
       obtain ⟨r,d⟩ := b
       by_cases hi : r=q
-      · simp only [stopWithMarkers,hS,hi,if_true,run] at h ⊢
+      · simp only [stopWithMarkers,hS,hi,ite_true,run] at h ⊢
         rw [ih (get q) s h]
       · simp [stopWithMarkers,hS,hi,run] at h
 

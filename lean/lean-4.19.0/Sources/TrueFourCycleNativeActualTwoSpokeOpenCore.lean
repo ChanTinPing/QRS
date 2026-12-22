@@ -26,7 +26,9 @@ private theorem actual_retain_single_tip_seed_ancestor
   have hEq : b=x := Finset.mem_singleton.mp hb
   subst b
   have hRev : Relation.ReflTransGen (L.asResourceForest.upOutside ∅) x a := by
-    exact hPath.swap.mono (fun z y hz=>⟨hz.2.1,hz.1,Finset.not_mem_empty _,Finset.not_mem_empty _,hz.2.2⟩)
+    exact Relation.ReflTransGen.mono (r := Function.swap L.asResourceForest.step)
+      (p := L.asResourceForest.upOutside ∅)
+      (fun z y hz => ⟨hz.2.1, hz.1, Finset.notMem_empty _, Finset.notMem_empty _, hz.2.2⟩) x a hPath.swap
   have hCol := edgeColour_ancestor L h0 d ha
   exact ⟨hCol.1,hRev.trans hCol.2⟩
 
@@ -105,7 +107,7 @@ theorem actual_cross_born_spokes_have_disjoint_two_arms
   let P : SeedAnchoredOneExtraPath L.asEnrollment v a c (edge x y) := ⟨x,y,rfl,A,C⟩
   refine ⟨a,c,P,rfl,rfl,ha,hc,hE₁,hE₂,?_,?_,?_⟩
   · unfold SeedAnchoredOneExtraPath.labels P
-    refine List.nodup_append.mpr ⟨A.simple,List.nodup_reverse.mpr C.simple,?_⟩
+    refine List.nodup_append'.mpr ⟨A.simple,List.nodup_reverse.mpr C.simple,?_⟩
     intro z hz hZ
     exact hApart hz (List.mem_reverse.mp hZ)
   · have h₁ := List.length_pos_of_ne_nil hRestA

@@ -44,7 +44,7 @@ def taggedAttachmentScopeEmbedding (ban : Finset Offer) :
     have hcd : c=d := by
       cases c
       cases d
-      simp_all only [Call.mk.injEq]
+      simp_all only
     exact Prod.ext (Prod.ext hcd hT) hr
 
 theorem tagged_attachment_word_subcone_is_unread (ban : Finset Offer)

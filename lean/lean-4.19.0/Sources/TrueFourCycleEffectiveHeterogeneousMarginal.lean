@@ -1,6 +1,8 @@
 module
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+public import Mathlib.Data.Fintype.BigOperators
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -15,7 +17,7 @@ theorem effective_heterogeneous_clock_marginal {O I : Type*} [Fintype O] [Fintyp
     MeasurePreserving (fun x : I→ℝ=>fun o=>x (e o))
       (Measure.pi μ) (Measure.pi fun o=>μ (e o)) := by
   have hM : Measurable (fun (x : I → ℝ) (o : O) => x (e o)) :=
-    measurable_pi_lambda _ (fun o => measurable_pi_apply (e o))
+    Measurable.of_eval (fun o => measurable_pi_apply (e o))
   refine ⟨hM,?_⟩
   symm
   apply Measure.pi_eq
@@ -23,10 +25,10 @@ theorem effective_heterogeneous_clock_marginal {O I : Type*} [Fintype O] [Fintyp
   rw [Measure.map_apply hM (MeasurableSet.univ_pi hS)]
   classical
   let A := {i : I // i ∈ Set.range e}
-  letI : Fintype A := Subtype.fintype _
+  let : Fintype A := Subtype.fintype _
   let e' : O ≃ A := Equiv.ofInjective (⇑e) e.injective
   let B := {i : I // i ∉ Set.range e}
-  letI : Fintype B := Subtype.fintype _
+  let : Fintype B := Subtype.fintype _
   let b := MeasurableEquiv.piEquivPiSubtypeProd
       (fun _ : I => ℝ) (fun i => i ∈ Set.range e)
   let c := MeasurableEquiv.piCongrLeft (fun _ : O => ℝ) e'.symm
@@ -49,7 +51,8 @@ theorem effective_heterogeneous_clock_marginal {O I : Type*} [Fintype O] [Fintyp
       change (Equiv.piCongrLeft (fun _ : O => ℝ) e'.symm) (fun i => x i.val) o = x (e o)
       have h := Equiv.piCongrLeft_apply_apply (fun _ : O => ℝ) e'.symm
         (fun i => x i.val) (e' o)
-      simpa only [Equiv.symm_apply_apply,e',Equiv.ofInjective_apply,Subtype.coe_mk] using h
+      rw [e'.symm_apply_apply] at h
+      exact h
     rw [hh]
   rw [show Set.univ.pi S = OBox by rfl, hEq]
   calc

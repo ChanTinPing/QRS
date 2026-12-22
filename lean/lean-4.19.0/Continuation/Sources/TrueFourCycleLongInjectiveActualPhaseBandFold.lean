@@ -50,10 +50,10 @@ theorem longInjective_actual_phase_band_fold
       apply sum_le_sum
       intro b hb
       by_cases H : A k a b
-      · simp only [X,Y,H,if_true]
+      · simp only [X,Y,H,ite_true]
         exact hF k (Nat.le_of_lt_succ (mem_range.mp hk)) H.1 a (Nat.le_of_lt_succ (mem_range.mp ha))
           b (Nat.le_of_lt_succ (mem_range.mp hb)) H.2.1 H.2.2
-      · simp only [X,Y,H,if_false,sub_self,abs_zero]
+      · simp only [X,Y,H,ite_false,sub_self,abs_zero]
         positivity
     refine H.trans ?_
     rw [hMul]
@@ -83,7 +83,7 @@ theorem longInjective_actual_phase_band_fold
     exact mul_le_mul_of_nonneg_left (longInjective_phase_band_principal S hS K J L r hr hrK hL ε hε hε₁ hK hJ) hα
   change |s X|≤_
   rw [show s X=(s X-s Y)+(s Y-s Z)+s Z by ring]
-  exact ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)).trans
+  exact ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)).trans
     ((add_le_add (add_le_add hXY hYZ) hZ).trans_eq (by ring))
 
 end

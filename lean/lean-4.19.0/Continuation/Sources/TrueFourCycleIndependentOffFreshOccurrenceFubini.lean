@@ -34,7 +34,7 @@ theorem off_fresh_occurrence_blocks_fubini
     change MeasurableSet ((Prod.fst ⁻¹' A) ∩
       {x : (P→ℝ)×((j : J)→B j→ℝ) | ∀ j,(x.1,x.2 j)∈E j})
     refine (hA.preimage measurable_fst).inter ?_
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter (fun j=>(hE j).preimage
       (measurable_fst.prodMk ((measurable_pi_apply j).comp measurable_snd)))
   have h := degree_gate_independent_subtape g b hg hb hsep μ

@@ -33,7 +33,7 @@ theorem off_short_bad_physical_successors_card
       intro τ hτ
       have h := (Finset.mem_filter.mp (Finset.mem_filter.mp hτ).1).2
       refine Finset.card_image_le.trans ?_
-      simpa only [Finset.card_sdiff (Finset.singleton_subset_iff.mpr (mem_faceEdges.mpr h)),
+      simpa only [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr (mem_faceEdges.mpr h)),
         faceEdges_card,Finset.card_singleton] using (show 3-1 ≤ (2:ℕ) by decide)
     _ ≤ 2*seen.card := by
       simpa [Nat.mul_comm] using Nat.mul_le_mul_left 2

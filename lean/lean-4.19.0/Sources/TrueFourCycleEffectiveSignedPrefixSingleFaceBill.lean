@@ -20,7 +20,7 @@ theorem effective_single_face_integrated_numerical_bill {U V A B P : ℝ}
   let s := fun z : ℝ=>effectiveHeadBudget 2 z U k
   have hs : Continuous s := by
     unfold s effectiveHeadBudget
-    exact continuous_finset_sum _ (fun i _=>
+    exact continuous_finsetSum _ (fun i _=>
       ((continuous_const.mul (continuous_const.sub continuous_id)).pow i).div_const _)
   have hI₁ : Integrable (fun x : ℝ => B*((U-x)^k/(k.factorial:ℝ))*(A*Real.exp x*P)) (volume.restrict K) :=
     ((continuous_const.mul (((continuous_const.sub continuous_id).pow k).div_const

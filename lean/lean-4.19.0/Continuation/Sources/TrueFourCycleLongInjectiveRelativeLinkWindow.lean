@@ -40,7 +40,7 @@ theorem longInjective_nominal_link_window
     rw [inv_eq_one_div,div_sub_div _ _ hc.ne' hd.ne',one_mul,mul_one,abs_div,
       abs_of_pos (mul_pos hc hd),abs_sub_comm]
     refine (div_le_div_of_nonneg_right hDeg (mul_nonneg hc.le hd.le)).trans ?_
-    have H : ζ*d/(c*d)=ζ*c⁻¹ := by field_simp [hc.ne',hd.ne']; ring
+    have H : ζ*d/(c*d)=ζ*c⁻¹ := by field_simp [hc.ne',hd.ne']
     rw [H]
     exact (mul_le_mul_of_nonneg_left hCI hζ).trans_eq (by ring)
   have hPow (r : ℕ) (s t : I) : 0≤(K^r) s t := by

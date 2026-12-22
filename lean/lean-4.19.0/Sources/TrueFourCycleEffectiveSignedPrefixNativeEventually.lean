@@ -69,7 +69,7 @@ theorem effective_native_left_closing_eventually {a v : ℝ}
   let P := 2*(J:ℝ)*(1+20*Real.log N)^J+2
   have hc : 0≤c := by unfold c; positivity
   have hP : 0≤P := by unfold P; positivity
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hEl := (hU u).2.2.1
   have hOne (t x y) : |W t x y|≤4 :=
     (hEl t x y).trans ((div_le_iff₀ hh).mpr (by linarith))

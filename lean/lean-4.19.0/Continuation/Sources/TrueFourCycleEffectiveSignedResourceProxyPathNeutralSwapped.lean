@@ -39,7 +39,7 @@ theorem effective_proxy_neutral_on_opposite_spoke_zero {L : ℕ}
     (hEnd : ν (.inl (Fin.last L)) (Ioi (0:ℝ))=1)
     (ρ : Measure ℝ) (s u : ℝ) :
     effectivePassiveConeMoment (fun _=>clockMeasure) ν ρ s 0 u=0 := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let M := Measure.pi (fun _ : Fin L=>clockMeasure)
   let N := Measure.pi ν
   let P := M.prod N
@@ -48,12 +48,15 @@ theorem effective_proxy_neutral_on_opposite_spoke_zero {L : ℕ}
   have hN : ∀ᵐ z ∂N,0<z (.inl (Fin.last L)) :=
     Measure.tendsto_eval_ae_ae (μ:=ν) (i:=.inl (Fin.last L))
       ((ae_iff_measure_eq (measurableSet_Ioi.nullMeasurableSet)).mpr
-        (by simpa only [measure_univ] using hEnd))
+        (by
+          rw [measure_univ]
+          change ν (.inl (Fin.last L)) (Ioi 0) = 1
+          exact hEnd))
   have hA : ∀ᵐ z : EffectiveProbeTape L ∂P,effectivePathRightRead 0 z=1 := by
     filter_upwards [Measure.quasiMeasurePreserving_fst.ae hM,Measure.quasiMeasurePreserving_snd.ae hN]
       with z hz hz'
     exact effective_proxy_right_zero_read z hz hz'
-  haveI : IsProbabilityMeasure P := by
+  have : IsProbabilityMeasure P := by
     unfold P M N
     infer_instance
   have hR : (∫ z,effectivePathRightRead 0 z ∂P)=1 := by

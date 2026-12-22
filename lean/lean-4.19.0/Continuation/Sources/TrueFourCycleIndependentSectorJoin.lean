@@ -49,8 +49,12 @@ theorem native_literals_recover_finite_sector_marginals
     change rawResourceMarginal (nativeDirectOffRoster n (directNamedRoots v) h).toFinset g
       (labelledOrdinaryRimEdge v.val j) 1=_
     rw [hOs]
-    simpa [suffixMarginal,nativeRimOffReadout,nativeRimOffGraph,hE,os,rim,p] using
-      rawResourceMarginal_eq_rank_filtered T g p (labelledOrdinaryRimEdge v.val j)
+    have hMarginal := rawResourceMarginal_eq_rank_filtered T g p (labelledOrdinaryRimEdge v.val j)
+    simp only [hE] at hMarginal
+    rw [hE]
+    refine hMarginal.trans ?_
+    unfold suffixMarginal nativeRimOffReadout nativeRimOffGraph
+    congr 1
 
 private theorem direct_four_inj_iff_distinct {n : ℕ} (v : Fin 4→Fin n) :
     Function.Injective v↔distinctCycle (v 0) (v 1) (v 2) (v 3) := by
@@ -75,7 +79,9 @@ theorem cycleFold_eq_direct_label_sum (n : ℕ) (F : Fin n→Fin n→Fin n→Fin
     unfold cycleFold
     simp only [Fintype.sum_prod_type]
   rw [h1,←Equiv.sum_comp e]
-  simp only [e,Equiv.coe_fn_mk,←direct_four_inj_iff_distinct]
+  change (∑ v : Fin 4 → Fin n,
+    if distinctCycle (v 0) (v 1) (v 2) (v 3) then F (v 0) (v 1) (v 2) (v 3) else 0) = _
+  simp_rw [←direct_four_inj_iff_distinct]
   rw [←Finset.sum_filter,←Finset.sum_subtype_eq_sum_filter, Finset.subtype_univ]
 
 /-- The independent correction used to change the ledger's baseline

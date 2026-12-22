@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleNativeRootTrimFailed
+public import Mathlib.Data.List.Flatten
 public import Mathlib.Data.List.Perm.Subperm
 @[expose] public section
 
@@ -30,14 +31,14 @@ theorem successful_timedBatch_read_words
     by_cases ht : v<t
     · have hb : (child o v).2=false := by
         cases hx : (child o v).2 <;>
-          simp only [timedBatch,ht,if_true,hx,if_false,Bool.false_eq_true] at h ⊢
+          simp only [timedBatch,ht,ite_true,hx,ite_false,Bool.false_eq_true] at h ⊢
       have hh : (timedBatch child c t rest).2=true := by
-        simpa only [timedBatch,ht,if_true,hb,if_false,Bool.false_eq_true] using h
-      simp only [timedBatch,ht,if_true,hb,if_false,Bool.false_eq_true,
+        simpa only [timedBatch,ht,ite_true,hb,ite_false,Bool.false_eq_true] using h
+      simp only [timedBatch,ht,ite_true,hb,ite_false,Bool.false_eq_true,
         reads_invoke,reads_append,List.flatMap_cons,ih hh]
     · have hh : (timedBatch child c t rest).2=true := by
-        simpa only [timedBatch,ht,if_false] using h
-      simp only [timedBatch,ht,if_false,List.flatMap_cons,ih hh,List.nil_append]
+        simpa only [timedBatch,ht,ite_false] using h
+      simp only [timedBatch,ht,ite_false,List.flatMap_cons,ih hh,List.nil_append]
 
 theorem successful_timed_root_read_multiset
     (get : O→V) (catalog : C→List O) (next : O→C) (k : ℕ) (c : C) (t : V)
@@ -109,8 +110,8 @@ theorem prune_failed_at_core_root_read_subperm
     · have hM := reduced_next_matches ban hinit c d hMatch (lift a) a (hNon a ha) ha rfl
       have h := (retained_assay_trim_reset hinit ban p hp k (p₂ a) (nextCall (lift a)) (nextCall a)
         hM (hSafe (lift a) (hNon a ha) ht)).1
-      exact (by simpa only [new,kept,old,ht,if_true,p₁,p₂,lift] using h)
-    · simp only [new,kept,old,p₁,lift,←show p₂ a=p (thinType ban a.2) from rfl,ht,if_false,
+      exact (by simpa only [new,kept,old,ht,ite_true,p₁,p₂,lift] using h)
+    · simp only [new,kept,old,p₁,lift,←show p₂ a=p (thinType ban a.2) from rfl,ht,ite_false,
         List.filter_nil,List.map_nil,List.Perm.nil]
   have hNew := prune_failed_at_core_root_preserves_success hinit ban p hp c d hMatch k t hGood hSafe
   have hf₀ := (successful_timed_root_read_multiset p₁ catalog nextCall k c t hGood).map (fun a=>a.2)

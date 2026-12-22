@@ -24,7 +24,7 @@ theorem off_fresh_walk_vertex_after_cut {I : Type*} (t s : ℕ) :
   induction t with
   | zero =>
     intro x w j
-    simp [offFreshWalkTapeLast,offFreshTakeWalkCode,offFreshDropWalkCode]
+    simp [offFreshWalkTapeLast,offFreshDropWalkCode]
   | succ t ih =>
     intro x w j
     have hIndex : (⟨t+1+j.1,by omega⟩ : Fin (s+(t+1)+1)) =

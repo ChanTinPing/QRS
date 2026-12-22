@@ -67,11 +67,11 @@ theorem old_and_paired_active_ancestries_augmented_first_extra
   have hLoc := actual_old_prefix_and_declared_markers_have_local_bounds hinit seed seen D Js
     hSeen hJs old hOld markers
   have hEmpty : (extraSnapshot P seed seen []).card<1 := by
-    simp [extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   obtain ⟨early,late,c,o,hEq,_,H₀,new,hJ,hK',F,code,X,_,hMarks,hDecoder,hCard,hSub⟩ :=
     chronological_capped_geometry_with_active_early_marks P hHost seed seen xs hFullCh hCanon hN
       hSeed hPos offers a hSparse hInitial 1 oldMarks k hK hOrd hEmpty
-      (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hExtra))
+      (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hExtra))
   let L := H₀.birthLog P hHost hCanon hSeed
   let z := visit P c o
   let p := edge (z.pivot false) (z.pivot true)

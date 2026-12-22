@@ -62,7 +62,7 @@ theorem direct_dirty_with_live_chord_rate
         field_simp [hD.ne']
         ring
       _ = _ := by
-        rw [show (180000000:ℝ)=((180000000:ℕ):ℝ) by norm_num,Real.exp_nat_mul,
+        rw [show (180000000:ℝ)=((180000000:ℕ):ℝ) by norm_num,Real.exp_natCast_mul,
           Real.exp_log (by positivity)]
   unfold directDirtySeriesConst
   generalize hR : (180000000 : ℕ) = R at hExp ⊢

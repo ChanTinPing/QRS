@@ -24,7 +24,7 @@ theorem rootTripleConnected_eq_two_physical_braces {d : ℕ} {os : List Offer}
     rootTripleConnected clockMeasure (F 0) (F 1) (F 2) =
       (1/2:ℝ)*(∑ i : Fin d,(B i 0 1 2+(rootMean clockMeasure (F 0))*B i 1 2 2)) := by
   intro F ν B
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let be : (OfferType os×Fin 2→ℝ) ≃ᵐ RawTwoTape d :=
     MeasurableEquiv.piCongrLeft (fun _ : Fin d×Bool => ℝ) (braceTapeEquiv lab).symm
   have hEq : (be : (OfferType os×Fin 2→ℝ)→RawTwoTape d) = braceTape lab := by
@@ -39,10 +39,10 @@ theorem rootTripleConnected_eq_two_physical_braces {d : ℕ} {os : List Offer}
   have hTransport (f : RawTwoTape d→ℝ) :
       (∫ x,f x ∂(PriorityClockLaw.clockMeasure clockMeasure)) = ∫ x,f (braceTape lab x) ∂ν :=
     by simpa only [hEq] using (hB.integral_comp be.measurableEmbedding f).symm
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) clockMeasure) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) clockMeasure) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d×Bool) clockMeasure) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d×Bool) clockMeasure) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   have hSecond (i : Fin d) :

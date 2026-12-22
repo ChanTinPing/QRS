@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Tactic
 @[expose] public section
 
@@ -21,7 +21,6 @@ theorem restore_centered_full_prod_split (H : Finset I) (q : ℝ) (v : I→ℝ)
     _ = ∏ _i ∈ Finset.univ\H,-q := by
       apply prod_congr rfl
       intro i hi
-      change v i - q = -q
       rw [hV i (Finset.mem_sdiff.mp hi).2,zero_sub]
     _ = _ := Finset.prod_const _
 
@@ -30,7 +29,7 @@ theorem restore_centered_product_abs (H : Finset I) (q : ℝ) (v : I→ℝ)
     (hq : q∈Icc (0:ℝ) 1) (hV : ∀ i,v i∈Icc (0:ℝ) 1) :
     |(∏ i∈H,(v i-q))|≤1 := by
   rw [abs_prod]
-  exact Finset.prod_le_one (fun _ _=>abs_nonneg _) (fun i _=>
+  exact Finset.prod_le_one₀ (fun _ _=>abs_nonneg _) (fun i _=>
     abs_le.mpr ⟨by linarith [(hV i).1,hq.2],by linarith [(hV i).2,hq.1]⟩)
 
 theorem restore_centered_delta_missing_slot (H : Finset I) (q : ℝ) (v w : I→ℝ)
@@ -60,7 +59,7 @@ theorem restore_coupled_difference_missing_slot [MeasurableSpace X]
     by_cases hx : x∈bad
     · rw [Set.indicator_of_mem hx]
       exact (abs_sub _ _).trans ((add_le_add hFx hGx).trans_eq (by unfold C; ring))
-    · rw [Set.indicator_of_not_mem hx,hEqx hx,sub_self,abs_zero]
+    · rw [Set.indicator_of_notMem hx,hEqx hx,sub_self,abs_zero]
   rw [←integral_sub hf hg]
   refine abs_integral_le_integral_abs.trans ?_
   refine (integral_mono_ae (hf.sub hg).abs ((integrable_const C).indicator hBad) hDom).trans_eq ?_

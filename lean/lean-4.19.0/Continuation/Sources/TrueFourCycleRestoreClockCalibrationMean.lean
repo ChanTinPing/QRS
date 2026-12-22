@@ -70,7 +70,7 @@ theorem restore_clock_relative_integrated_mean {X : Type*} [MeasurableSpace X]
   change (∫ z,B*(benchmark D (u z)+benchmark D (v z))+C ∂ν) ≤ _
   rw [hSum,integral_const_mul,hPair,hU0,hV0,integral_const,Measure.real,measure_univ,ENNReal.toReal_one,one_smul]
   have hQ := restore_clock_benchmark_mean D hD
-  exact (add_le_add_right (mul_le_mul_of_nonneg_left (add_le_add hQ hQ) hB) C).trans_eq (by ring)
+  exact (add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add hQ hQ) hB) C).trans_eq (by ring)
 
 end
 end JSP960.TrueFourCycle

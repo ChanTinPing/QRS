@@ -67,8 +67,8 @@ theorem native_tetra_disabled_full_exterior_le_ordinary_plus_named
       (by change (r 0).focus.card≤1; simp [r,nativeTerminalRoot,rootCall])
     unfold nativeTetraDisabledFullExteriorAtPrefix actualTetraDisabledEffectiveLossAtPrefix
     dsimp only
-    rw [dif_pos hGood,dif_pos hGood]
-    refine hParts.trans (add_le_add_left ?_ _)
+    rw [dite_eq_left hGood,dite_eq_left hGood]
+    refine hParts.trans (add_le_add_right ?_ _)
     let S := Finset.univ.filter (fun w : OfferType os=>w.val∈ban)
     let R := tetraNativeNamedRoster n V
     let pay (p : Offer) := nativeTetraDisabledDeclaredLoss n T₀ V roots t p h
@@ -83,13 +83,13 @@ theorem native_tetra_disabled_full_exterior_le_ordinary_plus_named
       rw [show (suffixCatalog all G).toFinset=liveProposals all G by simp [suffixCatalog]] at hFull
       exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hFull).1,
         face_edges_in_tetra_seed_imply_vertices_subset hE⟩
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-    letI : IsProbabilityMeasure M := by unfold M PriorityClockLaw.clockMeasure; infer_instance
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    let : IsProbabilityMeasure M := by unfold M PriorityClockLaw.clockMeasure; infer_instance
     have hLocal (w : OfferType os) :
         (M (namedEffectiveStoppedBraceLoss init seed V.val ban phys ord q r t w)).toReal≤pay w.val := by
       have hAct : nativeTetraDisabledDeclared n T₀ V w.val h := ⟨hGood.1,hGood.2,w.property⟩
       unfold pay nativeTetraDisabledDeclaredLoss
-      rw [dif_pos hAct]
+      rw [dite_eq_left hAct]
       refine ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono ?_)
       intro x hx
       exact hx.1
@@ -102,7 +102,7 @@ theorem native_tetra_disabled_full_exterior_le_ordinary_plus_named
       _ = ∑ p : ↑R,pay p.val := by rw [Finset.sum_coe_sort]
   · unfold nativeTetraDisabledFullExteriorAtPrefix actualTetraDisabledEffectiveLossAtPrefix
     dsimp only
-    rw [dif_neg hGood,dif_neg hGood,zero_add]
+    rw [dite_eq_right hGood,dite_eq_right hGood,zero_add]
     exact Finset.sum_nonneg (fun _ _=>hN _)
 
 def nativeTetraDisabledFullExteriorPrefixMass (n : ℕ) (T₀ : Offer) (V : TetraNativeV n)

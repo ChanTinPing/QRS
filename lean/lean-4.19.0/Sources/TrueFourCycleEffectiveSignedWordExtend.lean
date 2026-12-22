@@ -18,7 +18,7 @@ theorem effective_flat_word_extend_one (W : ℝ→Matrix I I ℝ) (k : ℕ)
   intro ts hlen i j
   let A := ts.take k
   let B := ts.drop k
-  have hA : A.length=k := by simp [A,List.length_take,hlen,min_eq_left (Nat.le_succ _)]
+  have hA : A.length=k := by simp [A,List.length_take,hlen]
   have hB : B.length=1 := by simp [B,List.length_drop,hlen]
   have hEq : A++B=ts := List.take_append_drop _ _
   obtain ⟨t,ht⟩ := List.length_eq_one_iff.mp hB

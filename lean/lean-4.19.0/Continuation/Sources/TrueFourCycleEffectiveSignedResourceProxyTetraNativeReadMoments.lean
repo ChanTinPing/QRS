@@ -14,8 +14,8 @@ theorem effective_tetra_native_winner_ae_disjoint (μ : TetraPortKey→Measure �
       (Measure.pi (fun _ : Fin 3=>clockMeasure)).prod (Measure.pi μ)
     AEDisjoint Ω (effectiveTetraNativeWinnerEvent τ i) (effectiveTetraNativeWinnerEvent τ j) := by
   intro Ω
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hZ : (Measure.pi fun _ : Fin 3=>clockMeasure) {m : Fin 3→ℝ | m i=m j}=0 :=
     PriorityClockLaw.tie_null clockMeasure hij
   change Ω (_∩_)=0
@@ -38,7 +38,7 @@ theorem effective_tetra_native_read_moment (μ : TetraPortKey→Measure ℝ)
       (∏ i∈J,offLifetimeTail (μ (.inl i)) (τ i))*
       (1-∑ i∈J,ΩJ.real (effectiveTetraNativeWinnerEvent τ i)) := by
   intro Ω E ΩJ
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hΩ : IsProbabilityMeasure Ω := by unfold Ω; infer_instance
   have hPos : 0<∏ i∈J, offLifetimeTail (μ (.inl i)) (τ i) :=
     Finset.prod_pos (fun i hi=>ENNReal.toReal_pos (hp i hi) (measure_ne_top _ _))

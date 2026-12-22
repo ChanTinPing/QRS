@@ -40,7 +40,7 @@ theorem effective_proxy_tetra_actual_cell_phase
     |nativeTetraCanonicalEffectiveCell n T z roots hRoots
       ![effectiveLinkPhysicalTime D v,effectiveLinkPhysicalTime D v,0] h|≤
       (512/D^2)*Real.exp (-v) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   obtain ⟨hP⟩ := hPort
   constructor
   · unfold nativeTetraCanonicalEffectiveCell

@@ -50,7 +50,7 @@ theorem encoded_physical_signed_eq_logical (kind : O → K) (P : Program O ℝ A
     dsimp only
     rw [encode_run_eq_of_noConflict kind P x h]
   · have h' := mt (encoded_physical_noConflict_iff kind P x).mp h
-    simp only [physicalSigned,logicalSigned,h',h,if_false]
+    simp only [physicalSigned,logicalSigned,h',h,ite_false]
 
 variable [Fintype O] [Fintype K]
 

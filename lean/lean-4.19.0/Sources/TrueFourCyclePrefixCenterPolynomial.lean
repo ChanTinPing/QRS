@@ -73,7 +73,6 @@ theorem native_prefix_center_polynomial_any_cut :
   have hScale : ρ*(d/(N-1))*(N*(N-1))/2=ρ*c := by
     unfold c
     field_simp [hn'.ne']
-    ring
   have hρc : 0<ρ*c := by unfold c; positivity
   have hρcL : (1:ℝ)/2≤ρ*c := by
     have H : 1≤ρ*N := by
@@ -99,9 +98,8 @@ theorem native_prefix_center_polynomial_any_cut :
   have hFirst : 8*ρ^2*c/(ρ*c)=8*ρ := by
     have hc0 : 0<c := by unfold c; positivity
     field_simp [hρ.ne',hc0.ne']
-    ring
   rw [hFirst]
-  apply add_le_add_left
+  apply add_le_add_right
   apply (div_le_iff₀ hρc).2
   nlinarith only [mul_le_mul_of_nonneg_left hρcL (show 0≤4*N^(-2:ℝ) by positivity)]
 

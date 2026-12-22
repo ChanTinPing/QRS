@@ -83,8 +83,8 @@ theorem off_fresh_paid_atlas_reduced_read_simple
     rcases List.mem_cons.mp h with he|he
     · exact Nat.zero_ne_one he
     · exact h0 he
-  have hFormal := (List.nodup_append.mp hFormalAll).1
-  have hNo : c∉F := fun h => List.disjoint_left.mp (List.nodup_append.mp hFormalAll).2.2 h (by simp)
+  have hFormal := (List.nodup_append'.mp hFormalAll).1
+  have hNo : c∉F := fun h => List.disjoint_left.mp (List.nodup_append'.mp hFormalAll).2.2 h (by simp)
   have hU : U=(0::1::(L.map Offer.c++R.map Offer.c)).toFinset :=
     off_fresh_actual_enrolled_union_tops S hs t u ht hu
   have hSub (x : ℕ) (hx : x∈F) : x∈(↑U : Set ℕ) := by

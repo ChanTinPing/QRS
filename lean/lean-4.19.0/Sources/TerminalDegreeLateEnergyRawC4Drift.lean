@@ -31,7 +31,7 @@ theorem raw_rim_loss_exact_two_hit (R₀ : Finset R) (rim : R→Finset E) (G T :
     · rintro ⟨hR,h⟩
       refine ⟨⟨hR,fun e he=>(mem_sdiff.mp (h he)).1⟩,?_⟩
       ext e
-      simp only [not_mem_empty,iff_false]
+      simp only [notMem_empty,iff_false]
       intro he
       exact (mem_sdiff.mp (h (mem_inter.mp he).2)).2 (mem_inter.mp he).1
     · rintro ⟨⟨hR,hG⟩,hempty⟩

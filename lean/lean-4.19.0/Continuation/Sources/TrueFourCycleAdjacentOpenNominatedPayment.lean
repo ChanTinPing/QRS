@@ -86,10 +86,10 @@ theorem adjacent_marked_full_word_payment {p q r : ℕ}
           adjacentPositiveBlockWeight (Fin.append A (Fin.append B (Fin.cons M C)))
             z (Fin.append a (Fin.append b (Fin.cons y w))) by
               unfold H
-              rw [if_pos hW,adjacent_marked_block_equiv_apply]]
-        rw [if_pos (hE a b y w hW),adjacent_positive_marked_block_weight]
+              rw [ite_eq_left hW,adjacent_marked_block_equiv_apply]]
+        rw [ite_eq_left (hE a b y w hW),adjacent_positive_marked_block_weight]
       · unfold H
-        rw [if_neg hW]
+        rw [ite_eq_right hW]
         exact mul_nonneg (prod_nonneg (fun i _=> (A i).weight_nonneg _ _))
           (mul_nonneg (prod_nonneg (fun i _=>(B i).weight_nonneg _ _))
             (mul_nonneg (ite_nonneg (M.weight_nonneg _ _) le_rfl)
@@ -116,9 +116,9 @@ theorem adjacent_marked_repeat_word_payment {p q r : ℕ}
     exact h.2.2.symm.trans (hE.symm.trans h.1)
   · intro x u
     rw [sum_eq_single x]
-    · simpa only [if_pos rfl] using hEntry u x
+    · simpa only [ite_eq_left rfl] using! hEntry u x
     · intro y _ hy
-      exact if_neg hy
+      exact ite_eq_right hy
     · simp
 
 /-- Repeats are handled before this clause: only the injective words
@@ -142,8 +142,8 @@ theorem adjacent_marked_proper_chord_word_payment {p q r : ℕ}
     (fun x u y=>u≠x ∧ target x y) ?_ hd ?_)
   · refine Finset.sum_congr rfl fun W _=>?_
     by_cases hW : E W
-    · rw [if_pos hW,if_pos hW]
-    · rw [if_neg hW,if_neg hW]
+    · rw [ite_eq_left hW,ite_eq_left hW]
+    · rw [ite_eq_right hW,ite_eq_right hW]
   · intro a b y w hE
     have h := adjacent_marked_block_exact_labels z y a b w
     dsimp only at h
@@ -155,9 +155,9 @@ theorem adjacent_marked_proper_chord_word_payment {p q r : ℕ}
     · refine le_of_eq_of_le ?_ (hTarget x u h)
       refine Finset.sum_congr rfl fun y _=>?_
       by_cases hy : target x y
-      · rw [if_pos (show u≠x ∧ target x y from ⟨h,hy⟩),if_pos hy]
-      · rw [if_neg (show ¬(u≠x ∧ target x y) from fun H=>hy H.2),if_neg hy]
-    · simp only [h,false_and,if_false,sum_const_zero]
+      · rw [ite_eq_left (show u≠x ∧ target x y from ⟨h,hy⟩),ite_eq_left hy]
+      · rw [ite_eq_right (show ¬(u≠x ∧ target x y) from fun H=>hy H.2),ite_eq_right hy]
+    · simp only [h,false_and,ite_false,sum_const_zero]
       exact hd
 
 #print axioms adjacent_marked_repeat_word_payment

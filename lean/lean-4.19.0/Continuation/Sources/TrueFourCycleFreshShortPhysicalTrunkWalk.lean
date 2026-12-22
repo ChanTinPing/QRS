@@ -37,9 +37,12 @@ theorem off_fresh_actual_short_trunk_walk_is_power
             if e∈physicalFace G T hw τ ∧ j∈physicalFace G T hw τ ∧ j≠e
               then v j else 0 := by
       rw [physicalTransition_by_triangles]
-      simp only [ContinuousLinearMap.smul_apply,Pi.smul_apply,smul_eq_mul,
-        ContinuousLinearMap.sum_apply,Finset.sum_apply,triangleBlock_coeff]
-    rw [pow_succ',ContinuousLinearMap.mul_apply,hStep]
+      simp only [smul_apply,Pi.smul_apply,smul_eq_mul,
+        sum_apply,Finset.sum_apply,triangleBlock_coeff]
+    rw [pow_succ']
+    change offFreshShortPhysicalTrunkWalk G T hw h f (k + 1) e =
+      physicalTransition G T hw h (((physicalTransition G T hw h)^k) f) e
+    rw [hStep]
     simp only [offFreshShortPhysicalTrunkWalk,ih]
 
 end

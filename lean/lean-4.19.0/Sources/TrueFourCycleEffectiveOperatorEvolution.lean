@@ -14,7 +14,7 @@ abbrev EffectiveEnd (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] := F 
 theorem effective_left_operator_evolution_bound
     (E : ℝ→EffectiveEnd F) (P : EffectiveEnd F) (R : ℝ→EffectiveEnd F)
     {a b δ : ℝ} (hab : a≤b) (hInit : E a=1)
-    (hP : ∀ y : F, (0:ℝ) ≤ inner y (P y))
+    (hP : ∀ y : F, (0:ℝ) ≤ inner ℝ y (P y))
     (hR : ∀ t∈Set.Icc a b, ‖R t‖≤δ)
     (hDiff : ∀ t∈Set.Icc a b, HasDerivAt E (-((P+R t)*E t)) t) :
     ‖E b‖≤Real.exp (δ*(b-a)) := by
@@ -22,7 +22,7 @@ theorem effective_left_operator_evolution_bound
   intro x
   have hd (t : ℝ) (ht : t∈Set.Icc a b) :
       HasDerivAt (fun s=>E s x) (-(P (E t x)+R t (E t x))) t := by
-    simpa [ContinuousLinearMap.mul_apply] using
+    simpa [ContinuousLinearMap.mul_def, ContinuousLinearMap.comp_apply] using
       (hDiff t ht).clm_apply (hasDerivAt_const t x)
   have hv := nonautonomous_dissipative_link_norm (fun s=>E s x) P R hab hP hR hd
   simpa [hInit] using hv
@@ -35,12 +35,14 @@ def effectiveRealAdjoint : EffectiveEnd F →L[ℝ] EffectiveEnd F :=
     { toFun := ContinuousLinearMap.adjoint
       map_add' := fun _ _=>map_add _ _ _
       map_smul' := by intro a T; simp }).mkContinuous 1
-      (fun x=>by simpa only [one_mul] using (ContinuousLinearMap.adjoint.norm_map x).le)
+      (fun x => by
+        change ‖ContinuousLinearMap.adjoint x‖ ≤ 1 * ‖x‖
+        rw [one_mul, ContinuousLinearMap.adjoint.norm_map])
 
 theorem effective_right_operator_evolution_bound
     (E : ℝ→EffectiveEnd F) (P : EffectiveEnd F) (R : ℝ→EffectiveEnd F)
     {a b δ : ℝ} (hab : a≤b) (hInit : E a=1)
-    (hP : ∀ y : F, (0:ℝ) ≤ inner y (P y))
+    (hP : ∀ y : F, (0:ℝ) ≤ inner ℝ y (P y))
     (hR : ∀ t∈Set.Icc a b, ‖R t‖≤δ)
     (hDiff : ∀ t∈Set.Icc a b, HasDerivAt E (-(E t*(P+R t))) t) :
     ‖E b‖≤Real.exp (δ*(b-a)) := by
@@ -59,7 +61,7 @@ theorem effective_right_operator_evolution_bound
     exact hR t ht
   · intro t ht
     have h := adj.hasFDerivAt.comp_hasDerivAt t (hDiff t ht)
-    simpa only [Function.comp_apply,hA,star_neg,star_mul,star_add] using h
+    simpa only [Function.comp_def,hA,star_neg,star_mul,star_add] using h
 
 #print axioms effective_left_operator_evolution_bound
 #print axioms effective_right_operator_evolution_bound

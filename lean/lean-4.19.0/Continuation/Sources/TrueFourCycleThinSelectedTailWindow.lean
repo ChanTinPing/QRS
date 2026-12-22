@@ -56,13 +56,13 @@ private theorem off_thin_selected_above_root_split (N d q J : ℕ) (G : Graph)
     rcases (longInjective_native_middle_deep_exact N d q J G z).1 hLong with hm|hd
     · have hND : ¬D z := longInjective_native_middle_deep_disjoint N d q J G z hm
       have hMP : M z ∧ P z := ⟨hm,hz.1⟩
-      simp only [hz,hMP,hND,true_and,false_and,if_true,if_false,add_zero]
+      simp only [hz,hMP,hND,true_and,false_and,ite_true,ite_false,add_zero]
     · have hNM : ¬M z := fun hm=>longInjective_native_middle_deep_disjoint N d q J G z hm hd.2
       have hD : D z := hd.2
-      simp only [hz,hNM,hD,true_and,false_and,if_true,if_false,zero_add]
+      simp only [hz,hNM,hD,true_and,false_and,ite_true,ite_false,zero_add]
   · have hNM : ¬(M z ∧ P z) := fun h=>hz ⟨h.2,h.1.1⟩
     have hND : ¬(D z ∧ A z) := fun h=>hz h.2
-    simp only [hz,hNM,hND,and_false,if_false,add_zero]
+    simp only [hz,hNM,and_false,ite_false,add_zero]
 
 theorem off_thin_native_selected_tail_host_split (N d q J : ℕ) (G : Graph) (base : Offer)
     (P : DegreeGateHostMarkedObject→Prop) (hG : G.Sublist (physicalCompleteGraph N)) :
@@ -77,7 +77,7 @@ theorem off_thin_native_selected_tail_host_split (N d q J : ℕ) (G : Graph) (ba
   let D (e : Edge) (t : Offer) (b : ℝ) := longInjectivePhysicalSelectedDeep N d q G e t
     (offThinNativeSelectedAbove N d J G P) b
   have hA (e : Edge) (t : Offer) : Continuous (A e t) :=
-    continuous_const.mul (continuous_finset_sum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z))
+    continuous_const.mul (continuous_finsetSum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z))
   have hMid (b : ℝ) : offThinCurvatureDialFold N G K M b=offThinPhysicalMiddleDial N d q J G P K b := by
     simp only [offThinCurvatureDialFold,offThinPhysicalMiddleDial,M,offThinSelectedMiddleCurv,Finset.mul_sum]
   have hDeep (b : ℝ) : offThinCurvatureDialFold N G K D b=
@@ -135,9 +135,8 @@ theorem off_thin_native_selected_tail_path_split (r N : ℕ) (q depth : ℕ→�
           offThinNativeSelectedAbove N (depth i) J (G i) (P i (G i)) := by
         funext z
         exact propext ⟨fun h=>h.2,fun h=>⟨hi,h⟩⟩
-      simp only [hMask,if_pos hi,B]
-    · simp [offThinNativeSelectedDeepMask,hi,longInjectiveActualDeepScore,longInjectivePhysicalSelectedDeep,
-        off_thin_list_sum_const_zero]
+      simp only [hMask,ite_eq_left hi,B]
+    · simp [offThinNativeSelectedDeepMask,hi,longInjectiveActualDeepScore,longInjectivePhysicalSelectedDeep]
   have hDeep : longInjectiveAcceptedDeepIntegral N w depth q (offThinNativeSelectedDeepMask N depth P)
       (fun _=>offShortReleaseActualGradient N base)=∑ i∈ordinaryThinBand N,B i := by
     unfold longInjectiveAcceptedDeepIntegral
@@ -189,7 +188,7 @@ theorem off_thin_actual_selected_tail_path_abs (r L : ℕ) (base : Offer) (D₀ 
     eventually_ge_atTop (12:ℕ)] with N hMid hLive hN
   intro depth hDepth P w hw
   have hM := (Classical.choose_spec hMid) (q N) (fun i=>by
-    simpa only [q,dif_pos hMid] using (le_refl (Classical.choose hMid i))) depth P w hw
+    simpa only [q,dite_eq_left hMid] using (le_refl (Classical.choose hMid i))) depth P w hw
   let grad (_ : ℕ) (G : Graph) := offShortReleaseActualGradient N base G
   have hw' : traceGood (fun i G=>G.Sublist (physicalCompleteGraph N) ∧
       (liveProposals (physicalCompleteOffers N) G).Nonempty ∧ ∀ e∈G,|grad i G e|≤(N:ℝ))
@@ -198,7 +197,7 @@ theorem off_thin_actual_selected_tail_path_abs (r L : ℕ) (base : Offer) (D₀ 
   have hDeep := (Classical.choose_spec (deep N hN)) w grad hw' depth (fun i=>by
     have H : Ddeep N i≤depth i :=
       (le_max_right _ _).trans ((le_max_right _ _).trans (hDepth i))
-    simpa only [Ddeep,dif_pos hN] using H) (offThinNativeSelectedDeepMask N depth P)
+    simpa only [Ddeep,dite_eq_left hN] using H) (offThinNativeSelectedDeepMask N depth P)
   rw [off_thin_native_selected_tail_path_split r N (q N) depth base P w hw]
   have H := abs_add_le (offThinNativeMiddlePath N (q N) depth base P w)
     (longInjectiveAcceptedDeepIntegral N w depth (q N) (offThinNativeSelectedDeepMask N depth P) grad)

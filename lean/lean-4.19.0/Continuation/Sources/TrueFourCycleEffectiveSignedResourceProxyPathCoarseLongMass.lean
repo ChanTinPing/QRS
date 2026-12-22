@@ -62,8 +62,8 @@ theorem effective_proxy_coarse_pruned_word_mass
       apply sum_le_sum
       intro x _
       by_cases h : ok i x
-      · simpa only [if_pos h] using hM i x h
-      · rw [if_neg h]
+      · simpa only [ite_eq_left h] using hM i x h
+      · rw [ite_eq_right h]
         apply mul_nonneg hC
         apply prod_nonneg
         intro j _

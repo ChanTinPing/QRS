@@ -54,7 +54,7 @@ theorem adjacent_open_named_port_is_word_law {g : Graph} (v : GraphVertex g) {L 
           edge (offEndpoint v.val (A i.castSucc).val.val) (offEndpoint v.val (A i.succ).val.val)∈g.toFinset := by
         rw [h₁,h₂]
         exact ⟨hD,hR⟩
-      rw [dif_pos hChoice]
+      rw [dite_eq_left hChoice]
       exact congrArg P (Subtype.ext (congrArg₂ edge h₁ h₂))
 
 theorem adjacent_open_rim_field_is_same_root_law {g : Graph} (v : GraphVertex g)

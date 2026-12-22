@@ -34,7 +34,7 @@ theorem effective_proxy_forecast_quadratic_le
     refine sum_le_sum fun i _ => ?_
     calc
       _ = ((∑ j,|B i j|)/2)*(s i)^2 := by
-        simp only [←div_mul_eq_mul_div,←sum_div,←sum_mul]
+        simp only [←sum_div,←sum_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_right
         (div_le_div_of_nonneg_right (hW i) (by norm_num)) (sq_nonneg _)
   calc

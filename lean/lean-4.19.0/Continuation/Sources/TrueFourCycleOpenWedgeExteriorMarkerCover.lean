@@ -60,7 +60,7 @@ theorem open_wedge_exterior_actual_marker_deck_covers
         y.r y.t code j w s := by
   classical
   rcases u with a|⟨e,p⟩
-  · exact (Set.not_mem_empty _ hx).elim
+  · exact (Set.notMem_empty _ hx).elim
   rw [y.literalRoots] at hx ⊢
   obtain ⟨hX,hUnit,⟨mark,hReject⟩,hRaw,hRouted,hNon⟩ := hx
   have hPrice (assayBan : Finset Offer) (h : ∀ f,(incidence (os.toFinset\(trimOffers os assayBan).toFinset) f).card≤44) :=

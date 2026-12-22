@@ -78,7 +78,7 @@ theorem mixed_actual_new_named_and_private_gate_mass_product
   have hSq (j : J) :
       (∏ b : Bool,firstRowPassMass (c (.inl (j,b))) (row (.inl (j,b))) q (t (src (.inl (j,b)))))≤
         16*weightENN D (t (.inl j)) := by
-    refine (Finset.prod_le_prod' (fun b _=>hNamed j b)).trans_eq ?_
+    refine (Finset.prod_le_prod (fun b _=>hNamed j b)).trans_eq ?_
     simp only [Finset.prod_const,Finset.card_univ,Fintype.card_bool]
     have h0 : 0≤benchmark D (t (.inl j)) :=
       (benchmark_pos (by linarith : (0:ℝ)≤D) (ht (.inl j)).1).le
@@ -87,9 +87,9 @@ theorem mixed_actual_new_named_and_private_gate_mass_product
     norm_num [weightENN,BookSingleSurvival.OffPathEnvelope.weight,ENNReal.ofReal_mul]
   have hP' (j : K) : firstRowPassMass (c (.inr j)) (row (.inr j)) q (t (src (.inr j)))≤
       16*weightENN D (t (.inr j)) :=
-    (hPaired j).trans (mul_le_mul_right' (by norm_num : (8:ℝ≥0∞)≤16) _)
-  have hBounds := mul_le_mul' (Finset.prod_le_prod' (s:=Finset.univ) (fun j _=>hSq j))
-    (Finset.prod_le_prod' (s:=Finset.univ) (fun j _=>hP' j))
+    (hPaired j).trans (mul_le_mul_left (by norm_num : (8:ℝ≥0∞)≤16) _)
+  have hBounds := mul_le_mul' (Finset.prod_le_prod (s:=Finset.univ) (fun j _=>hSq j))
+    (Finset.prod_le_prod (s:=Finset.univ) (fun j _=>hP' j))
   refine hBounds.trans_eq ?_
   rw [Fintype.prod_sum_type,Finset.prod_mul_distrib,Finset.prod_mul_distrib,
     Finset.prod_const,Finset.prod_const,Finset.card_univ,Finset.card_univ,Fintype.card_sum,pow_add]

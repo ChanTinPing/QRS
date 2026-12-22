@@ -63,9 +63,10 @@ theorem restore_homo_axis_literal_mark_average_chart {n : ℕ} (a b c d : Fin n)
   obtain ⟨hab,hac,had,hbc,hbd,hcd⟩ := hd
   have hA (i j : Fin n) (h : i≠j) : A i j=if edge i.val j.val∈G then 1 else 0 := by
     simp [A,prefixAdjacency,h,canonicalEdge,edge]
+    exact if_congr Iff.rfl rfl rfl
   have hX (i j : Fin n) (h : i≠j) : X i j=(if edge i.val j.val∈G then Q else 0)-c₀ := by
     unfold X signedCenter
-    rw [if_neg h,hA i j h,sub_zero,mul_sub,←mul_div_assoc,mul_div_cancel_left₀ _ hQ.ne']
+    rw [ite_eq_right h,hA i j h,sub_zero,mul_sub,←mul_div_assoc,mul_div_cancel_left₀ _ hQ.ne']
     split <;> ring
   have hT' := restore_left_face_flag a b c G hG hab hac hbc T hT
   have hU' := restore_right_face_flag a c d G hG hac had hcd U hU
@@ -81,10 +82,18 @@ theorem restore_homo_axis_literal_mark_average_chart {n : ℕ} (a b c d : Fin n)
     simp only [hU']
     by_cases h₁ : edge c.val d.val∈G <;> by_cases h₂ : edge d.val a.val∈G <;>
       by_cases h₃ : edge a.val c.val∈G <;> simp [h₁,h₂,h₃]
-  have h03 : X a d=f 3 := by simp [hX a d had,f,l,Q,nativeRimEdges,edge_comm]
-  have h02 : X d c=f 2 := by simp [hX d c hcd.symm,f,l,Q,nativeRimEdges,edge_comm]
-  have h11 : X c b=f 1 := by simp [hX c b hbc.symm,f,l,Q,nativeRimEdges,edge_comm]
-  have h10 : X b a=f 0 := by simp [hX b a hab.symm,f,l,Q,nativeRimEdges,edge_comm]
+  have h03 : X a d=f 3 := by
+    simp [hX a d had,f,l,Q,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
+  have h02 : X d c=f 2 := by
+    simp [hX d c hcd.symm,f,l,Q,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
+  have h11 : X c b=f 1 := by
+    simp [hX c b hbc.symm,f,l,Q,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
+  have h10 : X b a=f 0 := by
+    simp [hX b a hab.symm,f,l,Q,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
   have hJoint : (T∈os ∧ U∈os) ↔
       edge a.val c.val∈G ∧ ∀ i,nativeRimEdges a b c d i∈G := by
     unfold os

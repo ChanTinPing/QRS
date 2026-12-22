@@ -46,7 +46,7 @@ theorem restore_gate_probe_calibrated_at_mark
       |(if (J∩K).Nonempty then (-c)^Jᶜ.card*(∏ i,x i (restoreBoostedProbe J gate i)) else 0)-
         (if (J∩K).Nonempty then (-c)^Jᶜ.card*(∏ i,y i (restoreBoostedProbe J gate i)) else 0)|≤B := by
     by_cases hJK : (J∩K).Nonempty
-    · rw [if_pos hJK,if_pos hJK,←mul_sub,abs_mul,abs_pow,abs_neg,abs_of_nonneg hc0,
+    · rw [ite_eq_left hJK,ite_eq_left hJK,←mul_sub,abs_mul,abs_pow,abs_neg,abs_of_nonneg hc0,
         Finset.card_compl,Fintype.card_fin]
       by_cases hj : J⊆l
       · let W := J∪K
@@ -64,14 +64,14 @@ theorem restore_gate_probe_calibrated_at_mark
           | inl i =>
             rw [hRim] at hu
             by_cases hJ : i∈J
-            · rw [if_pos hJ] at hu
+            · rw [ite_eq_left hJ] at hu
               rw [←Option.some.inj hu]
               exact ⟨by norm_num,le_rfl⟩
-            · rw [if_neg hJ] at hu
+            · rw [ite_eq_right hJ] at hu
               by_cases hKi : i∈K
-              · rw [if_pos hKi] at hu
+              · rw [ite_eq_left hKi] at hu
                 exact Option.some.inj hu ▸ ht
-              · rw [if_neg hKi] at hu
+              · rw [ite_eq_right hKi] at hu
                 contradiction
           | inr i =>
             cases i
@@ -83,10 +83,10 @@ theorem restore_gate_probe_calibrated_at_mark
           cases i with
           | inl i =>
             cases hr : r (.inl i) with
-            | none => simp [y,restoreSupportedBenchmarkCut,restoreBenchmarkCut,hr]
+            | none => simp [y,restoreSupportedBenchmarkCut,restoreBenchmarkCut]
             | some t =>
               have hM := hW ((hW' i).mp (by rw [hr]; simp))
-              simp [y,restoreSupportedBenchmarkCut,restoreBenchmarkCut,hr,hM]
+              simp [y,restoreSupportedBenchmarkCut,restoreBenchmarkCut,hM]
           | inr i => cases i; simp [y,restoreSupportedBenchmarkCut,restoreBenchmarkCut,hChord]
         change c^(4-J.card)*|(∏ i,x i (r i))-(∏ i,y i (r i))|≤B
         rw [hY]

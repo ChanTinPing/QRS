@@ -19,16 +19,16 @@ private theorem off_native_repeat_debt_cons (V : Finset ℕ) (x : ℕ) (xs : Lis
   classical
   have hU : V ∪ (x::xs).toFinset = insert x V ∪ xs.toFinset := by
     ext j
-    simp [or_assoc,or_left_comm,or_comm]
+    simp
   have hCap : (insert x V ∪ xs.toFinset).card ≤ (insert x V).card + xs.length :=
     (Finset.card_union_le _ _).trans (Nat.add_le_add_left (List.toFinset_card_le xs) _)
   unfold offNativeRepeatDebt
   rw [hU,List.length_cons]
   by_cases hx : x∈V
-  · rw [if_pos hx,Finset.insert_eq_of_mem hx] at *
+  · rw [ite_eq_left hx,Finset.insert_eq_of_mem hx] at *
     omega
-  · rw [if_neg hx]
-    rw [Finset.card_insert_of_not_mem hx] at *
+  · rw [ite_eq_right hx]
+    rw [Finset.card_insert_of_notMem hx] at *
     omega
 
 /-- Select exactly the requested number of repeat slots after the
@@ -58,7 +58,7 @@ theorem off_native_repeat_completion_quota
     let slot : DegreeGateCompletionSlot := if z=1 then .repeated else .fresh
     have hSet : V ∪ (A++[x]).toFinset = insert x B := by
       ext j
-      simp [B,List.toFinset_append,or_assoc,or_left_comm,or_comm]
+      simp [B,List.toFinset_append]
     have hZ : z≤r := by
       unfold z
       split <;> omega
@@ -67,23 +67,30 @@ theorem off_native_repeat_completion_quota
       rw [off_native_repeat_debt_cons] at hr
       rw [hSet]
       by_cases hx : x∈B
-      · rw [if_pos hx] at hr
+      · rw [ite_eq_left hx] at hr
         by_cases h0 : 0<r
-        · have hz : z=1 := if_pos ⟨hx,h0⟩
+        · have hz : z=1 := ite_eq_left ⟨hx,h0⟩
           rw [hz]
           omega
         · omega
-      · rw [if_neg hx] at hr
+      · rw [ite_eq_right hx] at hr
         exact (Nat.sub_le _ _).trans (by simpa using hr)
     have hS : A.length≤J := by simp only [List.length_cons] at hLength; omega
     have hBirth : x∈degreeGateHostBirthOptions T (P A).1 (P A).2 := by
-      simpa using hLive 0 (by simp)
+      have hh := hLive 0 (by simp)
+      simp only [List.getElem_cons_zero,List.take_zero,List.append_nil] at hh
+      exact hh
     obtain ⟨Q,hQR,hQF,hQ⟩ := ih (A++[x]) (r-z) hTail
-      (by intro i hi; simpa [List.append_assoc] using hLive (i+1) (by simpa using hi))
+      (by
+        intro i hi
+        have hh := hLive (i+1) (by simpa using hi)
+        simp only [List.take_succ_cons,List.getElem_cons_succ] at hh
+        rw [List.append_assoc,List.singleton_append]
+        exact hh)
       (by simp at hLength ⊢; omega)
     have hHead : x∈offNativeDynamicRepeatNext T P V J A slot := by
       unfold offNativeDynamicRepeatNext
-      rw [if_pos hS]
+      rw [ite_eq_left hS]
       by_cases hz : z=1
       · have hx : x∈B := by
           by_contra hn

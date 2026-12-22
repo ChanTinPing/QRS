@@ -76,7 +76,7 @@ theorem off_fresh_deep_private_root_relative {v : ℝ} (hv : 0<v) :
   obtain ⟨τ,hτ⟩ := hTnon
   let q : CutFace T := ⟨τ,hτ⟩
   obtain ⟨M,hMlimit⟩ := degree_gate_parameter_vector_limit C q
-  have hSem' : ∀ s∈Set.Icc 0 S, ‖exp ℝ ((-s) • physicalTransition G T hw h)‖≤P := by
+  have hSem' : ∀ s∈Set.Icc 0 S, ‖exp ((-s) • physicalTransition G T hw h)‖≤P := by
     intro s hs
     change s∈Set.Icc 0 (degreeGateNormHorizon h) at hs
     rw [hEq] at hs ⊢

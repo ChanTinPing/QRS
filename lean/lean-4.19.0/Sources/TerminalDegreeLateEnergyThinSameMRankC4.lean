@@ -68,14 +68,24 @@ theorem physical_rank_carrier_C4_ratio (W : Type*) [Fintype W] [DecidableEq W]
   have hAdj (u v : Fin n) : A u v=decide (edge u.val v.val∈g) := by
     unfold A terminalEdgeMask c4PhaseHost
     rw [Bool.decide_congr (Finset.mem_filter)]
-    have h := show (c4PhaseSite n g (Sym2.mk (u,v))=true) ↔ edge u.val v.val∈g from by
-      simp only [c4PhaseSite,Sym2.lift_mk,decide_eq_true_eq,adjacent]
+    have h := show (c4PhaseSite n g (Sym2.mk u v)=true) ↔ edge u.val v.val∈g from by
+      simp only [c4PhaseSite,Sym2.lift_mk]
+      refine (Iff.of_eq (@decide_eq_true_eq (adjacent g u.val v.val) _)).trans ?_
+      unfold adjacent
       rcases le_total u.val v.val with h|h
       · rw [show edge u.val v.val=(u.val,v.val) by change (min _ _,max _ _)=_; rw [min_eq_left h,max_eq_right h]]
-        exact ⟨fun hh=>hh.elim id (fun hh=>False.elim (by have H:=hCanon _ hh; dsimp at H; omega)),Or.inl⟩
+        refine ⟨fun hh => hh.elim id ?_, Or.inl⟩
+        intro hh
+        have H := hCanon _ hh
+        dsimp at H
+        omega
       · rw [show edge u.val v.val=(v.val,u.val) by change (min _ _,max _ _)=_; rw [min_eq_right h,max_eq_left h]]
-        exact ⟨fun hh=>hh.elim (fun hh=>False.elim (by have H:=hCanon _ hh; dsimp at H; omega)) id,Or.inr⟩
-    have hMem : Sym2.mk (u,v) ∈ @Finset.univ _ (c4Sym2Fintype n) := @Finset.mem_univ _ (c4Sym2Fintype n) _
+        refine ⟨fun hh => hh.elim ?_ id, Or.inr⟩
+        intro hh
+        have H := hCanon _ hh
+        dsimp at H
+        omega
+    have hMem : Sym2.mk u v ∈ @Finset.univ _ (c4Sym2Fintype n) := @Finset.mem_univ _ (c4Sym2Fintype n) _
     exact Bool.decide_congr ((and_iff_right hMem).trans h)
   have hGraph : (physicalStaticRankCarrier W r).1=(fun u v=>A (e u) (e v)) := by
     funext u v
@@ -101,7 +111,7 @@ theorem physical_rank_C4_window (W : Type*) [Fintype W] [DecidableEq W] :
   funext r
   unfold SameM.within nativeRankC4Window
   dsimp only
-  rw [physical_rank_carrier_C4_ratio]
+  exact Bool.decide_congr (by rw [physical_rank_carrier_C4_ratio])
 
 theorem actual_static_sameM_TV_one_of_native_rank_C4
     {W : ℕ→Type*} [∀ i,Fintype (W i)] [∀ i,DecidableEq (W i)]

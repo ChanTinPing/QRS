@@ -46,7 +46,7 @@ theorem actual_initial_paid_series_with_threefold_width
   have hVal : Real.exp (Real.exp 1*(N*p^2*α+9*D*α))≤(1+2*D)^3960 := by
     refine (Real.exp_le_exp.mpr hB).trans_eq ?_
     rw [show (3960:ℝ)*Real.log (1+2*D)=((3960:ℕ):ℝ)*Real.log (1+2*D) by norm_num,
-      Real.exp_nat_mul,Real.exp_log (show 0<1+2*D by positivity)]
+      Real.exp_natCast_mul,Real.exp_log (show 0<1+2*D by positivity)]
   have hA := initial_external_price_series hN hp (show 0≤9*D by positivity) hα0
     (show 0≤C*D^3 by positivity) hR E M K
   refine hA.trans ?_

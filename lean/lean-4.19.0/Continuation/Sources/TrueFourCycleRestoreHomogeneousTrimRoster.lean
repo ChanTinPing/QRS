@@ -36,13 +36,13 @@ theorem restore_no_active_homogeneous_cell {n : ℕ} (a b c d : Fin n) (G : Grap
     rw [hT]
     intro x hx
     simp only [Finset.mem_insert,Finset.mem_singleton] at hx
-    rcases hx with rfl|rfl|rfl <;> simp [restoreRimVertices]
+    rcases hx with rfl|rfl|rfl <;> simp
   have hIU : nativeRimInternal a b c d U=true := by
     apply decide_eq_true
     rw [hU]
     intro x hx
     simp only [Finset.mem_insert,Finset.mem_singleton] at hx
-    rcases hx with rfl|rfl|rfl <;> simp [restoreRimVertices]
+    rcases hx with rfl|rfl|rfl <;> simp
   rw [restore_homo_axis_literal_mark_average_chart a b c d G hG hd hD T U hT hU]
   simp [show T∉suffixCatalog (physicalCompleteOffers n) G from fun h=>hNone ⟨T,h,hIT⟩,
     show U∉suffixCatalog (physicalCompleteOffers n) G from fun h=>hNone ⟨U,h,hIU⟩]
@@ -67,7 +67,7 @@ theorem restore_homogeneous_trim_roster_exact (n : ℕ) (hD : 0<lowerCommonD n)
         · simp [restoreHomogeneousTrimCell,restoreActualOneDiagMask,restoreHomogeneousAxisTrim,M,G,v,hd,hb,hA]
         · have h₀ := restore_no_active_homogeneous_cell a b c d G hd
             (restore_actual_prefix_four_vertices_bounded n w) hD hb hA
-          rw [restoreHomogeneousAxisTrim,if_pos hd,if_pos hb,h₀]
+          rw [restoreHomogeneousAxisTrim,ite_eq_left hd,ite_eq_left hb,h₀]
           simp [restoreHomogeneousTrimCell,restoreActualOneDiagMask,M,G,v,hd,hb,hA]
     · simp [restoreHomogeneousTrimCell,restoreActualOneDiagMask,M,G,v,hd]
   · intro A _ hAM

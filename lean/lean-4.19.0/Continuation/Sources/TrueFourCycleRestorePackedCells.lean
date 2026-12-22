@@ -47,7 +47,7 @@ theorem restore_same_actual_packed_witness :
   refine ⟨fun n v M=>if h : good n then (h v M).choose else fun _=>0,?_⟩
   filter_upwards [hG] with n hn
   intro v M
-  exact (by simpa only [dif_pos hn] using (hn v M).choose_spec)
+  exact (by simpa only [dite_eq_left hn] using (hn v M).choose_spec)
 
 theorem restore_mask_live_rim_card {n : ℕ} (v : HigherOffTuple n) (G : Graph) (F : Finset Edge)
     (hF : restoreRimSeed G v.1 v.2.1 v.2.2.1 v.2.2.2=F) :

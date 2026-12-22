@@ -108,8 +108,8 @@ time almost surely; one does not choose a common exceptional set for an
 uncountable family of cutoffs. -/
 theorem iid_clock_avoid_fixed_time_ae {I : Type*} [Fintype I] (s : ℝ) :
     ∀ᵐ x : I→ℝ ∂PriorityClockLaw.clockMeasure clockMeasure,∀ i,x i≠s := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure clockMeasure : Measure (I→ℝ)) := by
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure clockMeasure : Measure (I→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   let V : Set ℝ := {s}ᶜ
@@ -117,7 +117,7 @@ theorem iid_clock_avoid_fixed_time_ae {I : Type*} [Fintype I] (s : ℝ) :
   have hV : MeasurableSet V := (measurableSet_singleton s).compl
   have hU : MeasurableSet U := MeasurableSet.pi Set.countable_univ fun _ _=>hV
   have hS : clockMeasure {s}=0 := by
-    letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+    let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
     exact measure_singleton s
   have hOne : clockMeasure V=1 := by
     dsimp [V]

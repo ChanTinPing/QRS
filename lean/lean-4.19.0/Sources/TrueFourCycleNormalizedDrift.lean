@@ -25,10 +25,12 @@ theorem private_survive_hasDerivAt {E V : Type*} [DecidableEq V]
   have H (a : V) (_ : a ∈ C.offers e) :
       HasDerivAt (fun x => 1 - hit e a x)
         (-(C.omit hit (C.left e a) a t * C.omit hit (C.right e a) a t)) t := by
+    change HasDerivAt ((fun _ : ℝ => 1) - hit e a) _ t
     simpa only [zero_sub] using
       (hasDerivAt_const t (1:ℝ)).sub
         (paired_hit_hasDerivAt_local C hit hh e a t (pairedOnUnit.eventually_eq hp e a ht))
-  have hd := HasDerivAt.finset_prod H
+  change HasDerivAt (fun x => ∏ a ∈ C.offers e, (1 - hit e a x)) _ t
+  have hd := HasDerivAt.fun_finsetProd H
   convert hd using 1
   simp only [Catalog.omit, privateOmittedTriple, smul_eq_mul, mul_neg, Finset.sum_neg_distrib]
 
@@ -84,6 +86,7 @@ theorem true_private_marginal_difference_hasDerivAt
   have hdM := private_survive_hasDerivAt C hit hh hp e ht
   convert ((hdR.div hdM hnz).sub_const (1:ℝ)) using 1
   simp only [physicalTripleConnected, H, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  dsimp only [C,m,r]
   field_simp [hnz]
   ring
 

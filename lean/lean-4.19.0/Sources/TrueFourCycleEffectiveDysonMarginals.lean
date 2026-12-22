@@ -65,13 +65,13 @@ theorem effective_dyson_two_marginals
       (effectiveOrderedEvolution (A:=EffectiveEucEnd I) right a (fun t=>effectiveFlatProjection+R t) b)
       ((∑ k∈Finset.range J, (2*(b-a)*r)^k*2) +
         Real.sqrt (Fintype.card I : ℝ)*(((b-a)*δ)^J*Real.exp (δ*(b-a)))) := by
-  letI : AddCommMonoid C(ℝ, EffectiveEucEnd I) := ContinuousMap.instAddCommMonoidOfContinuousAdd
+  let : AddCommMonoid C(ℝ, EffectiveEucEnd I) := ContinuousMap.instAddCommMonoidOfContinuousAdd
   let P : EffectiveEucEnd I := effectiveFlatProjection
   let E : C(ℝ,EffectiveEucEnd I) := effectiveDysonCurve (A:=EffectiveEucEnd I) right a (fun t=>P+R t) (continuous_const.add hR) hC hW
   let f : C(ℝ,EffectiveEucEnd I) := effectiveFlatForwardCurve P a
   let L : C(ℝ,EffectiveEucEnd I) →+ C(ℝ,EffectiveEucEnd I) := effectiveDuhamelMap right P R hR a
   have hP : P*P=P := effective_flat_projection_idempotent
-  have hPos (y : EuclideanSpace ℝ I) : (0:ℝ) ≤ inner y (P y) :=
+  have hPos (y : EuclideanSpace ℝ I) : (0:ℝ) ≤ inner ℝ y (P y) :=
     effective_flat_projection_inner_nonnegative y
   have hRate : 0≤2*(b-a)*r := mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hab)) hr
   have hSpec : 0≤(b-a)*δ := mul_nonneg (sub_nonneg.mpr hab) hδ
@@ -119,7 +119,7 @@ theorem effective_dyson_two_marginals
   have hJ := effective_actual_duhamel_finite_expansion right P hP R hR a C hC hW J
   have hJb := congrArg (fun g : C(ℝ,EffectiveEucEnd I) => g b) hJ
   change E b = _ at hJb
-  simp only [ContinuousMap.add_apply,ContinuousMap.sum_apply] at hJb
+  simp only [add_apply,sum_apply] at hJb
   change effectiveTwoMarginals (E b) _
   rw [hJb]
   refine effective_tm_add _ _ (effective_tm_finset _ _ _ (fun k _=>hOrd k b ⟨hab,le_rfl⟩)) ?_

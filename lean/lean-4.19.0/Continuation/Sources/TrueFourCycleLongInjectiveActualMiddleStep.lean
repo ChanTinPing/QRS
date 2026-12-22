@@ -36,7 +36,7 @@ theorem longInjective_middle_log_tail_numeric (n : ℕ) (hn : 3≤n) (h K : ℝ)
     linarith only [H]
   have hHalf : (1/2:ℝ)^J=Real.exp (-(J:ℝ)*Real.log 2) := by
     have he : Real.exp (-Real.log 2)=(1/2:ℝ) := by rw [Real.exp_neg,Real.exp_log (by norm_num : 0<(2:ℝ))];norm_num
-    rw [show -(J:ℝ)*Real.log 2=(J:ℝ)*(-Real.log 2) by ring,Real.exp_nat_mul,he]
+    rw [show -(J:ℝ)*Real.log 2=(J:ℝ)*(-Real.log 2) by ring,Real.exp_natCast_mul,he]
   change (1/2:ℝ)^J*Real.exp (C*degreeGateNormHorizon h)≤x^(-K)
   rw [hHalf,←Real.exp_add,Real.rpow_def_of_pos hx]
   exact Real.exp_le_exp.mpr (by

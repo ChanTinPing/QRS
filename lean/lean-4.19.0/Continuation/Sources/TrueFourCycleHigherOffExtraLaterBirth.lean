@@ -39,7 +39,7 @@ theorem higher_off_anchor_is_seed_or_extra {m : ℕ} (L : BirthLog m) (e : Edge)
     higherOffBirthAnchor L e∈L.seed ∨ higherOffBirthAnchor L e∈L.extra := by
   generalize hR : L.resourceRank e = r
   induction r using Nat.strong_induction_on generalizing e with
-  | h r ih =>
+  | ind r ih =>
     by_cases hExtra : e∈L.extra
     · have hn : L.resourceParent e=none := by
         unfold BirthLog.resourceParent
@@ -50,7 +50,7 @@ theorem higher_off_anchor_is_seed_or_extra {m : ℕ} (L : BirthLog m) (e : Edge)
           change edge (L.label i) (L.parent i b)∈L.ordinary at hOrd
           exact (((Finset.mem_sdiff.mp hExtra).2) (hB ▸ hOrd)).elim
         · rfl
-      rw [higherOffBirthAnchor, dif_pos he, hn]
+      rw [higherOffBirthAnchor, dite_eq_left he, hn]
       exact Or.inr hExtra
     have hOrd : e∈L.ordinary := by
       have hh := he
@@ -70,15 +70,15 @@ theorem higher_off_anchor_rank_le {m : ℕ} (L : BirthLog m) (e : Edge) :
     L.resourceRank (higherOffBirthAnchor L e)≤L.resourceRank e := by
   generalize hR : L.resourceRank e=r
   induction r using Nat.strong_induction_on generalizing e with
-  | h r ih =>
+  | ind r ih =>
     by_cases he : e∈within L.enrolled L.host
     · cases hp : L.resourceParent e with
-      | none => rw [higherOffBirthAnchor,dif_pos he,hp,hR]
+      | none => rw [higherOffBirthAnchor,dite_eq_left he,hp,hR]
       | some p =>
         rw [higher_off_birth_anchor_parent L he hp]
         have hPr : L.resourceRank p<r := hR ▸ L.asResourceForest.depth_strict e he p hp
         exact (ih (L.resourceRank p) hPr p rfl).trans hPr.le
-    · rw [higherOffBirthAnchor,dif_neg he,hR]
+    · rw [higherOffBirthAnchor,dite_eq_right he,hR]
 
 theorem higher_off_home_before_extra_is_seed {m : ℕ} (L : BirthLog m)
     (u v : ℕ) (hOrder : L.rank u≤L.rank v) (hx : L.extra={edge u v})

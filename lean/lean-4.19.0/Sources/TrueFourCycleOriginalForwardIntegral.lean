@@ -83,7 +83,7 @@ theorem actual_suffix_repivot_square_from_original_forward_pair_mass
   have hInt := integral_map (μ:=ν) hPost.measurable.aemeasurable (hMeas.pow_const 2).aestronglyMeasurable
   rw [hPost.map_eq] at hInt
   rw [hInt]
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hMain := integrate_square_via_outer_pair_events ν (nativeHostEverFaces g label i) goodᶜ
     (c4PhaseRepivot n d g lab i ∘ nativeForwardClock label) (hMeas.comp hPost.measurable)
     (2*(Fintype.card (Sym2 (Fin n)):ℝ)) ?_ ?_

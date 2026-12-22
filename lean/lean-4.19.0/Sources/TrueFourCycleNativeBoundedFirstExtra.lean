@@ -50,7 +50,7 @@ theorem actual_bounded_clean_first_extra_chart
     List.mem_toFinset.mpr ((eligible_iff_edges.mp (hinit T hT)) e (mem_faceEdges.mp he))
   let hSeed : seed⊆within seen g.toFinset := hAll ▸ Finset.Subset.refl _
   have hStart : (extraSnapshot P seed seen []).card<1 := by
-    simp [extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   obtain ⟨early,late,c,o,hEq,_,H₀,new,hJ,hK,F,code,X,_,hMarks,hDec,hCard,hSub⟩ :=
     chronological_capped_geometry_with_exact_early P hHost seed seen xs H hCanon hN hSeed hPositive
       offers a hSparse hInitial 1 hStart hExtra

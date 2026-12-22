@@ -44,7 +44,7 @@ theorem native_c4_trace_endpoint (good : ℕ→Graph→Prop) {steps i : ℕ} {g 
   | succ k ih =>
     obtain ⟨t,w⟩ := w
     obtain ⟨_,_,ht⟩ := h
-    simpa only [Nat.add_assoc,show 1+k=k+1 by omega] using ih w ht
+    simpa only [Nat.add_assoc,show 1+k=k+1 by omega] using! ih w ht
 
 theorem traceGood_pair_guard {P Q : ℕ→Graph→Prop} {steps i : ℕ} {g : Graph}
     (w : PrefixTrace steps) :

@@ -65,7 +65,6 @@ theorem effective_proxy_mixed_short_long_fold
         rw [inv_pow]
         have hDn : D^(k+2)≠0 := pow_ne_zero _ hD.ne'
         field_simp [hDn]
-        ring
   · refine hf.trans (mul_le_mul_of_nonneg_left ?_ hC)
     calc
       _ ≤ ∑ u : GraphVertex g,B*R := by

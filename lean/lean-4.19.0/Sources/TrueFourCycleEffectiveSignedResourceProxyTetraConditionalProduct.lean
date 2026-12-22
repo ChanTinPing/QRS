@@ -18,15 +18,15 @@ theorem effective_tetra_seed_product_condition {F : Type*} [Fintype F]
       Measure.pi (fun i=>(μ i (A i))⁻¹ • (μ i).restrict (A i)) := by
   classical
   let κ := fun i=>(μ i (A i))⁻¹ • (μ i).restrict (A i)
-  haveI hκ (i : F) : IsProbabilityMeasure (κ i) := by
+  have hκ (i : F) : IsProbabilityMeasure (κ i) := by
     constructor
-    simp only [κ,Measure.smul_apply,smul_eq_mul,Measure.restrict_apply_univ]
+    simp only [κ,smul_apply,smul_eq_mul,Measure.restrict_apply_univ]
     exact ENNReal.inv_mul_cancel (hA i) (measure_ne_top _ _)
   symm
   change Measure.pi κ = _
   refine Measure.pi_eq (μ:=κ) (fun X hX=>?_ )
-  rw [Measure.pi_pi, Measure.restrict_pi_pi,Measure.smul_apply,smul_eq_mul,Measure.pi_pi]
-  simp only [κ,Measure.smul_apply,smul_eq_mul,Finset.prod_mul_distrib]
+  rw [Measure.pi_pi, Measure.restrict_pi_pi,smul_apply,smul_eq_mul,Measure.pi_pi]
+  simp only [κ,smul_apply,smul_eq_mul,Finset.prod_mul_distrib]
   rw [ENNReal.prod_inv_distrib (fun i _ j _ _=>Or.inl (hA i))]
 
 #print axioms effective_tetra_seed_product_condition

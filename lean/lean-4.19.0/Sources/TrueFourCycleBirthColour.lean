@@ -79,7 +79,7 @@ def SeedAncestor {m : ℕ} (L : BirthLog m) (e a : Edge) : Prop :=
 theorem seedAncestors_unique {m : ℕ} (L : BirthLog m) {e a b : Edge}
     (ha : SeedAncestor L e a) (hb : SeedAncestor L e b) : a = b := by
   have hSeed (c : Edge) (hc : c ∈ L.seed) : L.asResourceForest.outsideRoot ∅ c := by
-    refine ⟨L.ordinaryWithin (Finset.mem_union_left _ hc),Finset.not_mem_empty _,?_⟩
+    refine ⟨L.ordinaryWithin (Finset.mem_union_left _ hc),Finset.notMem_empty _,?_⟩
     intro d hd
     have hNone := seed_resource_parent_none L hc
     have hSome := hd.2.2.2.2
@@ -91,7 +91,7 @@ theorem seedAncestors_unique {m : ℕ} (L : BirthLog m) {e a b : Edge}
 theorem seedAncestor_exists {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
     {e : Edge} (he : e ∈ L.ordinary) : ∃ a, SeedAncestor L e a := by
   have h' := L.ordinaryWithin he
-  obtain ⟨a,ha,hBasin⟩ := L.asResourceForest.outside_root_exists ∅ e h' (Finset.not_mem_empty _)
+  obtain ⟨a,ha,hBasin⟩ := L.asResourceForest.outside_root_exists ∅ e h' (Finset.notMem_empty _)
   have ha' : a ∈ L.ordinary := by
     rw [ordinary_equals_nodes L h0]
     exact ha.1
@@ -101,7 +101,7 @@ theorem seedAncestor_exists {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
     · exfalso
       apply ha.2.2 (pivotResource L i)
       exact ⟨ha.1, L.ordinaryWithin (pivotResource_ordinary L h0 i),
-        Finset.not_mem_empty _,Finset.not_mem_empty _,L.resourceParent_birth i b⟩,
+        Finset.notMem_empty _,Finset.notMem_empty _,L.resourceParent_birth i b⟩,
     hBasin.2.2⟩
 
 def edgeColour {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅) (d : SeedTag L.seed)
@@ -114,7 +114,7 @@ theorem edgeColour_ancestor {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
     (d : SeedTag L.seed) {e : Edge} (he : e ∈ L.ordinary) :
     SeedAncestor L e (edgeColour L h0 d e).val := by
   unfold edgeColour
-  rw [dif_pos he]
+  rw [dite_eq_left he]
   exact Classical.choose_spec (seedAncestor_exists L h0 he)
 
 theorem edgeColour_seed {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
@@ -130,8 +130,8 @@ theorem edgeColour_born_parent {m : ℕ} (L : BirthLog m) (h0 : L.extra = ∅)
   refine seedAncestors_unique L (edgeColour_ancestor L h0 d (bornResource_ordinary L i b)) ?_
   have hh := edgeColour_ancestor L h0 d (pivotResource_ordinary L h0 i)
   exact ⟨hh.1,hh.2.head ⟨L.ordinaryWithin (bornResource_ordinary L i b),
-    L.ordinaryWithin (pivotResource_ordinary L h0 i),Finset.not_mem_empty _,
-    Finset.not_mem_empty _,L.resourceParent_birth i b⟩⟩
+    L.ordinaryWithin (pivotResource_ordinary L h0 i),Finset.notMem_empty _,
+    Finset.notMem_empty _,L.resourceParent_birth i b⟩⟩
 
 theorem pivot_rank_lt {m : ℕ} (L : BirthLog m) (i : Fin m) (b : Bool) :
     L.resourceRank (pivotResource L i) < L.resourceRank (bornResource L i b) :=

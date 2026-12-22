@@ -26,12 +26,21 @@ def offThinForkLongRetained (J L : ℕ) : Finset OffThinForkLayout :=
 def offThinForkLayoutTerm (S : ℝ) (w : OffThinForkLayout) : ℝ :=
   offThinSignedForkTerm S w.1 w.2.1 w.2.2
 
+private theorem off_thin_fork_triangle_mem (K k a b : ℕ) :
+    (k,a,b) ∈ offThinForkTriangle K ↔ k+a+b<K := by
+  constructor
+  · intro h
+    exact (mem_filter.mp h).2
+  · intro h
+    exact mem_filter.mpr ⟨mem_product.mpr ⟨mem_range.mpr (show k < K by omega),
+      mem_product.mpr ⟨mem_range.mpr (show a < K by omega),mem_range.mpr (show b < K by omega)⟩⟩,h⟩
+
 theorem off_thin_fork_long_retained_mem (J L : ℕ) (w : OffThinForkLayout) :
     w∈offThinForkLongRetained J L ↔
       offThinForkTotal w+1≤J ∧ (L<w.2.1 ∨ L<w.2.2) := by
   rcases w with ⟨k,a,b⟩
-  simp only [offThinForkLongRetained,offThinForkTriangle,offThinForkBox,
-    offThinForkTotal,mem_sdiff,mem_filter,mem_product,mem_range]
+  rw [offThinForkLongRetained,mem_sdiff,off_thin_fork_triangle_mem]
+  simp only [offThinForkBox,offThinForkTotal,mem_product,mem_range]
   omega
 
 private theorem off_thin_fork_term_abs (S : ℝ) (hS : 0≤S) (w : OffThinForkLayout) :
@@ -66,8 +75,7 @@ theorem off_thin_fork_triangle_abs_sum (K : ℕ) (S : ℝ) (hS : 0≤S) :
       change u<K at hu
       change k<u+1 at hk
       change a<u-k+1 at ha
-      simp only [offThinForkTriangle,offThinForkBox,offThinForkTotal,mem_filter,
-        mem_product,mem_range]
+      apply (off_thin_fork_triangle_mem K k a (u-k-a)).mpr
       omega
     · rintro ⟨k,a,b⟩ _
       have hb : k+a+b-k-a=b := by omega
@@ -144,8 +152,7 @@ theorem off_thin_fork_retained_rectangle_error (J L : ℕ) (hL : L≤J)
     rintro ⟨k,a,b⟩ hw
     simp only [T,A,B,R,offThinForkBox,mem_sdiff,mem_product,mem_range,
       off_thin_fork_long_retained_mem,offThinForkTotal] at hw
-    simp only [offThinForkTriangle,offThinForkBox,offThinForkTotal,mem_filter,
-      mem_product,mem_range]
+    apply (off_thin_fork_triangle_mem _ _ _ _).mpr
     omega
   rw [←off_thin_fork_box_sum (J+1) (J+1) S,←off_thin_fork_box_sum (J+1) (L+1) S]
   change |(∑ w∈A,offThinForkLayoutTerm S w)-(∑ w∈B,offThinForkLayoutTerm S w)

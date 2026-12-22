@@ -38,7 +38,7 @@ theorem effective_proxy_path_left_arm_bound
   have hB (i : Fin k) (t : ℝ) : 0≤w i t ∧ w i t≤1 := by
     have H := effective_lifetime_tail_bounds (ν (.inl (i.castLE hk).succ)) t
     have K := effective_lifetime_tail_bounds (ν (.inr (i.castLE hk))) t
-    exact ⟨mul_nonneg H.1 K.1,mul_le_one₀ H.2 K.1 K.2⟩
+    exact ⟨mul_nonneg H.1 K.1,((mul_le_of_le_one_left K.1 H.2).trans K.2)⟩
   have hCont (i : Fin k) : Measurable (w i) :=
     (hM (.inl (i.castLE hk).succ)).mul (hM (.inr (i.castLE hk)))
   have H := effective_proxy_uniform_arm_dominated k hD ha hab hb w hCont hB
@@ -67,7 +67,7 @@ theorem effective_proxy_path_right_arm_bound
   have hB (i : Fin k) (t : ℝ) : 0≤w i t ∧ w i t≤1 := by
     have H := effective_lifetime_tail_bounds (ν (.inl (i.castLE hk).succ.rev)) t
     have K := effective_lifetime_tail_bounds (ν (.inr (i.castLE hk).rev)) t
-    exact ⟨mul_nonneg H.1 K.1,mul_le_one₀ H.2 K.1 K.2⟩
+    exact ⟨mul_nonneg H.1 K.1,((mul_le_of_le_one_left K.1 H.2).trans K.2)⟩
   have hCont (i : Fin k) : Measurable (w i) :=
     (hM (.inl (i.castLE hk).succ.rev)).mul (hM (.inr (i.castLE hk).rev))
   have H := effective_proxy_uniform_arm_dominated k hD ha hab hb w hCont hB

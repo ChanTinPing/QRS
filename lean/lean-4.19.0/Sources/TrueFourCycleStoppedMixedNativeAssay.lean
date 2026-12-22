@@ -75,8 +75,9 @@ theorem canonical_stopped_mixed_native_pair_evidence
   have hN : (mixedJobTrace P k J).Nodup := by
     have hh := timed_canonical_book_nodup J.get k J.cutoff [J.root] (by simp)
       (by intro c hc; simpa only [List.mem_singleton.mp hc] using hDepth J hJ)
+    change (timed J.get catalog nextCall k J.root J.cutoff).1.Nodup
     cases hbit : (timed J.get catalog nextCall k J.root J.cutoff).2 <;>
-      simpa only [timedBook,hbit,if_true,if_false,List.append_nil,mixedJobTrace,P] using hh
+      simpa [timedBook,hbit] using hh
   obtain ⟨hPass,before,gap,hBefore⟩ := actual_stopped_source_assay_at_split P k J hRaw hN hPos
   let early := mixedTrace P k pre ++ before
   have hEq : xs = early ++ ((timed J.get P.catalog P.next k c (J.get o)).1 ++
@@ -113,7 +114,7 @@ theorem canonical_stopped_mixed_native_pair_evidence
       (∀ z a, Action.invoke z a ∈ block' → P.kind a ∈ offers ∧ L.asEnrollment.admitted (P.kind a)) ∧
       (∀ z a, Action.invoke z a ∈ block' → outsideCanonical P L (L.asResourceForest.retain M) z) ∧
       (∀ z a, Action.read z a ∈ block' → outsideCanonical P L (L.asResourceForest.retain M) z) := by
-    simpa only [block,hGet,ho] using hCon
+    simpa only [block,hGet,ho] using! hCon
   let ev := AssayEvidence.native_pair_marked P L offers M hSub hFocus hParent hBirth hStep hTwin
     hActual (prio J) k hCon' (canonical_catalog_type_injective hinit)
   have hFwd := native_pair_timed_forward_marked P L offers M hSub hFocus hParent hBirth hStep hTwin
@@ -125,15 +126,15 @@ theorem canonical_stopped_mixed_native_pair_evidence
     rfl
   refine ⟨J,hJ,⟨pre,post,hJs,hTag⟩,c,hP ▸ hParent,hPass,?_,ev,?_,?_,rfl,hB,rfl⟩
   · have hh := repair_assay_does_not_invoke_retained_types P L M ty hTy hFwd.2.2
-    simpa only [← hGet,ho] using hh
+    simpa only [← hGet,ho] using! hh
   · rw [hB]
     rw [hEq]
     change block <+ early ++ (block ++ (gap ++ Action.invoke c o :: v))
     exact ((List.prefix_append _ _).sublist).trans ((List.suffix_append _ _).sublist)
   · rw [hB]
     rw [hBlock]
-    simpa only [List.append_assoc] using (((List.prefix_append block (gap ++ Action.invoke c o :: old₁)).sublist).trans
-      ((List.suffix_append before (block ++ (gap ++ Action.invoke c o :: old₁))).sublist))
+    change block <+ before ++ (block ++ (gap ++ Action.invoke c o :: old₁))
+    exact ((List.prefix_append _ _).sublist).trans ((List.suffix_append _ _).sublist)
 
 end
 end JSP960.TrueFourCycle

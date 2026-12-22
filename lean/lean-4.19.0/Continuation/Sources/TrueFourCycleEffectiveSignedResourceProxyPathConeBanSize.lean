@@ -26,7 +26,7 @@ theorem effective_proxy_cone_total_ban_size
     intro U hU
     obtain ⟨j,hj⟩:=(y.ban_iff_named U (List.mem_toFinset.mp (hSub hU))).mp hU
     exact mem_image.mpr ⟨j,mem_univ _,hj⟩
-  have hC : ban.card≤L := (card_le_card hB).trans
+  have hC : ban.card≤L := (Finset.card_le_card hB).trans
     (by simpa [F] using (Finset.card_image_le (s:=(univ:Finset (Fin L))) (f:=fun i=>(y.tau i).val)))
   have hU : (({seed}:Finset Offer)∪ban).card≤1+ban.card := by
     simpa only [Finset.card_singleton] using Finset.card_union_le ({seed}:Finset Offer) ban

@@ -56,7 +56,7 @@ theorem off_short_rejected_retained_has_valid_first
     {G : Graph} {T : Finset Offer} (s : OffFreshBackwardState G)
     (W : List (OffFreshBackwardMove G T)) (h : ¬∀ i,¬offFreshActualBadLabelAt s W i) :
     ∃ j<W.length,offFreshActualBadLabelAt s W j := by
-  push_neg at h
+  push Not at h
   obtain ⟨j,hj⟩ := h
   exact ⟨j,off_short_old_label_lt_length W s j hj,hj⟩
 

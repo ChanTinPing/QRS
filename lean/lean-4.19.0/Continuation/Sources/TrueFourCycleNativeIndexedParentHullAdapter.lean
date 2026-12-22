@@ -31,7 +31,9 @@ theorem actual_parent_hull_of_indexed_link_cut
   let P := fun x y=>y∈A.backSlots x
   let x (i : ℕ) := if hi : i<L+1 then xs ⟨i,hi⟩ else 0
   let r := A.rank∘x
-  have hX (i : Fin (L+1)) : x i.val=xs i := by simp [x,i.isLt]
+  have hX (i : Fin (L+1)) : x i.val=xs i := by
+    unfold x
+    rw [dite_eq_left i.isLt]
   have hX0 : x 0=xs 0 := hX 0
   have hXL : x L=xs (Fin.last L) := hX (Fin.last L)
   have allS (i : Fin (L+1)) : xs i∈S :=

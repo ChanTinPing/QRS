@@ -39,7 +39,6 @@ theorem off_short_old_actual_grouped_coefficient
   rw [←hWheelSum]
   apply Finset.sum_congr rfl
   intro q _
-  change _=hostSeedIndicator (offShortAliasFixedSeed N u shared q) G * _
   rw [hCols q]
   by_cases hF : (A.filter (fun z=>wheel z=q)).Nonempty
   · obtain ⟨z,hz⟩ := hF
@@ -47,7 +46,7 @@ theorem off_short_old_actual_grouped_coefficient
     have hLive : offShortAliasFixedSeed N u shared q⊆G.toFinset := hEq ▸ hSeed z hA
     have hHost : ∀ e ∈ offShortAliasFixedSeed N u shared q, e ∈ G :=
       fun _ he => List.mem_toFinset.mp (hLive he)
-    rw [hostSeedIndicator,if_pos hHost,one_mul]
+    rw [hostSeedIndicator,ite_eq_left hHost,one_mul]
   · have hE := Finset.not_nonempty_iff_eq_empty.mp hF
     rw [hE,Finset.sum_empty,mul_zero]
 

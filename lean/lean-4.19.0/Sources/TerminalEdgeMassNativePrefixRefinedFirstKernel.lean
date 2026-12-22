@@ -11,7 +11,7 @@ noncomputable section
 
 private theorem norm_add_three_sq {V : Type*} [NormedAddCommGroup V] (x y z : V) :
     ‖x+y+z‖^2≤3*(‖x‖^2+‖y‖^2+‖z‖^2) := by
-  have H := (norm_add_le (x+y) z).trans (add_le_add_right (norm_add_le x y) _)
+  have H := (norm_add_le (x+y) z).trans (add_le_add_left (norm_add_le x y) _)
   refine (pow_le_pow_left₀ (norm_nonneg _) H 2).trans ?_
   nlinarith only [sq_nonneg (‖x‖-‖y‖),sq_nonneg (‖y‖-‖z‖),sq_nonneg (‖z‖-‖x‖)]
 
@@ -26,7 +26,7 @@ theorem degree_gate_refined_cavity_kernel {α τ : Type*} [Fintype α]
     (hJ : ∀ τ∈T,∀ s∈Set.Ioo 0 S,
       HasDerivAt (J τ) ((-A) (J τ s)+F τ s+(E s (I τ)-E s (J τ s)+R τ s)) s)
     (hK : ∀ τ∈T,∀ s∈Set.Ioo 0 S,HasDerivAt (K τ) ((-A) (K τ s)+F τ s) s)
-    (hOp : ∀ t∈Set.Icc 0 S,‖exp ℝ ((-t) • A)‖≤B)
+    (hOp : ∀ t∈Set.Icc 0 S,‖exp ((-t) • A)‖≤B)
     (hE : ∀ t∈Set.Icc 0 S,‖E t‖≤δ)
     (L J₀ R₀ K₀ EA AE : ℝ)
     (hL : ∀ t∈Set.Icc 0 S,(∑ j∈T,‖E t (I j)‖^2)≤L)
@@ -40,7 +40,7 @@ theorem degree_gate_refined_cavity_kernel {α τ : Type*} [Fintype α]
     (∑ j∈T,‖J j S-K j S-(∫ t in (0:ℝ)..S,E t (I j))‖^2)≤
       2*(S^2*B^2*(2*(3*(δ^2*C+δ^2*K₀+S^2*EA)+R₀)))+2*(S^4*B^2*AE) := by
   intro C
-  have hExp (t : ℝ) (ht : t∈Set.Icc 0 S) : ‖exp ℝ (t • (-A))‖≤B := by
+  have hExp (t : ℝ) (ht : t∈Set.Icc 0 S) : ‖exp (t • (-A))‖≤B := by
     simpa only [smul_neg,←neg_smul] using hOp t ht
   have hOpF (t : ℝ) (ht : t∈Set.Icc 0 S) (D : τ→EuclideanSpace ℝ α) :
       (∑ j∈T,‖E t (D j)‖^2)≤δ^2*(∑ j∈T,‖D j‖^2) := by

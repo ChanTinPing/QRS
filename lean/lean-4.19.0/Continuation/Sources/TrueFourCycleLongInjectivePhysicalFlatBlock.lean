@@ -28,7 +28,7 @@ theorem longInjective_actual_fixed_relative_block (N : ℕ) (hN : 12≤N)
     |(K^(q+1)) x y - s| ≤ 2*longInjectiveDelta N z.index*s*(q:ℝ)*3^q+η^(q+1) := by
   intro K s
   let I := effectivePhysicalSpoke z.graph u
-  letI : Nonempty I := ⟨x⟩
+  let : Nonempty I := ⟨x⟩
   let P : Matrix I I ℝ := flatLinkMatrix
   let R := K-P
   let δ := longInjectiveDelta N z.index

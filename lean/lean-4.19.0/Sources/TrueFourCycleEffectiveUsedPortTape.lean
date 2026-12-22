@@ -24,7 +24,9 @@ theorem effective_used_named_and_port_lifetimes_preserve
       ((Measure.pi fun m=>μ (.inl (eN m))).prod
         (Measure.pi fun r=>Measure.map (death (eP r)) (Measure.pi fun a=>μ (.inr (eP r,a))))) := by
   let portLaw (p : P) := Measure.map (death p) (Measure.pi fun a : A=>μ (.inr (p,a)))
-  letI (p : P) : IsProbabilityMeasure (portLaw p) := isProbabilityMeasure_map (hD p).aemeasurable
+  let (p : P) : IsProbabilityMeasure (portLaw p) := by
+    unfold portLaw
+    infer_instance
   have h := effective_named_and_port_lifetimes_preserve μ death hD
   have hm := effective_heterogeneous_clock_marginal (fun n=>μ (.inl n)) eN
   have hr := effective_heterogeneous_clock_marginal portLaw eP

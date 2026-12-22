@@ -25,7 +25,7 @@ theorem effective_physical_clock_clip_continuous : Continuous effectivePhysicalC
 theorem effective_physical_comp_clamp_continuous {F : Type*} [TopologicalSpace F] (f : ℝ→F)
     (hf : ContinuousOn f (Icc (0:ℝ) 1)) :
     Continuous (fun t=>f (effectivePhysicalClockClip t)) :=
-  continuous_iff_continuousOn_univ.mpr (hf.comp effective_physical_clock_clip_continuous.continuousOn
+  continuousOn_univ.mp (hf.comp effective_physical_clock_clip_continuous.continuousOn
     (fun t _=>effective_physical_clock_clip_mem t))
 
 theorem effective_arm_convolution_congrOn {k : ℕ} (w v : Fin k→ℝ→ℝ)

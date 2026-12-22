@@ -80,7 +80,7 @@ theorem covered_clean_open_cone_has_exactly_one_true_extra
     (show extraSnapshot P (conePathCore v xs) (faceVerts T∪S) full=∅ by rwa [hUnion])
   have hVC : S.card=L+2 := by
     unfold S conePathVertices
-    rw [Finset.card_insert_of_not_mem,Finset.card_image_of_injective _ xs.injective,Finset.card_univ,Fintype.card_fin]
+    rw [Finset.card_insert_of_notMem,Finset.card_image_of_injective _ xs.injective,Finset.card_univ,Fintype.card_fin]
     · intro hM
       obtain ⟨i,_,hi⟩ := Finset.mem_image.mp hM
       exact hV i hi.symm

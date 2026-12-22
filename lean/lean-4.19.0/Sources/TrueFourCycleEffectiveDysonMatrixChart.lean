@@ -24,14 +24,16 @@ theorem effective_ordered_dyson_matrix_recurrence
   cases right
   · change E (∫ s in a..t,-(F s*g s)) =
       -(∫ s in a..t, (effectiveOperatorMatrix (F s)*effectiveOperatorMatrix (g s)) i j)
-    rw [←E.intervalIntegral_comp_comm ((hF.mul hg).neg.intervalIntegrable a t)]
+    rw [←E.intervalIntegral_comp_comm (f := fun s => -(F s * g s))
+      ((hF.mul hg).neg.intervalIntegrable a t)]
     simp_rw [E,map_neg,show ∀ s, effectiveOpEntryCLM i j (F s*g s) =
       (effectiveOperatorMatrix (F s)*effectiveOperatorMatrix (g s)) i j from
         fun s=>congrFun (congrFun (effective_operator_matrix_mul (F s) (g s)) i) j]
     exact intervalIntegral.integral_neg
   · change E (∫ s in a..t,-(g s*F s)) =
       -(∫ s in a..t, (effectiveOperatorMatrix (g s)*effectiveOperatorMatrix (F s)) i j)
-    rw [←E.intervalIntegral_comp_comm ((hg.mul hF).neg.intervalIntegrable a t)]
+    rw [←E.intervalIntegral_comp_comm (f := fun s => -(g s * F s))
+      ((hg.mul hF).neg.intervalIntegrable a t)]
     simp_rw [E,map_neg,show ∀ s, effectiveOpEntryCLM i j (g s*F s) =
       (effectiveOperatorMatrix (g s)*effectiveOperatorMatrix (F s)) i j from
         fun s=>congrFun (congrFun (effective_operator_matrix_mul (g s) (F s)) i) j]

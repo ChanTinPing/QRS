@@ -36,7 +36,7 @@ theorem off_old_anchor_length_clock_exact (h : ℝ) (hh : 0<h) (m : ℕ) :
           rw [←pow_add,show m-k+k=m by omega]]
         ring
   rw [sum_congr rfl hInner]
-  simp [S,add_comm]
+  simp [S]
 
 private theorem factorial_weighted_prefix (d : ℕ) (x : ℝ) (hx : 0≤x) :
     ∑ m∈range (d+1),((m:ℝ)+1)*(x^m/(Nat.factorial m:ℝ)) ≤
@@ -47,12 +47,11 @@ private theorem factorial_weighted_prefix (d : ℕ) (x : ℝ) (hx : 0≤x) :
     cases m with
     | zero => simp
     | succ m =>
-      simp only [Nat.succ_ne_zero,if_false,Nat.succ_sub_one,Nat.factorial_succ,
+      simp only [Nat.succ_ne_zero,ite_false,Nat.succ_sub_one,Nat.factorial_succ,
         Nat.cast_mul,pow_succ]
       have hm : ((m+1:ℕ):ℝ)≠0 := by positivity
       have hf : (Nat.factorial m:ℝ)≠0 := by positivity
       field_simp [hm,hf]
-      ring
   have hs : (∑ m∈range (d+1),(m:ℝ)*(x^m/(Nat.factorial m:ℝ))) =
       x*(∑ m∈range d,x^m/(Nat.factorial m:ℝ)) := by
     simp_rw [hFac]

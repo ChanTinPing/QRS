@@ -87,7 +87,7 @@ theorem longInjective_actual_accepted_deep_tail
     have H := longInjective_accepted_stage_good _ 0 _ z hGood i hi.le
     rw [zero_add] at H
     let a := ENNReal.ofReal b
-    letI : Fact (a≤1) := ⟨by simpa [a] using ENNReal.ofReal_le_ofReal hb.2⟩
+    let : Fact (a≤1) := ⟨by simpa [a] using ENNReal.ofReal_le_ofReal hb.2⟩
     have ha : a.toReal=b := ENNReal.toReal_ofReal hb.1
     have Hd := longInjective_actual_deep_score_cap n (d i) (q i) G
       (Select i G) (grad i G) b ε hε.le H.2.1 H.2.2 (by

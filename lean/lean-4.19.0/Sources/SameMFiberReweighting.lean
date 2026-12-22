@@ -81,7 +81,7 @@ theorem overlap_reweighted_le {Ω I : Type*} [Fintype Ω] [Fintype I]
         rw [(mem_filter.mp hx).2]
       _ = _ := by
         by_cases hi : L * b i < w i
-        · simp only [if_pos hi]
+        · simp only [ite_eq_left hi]
           rfl
         · simp [hi]
   calc
@@ -92,7 +92,7 @@ theorem overlap_reweighted_le {Ω I : Type*} [Fintype Ω] [Fintype I]
         ∑ i, if L * b i < w i then b i else 0 := by
       rw [sum_add_distrib, sum_heavy, overlap, mul_sum]
     _ ≤ L * overlap p (fun x => b (observable x) * c x) + 1 / L := by
-      apply add_le_add_left
+      apply add_le_add_right
       calc
         _ ≤ ∑ i, w i / L := by
           refine sum_le_sum fun i _ => ?_

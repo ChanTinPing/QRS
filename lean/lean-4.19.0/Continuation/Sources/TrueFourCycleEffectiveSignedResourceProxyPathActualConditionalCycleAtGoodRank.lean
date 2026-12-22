@@ -65,6 +65,7 @@ theorem effective_proxy_conditional_cycle_at_good_rank
   have hStrong : traceGood (degreeGateStrongPrefix n r nativeC4CutA) 0
       (physicalCompleteGraph n) h := not_not.mp fun hB => hSafe (Or.inr (Or.inl hB))
   have hg : degreeGateStrongPrefix n r nativeC4CutA (lowerCommonSteps n) (rawProxyHost n h) := by
+    change degreeGateStrongPrefix n r nativeC4CutA (lowerCommonSteps n) (host (physicalCompleteGraph n) h)
     simpa only [zero_add] using native_c4_trace_endpoint _ h hStrong
   obtain ⟨K,hK,hPr,hL,hS⟩ := hMain ξ hSafe
   have hh := complete_accepted_geometry hg.1.1.1.2.1

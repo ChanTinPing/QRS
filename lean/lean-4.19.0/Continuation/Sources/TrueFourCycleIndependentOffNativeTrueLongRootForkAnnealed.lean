@@ -115,7 +115,7 @@ theorem off_long_root_actual_joint_guard_pointwise (r : ℕ) (base : Offer) :
       have hi' : (i:ℝ)≤lowerCommonSteps N := by exact_mod_cast hi.le
       unfold offLongRootNativeHarmonic
       exact div_nonneg (by positivity) (by linarith)
-    simpa only [offLongRootActualScore,if_neg hStage,abs_zero] using hp
+    simpa only [offLongRootActualScore,ite_eq_right hStage,abs_zero] using hp
 
 
 theorem off_long_root_actual_joint_guard_annealed (r : ℕ) (base : Offer) :
@@ -152,15 +152,15 @@ theorem off_long_root_actual_joint_guard_annealed (r : ℕ) (base : Offer) :
   have hCont (G : Graph) : Continuous (F G) := by
     unfold F offLongRootActualScore
     split
-    · apply continuous_finset_sum _
+    · apply continuous_finsetSum _
       intro p _
       let R := offNativeTrueLongRootForkRoster N d L p.1 p.2 G base
       change Continuous (fun dial =>
         offNativeRetainedDialScore N d G R (offShortReleaseActualGradient N base G) dial)
-      simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-        ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-          (off_native_retained_signed_dial_continuous N d G R
-            (offShortReleaseActualGradient N base G) 1))
+      simp only [offNativeRetainedDialScore,mul_div_assoc]
+      exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+        (off_native_retained_signed_dial_continuous N d G R
+          (offShortReleaseActualGradient N base G) 1)
     · exact continuous_const
   refine off_native_guarded_integrated_cost_bound T P F hCont i 0 G₀ B ?_
   intro a ha

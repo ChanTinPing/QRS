@@ -106,7 +106,7 @@ theorem off_native_actual_ordinary_spoke_dual_locks
   have hyY : y∈degreeGateEdgeVertices (degreeGatePositiveSupport Y) :=
     mem_biUnion.mpr ⟨degreeGateBirthParent z,hYG.2.1 _ hz'Y,hy⟩
   have hyAge : y<z.c := by
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hy
+    simp only [offExposeEndpoints,degreeGateBirthParent,mem_insert,mem_singleton] at hy
     exact hy.elim (fun h=>h.symm ▸ z.ab.trans z.bc) (fun h=>h.symm ▸ z.bc)
   have hOneRight (hOld : y≤t.2) := off_native_actual_arm_one_switch C hs t f ht₀ hf B hB y iz z g hAtZ
     hOld hy hz root h0 h1

@@ -86,7 +86,7 @@ theorem actual_named_pivot_in_its_charged_decoded_code
     · exact (hEmpty j).elim
   have hData := actual_initial_named_pivot_chart_membership hinit ban v vs hv τ hτ hBan x hx hUnit
     (τ y) leg q hDep hCap S dir o hO tag hTag
-  rw [chargedInitialDecodedEvent,if_pos hG]
+  rw [chargedInitialDecodedEvent,ite_eq_left hG]
   let pin := decodedInitialMarkKey ban v vs τ code
   let f (j : DecodedInitialChartMarks ban v vs code) :=
     decodedInitialSelector ban v vs code num i (decodedInitialLane ban v vs code j)
@@ -114,8 +114,8 @@ theorem actual_named_pivot_in_its_charged_decoded_code
     · exact (hEmpty a).elim
   · rintro (⟨j,b⟩|j)
     · have ht := hData.2.2.2.2.2.2.2 (w j,b)
-      change privateRowPass (retainedSideCatalog {decodedInitialTerminal ban v vs code
-        (decodedInitialTags v vs C (j,b))}
+      change privateRowPass (retainedSideCatalog
+        ({decodedInitialTerminal ban v vs code (decodedInitialTags v vs C (j,b))} : Set _)
         (rootCall (L:=B) (decodedInitialTags v vs C (j,b)) {decodedInitialTags v vs C (j,b)})) q
           (mark (.inl j))
           (fun a=>x (taggedAttachmentScopeEmbedding ban (a,

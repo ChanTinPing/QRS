@@ -57,10 +57,10 @@ theorem left_cone_endpoint_gate
   have hNe : coneSpoke v vs j.succ ≠ coneSpoke v vs j.castSucc := by
     intro h
     have h' := congrArg Fin.val ((coneSpoke_injective v vs hv) h)
-    simp only [Fin.val_succ,Fin.coe_castSucc] at h'
+    simp only [Fin.val_succ,Fin.val_castSucc] at h'
     omega
   ext e'
-  simp only [coneIncomingCharge,coneChargeSpoke,if_true,Finset.mem_sdiff,
+  simp only [coneIncomingCharge,coneChargeSpoke,ite_true,Finset.mem_sdiff,
     Finset.mem_insert,Finset.mem_singleton]
   constructor
   · rintro ⟨h,hN⟩
@@ -85,7 +85,7 @@ theorem right_cone_endpoint_gate
     refine hJ.resolve_left ?_
     intro h
     have h' := congrArg Fin.val h
-    simp only [Fin.val_last,Fin.coe_castSucc] at h'
+    simp only [Fin.val_last,Fin.val_castSucc] at h'
     omega
   have hVal : j.val+1=L := (congrArg Fin.val hRight).symm
   have hPresent : (P.data c).focus={coneSpoke v vs j.succ} := by
@@ -99,10 +99,10 @@ theorem right_cone_endpoint_gate
   have hNe : coneSpoke v vs j.castSucc ≠ coneSpoke v vs j.succ := by
     intro h
     have h' := congrArg Fin.val ((coneSpoke_injective v vs hv) h)
-    simp only [Fin.val_succ,Fin.coe_castSucc] at h'
+    simp only [Fin.val_succ,Fin.val_castSucc] at h'
     omega
   ext e'
-  simp only [coneIncomingCharge,coneChargeSpoke,Bool.false_eq_true,if_false,Finset.mem_sdiff,
+  simp only [coneIncomingCharge,coneChargeSpoke,Bool.false_eq_true,ite_false,Finset.mem_sdiff,
     Finset.mem_insert,Finset.mem_singleton]
   constructor
   · rintro ⟨h,hN⟩
@@ -132,7 +132,7 @@ theorem cone_closure_not_in_named_gate
   · rcases edge_eq_iff.mp h with h|h
     · have h₁ := congrArg Fin.val (vs.injective h.1)
       have h₂ := congrArg Fin.val (vs.injective h.2)
-      simp only [Fin.val_zero,Fin.coe_castSucc,Fin.val_last,Fin.val_succ] at h₁ h₂
+      simp only [Fin.val_zero,Fin.val_castSucc,Fin.val_last,Fin.val_succ] at h₁ h₂
       omega
     · have h' := congrArg Fin.val (vs.injective h.1)
       simp only [Fin.val_zero,Fin.val_succ] at h'
@@ -168,7 +168,7 @@ theorem actual_cone_endpoint_has_witnessed_port_interval
     ∃ o i c ls, Action.invoke r o∈xs ∧ P.kind o=τ i ∧
       (P.data (P.next o)).focus=coneIncomingCharge v vs dir i ∧
       recordedConeRoute P τ xs (P.next o) ls c ∧
-      (i::ls.map Prod.fst).Chain' (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
+      (i::ls.map Prod.fst).IsChain (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
       (∀ a,oldTouchedConePort P seed {r} xs a → a∈(P.data r).focus ∨
         ∃ j∈i::ls.map Prod.fst,a∈coneIncomingCharge v vs dir j) := by
   classical

@@ -38,7 +38,7 @@ theorem native_effective_passive_cone_continuousAt {L : ℕ}
     (hH : ρ ({t 2}:Set ℝ)=0) :
     ContinuousAt (fun s=>effectivePassiveConeMoment μ ν ρ (s 0) (s 1) (s 2)) t := by
   let Q : Measure (EffectiveProbeTape L) := (Measure.pi μ).prod (Measure.pi ν)
-  letI : IsProbabilityMeasure Q := by unfold Q; infer_instance
+  let : IsProbabilityMeasure Q := by unfold Q; infer_instance
   let F (s : Fin 3→ℝ) (z : EffectiveProbeTape L) := effectivePathLeftRead (s 0) z
   let G (s : Fin 3→ℝ) (z : EffectiveProbeTape L) := effectivePathRightRead (s 1) z
   let H (s : Fin 3→ℝ) (z : ℝ) := pathBoolWeight (decide (s 2<z))
@@ -85,7 +85,7 @@ theorem native_effective_passive_cone_continuousAt {L : ℕ}
     filter_upwards [hComp] with s hs
     exact congrArg pathBoolWeight hs
   have hhA : ∀ᵐ z ∂ρ,∀ᶠ s in 𝓝 t,H s z=H t z := by
-    have hn : ∀ᵐ z ∂ρ,z≠t 2 := ae_iff.mpr (by simpa only [not_not] using hH)
+    have hn : ∀ᵐ z ∂ρ,z≠t 2 := ae_iff.mpr (by simpa only [not_not] using! hH)
     filter_upwards [hn] with z hz
     have hComp := ((continuous_apply (2:Fin 3)).continuousAt :
        ContinuousAt (fun s : Fin 3→ℝ=>s 2) t).eventually
@@ -97,7 +97,7 @@ theorem native_effective_passive_cone_continuousAt {L : ℕ}
   have hGC := native_marked_integral_continuousAt_of_local_agreement Q G t hgM 1 hgB hgA
   have hHC := native_marked_integral_continuousAt_of_local_agreement ρ H t hhM 1 hhB hhA
   have hFG : ContinuousAt (fun s=>∫ z,F s z*G s z ∂Q) t := by
-    apply native_marked_integral_continuousAt_of_local_agreement Q _ t
+    apply native_marked_integral_continuousAt_of_local_agreement Q (fun s z => F s z * G s z) t
       (fun s=>(hfM s).mul (hgM s)) 1
     · intro s z
       rw [abs_mul]
@@ -124,11 +124,11 @@ theorem continuousAt_scoreAt_below_two
       (row:=row) (v:=v) (xs:=xs) (ban:=ban) (κ:=κ))
     (t : Fin 3→ℝ) (ht : ∀ i,t i<2) :
     ContinuousAt (effectiveScoreAt y) t := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   unfold effectiveScoreAt
   by_cases hL : q<4*L
-  · simpa only [if_pos hL] using (continuousAt_const : ContinuousAt (fun _ : Fin 3→ℝ => (0:ℝ)) t)
-  · simp only [if_neg hL]
+  · simpa only [ite_eq_left hL] using (continuousAt_const : ContinuousAt (fun _ : Fin 3→ℝ => (0:ℝ)) t)
+  · simp only [ite_eq_right hL]
     apply native_effective_passive_cone_continuousAt
     · intro i
       simp [clockMeasure]
@@ -166,7 +166,7 @@ theorem eventually_native_canonical_effective_cone_time_continuousAt :
       obtain ⟨y,hy,hs⟩ := hO T L v xs (τ s) h hL hv hHost hT hI
       unfold nativeConeCanonicalEffectiveCell
       dsimp only
-      rw [if_pos hGood,hy]
+      rw [ite_eq_left hGood,hy]
       change NativeConeCfg.effectiveScoreAt y y.t=NativeConeCfg.effectiveScoreAt y₀ _
       rw [hs]
       exact NativeConeCfg.scoreAt_eq_of_same_ports y y₀ _
@@ -178,7 +178,7 @@ theorem eventually_native_canonical_effective_cone_time_continuousAt :
   · have hZero (s : Fin 3→ℝ) : nativeConeCanonicalEffectiveCell n T v xs roots s h=0 := by
       unfold nativeConeCanonicalEffectiveCell
       dsimp only
-      rw [if_neg hGood]
+      rw [ite_eq_right hGood]
     simp_rw [hZero]
     exact continuousAt_const
 

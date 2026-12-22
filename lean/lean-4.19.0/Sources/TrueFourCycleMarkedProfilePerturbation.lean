@@ -32,7 +32,7 @@ theorem marked_profile_product_change
       refine (abs_add_le _ _).trans ?_
       rw [abs_of_nonneg eyi]
       nlinarith only [ed]
-    rw [Finset.prod_insert hi,Finset.prod_insert hi,Finset.card_insert_of_not_mem hi]
+    rw [Finset.prod_insert hi,Finset.prod_insert hi,Finset.card_insert_of_notMem hi]
     let X := ∏ j ∈ S,x j
     let Y := ∏ j ∈ S,y j
     change |x i*X-y i*Y| ≤ ((1+δ)^(S.card+1)-1)*(y i*Y)

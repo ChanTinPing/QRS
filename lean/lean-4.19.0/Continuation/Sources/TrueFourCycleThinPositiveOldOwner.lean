@@ -36,7 +36,7 @@ theorem off_thin_original_positive_old_score_split (N d J L : ℕ) (G : Graph) (
   have hParts (e : Edge) (τ : Offer) : U e τ=V e τ true∪V e τ false := by
     ext z
     by_cases h : longInjectiveRawRect L z <;>
-      simp [U,V,offThinOriginalPositiveOldRetained,offThinOriginalPositiveOld,h,and_assoc]
+      simp [U,V,offThinOriginalPositiveOldRetained,offThinOriginalPositiveOld,h]
   have hDis (e : Edge) (τ : Offer) : Disjoint (V e τ true) (V e τ false) := by
     apply Finset.disjoint_left.mpr
     intro z ht hf
@@ -47,7 +47,7 @@ theorem off_thin_original_positive_old_score_split (N d J L : ℕ) (G : Graph) (
   let f (e : Edge) (τ : Offer) (q : Bool) (b : ℝ) := (1-b)*(2*∑ z∈V e τ q,c b z)
   have hCont (e : Edge) (τ : Offer) (q : Bool) : Continuous (f e τ q) :=
     (continuous_const.sub continuous_id).mul (continuous_const.mul
-      (continuous_finset_sum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
+      (continuous_finsetSum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
   have hDial (e : Edge) (τ : Offer) (b : ℝ) :
       (1-b)*(2*∑ z∈U e τ,c b z)=f e τ true b+f e τ false b := by
     rw [hParts,Finset.sum_union (hDis e τ)]

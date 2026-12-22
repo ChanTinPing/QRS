@@ -33,7 +33,11 @@ theorem off_native_decorated_raw_end {G : Graph} {T : Finset Offer}
     | nil =>
       simpa [degreeGateWordEnd,OffNativeTrunkStep.raw] using hT
     | cons b D =>
-      simpa [degreeGateWordEnd,OffNativeTrunkStep.raw,List.getLast?_cons_cons] using hT
+      have hLast := List.getLast?_eq_some_getLast
+        (l := b.raw :: D.map OffNativeTrunkStep.raw) (List.cons_ne_nil _ _)
+      simp only [degreeGateWordEnd,List.map_cons,List.getLast?_cons_cons,hLast,
+        Option.map_some,Option.getD_some] at hT ⊢
+      exact hT
 
 def offNativeDecoratedTrunkRaw {G : Graph} {T : Finset Offer}
     (hw : ∀ τ∈T,Eligible G τ) (e f : CutEdge G) (k : ℕ)

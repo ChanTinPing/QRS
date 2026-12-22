@@ -26,10 +26,9 @@ theorem effective_core_depth_factorial_tail (C : Catalog (E:=E) (T:=T))
       push_cast
       rw [pow_succ]
       field_simp
-      left
       ring
     rw [hId]
-    have hm' : 4*B≤(m:ℝ)+2 := hd.trans (add_le_add_right (by exact_mod_cast hm) 2)
+    have hm' : 4*B≤(m:ℝ)+2 := hd.trans (add_le_add_left (by exact_mod_cast hm) 2)
     have hd' : 2*B/((m:ℝ)+2)≤1/2 := (div_le_iff₀ h2).mpr (by linarith only [hm'])
     have H := mul_le_mul_of_nonneg_left hd' (show 0≤ A m by unfold A; positivity)
     simpa only [div_eq_mul_inv,one_mul] using H

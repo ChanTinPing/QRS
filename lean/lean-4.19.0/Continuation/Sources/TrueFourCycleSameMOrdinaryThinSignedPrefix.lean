@@ -88,7 +88,7 @@ theorem ordinary_actual_thin_signed_path_tail_of_joint_prefix (r : ℕ) (a : ℝ
         change (decide (traceGood (degreeGateStrongPrefix n r a) 0 G (w z)) &&
           !decide (traceGood (offLongRootJointGuard r n) 0 G (w z)))=true
         simp [h.1,ht]
-    · exact add_le_add_right (hLoss H (le_refl H) r a) _
+    · exact add_le_add_left (hLoss H (le_refl H) r a) _
 
 #print axioms ordinary_actual_thin_signed_path_tail_of_joint_prefix
 end

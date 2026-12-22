@@ -35,13 +35,12 @@ theorem native_seeded_one_literal_row
     have hpos := card_pos.mpr ⟨v,hs.found hV⟩
     omega
   have hs' : s=⟨s.found,v::Q,none,s.processed⟩ := by
-    change s=(⟨s.found,v::Q,none,s.processed⟩:RefFIFOState V)
     have hnone : s.scan=none := hs.scan
     rw [←hQ,←hnone]
   have hg' : seededReferenceAdvance R g s=R.card+1 := by
     unfold seededReferenceAdvance
     rw [show s.queue=v::Q from hQ]
-    exact if_pos ⟨hg,List.cons_ne_nil _ _⟩
+    exact ite_eq_left ⟨hg,List.cons_ne_nil _ _⟩
   rw [seededReferenceState_next,hg']
   unfold seededReferenceFIFO nativeLiteralBirths
   rw [reference_birth_run_eq]

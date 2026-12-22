@@ -36,7 +36,7 @@ theorem signedGradient_coarse_scale (W : V → V → ℝ) (u v : V)
   rw [signedGradient_scale,abs_mul,abs_of_nonneg (pow_nonneg hr 3)]
   calc
     _ ≤ r^3*(C*N*(δ*H^3+14*H)) := mul_le_mul_of_nonneg_left hG' (pow_nonneg hr 3)
-    _ = (r^3*H^3)*(C*N*(δ+14/H^2)) := by field_simp [hHp.ne']; ring
+    _ = (r^3*H^3)*(C*N*(δ+14/H^2)) := by field_simp [hHp.ne']
     _ ≤ C^3*(C*N*(δ+14/H^2)) := mul_le_mul_of_nonneg_right hR (by positivity)
     _ = _ := by ring
 

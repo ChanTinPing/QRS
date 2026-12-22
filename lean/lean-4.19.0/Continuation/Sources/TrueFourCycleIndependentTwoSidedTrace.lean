@@ -110,9 +110,12 @@ theorem two_side_trace_four_common_bound (B E : Matrix I I ℝ)
   rw [two_side_trace_four_expansion,←hK,←hJ]
   change |4*Matrix.trace (B^3*E)+4*K+2*Matrix.trace (B*E*B*E)+
     4*Matrix.trace (B*E^3)+J|≤_
-  refine (abs_add _ _).trans (add_le_add_right (abs_add _ _) _ |>.trans ?_)
-  refine (add_le_add_right (add_le_add_right (abs_add _ _) _) _).trans ?_
-  refine (add_le_add_right (add_le_add_right (add_le_add_right (abs_add _ _) _) _) _).trans ?_
+  have hsum (a b c d e : ℝ) :
+      |a + b + c + d + e| ≤ |a| + |b| + |c| + |d| + |e| := by
+    have habc := (abs_add_le (a + b) c).trans (add_le_add (abs_add_le a b) le_rfl)
+    have habcd := (abs_add_le (a + b + c) d).trans (add_le_add habc le_rfl)
+    exact (abs_add_le (a + b + c + d) e).trans (add_le_add habcd le_rfl)
+  refine (hsum _ _ _ _ _).trans ?_
   simp only [abs_mul,abs_of_nonneg (show (0:ℝ)≤4 by norm_num),
     abs_of_nonneg (show (0:ℝ)≤2 by norm_num),
     abs_of_nonneg (show 0≤K from two_side_frobsq_nonneg _),

@@ -69,7 +69,7 @@ theorem longInjective_actual_finite_all_dials {a v : ℝ} (ha : 0<a) (hv : 0<v)
     exact H
   have hCount (w : CutEdge G) : (((physicalCatalog G T hw).offers w).card:ℝ)/h≤2 := by
     linarith only [(abs_le.mp (hRows w)).1,hδ1]
-  have hSem : ∀ t∈Icc 0 S,‖exp ℝ ((-t) • ((physicalCatalog G T hw).degreeGateIncidence
+  have hSem : ∀ t∈Icc 0 S,‖exp ((-t) • ((physicalCatalog G T hw).degreeGateIncidence
       (degree_gate_physical_catalog_incident G T hw)).transition h)‖≤P := by
     intro t ht
     obtain ⟨e,he⟩ := hData.2.2.1

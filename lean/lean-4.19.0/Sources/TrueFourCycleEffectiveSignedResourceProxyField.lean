@@ -57,11 +57,11 @@ theorem effective_proxy_rhs_cap (row : I→Finset T) (l r : I→T→I) (Ψ C : �
     have h (q : T) : |O e q*O (l e q) q*O (r e q) q+Ψ t e q+O e q*C t e q|≤U^3+B+U*B := by
       have H : |O e q*O (l e q) q*O (r e q) q+Ψ t e q+O e q*C t e q| ≤
           |O e q*O (l e q) q*O (r e q) q| + B + |O e q| * |C t e q| := (abs_add_le _ _).trans
-        (add_le_add ((abs_add_le _ _).trans (add_le_add_left (hΨ e q) _)) (abs_mul _ _).le)
+        (add_le_add ((abs_add_le _ _).trans (add_le_add_right (hΨ e q) _)) (abs_mul _ _).le)
       have h₁ : |O e q*O (l e q) q*O (r e q) q|≤U^3 := by
         simp only [abs_mul,pow_succ,pow_zero,one_mul]
         exact mul_le_mul (mul_le_mul (hO _ _) (hO _ _) (abs_nonneg _) hU) (hO _ _) (abs_nonneg _) (by positivity)
-      exact H.trans (add_le_add (add_le_add_right h₁ _) (mul_le_mul (hO _ _) (hC _ _) (abs_nonneg _) hU))
+      exact H.trans (add_le_add (add_le_add_left h₁ _) (mul_le_mul (hO _ _) (hC _ _) (abs_nonneg _) hU))
     refine (sum_le_sum fun q _=>h q).trans ?_
     simp only [sum_const,nsmul_eq_mul,K]
     exact (mul_le_mul_of_nonneg_right (show ((row e).card:ℝ) ≤ (Fintype.card T:ℝ) by exact_mod_cast (row e).card_le_univ)

@@ -115,9 +115,9 @@ theorem off_thin_original_retained_cells_annealed
     have hN0 : (0:ℝ)<N := by exact_mod_cast (show 0<N by omega)
     have hh := (Real.rpow_pos_of_pos hN0 _).trans_le hWheel.2.2.1
     change 0<(lowerCommonM₀ N-3*(i:ℝ))*wheelCutDensity N (lowerCommonM₀ N) i/6
-    positivity
+    exact div_pos (mul_pos hL hh) (by norm_num)
   have hCont (G : Graph) : Continuous (F G) := by
-    simpa only [F,offNativeRetainedDialScore,mul_div_assoc] using
+    simpa only [F,offNativeRetainedDialScore,mul_div_assoc] using!
       ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
         (off_native_retained_signed_dial_continuous N d G (A G)
           (offShortReleaseActualGradient N base G) 1))

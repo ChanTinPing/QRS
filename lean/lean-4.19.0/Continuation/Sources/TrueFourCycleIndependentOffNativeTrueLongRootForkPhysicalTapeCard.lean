@@ -24,7 +24,7 @@ private theorem off_long_root_layout_indices
     have hi : a+1 < 1+a+b+1 := by omega
     change (List.ofFn (fun i => (q i).val))[a+1]? =
       (x::offShortRootForkRim s A B)[a+1]? at h
-    rw [List.getElem?_ofFn,dif_pos hi,List.getElem?_cons_succ,offShortRootForkRim,
+    rw [List.getElem?_ofFn,dite_eq_left hi,List.getElem?_cons_succ,offShortRootForkRim,
       List.getElem?_append_left hTail,hS] at h
     exact Option.some.inj h
 
@@ -106,7 +106,7 @@ theorem off_long_root_physical_wheel_tape_card
     obtain ⟨A',B',y',z',hg',hW'⟩ := h'
     have hEq : offLongRootClosedWord (p s) A B=offLongRootClosedWord (p s) A' B' := by
       unfold offLongRootClosedWord
-      simp only [←List.append_assoc,←hW,←hW']
+      simp only [←hW,←hW']
     obtain ⟨rfl,rfl⟩ := off_long_root_closed_word_injective (p s) A B A' B'
       (hg.2.1.trans hg'.2.1.symm) hEq
     have hh := off_long_root_ofFn_injective _ (hg.1.trans hg'.1.symm)

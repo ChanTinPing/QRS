@@ -36,7 +36,6 @@ theorem eventually_adjacent_open_shifted_log_square_tail (A B C : ℝ) (_hC : 0�
     _ = (C*(2:ℝ)^d)*Real.exp (A*Real.log (n:ℝ))/(2:ℝ)^M := by
       rw [hEq]
       field_simp
-      ring
     _ ≤ (n:ℝ)*Real.exp (A*Real.log (n:ℝ))/(2:ℝ)^M :=
       div_le_div_of_nonneg_right
         (mul_le_mul_of_nonneg_right hC' (Real.exp_nonneg _)) (by positivity)

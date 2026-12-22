@@ -37,10 +37,10 @@ private theorem off_thin_release_trace
     change _ ∧ w.1.isSome ∧ _ at hDeep hBase ⊢
     have hAdvance : (advance G w.1).Sublist G := by
       cases h : w.1 with
-      | none => simp [JSP960.BookSingleSurvival.PrefixMixture.advance,h]
+      | none => simp [JSP960.BookSingleSurvival.PrefixMixture.advance]
       | some t =>
-        simp only [JSP960.BookSingleSurvival.PrefixMixture.advance,h,removeOffer]
-        letI : BEq Edge := instBEqEdge_removalProcess
+        simp only [JSP960.BookSingleSurvival.PrefixMixture.advance,removeOffer]
+        let : BEq Edge := instBEqEdge_removalProcess
         exact (List.erase_sublist (α:=Edge)).trans
           ((List.erase_sublist (α:=Edge)).trans (List.erase_sublist (α:=Edge)))
     exact ⟨⟨hDeep.1,hBase.1,hSub⟩,hDeep.2.1,
@@ -160,7 +160,7 @@ theorem off_thin_joint_guard_rank_loss (q : ℝ) (hq : 0 ≤ q) :
     have hR : prob (actualRankLaw T) (fun z => !released z) ≤ 7*(N:ℝ)^(-q) := hRelease
     have hK : prob (actualRankLaw T) (fun z => !refined z) ≤ 5*(N:ℝ)^(-q) := hGradient
     refine (finite_prob_or_bound _ _ _).trans ?_
-    refine (add_le_add_right (finite_prob_or_bound _ _ _) _).trans ?_
+    refine (add_le_add_left (finite_prob_or_bound _ _ _) _).trans ?_
     linarith only [hR,hK,hS]
 
 #print axioms off_thin_full_release_rank_tail

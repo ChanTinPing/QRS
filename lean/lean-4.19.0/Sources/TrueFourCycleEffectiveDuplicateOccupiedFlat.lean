@@ -50,7 +50,7 @@ theorem effective_list_word_long_flat (W : ℝ→Matrix I I ℝ) (K : ℕ)
       | nil => intro j; simp [columnAbs,Matrix.one_apply,abs_ite]
       | cons t us ih =>
         intro j
-        simpa only [List.map_cons,List.prod_cons,List.length_cons,pow_succ'] using
+        simpa only [List.map_cons,List.prod_cons,List.length_cons,pow_succ',columnAbs] using
           effective_column_budget_matrix_mul _ _ hP (hW t) ih j
     intro j
     simpa only [List.length_drop] using hC (ts.drop K) j

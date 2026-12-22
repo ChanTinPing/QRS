@@ -151,11 +151,11 @@ theorem captured_row_in_actual_cut_block_has_observable_positional_check
     simp only [List.flatMap_append,List.flatMap_cons]
     change pre⊆((scopedFleetActions seed ban k x before)++
       (one++scopedFleetActions seed ban k x after)).take (G.run x).1.length
-    rw [List.take_append_eq_append_take]
+    rw [List.take_append]
     intro b hb
     apply List.mem_append_right
     change b∈(one++scopedFleetActions seed ban k x after).take m
-    rw [hFull,List.append_assoc,List.take_append_eq_append_take,List.take_of_length_le (by omega : pre.length≤m)]
+    rw [hFull,List.append_assoc,List.take_append,List.take_of_length_le (by omega : pre.length≤m)]
     exact List.mem_append_left _ hb
   refine ⟨hModel.1,?_⟩
   apply (captured_assay_checked_exactly_if_readable_positive catalog nextCall k c key (key a)

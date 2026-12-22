@@ -40,9 +40,9 @@ theorem closed_scan_has_no_projected_invokes
         have hChild := ih (next o) v hP.2
         by_cases hV : v<t
         · cases hB : (timed get cat next k (next o) v).2 <;>
-          simp only [timedBatch,hV,if_true,hB,Bool.false_eq_true,if_false,projectedInvokes_invoke,
+          simp only [timedBatch,hV,ite_true,hB,Bool.false_eq_true,ite_false,projectedInvokes_invoke,
             hP.1,Option.toList_none,List.nil_append,projectedInvokes_append,hChild,hTail]
-        · simpa only [timedBatch,hV,if_false] using hTail
+        · simpa only [timedBatch,hV,ite_false] using hTail
     exact batch xs (fun _ h=>h)
 
 variable {Root : Type*} {g : Graph} {os : List Offer} {B : ℕ}
@@ -114,7 +114,7 @@ theorem routed_named_invocations_equal_original_logical_catalogue
           ih _ u (eager_child_supported c T) hF' (ordinaryPrivateTail_named_next_empty ban (c,T) hB) hCap'
         change routedNamedInvokeKey ban (M (c,T))=originalNamedInvokeKey ban (c,T) ∧ _
         rw [hPos]
-        simp only [routedNamedInvokeKey,originalNamedInvokeKey,hB,if_true]
+        simp only [routedNamedInvokeKey,originalNamedInvokeKey,hB,ite_true]
         exact ⟨trivial,hBit,hProj⟩
       · obtain ⟨e,he,hTE,hOwner,hUniq⟩ := effective_first_owner_is_the_true_focus hw c hSup T ho
         have hE : logicalSeedPort seed ban (c,T)=some e := by
@@ -164,7 +164,7 @@ theorem routed_named_invocations_equal_original_logical_catalogue
         change routedNamedInvokeKey ban (M (c,T))=originalNamedInvokeKey ban (c,T) ∧
           (timed r rcat rnext k (rnext (M (c,T))) u).2=(timed q cat nextCall k (nextCall (c,T)) u).2 ∧ _
         rw [ha]
-        simp only [routedNamedInvokeKey,originalNamedInvokeKey,hB,if_false]
+        simp only [routedNamedInvokeKey,originalNamedInvokeKey,hB,ite_false]
         refine ⟨trivial,hBit.symm,?_⟩
         change projectedInvokes (routedNamedInvokeKey ban)
           (timed r rcat rnext k (.inr (e,nextCall (effectiveEntryAddress ban e T hB))) u).1=_

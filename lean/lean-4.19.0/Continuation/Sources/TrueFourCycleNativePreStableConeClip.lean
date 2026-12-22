@@ -17,9 +17,10 @@ variable {Root : Type*} {g : Graph} {os : List Offer} {B L : ℕ}
 
 def nativeLeftConePrefixKeys (ban : Finset Offer)
     (r : Call Root g os B) (τ : Fin L→OfferType os) (d : ℕ) :
-    Set (EffectiveScopedBase g os B ban)
-  | .inl U => ∃ j : Fin L,j.val<d ∧ τ j=U
-  | .inr (e,_) => ∃ i<d,e∈(leftNamedConeCall r τ i).focus
+    Set (EffectiveScopedBase g os B ban) :=
+  {k | match k with
+    | .inl U => ∃ j : Fin L, j.val < d ∧ τ j = U
+    | .inr (e, _) => ∃ i < d, e ∈ (leftNamedConeCall r τ i).focus}
 
 def clippedNativePrefixTape {K : Type*} (A : Set K) (x : K→ℝ) : K→ℝ := by
   classical
@@ -75,7 +76,7 @@ theorem true_routed_opposite_prefix_sets_disjoint
   have hσ (j : Fin L) : faceVerts (σ j).val={v,ys j.castSucc,ys j.succ} := by
     rw [show σ j=τ j.rev from rfl,hτ]
     ext e
-    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm,or_left_comm]
+    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm]
   have hS : (physicalCall s).focus={coneSpoke v ys 0} := by simpa [ys,coneSpoke] using hG
   have hLeft := (left_named_cone_call_port_and_admission hinit v xs hV τ hτ r hF hP hr).1
   have hRight := (left_named_cone_call_port_and_admission hinit v ys hY σ hσ s hS hQ hs).1

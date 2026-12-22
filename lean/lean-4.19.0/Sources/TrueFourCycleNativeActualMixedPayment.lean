@@ -90,7 +90,7 @@ theorem actual_stopped_mixed_paid_rows_time_factorial
   intro Q O P slot S G read split row a θ oldPin hm hOld A F E hE
   have hA : MeasurableSet A := by
     have hs : MeasurableSet {x : Fin m→ℝ | StrictMono x} := by
-      simp only [StrictMono,setOf_forall]
+      simp only [StrictMono,ofPred_forall]
       apply MeasurableSet.iInter
       intro i
       apply MeasurableSet.iInter
@@ -100,7 +100,7 @@ theorem actual_stopped_mixed_paid_rows_time_factorial
           (measurable_pi_apply i : Measurable (fun x : Fin m→ℝ=>x i)) (measurable_pi_apply j)
       · simp [h]
     have hBox : MeasurableSet {x : Fin m→ℝ | ∀ j,x j∈Icc (0:ℝ) 1} := by
-      rw [setOf_forall]
+      rw [ofPred_forall]
       exact MeasurableSet.iInter (fun j=>measurable_pi_apply j measurableSet_Icc)
     exact S.symm.measurable (hs.inter hBox)
   have hF (x) : MeasurableSet (F x) := (measurable_const.prodMk measurable_id) hA
@@ -115,7 +115,7 @@ theorem actual_stopped_mixed_paid_rows_time_factorial
   have hT (j : P) : t j∈Icc (0:ℝ) 1 := by
     have h := hBox j.val
     change (if hj : j.val∈old then oldPin x ⟨j.val,hj⟩ else t ⟨j.val,hj⟩)∈Icc (0:ℝ) 1 at h
-    simpa only [dif_neg j.property] using h
+    simpa only [dite_eq_right j.property] using h
   let b := ENNReal.ofReal (4*2^(Fintype.card K))
   have hProd : ∀ j : Q,firstRowPassMass (c j) (row j) (fuel j) (t (slot j))
       ≤ b*weightENN κ (t (slot j)) := by
@@ -125,7 +125,7 @@ theorem actual_stopped_mixed_paid_rows_time_factorial
     rw [hTerminal j]
     exact actual_fresh_paired_row_uniform_envelope hw (c j) e f p hN hF hP he hf
       (fuel j) (hCap j) (W j) _ κ 2 hBig (by norm_num) le_rfl (hT (slot j)) (hCal j)
-  refine (Finset.prod_le_prod' (fun j _=>hProd j)).trans ?_
+  refine (Finset.prod_le_prod (fun j _=>hProd j)).trans ?_
   rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,
     Fintype.card_of_subtype new (fun _=>Iff.rfl)]
   have hW : (∏ j : Q,weightENN κ (t (slot j)))=
@@ -142,7 +142,7 @@ theorem actual_stopped_mixed_paid_rows_time_factorial
     · intro i _
       rfl
   rw [hW]
-  exact mul_le_mul_right' hBudget _
+  exact mul_le_mul_left hBudget _
 
 end
 end JSP960.TrueFourCycle

@@ -18,9 +18,9 @@ theorem effective_shared_factor_integrated_coupled_tail {X : Type*} [MeasurableS
     |(∫ z,∑ p∈(range K) ×ˢ (range K),f p z ∂μ) -
       (∫ z,∑ p∈effectiveSharedLengthIndex K,f p z ∂μ)| ≤
       C*Real.exp (2*(a+b))/(2:ℝ)^(K-1) := by
-  have hRect := integrable_finset_sum _ hInt
+  have hRect := integrable_finsetSum _ hInt
   have hTri : Integrable (fun z=>∑ p∈effectiveSharedLengthIndex K,f p z) μ := by
-    apply integrable_finset_sum
+    apply integrable_finsetSum
     intro p hp
     exact hInt p ((mem_filter.mp hp).1)
   rw [←integral_sub hRect hTri]

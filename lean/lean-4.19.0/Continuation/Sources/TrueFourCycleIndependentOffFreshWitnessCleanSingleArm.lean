@@ -68,7 +68,7 @@ theorem off_fresh_clean_single_arm_value
         have hN : ¬DegreeGateClockCone ([],q) M := by
           rintro (he|⟨v,Z,hZ⟩)
           · have hh := congrArg Prod.fst he
-            simp [M,H,m,degreeGatePrependCandidate] at hh
+            simp [M,H,m] at hh
           · change (q,v)::Z=(t,l)::W at hZ
             exact hne (congrArg Prod.fst (List.cons.inj hZ).1)
         have hF := off_fresh_full_witness_visited_factor T (d+1) e p C s M M []
@@ -99,7 +99,7 @@ theorem off_fresh_clean_single_arm_value
       change offFreshNativeSingleBit T (d+1) e p C s M=(-1:ℝ)^(W.length+1+1)
       rw [off_fresh_native_single_arm_relay T d e p C s t l r ht hPair hDistinct m]
       dsimp only [H] at hInd
-      simp only [if_pos (And.intro hTime.1 hTime.2.1),hRow,hR',hInd,mul_one,one_mul,pow_succ]
+      simp only [ite_eq_left (And.intro hTime.1 hTime.2.1),hRow,hR',hInd,mul_one,pow_succ]
       dsimp only [m]
       ring
 

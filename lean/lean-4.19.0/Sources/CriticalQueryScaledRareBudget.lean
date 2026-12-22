@@ -35,7 +35,7 @@ theorem adaptive_root_payment_constant (J : ℕ) (Q N A R D : ℝ) (hR : 0<R)
   calc
     2*(J:ℝ)*Q/N = 2*(J:ℝ)*(Q/N) := by ring
     _ ≤ 2*(A*R)*(D/R) := by gcongr
-    _ = _ := by field_simp [hR.ne']; ring
+    _ = _ := by field_simp [hR.ne']
 
 #print axioms scaled_rare_budget
 #print axioms adaptive_root_payment_constant

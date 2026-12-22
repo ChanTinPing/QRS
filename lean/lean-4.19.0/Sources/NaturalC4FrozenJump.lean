@@ -26,7 +26,7 @@ private theorem prod_sub_one_of_card_le_two {E : Type*} [DecidableEq E]
   · obtain ⟨e, rfl⟩ := card_eq_one.mp h
     simp
   · obtain ⟨e, f, hef, rfl⟩ := card_eq_two.mp h
-    simp [hef, Ne.symm hef, erase_insert_of_ne]
+    simp [hef, erase_insert_of_ne]
     ring
 
 /-- At a fixed center, deleting at most two edges of a cycle gives its

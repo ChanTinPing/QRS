@@ -32,8 +32,7 @@ theorem actual_routed_child_remains_supported (ban : Finset Offer)
   | inr z => exact eager_child_supported z.2.1 z.2.2
 
 theorem list_image_to_finset_card_le {A Q : Type*} [DecidableEq A] [DecidableEq Q] (l : List A) (f : A→Q) :
-    (by classical exact (l.map f).toFinset.card)≤(by classical exact l.toFinset.card) := by
-  classical
+    (l.map f).toFinset.card ≤ l.toFinset.card := by
   have he : (l.map f).toFinset=l.toFinset.image f := by
     ext a
     simp [List.mem_map]

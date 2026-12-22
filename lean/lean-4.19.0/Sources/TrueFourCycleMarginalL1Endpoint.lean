@@ -27,8 +27,8 @@ theorem terminal_marginal_l1_from_forcing
     (show (0:ℝ)≤1 by norm_num) z Y m r g hX hM0 hM hR hg hMain hAux
   have hG (i : I) : g i*(r i-m i)=|r i-m i| := by
     by_cases hi : 0≤r i-m i
-    · simp only [g,if_pos hi,one_mul,abs_of_nonneg hi]
-    · simp only [g,if_neg hi,neg_one_mul,abs_of_neg (lt_of_not_ge hi)]
+    · simp only [g,ite_eq_left hi,one_mul,abs_of_nonneg hi]
+    · simp only [g,ite_eq_right hi,neg_one_mul,abs_of_neg (lt_of_not_ge hi)]
   simp_rw [hG] at h
   rw [abs_of_nonneg (Finset.sum_nonneg fun i _=>abs_nonneg _),mul_one] at h
   exact h

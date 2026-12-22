@@ -40,7 +40,7 @@ theorem actual_open_cone_named_dummy_exists
       change -((n:ℝ)^(-nativeC4CutA)*lowerCommonD n)≤(pool.card:ℝ)-lowerCommonD n at hRow
       linarith
     exact_mod_cast (show (1:ℝ)<pool.card by linarith)
-  obtain ⟨U,hUP,hUT⟩ := Finset.exists_ne_of_one_lt_card hCard T
+  obtain ⟨U,hUP,hUT⟩ := (Finset.one_lt_card_iff_nontrivial.mp hCard).exists_ne T
   obtain ⟨hLive,hEdge⟩ : U∈liveProposals all G ∧ e.val∈U.edges := Finset.mem_filter.mp hUP
   have hU : U∈os := (mem_trim_iff _ _ _).mpr ⟨by simpa only [suffixCatalog,Finset.mem_toList] using hLive,
     by simpa only [Finset.mem_singleton] using hUT⟩
@@ -94,7 +94,7 @@ theorem eventually_canonical_native_long_named_cfg_is_actual :
   unfold canonicalNativeLongNamedCfg
   rw [hX]
   dsimp only
-  rw [dif_pos hN]
+  rw [dite_eq_left hN]
   exact ⟨(X,Classical.choice hN),rfl,hXt⟩
 
 end

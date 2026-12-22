@@ -75,8 +75,8 @@ theorem effective_proxy_full_rim_law_physical (g : Graph) (u : GraphVertex g)
       effectiveProxyRimField g u (fun e=>offLifetimeTail (P e)) x y t := by
   by_cases h : offEndpoint u.val x.1.1≠offEndpoint u.val y.1.1 ∧
       edge (offEndpoint u.val x.1.1) (offEndpoint u.val y.1.1)∈g.toFinset
-  · simp only [effectiveProxyFullRimLaw,effectiveProxyRimField,dif_pos h]
-  · simp only [effectiveProxyFullRimLaw,effectiveProxyRimField,dif_neg h,
+  · simp only [effectiveProxyFullRimLaw,effectiveProxyRimField,dite_eq_left h]
+  · simp only [effectiveProxyFullRimLaw,effectiveProxyRimField,dite_eq_right h,
       effective_proxy_absent_rim_law_zero ht]
 
 theorem effective_proxy_full_rim_law_symmetric (g : Graph) (u : GraphVertex g)
@@ -91,14 +91,14 @@ theorem effective_proxy_full_rim_law_symmetric (g : Graph) (u : GraphVertex g)
     change (if h : a≠b ∧ edge a b∈g.toFinset then P ⟨edge a b,h.2⟩
       else effectiveProxyAbsentRimLaw)=(if h : b≠a ∧ edge b a∈g.toFinset then
         P ⟨edge b a,h.2⟩ else effectiveProxyAbsentRimLaw)
-    rw [dif_pos h,dif_pos h']
+    rw [dite_eq_left h,dite_eq_left h']
     exact congrArg P (Subtype.ext he)
   · have h' : ¬(b≠a ∧ edge b a∈g.toFinset) := fun H=>
       h ⟨Ne.symm H.1,by rw [he];exact H.2⟩
     change (if h : a≠b ∧ edge a b∈g.toFinset then P ⟨edge a b,h.2⟩
       else effectiveProxyAbsentRimLaw)=(if h : b≠a ∧ edge b a∈g.toFinset then
         P ⟨edge b a,h.2⟩ else effectiveProxyAbsentRimLaw)
-    rw [dif_neg h,dif_neg h']
+    rw [dite_eq_right h,dite_eq_right h']
 
 #print axioms effective_proxy_full_rim_law_physical
 end

@@ -2,7 +2,7 @@ module
 
 public import TrueFourCycleEffectiveSignedResourceProxyTetraLocalScalar
 public import TrueFourCycleEffectiveSignedResourceProxySourceUnits
-public import Mathlib.Analysis.SpecialFunctions.Integrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -81,7 +81,7 @@ theorem effective_proxy_tetra_one_competitor_time {D u : ℝ} (hD : 0<D) (hu : 0
     rw [effective_proxy_safe_profile_phase hD hv.1,effective_proxy_safe_profile_int hD hv.1]
     have H := effective_proxy_phase_square v
     calc
-      _ = (Real.exp v-1)/D^2*(Real.exp (2*v)*Real.exp (-v)^2) := by field_simp [hD.ne']; ring
+      _ = (Real.exp v-1)/D^2*(Real.exp (2*v)*Real.exp (-v)^2) := by field_simp [hD.ne']
       _ = _ := by rw [H,mul_one]
   simp only [Function.comp_apply]
   rw [hI,intervalIntegral.integral_div,intervalIntegral.integral_sub (Real.continuous_exp.intervalIntegrable _ _)

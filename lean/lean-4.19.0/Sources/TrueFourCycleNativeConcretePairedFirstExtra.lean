@@ -61,7 +61,7 @@ theorem all_existing_old_marks_in_paired_actual_first_extra_chart
   have hLoc := actual_old_prefix_and_declared_markers_have_local_bounds hinit seed seen D Js
     hSeen hJs old hOld markers
   have hEmpty : (extraSnapshot P seed seen []).card<1 := by
-    simp [extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   let oldMarks := availablePhysicalCutMarks P seed seen M
   have hOrd p (h : Chronology P seen p) (_hP : p<+:xs) :
       oldMarks p⊆(h.birthLog P hHost hCanon hSeed).ordinary :=
@@ -70,7 +70,7 @@ theorem all_existing_old_marks_in_paired_actual_first_extra_chart
     chronological_capped_geometry_with_exact_active_crossing P hHost seed seen xs hFullCh hCanon hN
       hSeed hPos offers a hSparse hInitial 1 oldMarks M.card
       (fun _=>Finset.card_le_card Finset.inter_subset_left) hOrd hEmpty
-      (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hExtra))
+      (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hExtra))
   let L := H₀.birthLog P hHost hCanon hSeed
   let z := visit P c o
   let p := edge (z.pivot false) (z.pivot true)

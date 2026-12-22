@@ -47,9 +47,9 @@ theorem effective_proxy_indep_overlap_abs {L : ℕ}
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun k _=>?_ )
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun l _=>?_ )
   by_cases h : L+1≤k.val+l.val
-  · simp only [if_pos h,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul]
+  · simp only [ite_eq_left h,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul]
     simp only [abs_of_nonneg ENNReal.toReal_nonneg,le_refl]
-  · simp only [if_neg h,abs_zero,le_refl]
+  · simp only [ite_eq_right h,abs_zero,le_refl]
 
 /-- Fixed physical word: preserve both signed main sectors and charge
 independent duplicated overlap by its own positive bill on each law.

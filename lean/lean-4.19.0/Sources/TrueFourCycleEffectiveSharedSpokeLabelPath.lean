@@ -30,7 +30,7 @@ theorem effective_spoke_assemble_left {I : Type*} {p q : ℕ}
       dsimp [EffectiveSpokePathLength]
       omega⟩ = effectiveConsVertex u x i := by
   unfold effectiveSpokeAssemble
-  rw [dif_pos (by have := i.isLt; dsimp; omega)]
+  rw [dite_eq_left (by have := i.isLt; dsimp; omega)]
 
 theorem effective_spoke_assemble_middle {I : Type*} {p q : ℕ}
     (u v w : I) (x : Fin p→I) (y : Fin q→I) :
@@ -55,7 +55,7 @@ theorem effective_spoke_assemble_right {I : Type*} {p q : ℕ}
     have := i.isLt
     dsimp [k,EffectiveSpokePathLength]
     omega
-  rw [effectiveSpokeAssemble,dif_neg (by omega),dif_neg (by omega)]
+  rw [effectiveSpokeAssemble,dite_eq_right (by omega),dite_eq_right (by omega)]
   simp only [Fin.rev_rev]
   rfl
 

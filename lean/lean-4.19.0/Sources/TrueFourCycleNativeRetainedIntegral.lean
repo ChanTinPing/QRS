@@ -88,7 +88,7 @@ theorem fixed_retained_private_competitor_product_integral
     ∫⁻ t in F,∏ i,failMass (a i) (fuel i) (t (slot i))
        ∂(JSP960.PriorityClockLaw.clockMeasure clockMeasure) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let key : P↪{q // assignCone a q=none} := ⟨fun p=>⟨pin p,assign_none_of_outside a _ (hPin p)⟩,
     fun _ _ h=>pin.injective (congrArg Subtype.val h)⟩
   let K : Other a→P→ℝ := fun x p=>x (key p)

@@ -69,9 +69,9 @@ theorem off_native_true_root_raw_graft_is_clean
   have hNDt := List.nodup_cons.mp hND
   have hNDs := List.nodup_cons.mp hNDt.2
   have hNDa : (s::A).Nodup := List.nodup_cons.mpr
-    ⟨fun h=>hNDs.1 (List.mem_append_left _ h),(List.nodup_append.mp hNDs.2).1⟩
+    ⟨fun h=>hNDs.1 (List.mem_append_left _ h),(List.nodup_append'.mp hNDs.2).1⟩
   have hNDb : (s::B).Nodup := List.nodup_cons.mpr
-    ⟨fun h=>hNDs.1 (List.mem_append_right _ h),(List.nodup_append.mp hNDs.2).2.1⟩
+    ⟨fun h=>hNDs.1 (List.mem_append_right _ h),(List.nodup_append'.mp hNDs.2).2.1⟩
   have hxA : x∉s::A := by
     intro h
     rcases List.mem_cons.mp h with rfl|h

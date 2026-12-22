@@ -60,7 +60,7 @@ theorem effective_native_mixed_duplicate_chart {a v : ℝ}
   refine ⟨τ,M,hM,?_⟩
   intro u S θ W F B d p
   obtain ⟨_,hCert,_,_⟩ := hData u
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hN3 : (3:ℝ)≤N := by exact_mod_cast (show 3≤N by omega)
   obtain ⟨hD1,hD2,_,_,_⟩ := native_moving_stripe_pointwise N hN i hg.1.1.1.1
   have hh : 0<h := zero_lt_one.trans_le hD1

@@ -297,7 +297,8 @@ theorem off_thin_native_fresh_word_fibre_eq (N d l r k M : ℕ) (G : Graph) (bas
     have hRoot : j.val.1=e := congrArg Prod.fst hWords
     have hLeft : j.val.2.1.1=W := congrArg (fun z : DegreeGateHostMarkedObject=>z.2.1.1) hWords
     have hRight : j.val.2.1.2=V := congrArg (fun z : DegreeGateHostMarkedObject=>z.2.1.2) hWords
-    simpa only [hRoot,hLeft,hRight,f] using hRow
+    simp only [hRoot,hLeft,hRight] at hRow
+    exact hRow
   · intro hz
     obtain ⟨hZ,hSel⟩ := off_thin_actual_complete_fresh_row_admit N d l r k M G base e W V f.1 f.2
       he hWL hVL hdL hdR hkl hkr hShort hNe hCut hW hV hf.symm (hEnd.trans hf.symm) hOne z hz

@@ -75,7 +75,7 @@ theorem actual_mixed_capped_decoded_witness
       (fun (G,M,X) => if h : G.shapeBan.card = b then some ⟨G,M,X,h⟩ else none) = some S
     rw [hCode]
     change (if h : G.shapeBan.card = b then some ⟨G,M,X,h⟩ else none) = some S
-    rw [dif_pos hSize]
+    rw [dite_eq_left hSize]
   have hE : cappedMixedEvent (g := g) (os := os) seed seen B D fallback replica C =
       {y | mixedPairCertificate (g := g) G seed M B D
           (decodeMixedJobWord G hSize fallback word) replica y} := by

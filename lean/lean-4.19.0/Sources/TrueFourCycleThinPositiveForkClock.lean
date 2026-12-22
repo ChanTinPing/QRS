@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Tactic
 @[expose] public section
@@ -33,7 +33,6 @@ private theorem off_thin_positive_fork_clock_term (u : ℕ) (S : ℝ) :
   have hFac : (0:ℝ)<(u.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos u
   rw [Nat.factorial_succ,Nat.cast_mul,pow_succ,mul_pow]
   field_simp [hFac.ne',hU.ne']
-  ring
 
 /-- The whole positive fork clock uses only the single common
 horizon exponential. This bounds absolute pricing errors without

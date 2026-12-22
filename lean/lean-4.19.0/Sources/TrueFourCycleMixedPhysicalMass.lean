@@ -2,6 +2,7 @@ module
 
 public import TrueFourCycleMixedPairReplay
 public import TrueFourCyclePaidChainMeasure
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 /-! Fixed-code mass of mixed actual pair replays on finite raw replica
@@ -76,7 +77,7 @@ theorem mixed_paired_fixed_physical_mass
     (hSlot : ∀ q, ∃ p : (ℕ × Edge) × (ℕ × Edge), q.val = .inr p ∧
       (key (slot q)).1.val = shapeBirthOffer p.2 ∧
       (key (slot q)).2 = pick q (shapeBirthOffer p.2))
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (window : Set ℝ) (hWindow : MeasurableSet window)
     (F : Set (OfferType os × Fin W → ℝ))
     (hCert : ∀ x ∈ F,

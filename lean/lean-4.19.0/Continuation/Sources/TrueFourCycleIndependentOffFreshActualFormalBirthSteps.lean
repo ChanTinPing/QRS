@@ -45,7 +45,7 @@ theorem off_fresh_actual_formal_steps_spec
     offFreshFormalEnd (0,1) steps=e ∧ offFreshFormalBirthPath (0,1) steps := by
   generalize hk : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : e=(0,1)
     · subst e
       simp [offFreshActualFormalSteps,degreeGateAncestralBirths,offFreshFormalEnd,offFreshFormalBirthPath]
@@ -54,7 +54,7 @@ theorem off_fresh_actual_formal_steps_spec
       let p := degreeGateBirthParent t
       have hp := degree_gate_tree_parent_decreases S e t ht.1 ht.2
       obtain ⟨hM,hE,hP⟩ := ih p.2 (hp.2.trans_le hk.le) p hp.1 rfl
-      rw [offFreshActualFormalSteps,dif_neg h,degreeGateAncestralBirths,dif_neg h]
+      rw [offFreshActualFormalSteps,dite_eq_right h,degreeGateAncestralBirths,dite_eq_right h]
       refine ⟨?_,?_,?_⟩
       · rw [List.map_append,hM]
         rfl

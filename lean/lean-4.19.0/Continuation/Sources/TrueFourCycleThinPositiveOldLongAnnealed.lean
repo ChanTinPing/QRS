@@ -84,7 +84,7 @@ private theorem off_thin_old_coeff_common_depth (L : ℕ) :
   filter_upwards [hAll] with N hN
   intro i hi
   have h := hN i hi
-  simpa only [D,dif_pos h] using h.choose_spec
+  simpa only [D,dite_eq_left h] using h.choose_spec
 
 /-- All-depth annealed absolute bill on the true thin accepted
 trajectory for the positive common, long old sole-alias sector. -/

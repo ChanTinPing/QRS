@@ -35,7 +35,6 @@ theorem off_long_root_actual_one_fibre_signed_sum
         from (off_native_true_root_fork_mass_scaled h hh p.1 p.2).symm]
     dsimp [n]
     field_simp [hh.ne']
-    ring
   rw [←hW,Finset.mul_sum,←Finset.sum_sub_distrib]
   simp only [hTerm]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_

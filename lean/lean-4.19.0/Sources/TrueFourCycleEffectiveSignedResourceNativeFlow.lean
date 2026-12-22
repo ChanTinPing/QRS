@@ -63,7 +63,7 @@ theorem effective_resource_native_signed_flow {a v : ℝ}
   intro W right α β hα hαβ hβ
   have hΔ : β-α≤X := (sub_le_self β hα).trans (hβ.trans hRX)
   have hFix (t : ℝ) (ht : t∈Set.Icc 0 (β-α)) :
-      ‖exp ℝ ((-t) • physicalTransition g T hw D)‖≤X := by
+      ‖exp ((-t) • physicalTransition g T hw D)‖≤X := by
     have hWindow : t≤R := ht.2.trans ((sub_le_self β hα).trans hβ)
     change t≤degreeGateNormHorizon D at hWindow
     rw [hEq] at hWindow

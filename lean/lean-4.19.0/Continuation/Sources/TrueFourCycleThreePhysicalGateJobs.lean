@@ -33,7 +33,7 @@ def threePhysicalGateSeed (g : Graph) (rims : Finset Edge) (diagonal : Edge) : F
 theorem threePhysicalGateSeed_charge (rims : Finset Edge) (diagonal : Edge)
     (hDiag : diagonal ∉ rims) :
     (threePhysicalGateSeed g rims diagonal).card = (rims ∩ g.toFinset).card + 1 := by
-  apply Finset.card_insert_of_not_mem
+  apply Finset.card_insert_of_notMem
   exact fun h=>hDiag (Finset.mem_inter.mp h).1
 
 theorem threePhysicalGateSeed_inHost (rims : Finset Edge) (diagonal : Edge)

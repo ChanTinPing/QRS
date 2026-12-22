@@ -34,7 +34,7 @@ theorem effective_native_chord_roster_negligible {A a : ℝ}
     have h5 : Tendsto (fun _ : ℕ=>(5:ℝ)) atTop (𝓝 5) := tendsto_const_nhds
     have hA' : Tendsto (fun _ : ℕ=>(2*A^3)/ε) atTop (𝓝 ((2*A^3)/ε)) := tendsto_const_nhds
     have h := (h5.mul hNinv).add (hA'.mul hL)
-    simpa only [mul_zero,add_zero] using h
+    simpa only [mul_zero,add_zero,Function.comp_apply] using h
   filter_upwards [hLimit (Iic_mem_nhds hδ),effective_growing_chord_roster_sum_mean hA ha,
     effective_t4_actual_guard_loss ha hΓ 1 (by norm_num),eventually_ge_atTop (12:ℕ)]
     with N hSmall hMean hBad hN
@@ -74,11 +74,11 @@ theorem effective_native_chord_roster_negligible {A a : ℝ}
         ((2*A^3)/ε)*((Real.log (N:ℝ))^(L+6)*(lowerCommonD N)^B*lowerCommonP N) := by
     calc
       _ = (2*(R:ℝ)*((R+3:ℕ):ℝ)^2)*(lowerCommonP N*C/ε) := by
-        field_simp [hε.ne',hN0.ne',hh0.ne']; ring
+        field_simp [hε.ne',hN0.ne',hh0.ne']
       _ ≤ (2*A^3*(Real.log (N:ℝ))^6)*(lowerCommonP N*C/ε) :=
         mul_le_mul_of_nonneg_right hGeom (by positivity)
       _ = _ := by unfold C h; rw [pow_add]; ring
-  exact (add_le_add_left hU _).trans hSmall
+  exact (add_le_add_right hU _).trans hSmall
 
 #print axioms effective_native_chord_roster_negligible
 end

@@ -24,7 +24,7 @@ theorem effective_proxy_local_aux_from_history {J : Type*} [Fintype J]
     hg hg0 hgd (continuousOn_const.mul (hX.add hY))
     (fun t ht=>mul_nonneg hf (add_nonneg (hX₀ t ht) (hY₀ t ht))) hDg hRg
   intro t ht
-  refine (hYcap t ht).trans (add_le_add_left (mul_le_mul_of_nonneg_left (H t ht) (by norm_num)) _ |>.trans_eq ?_)
+  refine (hYcap t ht).trans (add_le_add_right (mul_le_mul_of_nonneg_left (H t ht) (by norm_num)) _ |>.trans_eq ?_)
   rw [intervalIntegral.integral_const_mul]
   ring
 

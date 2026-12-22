@@ -137,7 +137,7 @@ theorem fixed_ordinary_exterior_chamber_payment
   apply le_trans ?_ hBound'
   have hMeas : MeasurableSet pay :=
     measurable_paid_chamber_of_bank read old (fun i : I=>i.2.val) (fun _=>q) oldPin
-      (measurable_pi_lambda _ (fun _=>measurable_pi_apply _)) key (fun i=>slot (src i.1)) id
+      (Measurable.of_eval (fun _=>measurable_pi_apply _)) key (fun i=>slot (src i.1)) id
   apply event_le_restricted_split_measure ν split event C pay hMeas
   intro x hx
   obtain ⟨hOld,hTime,hUnit,hRows⟩ := hEvent x hx
@@ -147,7 +147,7 @@ theorem fixed_ordinary_exterior_chamber_payment
     funext j
     by_cases hj : j∈old
     · change (if hj : j∈old then x (pin (eA ⟨j,hj⟩)) else x (pF (eK ⟨j,hj⟩)))=_
-      rw [dif_pos hj]
+      rw [dite_eq_left hj]
       obtain ⟨j',hj'⟩ := (mem_old_slots_iff ord j).mp hj
       have he : eA ⟨j,hj⟩=j' := by
         apply (oldPaymentEquiv ord).injective
@@ -156,7 +156,7 @@ theorem fixed_ordinary_exterior_chamber_payment
       rw [he,(congrArg ord.symm hj').symm.trans (ord.symm_apply_apply (.inl j'))]
       rfl
     · change (if hj : j∈old then x (pin (eA ⟨j,hj⟩)) else x (pF (eK ⟨j,hj⟩)))=_
-      rw [dif_neg hj]
+      rw [dite_eq_right hj]
       obtain ⟨j',hj'⟩ := (mem_fresh_slots_iff ord j).mp hj
       have he : eK ⟨j,hj⟩=j' := by
         apply (freshPaymentEquiv ord).injective
@@ -210,7 +210,8 @@ theorem fixed_ordinary_exterior_chamber_payment
         | inl j => exact j.1.elim
         | inr j =>
           change privateRowPass (row (.inr j)) q (x (pF (eK (freshPaymentEquiv ord j)))) _
-          simpa [eK,Function.comp_def] using hRows j)
+          simpa only [eK,Equiv.symm_apply_apply,row,c,initialFreshRows,Sum.elim_inr,Function.comp_def]
+            using hRows j)
     exact h
 
 end

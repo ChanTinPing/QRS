@@ -58,10 +58,10 @@ theorem longInjective_physical_clean_count_sandwich_window (G : Graph) (u : Grap
     by_cases H : longInjectiveEndpointClean m S v
     · have hh₀ := hC.mp H
       by_cases H' : 0<w v
-      · simp [H,H',hh₀,hPos v H',pow_pos hh]
+      · simp [H,hh₀,hPos v H',pow_pos hh]
       · have hZ : w v=0 :=
           le_antisymm (le_of_not_gt H') (longInjective_endpoint_word_nonneg K hK m _ _ _)
-        simp [H,H',hh₀,hZ]
+        simp [H,hh₀,hZ]
     · have hh₀ : ¬(Function.Injective v ∧ (∀ i,offEndpoint u.val (v i).val.val∉Old)) :=
         fun H'=>H (hC.mpr H')
       have hh₁ : ¬(Function.Injective v ∧ (∀ i,offEndpoint u.val (v i).val.val∉Old) ∧ 0<w v) :=
@@ -82,7 +82,7 @@ theorem longInjective_physical_clean_count_sandwich_window (G : Graph) (u : Grap
   exact sum_le_sum (fun v _=>by
     by_cases H : longInjectiveEndpointClean m S v
     · simp [H,w]
-    · simpa only [H,if_false] using longInjective_endpoint_word_nonneg K hK m (E x) (E z) v)
+    · simpa only [H,ite_false] using longInjective_endpoint_word_nonneg K hK m (E x) (E z) v)
 
 theorem longInjective_physical_clean_count_sandwich (G : Graph) (u : GraphVertex G)
     (hS : ∀ e∈G.toFinset,e.1<e.2) (h : ℝ) (hh : 0<h) (m q : ℕ) (hq : 2*q ≤ m+1)

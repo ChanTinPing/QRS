@@ -58,10 +58,11 @@ theorem native_four_terminal_jobs_exact
   intro n h1 h2
   rw [List.get_ofFn]
   have hn : n < 4 := hLen ▸ h1
+  change J ⟨n, hn⟩ = _
   have h3 : n=0 ∨ n=1 ∨ n=2 ∨ n=3 := by omega
   rcases h3 with rfl|rfl|rfl|rfl
   all_goals
-    simp only [J, List.get_cons_zero, List.get_cons_succ]
+    simp only [J, List.get_cons_succ]
     simp [nativeTerminalJob, fourTerminalReplica, rawReplicaPriority, nativeFin2Tape, List.get]
     funext a
     by_cases h : a.2.val=pivot <;>

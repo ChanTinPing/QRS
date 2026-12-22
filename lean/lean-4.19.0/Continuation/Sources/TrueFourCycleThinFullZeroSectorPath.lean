@@ -45,7 +45,7 @@ theorem off_thin_actual_injective_host_split
     unfold offThinRetainedSectorSelect
     rw [off_thin_original_full_zero_short_long_iff short N d L G base z h]
     cases short <;> cases p <;>
-      simp only [offThinFullZeroCell,Bool.false_eq_true,if_false,if_true,
+      simp only [offThinFullZeroCell,Bool.false_eq_true,ite_false,ite_true,
         longInjective_zero_positive_short_iff,longInjective_zero_positive_long_iff,
         longInjective_zero_empty_short_iff,longInjective_zero_empty_long_iff,
         decide_eq_false_iff_not,decide_eq_true_eq,not_lt,Nat.le_zero] <;>
@@ -245,7 +245,7 @@ private theorem off_thin_empty_short_retained_bill (r L : ℕ) (base : Offer) :
     intro i hi d hd p
     have hEx := hEach p i hi
     have hDepth : C₀ N i p≤d := (Finset.le_sup (f:=C₀ N i) (mem_univ p)).trans hd
-    exact hEx.choose_spec d (by simpa only [C₀,dif_pos hEx] using hDepth)
+    exact hEx.choose_spec d (by simpa only [C₀,dite_eq_left hEx] using hDepth)
   let K := (36*Real.exp 2+10)/Real.log 2
   have hK : 0<K := by unfold K; exact div_pos (by positivity) (Real.log_pos (by norm_num))
   have hRoom : ∀ᶠ N : ℕ in atTop,2*L≤longInjectiveMiddleLogCut N 10 := by
@@ -271,7 +271,7 @@ private theorem off_thin_empty_short_retained_bill (r L : ℕ) (base : Offer) :
     rw [offShortGuardedFiniteSum (univ : Finset I) N i P (fun p G=>|C N d G p|)]
     exact sum_le_sum (fun p _=>hPay i (mem_Ico.mp hi).2 d hd p)
   · have hAll : Tendsto (fun N=>(∑ i∈range (lowerCommonSteps N),B₀ N i)/(N:ℝ)^(3/2:ℝ)) atTop (𝓝 0) := by
-      have H := tendsto_finset_sum (s:=(univ : Finset I))
+      have H := tendsto_finsetSum (s:=(univ : Finset I))
         (fun p _=>off_thin_empty_short_bill_vanishes L p.1.val p.2.val)
       simp only [sum_const_zero] at H
       refine H.congr ?_

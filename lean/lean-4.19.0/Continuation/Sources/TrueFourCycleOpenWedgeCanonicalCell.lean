@@ -123,16 +123,16 @@ theorem eventually_actual_native_open_wedge_canonical_cell :
           apply hArg
           by_cases hi : i=0
           · subst i
-            rw [if_pos rfl]
+            rw [ite_eq_left rfl]
             apply congrArg (fun e : HostEdge V => ({e} : Finset (HostEdge V)))
             exact Subtype.ext (y.h0.trans h0.symm)
-          · rw [if_neg hi]
+          · rw [ite_eq_right hi]
             by_cases hj : i=1
             · subst i
-              rw [if_pos rfl]
+              rw [ite_eq_left rfl]
               apply congrArg (fun e : HostEdge V => ({e} : Finset (HostEdge V)))
               exact Subtype.ext (y.h1.trans h1.symm)
-            · rw [if_neg hj]
+            · rw [ite_eq_right hj]
               have hk : i=2 := by omega
               subst i
               apply congrArg (fun e : HostEdge V => ({e} : Finset (HostEdge V)))
@@ -162,8 +162,8 @@ theorem eventually_actual_native_open_wedge_canonical_cell :
           nativeOpenWedgeCanonicalExterior nativeOpenWedgeCanonicalTail
           nativeOpenWedgeFullOrdinaryLossAtPrefix nativeOpenWedgeFullNamedLossAtPrefix
         dsimp only
-        rw [if_pos hGood,dif_pos hT,if_pos ⟨hGood.1,hGood.2,hT,hv⟩,hy,if_pos hOk,
-          if_pos hGood',if_pos hGood',hw]
+        rw [ite_eq_left hGood,dite_eq_left hT,ite_eq_left ⟨hGood.1,hGood.2,hT,hv⟩,hy,ite_eq_left hOk,
+          ite_eq_left hGood',ite_eq_left hGood',hw]
         have hSum :
             (∑ p : OfferType os,∫ x,nativeOpenWedgeCellRawScore y.init T v (roots 0).val fake
               ⟨L,xs⟩ phys p q r t x ∂(PriorityClockLaw.clockMeasure clockMeasure))=
@@ -172,21 +172,21 @@ theorem eventually_actual_native_open_wedge_canonical_cell :
           simp_rw [hInv]
         dsimp only
         rw [hSum]
-        exact hMain.trans (add_le_add_right (mul_le_mul_of_nonneg_left hSplit (by norm_num : (0:ℝ) ≤ 1/2)) _)
+        exact hMain.trans (add_le_add_left (mul_le_mul_of_nonneg_left hSplit (by norm_num : (0:ℝ) ≤ 1/2)) _)
       · rw [native_open_wedge_cell_not_valid_zero n T v xs roots t h hv]
         have hE : nativeOpenWedgeCanonicalEffectiveCell n T v xs roots t h=0 := by
           unfold nativeOpenWedgeCanonicalEffectiveCell
           dsimp only
-          exact if_neg (fun he=>hv he.2.2.2)
+          exact ite_eq_right (fun he=>hv he.2.2.2)
         rw [hE,sub_zero,abs_zero]
         exact hRHS
     · unfold nativeOpenWedgeCanonicalOwnCell nativeOpenWedgeCanonicalEffectiveCell
       dsimp only
-      rw [if_pos hGood,dif_neg hT,if_neg (fun he=>hT he.2.2.1),sub_zero,abs_zero]
+      rw [ite_eq_left hGood,dite_eq_right hT,ite_eq_right (fun he=>hT he.2.2.1),sub_zero,abs_zero]
       exact hRHS
   · unfold nativeOpenWedgeCanonicalOwnCell nativeOpenWedgeCanonicalEffectiveCell
     dsimp only
-    rw [if_neg hGood,if_neg (fun he=>hGood ⟨he.1,he.2.1⟩),sub_zero,abs_zero]
+    rw [ite_eq_right hGood,ite_eq_right (fun he=>hGood ⟨he.1,he.2.1⟩),sub_zero,abs_zero]
     exact hRHS
 
 end

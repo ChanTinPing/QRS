@@ -59,12 +59,12 @@ theorem effective_shared_spoke_interior_integrand {L k l : ℕ} (h : k+l=L)
   by_cases hh : marks j<t ∧ EffectiveOrderedMarkWindow marks (k-1) (marks j) t ∧
         marks j'<s ∧ EffectiveOrderedMarkWindow (fun i=>marks i.rev) (l-1) (marks j') s
   · have hhh := And.intro (And.intro hh.1 hh.2.1) hh.2.2
-    rw [if_pos hhh,if_pos hh]
+    rw [ite_eq_left hhh,ite_eq_left hh]
     ring
   · have hhh : ¬ ((marks j<t ∧ EffectiveOrderedMarkWindow marks (k-1) (marks j) t) ∧
         marks j'<s ∧ EffectiveOrderedMarkWindow (fun i=>marks i.rev) (l-1) (marks j') s) :=
       fun hn=>hh ⟨hn.1.1,hn.1.2,hn.2⟩
-    rw [if_neg hhh,if_neg hh]
+    rw [ite_eq_right hhh,ite_eq_right hh]
 
 #print axioms effective_shared_spoke_interior_integrand
 end

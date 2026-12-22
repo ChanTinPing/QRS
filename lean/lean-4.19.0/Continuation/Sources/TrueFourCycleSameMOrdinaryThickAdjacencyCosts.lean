@@ -63,24 +63,24 @@ theorem ordinary_thick_actual_step_costs (n : ℕ) (G : Graph) (t : Offer)
   have hSub (i j : Fin n) : prefixAdjacency (removeOffer G t) i j≤W i j := by
     unfold W prefixAdjacency
     by_cases H : i≠j ∧ canonicalEdge i.val j.val∈removeOffer G t
-    · simp only [if_pos H,if_pos (show i≠j ∧ canonicalEdge i.val j.val∈G from
+    · simp only [ite_eq_left H,ite_eq_left (show i≠j ∧ canonicalEdge i.val j.val∈G from
         ⟨H.1,mem_of_mem_remove H.2⟩),le_rfl]
-    · simp only [if_neg H]
+    · simp only [ite_eq_right H]
       split <;> norm_num
   have hA (i j : Fin n) : |A i j|≤S i j := by
     by_cases hij : i=j
-    · simp only [A,signedCenter,if_pos hij,sub_self,sub_zero,abs_of_nonneg (hW i j).1,S]
+    · simp only [A,signedCenter,ite_eq_left hij,sub_self,sub_zero,abs_of_nonneg (hW i j).1,S]
       exact le_add_of_nonneg_right hp.1
     · unfold A signedCenter
-      rw [if_neg hij,sub_zero]
+      rw [ite_eq_right hij,sub_zero]
       exact (abs_sub _ _).trans_eq (by rw [abs_of_nonneg (hW i j).1,abs_of_nonneg hp.1])
   have hAfter (i j : Fin n) : |B i j|≤S i j := by
     have H : 0≤prefixAdjacency (removeOffer G t) i j := (by unfold prefixAdjacency; split <;> norm_num)
     by_cases hij : i=j
-    · simp only [B,signedCenter,if_pos hij,sub_self,sub_zero,abs_of_nonneg H,S]
+    · simp only [B,signedCenter,ite_eq_left hij,sub_self,sub_zero,abs_of_nonneg H,S]
       exact (hSub i j).trans (le_add_of_nonneg_right hp.1)
     · unfold B signedCenter
-      rw [if_neg hij,sub_zero]
+      rw [ite_eq_right hij,sub_zero]
       exact (abs_sub _ _).trans (by
         rw [abs_of_nonneg H,abs_of_nonneg (sub_nonneg.mpr hδ.2)]
         exact add_le_add (hSub i j) (sub_le_self _ hδ.1))

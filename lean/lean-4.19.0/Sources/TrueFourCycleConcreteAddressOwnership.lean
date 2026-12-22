@@ -34,7 +34,7 @@ theorem actualAddressOwner_spec {Root : Type*} {g : Graph} {os : List Offer} {B 
   have hFF : f.val ∈ faceEdges o.2.val := by rw [hef]; exact mem_faceEdges.mpr heF
   have h : ∃ e : HostEdge g, e ∈ o.1.focus ∧ e.val ∈ faceEdges o.2.val := ⟨f,hf',hFF⟩
   unfold actualAddressOwner
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hC := Classical.choose_spec h
   exact ⟨Finset.mem_map.mpr ⟨Classical.choose h,h0.1 ▸ hC.1,rfl⟩,hC.2⟩
 

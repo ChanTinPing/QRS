@@ -60,19 +60,19 @@ theorem integrate_square_via_outer_pair_events
     (integrable_const (1:ℝ)).indicator (measurableSet_toMeasurable _ _)
   have hHI : Integrable H ν :=
     (integrable_const (M^2)).indicator (measurableSet_toMeasurable _ _)
-  have hS : Integrable (fun x => ∑ p,G p x) ν := integrable_finset_sum _ (fun p _ => hGI p)
+  have hS : Integrable (fun x => ∑ p,G p x) ν := integrable_finsetSum _ (fun p _ => hGI p)
   have hG (p : I×I) : (∫ x,G p x ∂ν)=(ν (E p)).toReal := by
     dsimp only [G]
     rw [integral_indicator (measurableSet_toMeasurable _ _)]
-    simp [cover,measure_toMeasurable,Measure.real]
+    simp [Measure.real]
   have hH : (∫ x,H x ∂ν)=M^2*(ν bad).toReal := by
     dsimp only [H]
     rw [integral_indicator (measurableSet_toMeasurable _ _)]
-    simp [measure_toMeasurable,Measure.real,mul_comm]
+    simp [Measure.real,mul_comm]
   calc
     _ ≤ ∫ x,(∑ p,G p x)+H x ∂ν := integral_mono hfI (hS.add hHI) hP
     _ = _ := by
-      rw [integral_add hS hHI,integral_finset_sum _ (fun p _ => hGI p),hH]
+      rw [integral_add hS hHI,integral_finsetSum _ (fun p _ => hGI p),hH]
       exact congrArg (· + M^2*(ν bad).toReal) (Finset.sum_congr rfl (fun p _ => hG p))
 
 end

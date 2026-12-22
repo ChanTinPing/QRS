@@ -42,7 +42,9 @@ theorem staticCommon_color_radius_bad_by_markov {V : Type*} [Fintype V] [Decidab
       have he : C/N-2*T/N=(C/N-b^5)-(2*T/N-b^5) := by ring
       rw [he]
       have hh : |C/N-b^5-(2*T/N-b^5)|≤|C/N-b^5| + |2*T/N-b^5| := by
-        simpa only [sub_eq_add_neg,abs_neg] using abs_add_le (C/N-b^5) (-(2*T/N-b^5))
+        have h := abs_sub_le (C/N-b^5) 0 (2*T/N-b^5)
+        simp only [sub_zero,zero_sub,abs_neg] at h
+        exact h
       exact hh.trans_lt hFS
     have hGood : |C-2*T|<ρ*T := by
       apply (div_lt_div_iff_of_pos_right hN).mp
@@ -66,16 +68,16 @@ theorem staticCommon_color_radius_bad_by_markov {V : Type*} [Fintype V] [Decidab
   have hFS0 : 0≤F G+S G := by rw [hF,hS]; positivity
   cases hg : kept G
   · cases hb : c4ColorAtBad ρ G.1 <;> simp [hg,hb,hM]
-  · simp only [hg,Bool.not_true,Bool.false_eq_true,if_false,if_true,zero_add]
+  · simp only [hg,Bool.not_true,Bool.false_eq_true,ite_false,ite_true,zero_add]
     by_cases hc : c4ColorAtBad ρ G.1=true
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       have hG : σ*b^5≤F G+S G := le_of_not_gt (fun h=>Bool.noConfusion (hc.symm.trans (hNotBad G h)))
       have h1 : 1≤(1/(σ*b^5))*(F G+S G) := by
         have hs : (1/(σ*b^5))*(σ*b^5)=1 := by field_simp [hB.ne',hσ.ne']
         refine hs.symm.le.trans ?_
         exact mul_le_mul_of_nonneg_left hG (show 0≤1/(σ*b^5) by positivity)
       simpa only [mul_one] using mul_le_mul_of_nonneg_left h1 hM
-    · rw [if_neg hc]
+    · rw [ite_eq_right hc]
       exact mul_nonneg hM (mul_nonneg (by positivity) hFS0)
 set_option maxHeartbeats 1200000 in
 theorem actual_static_arbitrary_radius_color_budget

@@ -62,7 +62,7 @@ theorem eventually_ordinary_quarter_private_lower {a v : ℝ} (ha : 0<a)
     change 1000*X*(n:ℝ)^α+1≤P
     have hOne : 1≤(n:ℝ)^α := Real.one_le_rpow hN hα
     calc
-      _ ≤ 1000*X*(n:ℝ)^α+(n:ℝ)^α := add_le_add_left hOne _
+      _ ≤ 1000*X*(n:ℝ)^α+(n:ℝ)^α := add_le_add_right hOne _
       _ = (1000*X+1)*(n:ℝ)^α := by ring
       _ ≤ _ := hAbsA
   have hK : P≤k := by
@@ -86,7 +86,6 @@ theorem eventually_ordinary_quarter_private_lower {a v : ℝ} (ha : 0<a)
     rw [longInjective_delta_exact hn hI,←hK2,←hk2]
     unfold longInjectivePower X
     field_simp [show k≠0 by linarith]
-    ring
   have hOff : 384*longInjectiveDelta n i*Real.log (n:ℝ)*h+2*p≤P*k := by
     have H := hLogp
     rw [Real.norm_eq_abs,Real.norm_eq_abs,one_mul,abs_of_nonneg (Real.log_nonneg hN),

@@ -67,8 +67,7 @@ theorem off_thick_gram_scalar_scale
       exact mul_le_mul h3 (add_le_add hS' (hR.trans hR')) (by positivity) (by positivity)
     _ = 686*N^2*U^2/√H := by
       field_simp [hH0.ne',(Real.sqrt_pos.2 hH0).ne']
-      rw [add_mul,mul_assoc _ (√H) (√H),mul_assoc _ (√H) (√H),Real.mul_self_sqrt hH0.le]
-      ring
+      norm_num [Real.sq_sqrt hH0.le]
     _ ≤ _ := by gcongr; norm_num
 
 end

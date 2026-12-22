@@ -58,7 +58,7 @@ theorem nonincident_native_weighted_sum_bound
       Real.rpow_le_rpow_of_exponent_le hn₁ (by norm_num)
     calc
       _ ≤ (n:ℝ)^4*(6*(n:ℝ)^(-16:ℝ)) := mul_le_mul_of_nonneg_left
-        (by linarith) (by positivity)
+        (by linarith only [hM]) (by positivity)
       _ = _ := by
         ring_nf
         rw [←Real.rpow_natCast (n:ℝ) 4,←Real.rpow_add hn₀]

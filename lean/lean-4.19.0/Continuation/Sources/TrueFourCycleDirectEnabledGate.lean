@@ -26,7 +26,7 @@ theorem raw_direct_enabled_residual (S : Finset Offer) (Z : Offer) (g : Graph)
   classical
   by_cases hZ : Z∈S
   · simpa [directEnabledResidual,hZ] using actual_single_gate_residual S Z hZ g hg he ht
-  · simp [directEnabledResidual,hZ,Finset.erase_eq_of_not_mem hZ]
+  · simp [directEnabledResidual,hZ]
 
 /-- Both initially eligible or neither or exactly one, uniformly. -/
 theorem direct_two_enabled_budget (S : Finset Offer) (A B : Offer) (hne : A≠B)
@@ -42,14 +42,14 @@ theorem direct_two_enabled_budget (S : Finset Offer) (A B : Offer) (hne : A≠B)
     simpa [directEnabledResidual,Finset.mem_erase,hne,hne.symm,ha,hb,K,
       Finset.erase_right_comm] using H
   · have hA := raw_direct_enabled_residual S A g hg e heA ht
-    simpa [K,Finset.erase_eq_of_not_mem hb,
-      Finset.erase_eq_of_not_mem (show B∉S.erase A by simp [Finset.mem_erase,hb]),
+    simpa [K,Finset.erase_eq_of_notMem hb,
+      Finset.erase_eq_of_notMem (show B∉S.erase A by simp [Finset.mem_erase,hb]),
       directEnabledResidual,hb] using hA.le
   · have hB := raw_direct_enabled_residual S B g hg e heB ht
-    simpa [K,Finset.erase_eq_of_not_mem ha,
-      Finset.erase_eq_of_not_mem (show A∉S.erase B by simp [Finset.mem_erase,ha]),
+    simpa [K,Finset.erase_eq_of_notMem ha,
+      Finset.erase_eq_of_notMem (show A∉S.erase B by simp [Finset.mem_erase,ha]),
       directEnabledResidual,ha] using hB.le
-  · simp [K,Finset.erase_eq_of_not_mem ha,Finset.erase_eq_of_not_mem hb,
+  · simp [K,
       directEnabledResidual,ha,hb]
 
 end

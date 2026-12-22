@@ -48,7 +48,7 @@ theorem effective_proxy_native_long_valid_roster_reindex
   · intro v _ hv
     apply sum_eq_zero
     intro xs _
-    exact if_neg (fun h=>hv (effective_proxy_native_valid_center_in_graph h))
+    exact ite_eq_right (fun h=>hv (effective_proxy_native_valid_center_in_graph h))
 
 /-- The actual score on the finite indexed long part of the literal
 cone roster, with no external mask or graph labels introduced.
@@ -78,11 +78,11 @@ theorem effective_proxy_native_long_literals_discard (B : ℝ) :
         if (OwnedMarkedCore.cone v (k+2) xs).valid T.val g (roots T 0).val then
           |nativeConeCanonicalEffectiveCell n T.val v xs (roots T) (t T) h| else 0 := by
     by_cases hv : (OwnedMarkedCore.cone v (k+2) xs).valid T.val g (roots T 0).val
-    · rw [if_pos hv]
-    · rw [if_neg hv]
+    · rw [ite_eq_left hv]
+    · rw [ite_eq_right hv]
       unfold nativeConeCanonicalEffectiveCell
       dsimp only
-      rw [if_neg (fun hy=>hv hy.2.2),abs_zero]
+      rw [ite_eq_right (fun hy=>hv hy.2.2),abs_zero]
   rw [sum_comm]
   refine le_trans (le_of_eq ?_) (hTail K h hGood hK F hF roots t ht)
   apply sum_congr rfl

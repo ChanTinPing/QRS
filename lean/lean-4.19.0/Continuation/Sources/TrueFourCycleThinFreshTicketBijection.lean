@@ -115,7 +115,7 @@ theorem off_thin_fresh_ticket_encodes_native
     (some (degreeGateThird (edge x s) c.val.2)) (some (degreeGateThird (edge x t) c.val.2))
     I a b hIL hLong (by omega) hDepth hPair hP hQ hPL hPR hST hp hq
   have hMasks :
-      ((s::I)++[t]).Chain' (OffThinPhysicalLink G x) ∧
+      ((s::I)++[t]).IsChain (OffThinPhysicalLink G x) ∧
       (∀ (i j : ℕ) (hi : i<((s::I)++[t]).length) (hj : j<((s::I)++[t]).length), i<j →
         ¬(i=0 ∧ j=I.length+1) → ((s::I)++[t])[i]≠((s::I)++[t])[j]) ∧
       (∀ (j : ℕ) (hj : j<((s::I)++[t]).length), 0<j → j<I.length+1 → ((s::I)++[t])[j]∉B) := by
@@ -312,7 +312,6 @@ theorem off_thin_joined_arm_split_unique
     L=L' ∧ V=V' := by
   have hY : y=y' := by
     have h := congrArg (fun R : List ℕ=>R[L.length]?) hU
-    dsimp only at h
     rw [off_thin_joined_rim_centre s t y L V hR,hLen,
       off_thin_joined_rim_centre s t y' L' V' hR'] at h
     exact Option.some.inj h
@@ -325,7 +324,7 @@ theorem off_thin_joined_arm_split_unique
     rw [←hA,←hB,hDrop]
   exact ⟨(List.cons.inj hLeft).2,(List.cons.inj (List.reverse_inj.mp hTail)).2⟩
 
-private theorem off_thin_ticket_mark_unique
+theorem off_thin_ticket_mark_unique
     {N : ℕ} {G : Graph} {e : Edge} {k a b : ℕ} {hSort : ∀ f∈G.toFinset,f.1<f.2}
     (v : OffThinPositiveFreshTickets N G e k a b hSort) (z z' : DegreeGateHostMarkedObject)
     (h : OffThinPositiveFreshTicketEncodes v z) (h' : OffThinPositiveFreshTicketEncodes v z') :
@@ -340,7 +339,7 @@ private theorem off_thin_ticket_mark_unique
   have h₂ := off_thin_words_unique_from_rim _ _ _ W' U' hTraceR hTraceR'
   simpa only [←h₁,←h₂] using hZ.symm
 
-private theorem off_thin_mark_ticket_unique
+theorem off_thin_mark_ticket_unique
     {N : ℕ} {G : Graph} {e : Edge} {k a b : ℕ} {hSort : ∀ f∈G.toFinset,f.1<f.2}
     (hLong : 0<a+b) (v v' : OffThinPositiveFreshTickets N G e k a b hSort)
     (z : DegreeGateHostMarkedObject)

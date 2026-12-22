@@ -64,7 +64,7 @@ theorem effective_proxy_native_clipped (Γ : Catalog (E:=E) (T:=T))
   · exact hC
   · intro e
     unfold m Catalog.survive
-    exact (continuous_finset_prod _ (fun q _=>continuous_const.sub (hh e q))).continuousOn
+    exact (continuous_finsetProd _ (fun q _=>continuous_const.sub (hh e q))).continuousOn
   · exact fun e q=>(effective_proxy_private_history_continuous Γ hit hh e q).continuousOn
   · exact fun e q=>(effective_proxy_mixed_source_continuous Ψ e q (hΨc e q)).continuousOn
   · intro e q

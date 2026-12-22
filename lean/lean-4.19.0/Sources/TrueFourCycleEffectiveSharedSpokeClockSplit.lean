@@ -26,7 +26,7 @@ def effectiveSpokeClockEquiv {L k l : ℕ} (h : k+l=L) : Fin k ⊕ Fin l ≃ Fin
       let j : Fin L := ⟨i.val,by omega⟩
       have hj : ¬j.rev.val<k := by rw [Fin.val_rev]; dsimp [j]; omega
       change effectivePathClockToSpoke h j.rev=.inr i
-      simp only [effectivePathClockToSpoke,dif_neg hj,Fin.rev_rev]
+      simp only [effectivePathClockToSpoke,dite_eq_right hj,Fin.rev_rev]
       rfl
   right_inv i := by
     unfold effectivePathClockToSpoke

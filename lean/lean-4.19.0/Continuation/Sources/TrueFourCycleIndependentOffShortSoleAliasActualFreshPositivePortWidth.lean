@@ -54,7 +54,7 @@ theorem off_short_actual_fresh_positive_ports_count
       (∑ q∈offShortAliasFixedLiveWheelBank N u shared,
         hostSeedIndicator (offShortAliasFixedSeed N u shared q) G)=(K.card:ℝ) := by
     unfold K
-    simp only [Finset.card_eq_sum_ones,Nat.cast_sum,Nat.cast_one,Finset.sum_filter]
+    simp only [Finset.card_eq_sum_ones,Nat.cast_sum,Finset.sum_filter]
     apply Finset.sum_congr rfl
     intro q _
     simp [hostSeedIndicator,Finset.subset_iff,apply_ite]

@@ -50,7 +50,7 @@ theorem off_short_alias_joined_has_actual_edges
     | nil => simp [hRev] at hHead
     | cons a A =>
       have ha : a=y := by simpa [hRev] using hHead
-      simp [hRev,ha]
+      simp [ha]
   unfold offShortAliasJoinedRim
   rw [off_short_alias_rim_path_append_at_last _ _ y hL,hh,off_short_alias_rim_path_reverse]
 

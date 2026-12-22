@@ -18,7 +18,9 @@ def forwardMergeDedup (p : Offer→ℝ) : List Offer→List Offer→List (Forwar
     else if p b<p a then (.right,b)::forwardMergeDedup p (a::A) B
     else (.both,a)::forwardMergeDedup p A B
 termination_by A B => A.length+B.length
-decreasing_by all_goals simp <;> omega
+decreasing_by
+  all_goals simp
+  omega
 
 theorem marked_all_left (L : List Offer) :
     forwardLeftProjection (L.map (Prod.mk .left))=L ∧

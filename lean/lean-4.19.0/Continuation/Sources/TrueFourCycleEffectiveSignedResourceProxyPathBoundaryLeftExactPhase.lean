@@ -32,7 +32,7 @@ theorem effective_proxy_left_empty_spoke_phase_exact {p : ℕ}
           (offLifetimeTail (ν (.inl (Fin.last (p+1)))) t*effectiveArmOrderedConvolution W x U)*
           effectiveLinkPhaseRate D x := by
   intro φ t W
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let w := effectiveSpokeRightStep (show p≤p+1 by omega) ν
   let m := ν (.inl 0)
   let r := ν (.inr 0)
@@ -55,7 +55,7 @@ theorem effective_proxy_left_empty_spoke_phase_exact {p : ℕ}
         unfold clockMeasure at hArm
         rw [hArm.2]
         by_cases ha : a<t
-        · simp only [effectiveLeftEmptySpokeCenter,if_pos ha,A,w,m,r,b]
+        · simp only [effectiveLeftEmptySpokeCenter,ite_eq_left ha,A,w,m,r,b]
           have hSwap : effectivePathSpokeCov (ν (.inl 0)) s a =
               effectivePathSpokeCov (ν (.inl 0)) a s := by
             simp [effectivePathSpokeCov,max_comm,min_comm]

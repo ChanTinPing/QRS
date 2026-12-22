@@ -23,7 +23,7 @@ theorem effective_proxy_label_right_step_reverse {L k : ℕ} (hk : k≤L)
   intro j
   have hAt : (i.castLE hk).succ.rev=j.castSucc := by
     apply Fin.ext
-    simp only [j,Fin.val_rev,Fin.val_succ,Fin.coe_castSucc]
+    simp only [j,Fin.val_rev,Fin.val_succ,Fin.val_castSucc]
     omega
   unfold effectiveSpokeRightStep
   dsimp only

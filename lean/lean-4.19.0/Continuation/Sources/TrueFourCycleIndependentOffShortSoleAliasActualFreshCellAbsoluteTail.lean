@@ -57,7 +57,7 @@ theorem off_short_fresh_actual_roster_root (N d L B a b : ℕ) (G : Graph)
   have hk' := (off_short_fresh_actual_selected_keys N d k' L B a b G base shared z (mem_filter.mp hz').1).2
   exact hne (by omega)
 
-private def offShortFreshDepthReady (L B N i a b D : ℕ) : Prop :=
+def offShortFreshDepthReady (L B N i a b D : ℕ) : Prop :=
   ∀ d≥D+offShortReleaseCutoff L N+1,∀ (base : Offer) (shared : Bool) (dial : ℝ),
     dial∈Icc (0:ℝ) 1 →
     guardedHostMean (physicalCompleteOffers N) (offShortReleaseGood N)
@@ -108,9 +108,9 @@ theorem off_short_fresh_actual_cell_absolute_tail
     let A := offShortFreshActualRoster N d L B a.val b.val G base shared
     change Continuous (fun dial =>
       offNativeRetainedDialScore N d G A (offShortReleaseActualGradient N base G) dial)
-    simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-      ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-        (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1))
+    simp only [offNativeRetainedDialScore,mul_div_assoc]
+    exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+      (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1)
   · filter_upwards [off_short_fresh_actual_root_row_stopped L B a.val b.val ha hb,
       off_short_release_actual_gradient_bound,off_short_release_deep_guard_live_lower,
       off_short_release_actual_harmonic_grid,off_fresh_short_deep_gradient_parameters hv hv5,
@@ -162,7 +162,7 @@ theorem off_short_fresh_actual_cell_absolute_tail
       have hs := Finset.le_sup (f:=fun (ab : Fin (L+1)×Fin (L+1))=>
         if h : ∃ D,offShortFreshDepthReady L B N i ab.1.val ab.2.val D then Classical.choose h else 0)
         (Finset.mem_univ (a,b))
-      simpa only [dif_pos hReady] using hs
+      simpa only [dite_eq_left hReady] using hs
     have hWidth := Classical.choose_spec hReady d hd base shared dial hdial
     have hc : 0≤C N i := by unfold C offShortReleaseGradientBound bflSignedWeight; positivity
     have hm : 0<M N i := by

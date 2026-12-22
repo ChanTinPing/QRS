@@ -18,7 +18,7 @@ variable {g : Graph} {os : List Offer} {L : ℕ}
 
 theorem cone_nonfinal_ordinal_has_its_shift
     (dir : Bool) (ord : List (Fin L))
-    (hCh : ord.Chain' (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1))
+    (hCh : ord.IsChain (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1))
     {i : Fin L} (hi : i∈ord.dropLast) :
     ∃ k∈ord,(k.val : ℤ)=coneIncomingMarkIndex dir i := by
   induction ord with
@@ -27,11 +27,11 @@ theorem cone_nonfinal_ordinal_has_its_shift
     cases rest with
     | nil => simp at hi
     | cons b bs =>
-      obtain ⟨hAB,hTail⟩ := List.chain'_cons.mp hCh
-      simp only [List.dropLast_cons₂,List.mem_cons] at hi
+      obtain ⟨hAB,hTail⟩ := List.isChain_cons_cons.mp hCh
+      simp only [List.dropLast_cons_cons,List.mem_cons] at hi
       rcases hi with rfl|hI
       · refine ⟨b,by simp,?_⟩
-        cases dir <;> simp only [coneIncomingMarkIndex,Bool.false_eq_true,if_true,if_false] at hAB ⊢ <;> omega
+        cases dir <;> simp only [coneIncomingMarkIndex,Bool.false_eq_true,ite_true,ite_false] at hAB ⊢ <;> omega
       · obtain ⟨k,hK,hEq⟩ := ih hTail hI
         exact ⟨k,List.mem_cons_of_mem _ hK,hEq⟩
 
@@ -46,10 +46,10 @@ theorem actual_paying_cone_gate_has_shifted_index
   have hQ : (P.data c).focus⊆coneIncomingCharge v vs dir i := hF ▸ Finset.Subset.rfl
   cases dir
   · have h := (native_cone_next_gate_backward P v vs hv τ hτ ho i k hP hK hQ).1
-    simp only [coneIncomingMarkIndex,Bool.false_eq_true,if_false]
+    simp only [coneIncomingMarkIndex,Bool.false_eq_true,ite_false]
     omega
   · have h := (native_cone_next_gate_forward P v vs hv τ hτ ho i k hP hK hQ).1
-    simp only [coneIncomingMarkIndex,if_true]
+    simp only [coneIncomingMarkIndex,ite_true]
     omega
 
 set_option maxHeartbeats 2700000 in

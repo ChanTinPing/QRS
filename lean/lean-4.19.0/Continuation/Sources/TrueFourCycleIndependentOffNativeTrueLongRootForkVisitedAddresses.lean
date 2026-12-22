@@ -76,7 +76,7 @@ theorem off_native_clean_root_visited_addresses
             hNotRim u (hEq ▸ mem_insert_self _ _)
           exact ⟨fun h=>False.elim (hNo s h),fun u _ h=>False.elim (hNo u h)⟩
       · have hEnd : degreeGateWordEnd (edge x s) ((q,edge x y)::P)=degreeGateWordEnd (edge x y) P := by
-          simpa using degree_gate_word_end_append (edge x s) [(q,edge x y)] P
+          exact degree_gate_word_end_append (edge x s) [(q,edge x y)] P
         rw [hEnd]
         constructor
         · intro h

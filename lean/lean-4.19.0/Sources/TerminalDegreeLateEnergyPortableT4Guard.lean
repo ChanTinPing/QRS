@@ -22,15 +22,14 @@ theorem late_degree_reciprocal_actual_stripe_tail (M : ℕ) (hM : 3≤M) (q : �
   have hUp : 1/(M:ℝ)≤1/3 := one_div_le_one_div_of_le (by norm_num) h3
   have A (c : ℝ) (hc : c≠0) : 1/(c*(M:ℝ))=(1/(M:ℝ))/c := by
     field_simp
-    ring
   apply eventually_portableBFL_unconditional_from_physical M
     (γ':=(1/(24*(M:ℝ)))/2) (a:=(1/(96*(M:ℝ)))) (η:=(1/(96*(M:ℝ))))
     (ηD:=(1/(96*(M:ℝ)))) (ηS:=(1/(96*(M:ℝ)))) (ε:=1/(6*(M:ℝ)))
     (bPow:=1/(6*(M:ℝ)))
   case hPhys =>
     apply eventually_bflRole_portable_closed_physical_drift M
-    all_goals first | exact hM | exact le_rfl | (linarith only [hUp]) | positivity | (try simp only [A 2 (by norm_num), A 12 (by norm_num), A 6 (by norm_num), A 24 (by norm_num), A 96 (by norm_num)]; simp only [div_eq_mul_inv] at *; linarith only [hZ,hUp])
-  all_goals first | exact hq | first | exact hM | exact le_rfl | (linarith only [hUp]) | positivity | (try simp only [A 2 (by norm_num), A 12 (by norm_num), A 6 (by norm_num), A 24 (by norm_num), A 96 (by norm_num)]; simp only [div_eq_mul_inv] at *; linarith only [hZ,hUp])
+    all_goals first | exact hM | exact le_rfl | (linarith only [hUp]) | positivity | (simp only [A 24 (by norm_num), A 96 (by norm_num)]; simp only [div_eq_mul_inv] at *; linarith only [hZ,hUp])
+  all_goals first | exact hq | first | exact hM | exact le_rfl | (linarith only [hUp]) | positivity | (simp only [A 2 (by norm_num), A 12 (by norm_num), A 6 (by norm_num), A 24 (by norm_num), A 96 (by norm_num)]; simp only [div_eq_mul_inv] at *; linarith only [hZ,hUp])
 
 theorem late_degree_reciprocal_actual_full_guard_tail (M j : ℕ) (hM : 3≤M) (q : ℝ) (hq : 0≤q) :
     ∀ᶠ n : ℕ in atTop,
@@ -44,7 +43,6 @@ theorem late_degree_reciprocal_actual_full_guard_tail (M j : ℕ) (hM : 3≤M) (
   have hUp : 1/(M:ℝ)≤1/3 := one_div_le_one_div_of_le (by norm_num) h3
   have A (c : ℝ) (hc : c≠0) : 1/(c*(M:ℝ))=(1/(M:ℝ))/c := by
     field_simp
-    ring
   have A96 := A 96 (by norm_num)
   have A24 := A 24 (by norm_num)
   have hGuard := eventually_portable_terminal_guard_from_strips (1/(M:ℝ)) (1/(96*(M:ℝ)))

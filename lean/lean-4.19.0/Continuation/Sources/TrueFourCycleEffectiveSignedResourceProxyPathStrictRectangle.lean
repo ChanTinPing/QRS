@@ -22,7 +22,7 @@ theorem effective_proxy_strict_clock_rectangle
       apply intervalIntegral.integral_congr
       intro a _
       by_cases ha : a<t
-      · simp only [ha,true_and,if_true]
+      · simp only [ha,true_and,ite_true]
         rw [←intervalIntegral.integral_of_le (by norm_num : (0:ℝ)≤1)]
         exact effective_proxy_tetra_strict_mark_clip (F a) hs
       · simp [ha]

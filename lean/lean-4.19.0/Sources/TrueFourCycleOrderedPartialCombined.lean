@@ -40,7 +40,7 @@ theorem fixed_ordered_prefix_suffix_with_skips
   · have hPay : (1:ℝ≥0∞)≤K^skip.card * ∏ j∈skip,weightENN D (x j) := by
       rw [←Finset.prod_const,←Finset.prod_mul_distrib]
       simpa only [Finset.prod_const_one] using
-        (Finset.prod_le_prod' (s:=skip) (f:=fun _=>(1:ℝ≥0∞))
+        (Finset.prod_le_prod (s:=skip) (f:=fun _=>(1:ℝ≥0∞))
           (fun j _=>paid_weight_omitted_cost D hD.le (hU j)))
     have hSplit : (∏ j∈skip,weightENN D (x j)) *
         (∏ j∈old,weightENN D (x j)) * (∏ j∈fresh,weightENN D (x j)) =
@@ -54,11 +54,11 @@ theorem fixed_ordered_prefix_suffix_with_skips
         mul_le_mul' (hOld x hX hU) (hNew x hX hU)
       _ ≤ ((β₀*(∏ j∈old,weightENN D (x j))) * (β₁*(∏ j∈fresh,weightENN D (x j)))) *
         (K^skip.card * ∏ j∈skip,weightENN D (x j)) := by
-          simpa only [mul_one] using mul_le_mul_left' hPay
+          simpa only [mul_one] using mul_le_mul_right hPay
             ((β₀*(∏ j∈old,weightENN D (x j))) * (β₁*(∏ j∈fresh,weightENN D (x j))))
       _ = _ := by rw [←hSplit]; ac_rfl
   · rw [hBox x hU,measure_empty]
-    exact zero_le _
+    exact zero_le
 
 end
 end JSP960.TrueFourCycle

@@ -16,7 +16,7 @@ theorem integrated_nonincident_cutoff_bound (f : ℝ→ℝ) (B : ℝ)
     (hf : IntegrableOn f (Ioc (0:ℝ) 1)) (h : ∀ s∈Ioc (0:ℝ) 1,f s≤B) :
     (∫ s in Ioc (0:ℝ) 1,f s)≤B := by
   have hB : IntegrableOn (fun _ : ℝ=>B) (Ioc (0:ℝ) 1) := by
-    exact integrableOn_const.mpr (Or.inr measure_Ioc_lt_top)
+    exact integrableOn_const measure_Ioc_lt_top.ne
   refine (setIntegral_mono_on hf hB measurableSet_Ioc h).trans_eq ?_
   simp [Measure.real]
 

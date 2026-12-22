@@ -129,7 +129,7 @@ theorem native_four_terminal_overflow_against_prefix
   have hMeasure := measure_mono (μ:=clock h) hSub
   change PriorityClockLaw.clockMeasure clockMeasure (A h)≤_ at hMeasure
   rw [nativeFin2Tape_measure_preimage] at hMeasure
-  letI : IsProbabilityMeasure (clock' h) := by unfold clock' PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure (clock' h) := by unfold clock' PriorityClockLaw.clockMeasure; infer_instance
   exact ENNReal.toReal_mono (measure_ne_top (clock' h) (A' h)) hMeasure
 
 end

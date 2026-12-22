@@ -24,11 +24,11 @@ theorem AnnotatedProgram.markerGuard_run_is_prefix
   | stop _ => simp [stopAtMarkerGuard,run]
   | emit e P ih =>
     cases hg : guard pre e
-    · simpa only [stopAtMarkerGuard,hg,if_false,Bool.false_eq_true,run,List.prefix_cons_inj] using ih (pre++[e])
+    · simpa only [stopAtMarkerGuard,hg,ite_false,Bool.false_eq_true,run,List.prefix_cons_inj] using ih (pre++[e])
     · simp [stopAtMarkerGuard,hg,run]
   | ask q e P ih =>
     cases hg : guard pre e
-    · simpa only [stopAtMarkerGuard,hg,if_false,Bool.false_eq_true,run,List.prefix_cons_inj] using ih (get q) (pre++[e])
+    · simpa only [stopAtMarkerGuard,hg,ite_false,Bool.false_eq_true,run,List.prefix_cons_inj] using ih (get q) (pre++[e])
     · simp [stopAtMarkerGuard,hg,run]
 
 def sequenceGuard (good : List E→Prop) [DecidablePred good] (pre : List E) (e : E) : Bool :=
@@ -48,7 +48,7 @@ theorem AnnotatedProgram.markerGuard_all_available_prefixes_good
     · cases xs with
       | nil => simpa using hStart
       | cons x xs =>
-        simp only [sequenceGuard,stopAtMarkerGuard,h,not_true_eq_false,decide_false,if_false,
+        simp only [sequenceGuard,stopAtMarkerGuard,h,not_true_eq_false,decide_false,ite_false,
           Bool.false_eq_true,run,List.cons_prefix_cons] at hPref
         obtain ⟨he,hp⟩ := hPref
         subst x
@@ -60,7 +60,7 @@ theorem AnnotatedProgram.markerGuard_all_available_prefixes_good
     · cases xs with
       | nil => simpa using hStart
       | cons x xs =>
-        simp only [sequenceGuard,stopAtMarkerGuard,h,not_true_eq_false,decide_false,if_false,
+        simp only [sequenceGuard,stopAtMarkerGuard,h,not_true_eq_false,decide_false,ite_false,
           Bool.false_eq_true,run,List.cons_prefix_cons] at hPref
         obtain ⟨he,hp⟩ := hPref
         subst x
@@ -76,11 +76,11 @@ theorem AnnotatedProgram.AllAsks.markerGuard
   | stop => trivial
   | emit e P ih =>
     cases hg : guard pre e
-    · simpa only [stopAtMarkerGuard,hg,if_false,Bool.false_eq_true,AllAsks] using ih h (pre++[e])
+    · simpa only [stopAtMarkerGuard,hg,ite_false,Bool.false_eq_true,AllAsks] using ih h (pre++[e])
     · simp [stopAtMarkerGuard,hg,AllAsks]
   | ask q e P ih =>
     cases hg : guard pre e
-    · simp only [stopAtMarkerGuard,hg,if_false,Bool.false_eq_true,AllAsks]
+    · simp only [stopAtMarkerGuard,hg,ite_false,Bool.false_eq_true,AllAsks]
       exact ⟨h.1,fun v=>ih v (h.2 v) (pre++[e])⟩
     · simp [stopAtMarkerGuard,hg,AllAsks]
 
@@ -117,7 +117,7 @@ theorem actual_scoped_owner_cannot_stop_before_geometry
     (by simp) p q d e he
   have hOld := first_marker_alias_is_old (scopedReplayClockPhysical ban) x V p q d e he
   have hClean0 : good [] := by
-    simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hCl : good xs := by
     simpa only [List.nil_append] using
       U.markerGuard_all_available_prefixes_good good x [] hClean0 hXS

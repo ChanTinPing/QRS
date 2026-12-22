@@ -197,7 +197,7 @@ theorem matched_ordinary_exterior_chart_mass
       · have hE : F phase∩{y | StrictMono (C phase y∘ord.symm)}=∅ := by
           rw [Set.not_nonempty_iff_eq_empty.mp hF,Set.empty_inter]
         rw [hE,measure_empty]
-        exact zero_le _)
+        exact zero_le)
   have hPhase : Fintype.card Phase=Js.length^M.card := decoded_old_phase_plan_count M Js.length
   simpa only [bnd,d,Fintype.card_coe,hPhase,Nat.cast_pow] using hSum
 

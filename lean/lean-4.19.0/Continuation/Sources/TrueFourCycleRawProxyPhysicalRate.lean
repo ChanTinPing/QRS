@@ -51,12 +51,13 @@ theorem raw_proxy_physical_profile_integral {D u : ℝ} (hD : 0≤D) (hu : u∈I
   have hA (t : ℝ) (ht : t∈Icc (0:ℝ) u) : 0<1+2*D*t := by
     nlinarith only [mul_nonneg hD ht.1]
   have hLin (t : ℝ) : HasDerivAt (fun s=>1+2*D*s) (2*D) t := by
-    simpa only [mul_one] using ((hasDerivAt_id t).const_mul (2*D)).const_add 1
+    simpa only [mul_one] using ((hasDerivAt_id' t).const_mul (2*D)).const_add 1
   have hDiff (t : ℝ) (ht : t∈Icc (0:ℝ) u) : HasDerivAt A (D*rawProxyPhysicalProfile D t^2) t := by
     have d := (((Real.hasDerivAt_log (hA t ht).ne').comp t (hLin t)).div_const 2)
     rw [raw_proxy_physical_profile_square hD ⟨ht.1,ht.2.trans hu.2⟩]
-    convert d using 1
-    ring
+    have hFactor : D*(1+2*D*t)⁻¹=(1+2*D*t)⁻¹*(2*D)/2 := by ring
+    rw [hFactor]
+    exact d
   have hJ := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hu.1
     (show ContinuousOn A (Icc (0:ℝ) u) from fun t ht=>(hDiff t ht).continuousAt.continuousWithinAt)
     (fun t ht=>hDiff t (Ioo_subset_Icc_self ht))

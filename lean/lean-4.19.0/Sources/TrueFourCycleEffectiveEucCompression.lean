@@ -1,6 +1,9 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.NormNum
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -32,7 +35,7 @@ theorem effective_euc_zero_fill_norm (p : I→Prop) [DecidablePred p]
   congr 1
   rw [←Fintype.sum_subtype_add_sum_subtype p]
   have hZ (i : {i // ¬p i}) : effectiveEucZeroFill p x i=0 := by
-    rw [effectiveEucZeroFill_apply,dif_neg i.property]
+    rw [effectiveEucZeroFill_apply,dite_eq_right i.property]
   rw [show (∑ i : {i // ¬p i}, ‖effectiveEucZeroFill p x i‖^2)=0 by apply sum_eq_zero; intro j _; rw [hZ j]; norm_num]
   simp [effectiveEucZeroFill_apply,Subtype.property]
 
@@ -58,7 +61,7 @@ theorem effective_euc_compressed_coordinates (p : I→Prop) [DecidablePred p]
     effectiveEucRestrict p (T (effectiveEucZeroFill p x)) i=∑ j : Subtype p,A i j*x j := by
   rw [effectiveEucRestrict_apply,hA,←Fintype.sum_subtype_add_sum_subtype p]
   have hZ (j : {j // ¬p j}) : effectiveEucZeroFill p x j=0 := by
-    rw [effectiveEucZeroFill_apply,dif_neg j.property]
+    rw [effectiveEucZeroFill_apply,dite_eq_right j.property]
   rw [show (∑ j : {j // ¬p j}, A i j*effectiveEucZeroFill p x j)=0 by apply sum_eq_zero; intro j _; rw [hZ j,mul_zero]]
   simp [effectiveEucZeroFill_apply,Subtype.property]
 

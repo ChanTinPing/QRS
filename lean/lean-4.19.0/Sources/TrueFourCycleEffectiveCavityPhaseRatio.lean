@@ -52,7 +52,7 @@ theorem effective_cavity_phase_ratio_close (C : Catalog (E:=E) (T:=T)) (τ : T)
     have hP : (degreeGateSignedRootJet (if τ∈C.offers e then 1 else 0) s Z).v 0 =
         Real.exp (-s) * Real.exp (Z.v 0) := by
       simp [degreeGateSignedRootJet,DegreeGateParameterJet.const,DegreeGateParameterJet.mul,
-        degreeGateParameterAffineExp,DegreeGateParameterJet.affine,DegreeGateParameterJet.exp,Real.exp_add]
+        degreeGateParameterAffineExp,DegreeGateParameterJet.affine,DegreeGateParameterJet.exp]
     have hClamp : degreeGateWindowClamp H s=s := by
       unfold degreeGateWindowClamp
       rw [max_eq_right hs.1.le,min_eq_right hs.2.le]

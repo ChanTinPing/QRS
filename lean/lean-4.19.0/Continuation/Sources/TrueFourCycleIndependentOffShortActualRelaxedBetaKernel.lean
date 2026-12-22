@@ -30,7 +30,7 @@ theorem off_short_actual_relaxed_port_beta_kernel
         (h⁻¹^(a+b+1)*(-1:ℝ)^(a+b)*((a+b).choose a:ℝ)*offFreshDividedPower (a+b) u)) := by
   intro T hw f S q
   rw [off_short_actual_relaxed_port_power_sum N d a b J G e p h hh]
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _

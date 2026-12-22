@@ -36,7 +36,7 @@ theorem literal_open_wedge_small_capacity_invariant
       openWedgeRawSmall hi seed seen phys p q r t := by
   ext x
   unfold openWedgeRawSmall
-  simp only [Set.mem_setOf_eq,true_raw_six_extra_ignores_capacity hi b hb q phys p r t x seed seen]
+  simp only [Set.mem_ofPred_eq,true_raw_six_extra_ignores_capacity hi b hb q phys p r t x seed seen]
 
 end
 end JSP960.TrueFourCycle

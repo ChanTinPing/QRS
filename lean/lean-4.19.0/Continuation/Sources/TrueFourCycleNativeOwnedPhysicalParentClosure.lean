@@ -50,8 +50,8 @@ theorem known_clean_preplant_is_original_parent_closed
     rcases Finset.mem_insert.mp hy with h0|h1
     · exact h0.symm ▸ hEnds false
     · exact (Finset.mem_singleton.mp h1).symm ▸ hEnds true
-  · rw [BirthLog.backSlots,dif_neg he] at hy
-    exact (Finset.not_mem_empty _ hy).elim
+  · rw [BirthLog.backSlots,dite_eq_right he] at hy
+    exact (Finset.notMem_empty _ hy).elim
 
 end
 end JSP960.TrueFourCycle

@@ -50,14 +50,14 @@ theorem degree_gate_physical_weighted_first_force (g : Graph) (T : Finset Offer)
     have heL : e.val≠l.val := fun hh=>H.2.1 (Subtype.ext hh)
     have heR : e.val≠r.val := fun hh=>H.2.2.1 (Subtype.ext hh)
     have hLR : l.val≠r.val := fun hh=>H.2.2.2 (Subtype.ext hh)
-    have hZe (i : CutEdge g) : z i.val=(Z i).v 0 := dif_pos i.property
-    have hJe (i : CutEdge g) : J i.val=(Z i).d 0 := dif_pos i.property
+    have hZe (i : CutEdge g) : z i.val=(Z i).v 0 := dite_eq_left i.property
+    have hJe (i : CutEdge g) : J i.val=(Z i).d 0 := dite_eq_left i.property
     have hYe (i : CutEdge g) : y i.val q.val=(Y i q).v 0 := by
       dsimp [y,degreeGateLiftCutFace,degreeGateLiftCutEdge]
-      rw [dif_pos i.property,dif_pos q.property]
+      rw [ite_eq_left i.property,ite_eq_left q.property]
     have hDe (i : CutEdge g) : D i.val q.val=degreeGateLogDenomD (Y i q).v (Y i q).d 0 := by
       dsimp [D,degreeGateLiftCutFace,degreeGateLiftCutEdge]
-      rw [dif_pos i.property,dif_pos q.property]
+      rw [ite_eq_left i.property,ite_eq_left q.property]
     have hV : Real.exp ((C.degreeGateParameterFaceExponent Z Y e q).v 0)=b e.val*W q.val := by
       dsimp only [W,b]
       rw [←Real.exp_add,H.1,sum_insert (by simp [heL,heR]),sum_insert (by simp [hLR]),sum_singleton,
@@ -82,7 +82,8 @@ theorem degree_gate_physical_weighted_first_force (g : Graph) (T : Finset Offer)
   simp only [mul_assoc,←mul_sum]
   have H := degree_gate_native_weighted_first_force_algebra g T hw τ.val τ.property h W b J D e.val
   convert H using 1
-  all_goals (dsimp only [A]; ring)
+  all_goals try dsimp only [A]
+  all_goals ring
 
 #print axioms degree_gate_physical_weighted_first_force
 end

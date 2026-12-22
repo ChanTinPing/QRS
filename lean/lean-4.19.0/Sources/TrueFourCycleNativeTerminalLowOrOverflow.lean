@@ -43,7 +43,7 @@ theorem separated_terminal_seen_ge_three {g : Graph} (e f : HostEdge g)
     · simp [p,terminalSeen]
     · simp [q,terminalSeen]
   have hC := Finset.card_le_card hSub
-  simpa [Finset.card_insert_of_not_mem,hzp,hzq,hep.ne] using hC
+  simpa [Finset.card_insert_of_notMem,hzp,hzq,hep.ne] using hC
 
 theorem native_forward_raw_selected {os : List Offer} {d : ℕ}
     (label : Fin d ≃ OfferType os) (i : Fin d) (r : OfferType os×Bool→ℝ) (b : Bool) :

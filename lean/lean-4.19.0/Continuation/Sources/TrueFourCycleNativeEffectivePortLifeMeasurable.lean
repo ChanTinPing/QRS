@@ -61,7 +61,7 @@ theorem measurable_effective_port_life_on_block
   · have hEq : effectivePortLifeOnBlock (os:=os) (B:=B) ban e d ⁻¹' Iic t =
         ⋃ (a : ↥pool),live a.val ∩ {f : O→ℝ | f a.val≤t} := by
       ext f
-      simp only [Set.mem_preimage,Set.mem_Iic,mem_iUnion,mem_inter_iff,mem_setOf_eq,Subtype.exists]
+      simp only [Set.mem_preimage,Set.mem_Iic,mem_iUnion,mem_inter_iff,Subtype.exists]
       change (insert 2 (times f)).min' (Finset.insert_nonempty _ _)≤t ↔ _
       constructor
       · intro h

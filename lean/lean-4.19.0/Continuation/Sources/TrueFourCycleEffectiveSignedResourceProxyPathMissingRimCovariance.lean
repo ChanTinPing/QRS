@@ -59,8 +59,8 @@ theorem effective_proxy_missing_rim_covariance_zero
         ((P (EffectiveLeftProbeEvent k.val t)).toReal*
           (P (EffectiveRightProbeEvent l.val s)).toReal) else 0)=0 := by
     by_cases hh : L+1≤k.val+l.val
-    · rw [if_pos hh,hProd _ _ (by omega),mul_zero]
-    · rw [if_neg hh]
+    · rw [ite_eq_left hh,hProd _ _ (by omega),mul_zero]
+    · rw [ite_eq_right hh]
   change (-1:ℝ)^L*(∑ k,_) + (-1:ℝ)^(L+1)*(∑ k,_) -
     (∑ k : Fin (L+1),∑ l : Fin (L+1),_) = 0
   dsimp only [P] at hSpoke hShared hOverlap

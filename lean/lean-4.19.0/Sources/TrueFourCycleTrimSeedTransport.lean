@@ -46,8 +46,8 @@ theorem trimSeedAncestor_lifts_actual_registry {m : ℕ} (L : BirthLog m) (R : �
     have hPar : L.resourceParent b = some c := hSame.symm.trans hPa
     exact ⟨hSub h.1,hSub h.2.1,h.2.2.1,h.2.2.2.1,hPar⟩
   refine ⟨Finset.mem_union_left _ ha.1,L.ordinaryWithin ((trimBirthLog_ordinary_iff L R e).mp he).1,
-    Finset.not_mem_empty _,?_⟩
-  exact ha.2.mono hMono
+    Finset.notMem_empty _,?_⟩
+  exact Relation.ReflTransGen.mono hMono e a ha.2
 
 theorem actual_exceptional_ordinary_contact_has_trim_seed {m : ℕ}
     (L : BirthLog m) {T : Offer} {x y : ℕ}

@@ -1,7 +1,14 @@
 module
 
 -- Source-only. Positive factorial cost, after real paths have been quotiented by words.
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.GCongr
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -26,7 +33,7 @@ theorem adjacent_open_positive_word_length_tail
       (if m ≤ i+j+k then (A^i/(i.factorial:ℝ))*(B^j/(j.factorial:ℝ))*
         (C^k/((k.factorial:ℝ)^2)) else 0)≤θ*(f i*g j*h k) := by
     by_cases hm : m ≤ i+j+k
-    · rw [if_pos hm]
+    · rw [ite_eq_left hm]
       have hf : (1:ℝ)≤(k.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos k
       have hf₀ : (0:ℝ)<(k.factorial:ℝ) := zero_lt_one.trans_le hf
       have hpow : (2:ℝ)^m≤(2:ℝ)^(i+j+k) := pow_le_pow_right₀ (by norm_num) hm
@@ -45,7 +52,7 @@ theorem adjacent_open_positive_word_length_tail
           dsimp only [f,g,h]
           simp only [mul_pow,pow_add]
           ring
-    · rw [if_neg hm]
+    · rw [ite_eq_right hm]
       unfold θ f g h
       positivity
   have hf : (∑ i ∈ range r,f i)≤Real.exp (2*A) :=
@@ -98,7 +105,7 @@ theorem adjacent_open_length_tail_arbitrary_power (a b : ℝ) :
     nlinarith only [mul_le_mul_of_nonneg_right hAB hLog,
       mul_le_mul_of_nonneg_right hm hL.le]
   have h₂ : (2:ℝ)^m=Real.exp ((m:ℝ)*Real.log 2) := by
-    rw [Real.exp_nat_mul,Real.exp_log (by norm_num : (0:ℝ)<2)]
+    rw [Real.exp_natCast_mul,Real.exp_log (by norm_num : (0:ℝ)<2)]
   rw [h₂,←Real.exp_sub,Real.rpow_def_of_pos hn']
   exact Real.exp_le_exp.mpr (by nlinarith only [hMajor])
 

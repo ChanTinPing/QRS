@@ -63,10 +63,10 @@ theorem longInjective_actual_wide_pointwise
       (12*C)*((N:ℝ)^(1/2-longInjectiveGradGain)*(N:ℝ)^(-1/2+longInjectiveGradGain/2))*
         Real.sqrt h by ring,hE]
     field_simp [hh.ne',(Real.sqrt_pos.2 hh).ne']
-    rw [mul_assoc,←pow_two,Real.sq_sqrt hh.le]
+    rw [Real.sq_sqrt hh.le]
   rw [hRE] at hR
   let dial : ℝ≥0∞ := ENNReal.ofReal b
-  letI : Fact (dial≤1) := ⟨by simpa [dial] using ENNReal.ofReal_le_ofReal hb.2⟩
+  let : Fact (dial≤1) := ⟨by simpa [dial] using ENNReal.ofReal_le_ofReal hb.2⟩
   have hb' : dial.toReal=b := ENNReal.toReal_ofReal hb.1
   have hM := longInjective_actual_middle_step_bound N d q Bmid.D (by omega)
     z.graph h 10 Bmid.δ Bmid.ρ Sel grad dial Bmid.hLower Bmid.hUpper Bmid.hD
@@ -81,7 +81,7 @@ theorem longInjective_actual_wide_pointwise
     norm_num
   rw [hDE] at hD
   rw [hSplit]
-  exact ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)).trans
+  exact ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)).trans
     ((add_le_add (add_le_add hR hM) hD).trans_eq (by ring))
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -80,7 +80,7 @@ theorem off_thin_positive_old_native_card_schedule (r : ℕ) :
         _ ≤ 4*((J+3:ℕ):ℝ)*(2*((J+3:ℕ):ℝ)) := by gcongr
         _ = _ := by ring
     have hE :=
-      (add_le_add_left hc (longInjectiveLinkWindowError N i q (longInjectiveMiddleLogCut N 11))).trans hSC
+      (add_le_add_right hc (longInjectiveLinkWindowError N i q (longInjectiveMiddleLogCut N 11))).trans hSC
     have hU := (abs_le.mp H).2
     have hD := mul_le_mul_of_nonneg_right hE (by positivity : 0≤h^(a+b)/d₀)
     linarith only [hU,hD]

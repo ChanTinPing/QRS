@@ -73,7 +73,7 @@ theorem native_C4_marginal_pairing_negligible {I : ℕ→Type*} [∀ n,Fintype (
     exact mul_lt_mul_of_pos_right hSmall (by positivity)
   change prob P D≤_
   refine (prob_mono_on P D (fun r=>A r || B r) ?_).trans
-    ((finite_prob_or_bound P A B).trans (add_le_add_right hB _))
+    ((finite_prob_or_bound P A B).trans (add_le_add_left hB _))
   intro r hr hD
   by_cases hA : A r=true
   · simp [hA]

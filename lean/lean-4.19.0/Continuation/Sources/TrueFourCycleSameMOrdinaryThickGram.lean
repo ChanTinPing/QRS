@@ -94,7 +94,7 @@ theorem ordinary_restricted_gram_dual {I V : Type*} [Fintype V]
   by_cases h : E=0
   · simpa only [h] using mul_nonneg hR0 hM
   · have hPos : 0<E := lt_of_le_of_ne hE (Ne.symm h)
-    apply (mul_le_mul_right hPos).mp
+    apply (mul_le_mul_iff_left₀ hPos).mp
     convert hFlow using 1 <;> ring
 
 theorem ordinary_occupied_cube_sq {V : Type*} [Fintype V]

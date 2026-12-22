@@ -62,7 +62,7 @@ theorem off_thin_original_symmetric_sector_score
     exact congrArg (fun y : ℝ=>(1-b)*y) hExact.symm
   have hCont (e : Edge) (τ : Offer) : Continuous (f e τ) :=
     ((continuous_const : Continuous (fun _ : ℝ=>(1:ℝ))).sub continuous_id).mul
-      (continuous_finset_sum (B e τ) (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z))
+      (continuous_finsetSum (B e τ) (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z))
   have hRoot (z : DegreeGateHostMarkedObject) (hz : z∈A) : z.1∈E := by
     obtain ⟨l,r,k,h⟩ := hA z hz
     exact (off_thin_native_cell_live_keys N d l r k G z h).1
@@ -101,12 +101,12 @@ theorem off_thin_original_symmetric_sector_score
     simp only [Finset.mem_filter]
   have hIntegral (e : Edge) :
       (∫ b in (0:ℝ)..1,(∑ τ∈T,f e τ b))=∑ τ∈T,∫ b in (0:ℝ)..1,f e τ b :=
-    intervalIntegral.integral_finset_sum (f:=f e) (fun τ _=>(hCont e τ).intervalIntegrable _ _)
+    intervalIntegral.integral_finsetSum (f:=f e) (fun τ _=>(hCont e τ).intervalIntegrable _ _)
   have hTotal : (∫ b in (0:ℝ)..1,∑ e∈E,g e*(∑ τ∈T,f e τ b))=
       ∑ e∈E,∫ b in (0:ℝ)..1,g e*(∑ τ∈T,f e τ b) :=
-    intervalIntegral.integral_finset_sum (f:=fun e b=>g e*(∑ τ∈T,f e τ b))
+    intervalIntegral.integral_finsetSum (f:=fun e b=>g e*(∑ τ∈T,f e τ b))
       (fun e _=>(((continuous_const : Continuous (fun _ : ℝ=>g e)).mul
-        (continuous_finset_sum T (fun τ _=>hCont e τ)))).intervalIntegrable _ _)
+        (continuous_finsetSum T (fun τ _=>hCont e τ)))).intervalIntegrable _ _)
   simp_rw [←hIntegral,←intervalIntegral.integral_const_mul]
   rw [←hTotal,←intervalIntegral.integral_div]
   exact intervalIntegral.integral_congr (fun b _=>hPoint b)

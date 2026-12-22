@@ -64,7 +64,7 @@ theorem ordinary_thick_actual_raw_step_ledger (n i : ℕ) (G : Graph) (hNo : G.N
   have hQ0 : 0<(Q.card:ℝ) := by exact_mod_cast card_pos.mpr hQ
   have hm : 0<m := by rw [hMass]; exact mul_pos hM hp.1
   have hpNext : sharedBFLp n (i+1)=p-δ := ordinary_thick_native_affine_step n i
-  have hδeq : δ=p*x := by unfold x δ; rw [hMass]; field_simp [hp.1.ne',hM.ne']; ring
+  have hδeq : δ=p*x := by unfold x δ; rw [hMass]; field_simp [hp.1.ne',hM.ne']
   have hδI : δ∈Set.Icc 0 p := by
     rw [hδeq]
     exact ⟨mul_nonneg hp.1.le hx.1,mul_le_of_le_one_right hp.1.le (hx.2.trans (by norm_num))⟩

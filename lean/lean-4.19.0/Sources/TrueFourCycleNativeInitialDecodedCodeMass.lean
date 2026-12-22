@@ -109,7 +109,7 @@ theorem charged_initial_decoded_code_mass
   intro α
   unfold chargedInitialDecodedEvent
   by_cases hg : ValidDecodedInitialClockLayout ban v vs τ fallback code q
-  · rw [if_pos hg]
+  · rw [ite_eq_left hg]
     let e := decodedInitialPrivatePort ban v vs fallback code
     let a (j : DecodedInitialPrivateSlots ban v vs code) := (decodedInitialPrivatePath ban v vs code)[j.val].2
     let tag : DecodedInitialNamedSlots ban v vs code×Bool↪HostEdge g :=
@@ -139,7 +139,8 @@ theorem charged_initial_decoded_code_mass
       refine (measure_mono ?_).trans hBound
       intro x hx
       unfold decodedInitialPaidEvent at hx
-      exact ⟨hx.1,hx.2.1,hx.2.2.1,fun j=>by simpa only [heq j] using hx.2.2.2 j⟩
+      exact ⟨hx.1,hx.2.1,hx.2.2.1,fun j=>by
+        simpa [heq j,decodedInitialSrc,pin,p,sel] using hx.2.2.2 j⟩
     have hFin : (ENNReal.ofReal α)^m * (m.factorial:ℝ≥0∞)⁻¹≠⊤ :=
       ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
         (ENNReal.inv_ne_top.mpr (by exact_mod_cast Nat.factorial_ne_zero m))
@@ -149,7 +150,7 @@ theorem charged_initial_decoded_code_mass
     rw [←div_eq_mul_inv] at hReal
     exact hReal.trans (actual_paid_clock_budget_with_three_omissions (L+k) m
       hg.paid_le_full hg.paid_loss_le_three hD)
-  · rw [if_neg hg,measure_empty,ENNReal.toReal_zero]
+  · rw [ite_eq_right hg,measure_empty,ENNReal.toReal_zero]
     have hα : 0<α := (actual_initial_chart_clock_parameter hD).1
     have hD' : 0<D := by linarith
     exact mul_nonneg (mul_nonneg (pow_nonneg hD'.le _) (by positivity))

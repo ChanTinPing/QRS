@@ -12,7 +12,7 @@ noncomputable section
 theorem off_long_root_oriented_fibre_empty_of_not_live
     (N l r : ℕ) (G : Graph) (x s : ℕ) (h : edge x s∉G.toFinset) :
     offLongRootOrientedFibre N l r G x s=∅ := by
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro q hq
   exact h (off_long_root_oriented_fibre_needs_live N l r G q x s hq)
 

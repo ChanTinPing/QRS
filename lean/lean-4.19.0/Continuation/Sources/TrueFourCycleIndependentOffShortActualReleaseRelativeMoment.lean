@@ -52,7 +52,7 @@ theorem off_short_release_actual_relative_moment
     0 i (physicalCompleteGraph N) (fun G hg=>?_)).trans ?_
   · have hg' : good i G := by simpa using hg
     obtain ⟨hComplete,hSort⟩ := hGeom G hg'
-    simp only [offShortActualHostDebt,←hEq,dif_pos hSort,if_true]
+    simp only [offShortActualHostDebt,←hEq,dite_eq_left hSort,ite_true]
     have ht := off_short_actual_relative_all_roots N d B L J G base hSort hComplete hD
       dial h η (by linarith) hη hq (hCal G hg')
     refine ht.trans_eq ?_

@@ -138,7 +138,8 @@ theorem native_terminal_path_nonpivot_support
     have hD := hData b c hc
     have hInv := hc
     rw [hEqG] at hInv hWin
-    have hClock : getTyped b a.2=r (a.2,false) := by simp [getTyped,hAway]
+    have hAwayLabel : a.2 ≠ label i := fun h => hAway (congrArg Subtype.val h)
+    have hClock : getTyped b a.2=r (a.2,false) := by simp [getTyped,hAwayLabel]
     have hGetter : get=getTyped b ∘ Prod.snd := rfl
     have h := forward_paid_pair_support_inside_actual_terminal_scan hinit (getTyped b) (hX b)
       k root (2:ℝ) (by rw [←hEqG b]; exact hNo b) c a hD.1 hInv dst pivot hDst hParent hD.2.1

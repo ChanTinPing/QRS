@@ -60,9 +60,11 @@ theorem effective_proxy_actual_terminal_gradient_pairing
   have hRad : Tendsto nativePrefixCenterRadius atTop (𝓝 0) :=
     (tendsto_rpow_neg_atTop hb).comp hCast
   have hN₁ : Tendsto (fun n : ℕ=>7*(n:ℝ)^(-1:ℝ)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1)).comp hCast).const_mul 7)
+    simpa only [mul_zero, Function.comp_apply] using
+      (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1)).comp hCast).const_mul 7)
   have hN₂ : Tendsto (fun n : ℕ=>4*(n:ℝ)^(-2:ℝ)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<2)).comp hCast).const_mul 4)
+    simpa only [mul_zero, Function.comp_apply] using
+      (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<2)).comp hCast).const_mul 4)
   constructor
   · have H := hRank.add ((hN₁.add (hRad.const_mul (8:ℝ))).add hN₂)
     simp only [mul_zero,add_zero] at H
@@ -73,11 +75,11 @@ theorem effective_proxy_actual_terminal_gradient_pairing
           (by unfold bit; split <;> norm_num)
     · filter_upwards [hGrad] with n hG
       simp only [bad,Bool.decide_or]
-      exact (finite_prob_or_bound _ _ _).trans (add_le_add_left hG _)
+      exact (finite_prob_or_bound _ _ _).trans (add_le_add_right hG _)
   · intro ε hε
     have hdiff : 0<b-4*v := sub_pos.mpr hvSmall
     have hLimit := (((tendsto_rpow_neg_atTop hdiff).comp hCast).const_mul (4456*C))
-    simp only [mul_zero] at hLimit
+    simp only [mul_zero, Function.comp_apply] at hLimit
     filter_upwards [hMain,hLimit.eventually_le_const hε,
       eventually_ge_atTop (1:ℕ)] with n hMain hSmall hn
     intro ξ hSafe h Γ

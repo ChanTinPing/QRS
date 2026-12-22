@@ -32,7 +32,7 @@ theorem finite_common_host_edit_bound {E : Type*} [DecidableEq E]
         ext x
         simp only [Finset.mem_union,Finset.mem_insert]
         tauto
-      rw [hEq,Finset.card_insert_of_not_mem he,Nat.cast_add,Nat.cast_one,
+      rw [hEq,Finset.card_insert_of_notMem he,Nat.cast_add,Nat.cast_one,
         show f (insert e (M∪U))-f M =
           (f (insert e (M∪U))-f (M∪U))+(f (M∪U)-f M) by ring]
       exact ((abs_add_le _ _).trans (add_le_add (hOne _ (Finset.union_subset hM hU') _ heH heN)
@@ -65,7 +65,7 @@ theorem finite_common_host_edit_bound {E : Type*} [DecidableEq E]
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 def terminalEdgeMask (G : Finset (Sym2 V)) (a b : V) : Bool :=
-  decide (Sym2.mk (a,b) ∈ G)
+  decide (Sym2.mk a b ∈ G)
 
 def hostC4Envelope (H : Finset (Sym2 V)) (p : ℝ) (a b : V) : ℝ :=
   if a=b then 0 else (if terminalEdgeMask H a b then 1 else 0)+p
@@ -76,7 +76,7 @@ theorem host_centered_adjacency_bound (H G : Finset (Sym2 V)) (hG : G ⊆ H)
     |centeredAdjacency (terminalEdgeMask G) p a b| ≤ hostC4Envelope H p a b := by
   by_cases h : a=b
   · simp [h,hostC4Envelope]
-  · by_cases hge : Sym2.mk (a,b) ∈ G
+  · by_cases hge : Sym2.mk a b ∈ G
     · have hhe := hG hge
       simp [centeredAdjacency,hostC4Envelope,terminalEdgeMask,h,hge,hhe,abs_le]
       constructor <;> linarith
@@ -85,7 +85,7 @@ theorem host_centered_adjacency_bound (H G : Finset (Sym2 V)) (hG : G ⊆ H)
 
 omit [Fintype V] in
 theorem host_signed_insert_diff (G : Finset (Sym2 V)) {p : ℝ} (u v a b : V) :
-    |centeredAdjacency (terminalEdgeMask (insert (Sym2.mk (u,v)) G)) p a b -
+    |centeredAdjacency (terminalEdgeMask (insert (Sym2.mk u v) G)) p a b -
       centeredAdjacency (terminalEdgeMask G) p a b| ≤ wrapRimIndicator u v a b := by
   by_cases hA : a=b
   · simp only [hA,centeredAdjacency_diag,sub_self,abs_zero]
@@ -93,26 +93,26 @@ theorem host_signed_insert_diff (G : Finset (Sym2 V)) {p : ℝ} (u v a b : V) :
     split
     · norm_num
     · split <;> norm_num
-  by_cases hE : Sym2.mk (a,b) = Sym2.mk (u,v)
+  by_cases hE : Sym2.mk a b = Sym2.mk u v
   · have hR : wrapRimIndicator u v a b = 1 := by
       rcases Sym2.eq_iff.mp hE with h|h
-      · simp only [wrapRimIndicator,if_pos h]
+      · simp only [wrapRimIndicator,ite_eq_left h]
       · by_cases h' : a=u ∧ b=v
-        · simp only [wrapRimIndicator,if_pos h']
-        · simp only [wrapRimIndicator,if_neg h',if_pos h]
+        · simp only [wrapRimIndicator,ite_eq_left h']
+        · simp only [wrapRimIndicator,ite_eq_right h',ite_eq_left h]
     rw [hR]
-    by_cases hG : Sym2.mk (u,v) ∈ G <;>
-      simp [centeredAdjacency,terminalEdgeMask,hA,hE,hG,Finset.mem_insert,sub_sub_sub_cancel_left]
+    by_cases hG : Sym2.mk u v ∈ G <;>
+      simp [centeredAdjacency,terminalEdgeMask,hA,hE,hG,Finset.mem_insert]
   · have hR : wrapRimIndicator u v a b = 0 := by
       have h1 : ¬(a=u ∧ b=v) := fun h => hE (Sym2.eq_iff.mpr (Or.inl h))
       have h2 : ¬(a=v ∧ b=u) := fun h => hE (Sym2.eq_iff.mpr (Or.inr h))
-      simp only [wrapRimIndicator,if_neg h1,if_neg h2]
+      simp only [wrapRimIndicator,ite_eq_right h1,ite_eq_right h2]
     rw [hR]
     simp [terminalEdgeMask,centeredAdjacency,hA,hE,Finset.mem_insert]
 
 theorem actual_handoff_c4_edit_bound (H G G' : Finset (Sym2 V))
     (hG : G ⊆ H) (hG' : G' ⊆ H) {p L : ℝ} (hp : 0 ≤ p)
-    (hL : ∀ u v, Sym2.mk (u,v) ∈ H →
+    (hL : ∀ u v, Sym2.mk u v ∈ H →
       (walk3Entry (hostC4Envelope H p) u v+walk3Entry (hostC4Envelope H p) v u)/2 ≤ L) :
     |signedC4 (centeredAdjacency (terminalEdgeMask G) p)-
       signedC4 (centeredAdjacency (terminalEdgeMask G') p)| ≤
@@ -120,10 +120,10 @@ theorem actual_handoff_c4_edit_bound (H G G' : Finset (Sym2 V))
   apply finite_common_host_edit_bound H
     (fun K => signedC4 (centeredAdjacency (terminalEdgeMask K) p)) L _ G G' hG hG'
   intro F hF e he heN
-  obtain ⟨u,v,rfl⟩ : ∃ u v, e = Sym2.mk (u,v) := by
+  obtain ⟨u,v,rfl⟩ : ∃ u v, e = Sym2.mk u v := by
     induction e using Sym2.ind with
-    | h u v => exact ⟨u,v,rfl⟩
-  have hF' : insert (Sym2.mk (u,v)) F ⊆ H := Finset.insert_subset_iff.mpr ⟨he,hF⟩
+    | mk u v => exact ⟨u,v,rfl⟩
+  have hF' : insert (Sym2.mk u v) F ⊆ H := Finset.insert_subset_iff.mpr ⟨he,hF⟩
   have hS (a b : V) : 0 ≤ hostC4Envelope H p a b := by
     unfold hostC4Envelope
     split <;> positivity
@@ -152,7 +152,9 @@ theorem actual_handoff_c4_edit_bound_rows
     unfold A edgeWeight
     split <;> norm_num
   have hSymA (a b : V) : A a b = A b a := by
-    simp only [A,edgeWeight,terminalEdgeMask,Sym2.eq_swap (a:=a) (b:=b)]
+    have hMask : terminalEdgeMask H a b = terminalEdgeMask H b a :=
+      congrArg (fun e => decide (e ∈ H)) Sym2.eq_swap
+    simp only [A,edgeWeight,hMask]
   have hS (a b : V) : 0 ≤ S a b := by
     unfold S hostC4Envelope
     split
@@ -168,14 +170,14 @@ theorem actual_handoff_c4_edit_bound_rows
     change (if a=b then (0:ℝ) else A a b+p) = if b=a then 0 else A b a+p
     by_cases he : a=b
     · simp [he]
-    · simp only [if_neg he,if_neg (Ne.symm he),hSymA a b]
+    · simp only [ite_eq_right he,ite_eq_right (Ne.symm he),hSymA a b]
   have hD (a : V) : (∑ b, A a b) ≤ Δ := hDegrees a
   have hRow (a : V) : (∑ b,S a b) ≤ R := by
     calc
       _ ≤ ∑ b,(A a b+p) := Finset.sum_le_sum fun b _ => hSP a b
       _ = (∑ b,A a b)+(Fintype.card V:ℝ)*p := by
         rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
-      _ ≤ R := add_le_add_right (hD a) _
+      _ ≤ R := add_le_add_left (hD a) _
   have hDiag (a : V) : (∑ b, S a b*S b a) ≤ 2*R := by
     calc
       _ ≤ ∑ b,2*S b a := Finset.sum_le_sum fun b _ =>

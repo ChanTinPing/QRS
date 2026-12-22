@@ -1,6 +1,11 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -23,12 +28,12 @@ theorem effective_relative_product_error {I : Type*} [DecidableEq I]
   have hProd (U : Finset I) : |∏ i∈U,f i|≤(1+ε)^U.card*(∏ i∈U,|g i|) := by
     rw [Finset.abs_prod]
     calc
-      _ ≤ ∏ i∈U,(1+ε)*|g i| := prod_le_prod (fun _ _=>abs_nonneg _) (fun i _=>hF i)
+      _ ≤ ∏ i∈U,(1+ε)*|g i| := prod_le_prod₀ (fun _ _=>abs_nonneg _) (fun i _=>hF i)
       _ = _ := by rw [prod_mul_distrib,prod_const]
   induction S using Finset.induction_on with
   | empty => norm_num
   | insert a S ha ih =>
-    rw [prod_insert ha,prod_insert ha,prod_insert ha,card_insert_of_not_mem ha]
+    rw [prod_insert ha,prod_insert ha,prod_insert ha,card_insert_of_notMem ha]
     let F := ∏ i∈S,f i
     let G := ∏ i∈S,g i
     let U := ∏ i∈S,|g i|
@@ -49,7 +54,7 @@ theorem effective_small_product_exponent {ε : ℝ} {m : ℕ} (hε : 0≤ε)
   calc
     _ ≤ (Real.exp ε)^m-1 := sub_le_sub_right
       (pow_le_pow_left₀ (by positivity) (by simpa [add_comm] using Real.add_one_le_exp ε) _) _
-    _ = Real.exp ((m:ℝ)*ε)-1 := by rw [Real.exp_nat_mul]
+    _ = Real.exp ((m:ℝ)*ε)-1 := by rw [Real.exp_natCast_mul]
     _ ≤ 1/(1-(m:ℝ)*ε)-1 := sub_le_sub_right
       (Real.exp_bound_div_one_sub_of_interval hPos (by linarith)) _
     _ ≤ _ := by

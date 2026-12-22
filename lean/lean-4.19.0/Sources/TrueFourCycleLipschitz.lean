@@ -62,16 +62,16 @@ theorem first_rim_envelope_sum_le (S : V → V → ℝ) (hS : ∀ a b, 0 ≤ S a
       unfold c4FirstRimEnvelope wrapRimIndicator
       have hN : 0 ≤ S b c*S c d*S d a := mul_nonneg (mul_nonneg (hS _ _) (hS _ _)) (hS _ _)
       by_cases hd : distinctCycle a b c d
-      · rw [if_pos hd]
+      · rw [ite_eq_left hd]
         by_cases h1 : a = u ∧ b = v
-        · simpa only [if_pos h1,one_mul] using
+        · simpa only [ite_eq_left h1,one_mul] using
             (le_add_of_nonneg_right (ite_nonneg hN le_rfl) :
               S b c*S c d*S d a ≤ _ + (if a = v ∧ b = u then S b c*S c d*S d a else 0))
-        · simp only [if_neg h1,zero_add]
+        · simp only [ite_eq_right h1,zero_add]
           by_cases h2 : a = v ∧ b = u
-          · simp only [if_pos h2,one_mul,le_refl]
-          · simp only [if_neg h2,zero_mul,le_refl]
-      · rw [if_neg hd]
+          · simp only [ite_eq_left h2,one_mul,le_refl]
+          · simp only [ite_eq_right h2,zero_mul,le_refl]
+      · rw [ite_eq_right hd]
         exact add_nonneg (ite_nonneg hN le_rfl) (ite_nonneg hN le_rfl)
     _ = walk3Entry S u v+walk3Entry S v u := by
       simp_rw [Finset.sum_add_distrib,ite_and,Finset.sum_ite_irrel,Finset.sum_const_zero]

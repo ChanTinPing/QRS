@@ -96,12 +96,12 @@ theorem effective_proxy_forecast_normalized_center_tail (ε : ℝ) (hε : 0<ε) 
           (show (2/3:ℝ)≤1 by norm_num)).trans_eq (Real.rpow_one N)
       calc
         _ ≤ N*((ε/3)/N) := mul_le_mul H hLate (abs_nonneg _) hn₀.le
-        _ = _ := by field_simp [hn₀.ne']; ring
+        _ = _ := by field_simp [hn₀.ne']
     have hp : p=2*M/(N*(N-1)) := by
       simpa only [p,M,N,native_terminal_edge_score_eq_original_count] using native_C4_density_exact_edge_mass n ξ
     have hEq : |p-d/(N-1)|=(2/(N*(N-1)))*|M-N*d/2| := by
       rw [hp,show 2*M/(N*(N-1))-d/(N-1) = (2/(N*(N-1)))*(M-N*d/2) by
-        field_simp [hn₀.ne',hn₁.ne'];ring,abs_mul,abs_of_nonneg (by positivity : 0≤2/(N*(N-1)))]
+        field_simp [hn₀.ne',hn₁.ne'],abs_mul,abs_of_nonneg (by positivity : 0≤2/(N*(N-1)))]
     have hEdgeS : N^(2/3:ℝ)*|p-d/(N-1)|≤ε/3 := by
       rw [hEq]
       calc
@@ -113,10 +113,10 @@ theorem effective_proxy_forecast_normalized_center_tail (ε : ℝ) (hε : 0<ε) 
             norm_num [Real.rpow_two,pow_two]
           calc
             _ = (ε/3)*(N^(2/3:ℝ)*N^(4/3:ℝ))/(N*N) := by ring
-            _ = _ := by rw [H];field_simp [hn₀.ne']; ring
+            _ = _ := by rw [H];field_simp [hn₀.ne']
     have hTri : |q-d/N|≤|q-p|+|p-d/(N-1)|+|d/(N-1)-d/N| :=
       (abs_sub_le q (d/(N-1)) (d/N)).trans
-        (add_le_add_right (abs_sub_le q p (d/(N-1))) _)
+        (add_le_add_left (abs_sub_le q p (d/(N-1))) _)
     have H := mul_le_mul_of_nonneg_left hTri (by positivity : 0≤N^(2/3:ℝ))
     simp only [mul_add] at H
     have hAll : N^(2/3:ℝ)*|q-d/N|≤ε := by

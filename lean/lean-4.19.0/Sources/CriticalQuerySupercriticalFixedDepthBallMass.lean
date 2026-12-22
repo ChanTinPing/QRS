@@ -98,7 +98,7 @@ theorem native_reference_ball_expected_size (R : Finset V) (S : Finset V) (d : �
         funext w
         exact propext (by simp [good,valid,hc])
       rw [he]
-      simp only [eventProb,if_false,sum_const_zero]
+      simp only [eventProb,ite_false,sum_const_zero]
       positivity
   refine (sum_le_sum (fun c _=>hEvt c)).trans_eq ?_
   change ∑ c : Σ j : Fin (d+1), ↥S×(Fin j.val→V),q^c.1.val=_

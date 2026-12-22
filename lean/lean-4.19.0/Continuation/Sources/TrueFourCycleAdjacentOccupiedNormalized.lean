@@ -65,7 +65,7 @@ theorem adjacent_occupied_accepted_prefix_rate_from_cells
       change ε*c*(n:ℝ)^(3/2:ℝ)≤|F w|
       exact (le_of_eq (mul_assoc ε c ((n:ℝ)^(3/2:ℝ)))).trans (hh.trans hL))
   apply hMark.trans
-  apply add_le_add_left
+  apply add_le_add_right
   calc
     _ ≤ (K*(n:ℝ)^(121/100:ℝ))/t := div_le_div_of_nonneg_right hPaid ht.le
     _ = _ := by

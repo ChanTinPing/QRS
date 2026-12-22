@@ -15,25 +15,25 @@ variable {X : Type*}
 
 theorem clockJobPiece_chain {J : ℕ} (job : X → Fin J) (p : List X)
     (R : X → X → Prop) (hJob : p.Pairwise (fun a b => job a ≤ job b))
-    (hP : p.Chain' R) (j : Fin J) :
-    (clockJobPiece job p j).Chain' R := by
+    (hP : p.IsChain R) (j : Fin J) :
+    (clockJobPiece job p j).IsChain R := by
   induction p with
   | nil => simp [clockJobPiece]
   | cons x xs ih =>
     obtain ⟨hPrev,hJobXs⟩ := List.pairwise_cons.mp hJob
     by_cases hX : job x = j
-    · change ((x::xs).filter (fun a => decide (job a = j))).Chain' R
-      rw [List.filter_cons,if_pos (decide_eq_true hX)]
+    · change ((x::xs).filter (fun a => decide (job a = j))).IsChain R
+      rw [List.filter_cons,ite_eq_left (decide_eq_true hX)]
       cases xs with
       | nil => simp
       | cons y ys =>
-        obtain ⟨hXY,hTail⟩ := List.chain'_cons.mp hP
+        obtain ⟨hXY,hTail⟩ := List.isChain_cons_cons.mp hP
         by_cases hY : job y = j
         · have hSub := ih hJobXs hTail
-          change (((y::ys).filter (fun a => decide (job a = j))).Chain' R) at hSub
-          rw [List.filter_cons,if_pos (decide_eq_true hY)] at hSub
-          rw [List.filter_cons,if_pos (decide_eq_true hY)]
-          exact List.chain'_cons.mpr ⟨hXY,hSub⟩
+          change (((y::ys).filter (fun a => decide (job a = j))).IsChain R) at hSub
+          rw [List.filter_cons,ite_eq_left (decide_eq_true hY)] at hSub
+          rw [List.filter_cons,ite_eq_left (decide_eq_true hY)]
+          exact List.isChain_cons_cons.mpr ⟨hXY,hSub⟩
         · have hXY' : j < job y := lt_of_le_of_ne
             (hX ▸ hPrev _ List.mem_cons_self) (Ne.symm hY)
           have hNone : ((y::ys).filter (fun a => decide (job a = j))) = [] := by
@@ -46,8 +46,8 @@ theorem clockJobPiece_chain {J : ℕ} (job : X → Fin J) (p : List X)
                 (hTag.symm ▸ hXY')
           rw [hNone]
           simp
-    · change ((x::xs).filter (fun a => decide (job a = j))).Chain' R
-      rw [List.filter_cons,if_neg (by simpa using hX)]
+    · change ((x::xs).filter (fun a => decide (job a = j))).IsChain R
+      rw [List.filter_cons,ite_eq_right (by simpa using hX)]
       exact ih hJobXs hP.tail
 
 theorem clockJobPiece_length_sum {J : ℕ} (job : X → Fin J) (p : List X) :
@@ -67,7 +67,7 @@ theorem clockJobPiece_length_sum {J : ℕ} (job : X → Fin J) (p : List X) :
 theorem actual_mixed_chain_length_under_job_caps {J : ℕ} (job : X → Fin J)
     (kind : X → Offer) (p : List X) (prio : Fin J → Offer → ℝ)
     (S : Finset Offer) (l : ℕ)
-    (hAdj : p.Chain' (fun x y => OfferAdj (kind x) (kind y)))
+    (hAdj : p.IsChain (fun x y => OfferAdj (kind x) (kind y)))
     (hJob : p.Pairwise (fun a b => job a ≤ job b))
     (hOrder : ∀ j, (clockJobPiece job p j).Pairwise (fun a b => prio j (kind b) < prio j (kind a)))
     (hOff : ∀ x ∈ p, kind x ∈ S)
@@ -85,7 +85,7 @@ theorem actual_mixed_chain_length_under_job_caps {J : ℕ} (job : X → Fin J)
     · intro T hT
       obtain ⟨a,ha,haEq⟩ := List.mem_map.mp hT
       exact haEq ▸ hOff a (hS.subset ha)
-    · simpa only [List.chain'_map] using hA.take l
+    · simpa only [List.isChain_map] using hA.take l
     · rw [List.pairwise_map]
       exact (hOrder j).sublist (List.take_prefix _ _).sublist
   rw [← clockJobPiece_length_sum job p]

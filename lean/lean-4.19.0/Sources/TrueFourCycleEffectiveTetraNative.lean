@@ -25,7 +25,7 @@ theorem effectiveCoreRun_no_possible_jump (support : G â†’ Finset V) (bare : G â
     change effectiveCoreRun support bare (effectiveCoreJump support bare live g) gs = live
     have hh : effectiveCoreJump support bare live g = live := by
       unfold effectiveCoreJump
-      apply if_neg
+      apply ite_eq_right
       simpa only [Bool.and_eq_true,decide_eq_true_eq] using h g List.mem_cons_self
     rw [hh]
     exact ih (fun f hf => h f (List.mem_cons_of_mem _ hf))
@@ -48,7 +48,7 @@ theorem effective_core_native_first_winner
         simp [effectiveCoreJump,hG]
       change effectiveCoreRun support bare (effectiveCoreJump support bare Finset.univ g) gs = _
       rw [hStep,List.find?_cons]
-      simp only [hG,if_true]
+      simp only [hG]
       apply effectiveCoreRun_no_possible_jump
       intro f hf hStep
       apply hPair.1 f hf
@@ -59,7 +59,7 @@ theorem effective_core_native_first_winner
         simp [effectiveCoreJump,Bool.eq_false_of_not_eq_true hG]
       change effectiveCoreRun support bare (effectiveCoreJump support bare Finset.univ g) gs = _
       rw [hStep,List.find?_cons]
-      simp only [Bool.eq_false_of_not_eq_true hG,if_false]
+      simp only [Bool.eq_false_of_not_eq_true hG]
       exact ih hPair.2
 
 end

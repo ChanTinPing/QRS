@@ -39,7 +39,7 @@ theorem off_native_backward_zero_repeats_iff {G : Graph} {T : Finset Offer}
     intro s
     let z := degreeGateThird s.1.val b.1.val
     let t := offFreshShortBackwardEnroll s b
-    letI : DecidableEq ℕ := Classical.decEq _
+    let : DecidableEq ℕ := Classical.decEq _
     have hSeen : insert z s.2 = t.2 := by
       ext a
       simp [t, z, offFreshShortBackwardEnroll]
@@ -69,7 +69,7 @@ theorem off_native_backward_compatibility_card {G : Graph} {T : Finset Offer}
   let N := offNativeBackwardNewLabels s L
   let U := s.2 ∪ N.toFinset
   change U.card = s.2.card + L.length ↔ _
-  letI : DecidableEq ℕ := Classical.decEq _
+  let : DecidableEq ℕ := Classical.decEq _
   have hU : s.2 ∪ N.toFinset = U := by
     ext a
     simp [U]

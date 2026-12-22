@@ -19,7 +19,7 @@ theorem off_fresh_short_native_signed_transport {v : ℝ} (hv : 0<v) :
       let T := liveProposals (physicalCompleteOffers N) G
       let hw : ∀ τ∈T, Eligible G τ := fun _ h=> (Finset.mem_filter.mp h).2
       let K (u : ℝ) : Matrix (CutEdge G) (CutEdge G) ℝ := fun e f =>
-        (exp ℝ ((-(S-u)) • physicalTransition G T hw D)) (Pi.single f 1) e
+        (exp ((-(S-u)) • physicalTransition G T hw D)) (Pi.single f 1) e
       0≤S →
       ∀ M (g : ℕ→CutEdge G→ℝ),
         (∑ e, |∫ u in (0:ℝ)..S,∑ f,K u e f*(∑ m∈range M,(-u)^m*g m f)|) ≤
@@ -32,8 +32,10 @@ theorem off_fresh_short_native_signed_transport {v : ℝ} (hv : 0<v) :
     exact hCol i G hGood (S-u) ht e
   · intro e f
     let A := physicalTransition G T hw D
-    have hE : Continuous (fun u : ℝ=>exp ℝ ((-(S-u)) • A)) :=
-      exp_continuous.comp (((continuous_const.sub continuous_id).neg).smul continuous_const)
+    have hExp : Continuous (fun T₀ : (CutEdge G → ℝ) →L[ℝ] (CutEdge G → ℝ) => exp T₀) :=
+      continuous_iff_continuousAt.mpr fun T₀ => (exp_analytic (𝕂 := ℝ) T₀).continuousAt
+    have hE : Continuous (fun u : ℝ=>exp ((-(S-u)) • A)) :=
+      hExp.comp (((continuous_const.sub continuous_id).neg).smul continuous_const)
     exact (continuous_apply e).comp (hE.clm_apply continuous_const)
 
 end

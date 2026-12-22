@@ -20,7 +20,7 @@ def ordinaryAnchorLink (E : Enrollment) (v x y : ℕ) : Prop :=
   edge x y ∈ E.ordinary ∧ edge x y ∉ E.seed
 
 theorem ordinaryAnchorLink_symm (E : Enrollment) (v : ℕ) :
-    Symmetric (ordinaryAnchorLink E v) := by
+    ∀ ⦃x y⦄, ordinaryAnchorLink E v x y → ordinaryAnchorLink E v y x := by
   rintro x y ⟨hx,hy,hxy,ha,hb,hc,hd⟩
   exact ⟨hy,hx,hxy.symm,hb,ha,by rw [edge_comm]; exact hc,by rw [edge_comm]; exact hd⟩
 
@@ -66,7 +66,7 @@ theorem ordinaryAnchorLink_earlier_unique {E : Enrollment} {v x y z : ℕ}
     · exact hZ
   have hC := (Finset.card_le_card hSub).trans (E.parentBound y)
   have hBad : ({v,x,z} : Finset ℕ).card = 3 := by
-    simp [hxy.1,hzy.1,hNe,hxy.1.symm,hzy.1.symm]
+    simp [hNe,hxy.1.symm,hzy.1.symm]
   omega
 
 def ascendingAnchorLink (E : Enrollment) (v x y : ℕ) : Prop :=
@@ -75,16 +75,16 @@ def ascendingAnchorLink (E : Enrollment) (v x y : ℕ) : Prop :=
 theorem ordinaryAnchorLink_simple_from_forward {E : Enrollment} {v : ℕ}
     (hv : E.rank v = 0) {x y : ℕ} {zs : List ℕ}
     (hR : E.rank x < E.rank y)
-    (hP : (x::y::zs).Chain' (ordinaryAnchorLink E v))
+    (hP : (x::y::zs).IsChain (ordinaryAnchorLink E v))
     (hN : (x::y::zs).Nodup) :
-    (x::y::zs).Chain' (ascendingAnchorLink E v) := by
+    (x::y::zs).IsChain (ascendingAnchorLink E v) := by
   induction zs generalizing x y with
   | nil =>
-    obtain ⟨hxy,_⟩ := List.chain'_cons.mp hP
-    exact List.chain'_cons.mpr ⟨⟨hxy,hR⟩,by simp⟩
+    obtain ⟨hxy,_⟩ := List.isChain_cons_cons.mp hP
+    exact List.isChain_cons_cons.mpr ⟨⟨hxy,hR⟩,by simp⟩
   | cons z zs ih =>
-    obtain ⟨hxy,hy⟩ := List.chain'_cons.mp hP
-    have hyz := (List.chain'_cons.mp hy).1
+    obtain ⟨hxy,hy⟩ := List.isChain_cons_cons.mp hP
+    have hyz := (List.isChain_cons_cons.mp hy).1
     have hzR : E.rank y < E.rank z := by
       rcases ordinaryAnchorLink_strict hyz with h | h
       · exact h
@@ -92,19 +92,19 @@ theorem ordinaryAnchorLink_simple_from_forward {E : Enrollment} {v : ℕ}
         have he := ordinaryAnchorLink_earlier_unique hv hxy hS hR h
         have hm : x ∈ y::z::zs := by simp [he]
         exact False.elim ((List.nodup_cons.mp hN).1 hm)
-    exact List.chain'_cons.mpr
+    exact List.isChain_cons_cons.mpr
       ⟨⟨hxy,hR⟩,ih hzR hy (List.nodup_cons.mp hN).2⟩
 
 theorem ordinaryAnchorLink_simple_from_rank_zero {E : Enrollment} {v root : ℕ}
     (hv : E.rank v = 0) (h0 : E.rank root = 0) (zs : List ℕ)
-    (hP : (root::zs).Chain' (ordinaryAnchorLink E v))
+    (hP : (root::zs).IsChain (ordinaryAnchorLink E v))
     (hN : (root::zs).Nodup) :
-    (root::zs).Chain' (ascendingAnchorLink E v) := by
+    (root::zs).IsChain (ascendingAnchorLink E v) := by
   cases zs with
   | nil => simp
   | cons y zs =>
     apply ordinaryAnchorLink_simple_from_forward hv _ hP hN
-    rcases ordinaryAnchorLink_strict (List.chain'_cons.mp hP).1 with hr | hr
+    rcases ordinaryAnchorLink_strict (List.isChain_cons_cons.mp hP).1 with hr | hr
     · exact hr
     · omega
 
@@ -114,8 +114,8 @@ candidate rank-zero endpoint was not named in advance. -/
 theorem descendingAnchorArms_unique {E : Enrollment} {v x u w : ℕ}
     (hv : E.rank v = 0) (hu : E.rank u = 0) (hw : E.rank w = 0)
     (P Q : List ℕ)
-    (hP : (x::P).Chain' (flip (ascendingAnchorLink E v)))
-    (hQ : (x::Q).Chain' (flip (ascendingAnchorLink E v)))
+    (hP : (x::P).IsChain (flip (ascendingAnchorLink E v)))
+    (hQ : (x::Q).IsChain (flip (ascendingAnchorLink E v)))
     (hPu : (x::P).getLast? = some u) (hQw : (x::Q).getLast? = some w) : P = Q := by
   induction P generalizing x Q with
   | nil =>
@@ -123,19 +123,19 @@ theorem descendingAnchorArms_unique {E : Enrollment} {v x u w : ℕ}
     cases Q with
     | nil => rfl
     | cons q Q =>
-      have hlt : E.rank q < E.rank x := (List.chain'_cons.mp hQ).1.2
+      have hlt : E.rank q < E.rank x := (List.isChain_cons_cons.mp hQ).1.2
       rw [hx,hu] at hlt
       omega
   | cons p P ih =>
     cases Q with
     | nil =>
       have hx : x = w := by simpa using hQw
-      have hlt : E.rank p < E.rank x := (List.chain'_cons.mp hP).1.2
+      have hlt : E.rank p < E.rank x := (List.isChain_cons_cons.mp hP).1.2
       rw [hx,hw] at hlt
       omega
     | cons q Q =>
-      obtain ⟨hp,hTailP⟩ := List.chain'_cons.mp hP
-      obtain ⟨hq,hTailQ⟩ := List.chain'_cons.mp hQ
+      obtain ⟨hp,hTailP⟩ := List.isChain_cons_cons.mp hP
+      obtain ⟨hq,hTailQ⟩ := List.isChain_cons_cons.mp hQ
       have heq : p = q := ordinaryAnchorLink_earlier_unique hv hp.1 hq.1 hp.2 hq.2
       subst q
       have hLastP : (p::P).getLast? = some u := by simpa using hPu
@@ -147,8 +147,8 @@ theorem descendingAnchorArms_unique {E : Enrollment} {v x u w : ℕ}
 simple physical link route starting at its seed endpoint. -/
 theorem ordinaryAnchorLink_simple_path_unique {E : Enrollment} {v root root' x : ℕ}
     (hv : E.rank v = 0) (h0 : E.rank root = 0) (h0' : E.rank root' = 0)
-    {P Q : List ℕ} (hP : (root::P).Chain' (ordinaryAnchorLink E v))
-    (hQ : (root'::Q).Chain' (ordinaryAnchorLink E v))
+    {P Q : List ℕ} (hP : (root::P).IsChain (ordinaryAnchorLink E v))
+    (hQ : (root'::Q).IsChain (ordinaryAnchorLink E v))
     (hNP : (root::P).Nodup) (hNQ : (root'::Q).Nodup)
     (hPe : (root::P).getLast? = some x) (hQe : (root'::Q).getLast? = some x) :
     root::P = root'::Q := by
@@ -172,10 +172,10 @@ theorem ordinaryAnchorLink_simple_path_unique {E : Enrollment} {v root root' x :
       have he : y = x := by simpa [h] using hQh
       subst y
       exact ⟨ys,rfl⟩
-  have hPR : P'.Chain' (flip (ascendingAnchorLink E v)) := List.chain'_reverse.mp (by
-    simpa [P'] using hPA : P'.reverse.Chain' (ascendingAnchorLink E v))
-  have hQR : Q'.Chain' (flip (ascendingAnchorLink E v)) := List.chain'_reverse.mp (by
-    simpa [Q'] using hQA : Q'.reverse.Chain' (ascendingAnchorLink E v))
+  have hPR : P'.IsChain (flip (ascendingAnchorLink E v)) := List.isChain_reverse.mp (by
+    simpa [P'] using hPA : P'.reverse.IsChain (ascendingAnchorLink E v))
+  have hQR : Q'.IsChain (flip (ascendingAnchorLink E v)) := List.isChain_reverse.mp (by
+    simpa [Q'] using hQA : Q'.reverse.IsChain (ascendingAnchorLink E v))
   rw [hPP] at hPR
   rw [hQQ] at hQR
   have hPL : (x::PP).getLast? = some root := by rw [← hPP]; simp [P']

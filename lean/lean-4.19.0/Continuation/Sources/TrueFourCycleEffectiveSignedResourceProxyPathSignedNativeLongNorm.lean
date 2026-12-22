@@ -32,7 +32,7 @@ theorem effective_proxy_signed_native_long_norm {V : Type*} [Fintype V]
       refine sum_le_sum fun v _ => ?_
       rw [hEq v]
       exact (effective_occupied_abs_add_le (M v) _ _ (hM v)).trans
-        (add_le_add_right (effective_occupied_abs_add_le (M v) _ _ (hM v)) _)
+        (add_le_add_left (effective_occupied_abs_add_le (M v) _ _ (hM v)) _)
     _ ≤ _ := by rw [sum_add_distrib]; exact add_le_add hI hE
 
 #print axioms effective_proxy_signed_native_long_norm

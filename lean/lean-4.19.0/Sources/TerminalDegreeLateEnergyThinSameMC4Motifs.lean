@@ -31,8 +31,8 @@ theorem c4Quad_rotate (f : V→V→V→V→ℝ) :
       apply sum_congr rfl; intro c _
       apply sum_congr rfl; intro d _
       by_cases H : distinctCycle a b c d
-      · simp only [if_pos H,if_pos ((h a b c d).mp H)]
-      · simp only [if_neg H,if_neg (fun HH=>H ((h a b c d).mpr HH))]
+      · simp only [ite_eq_left H,ite_eq_left ((h a b c d).mp H)]
+      · simp only [ite_eq_right H,ite_eq_right (fun HH=>H ((h a b c d).mpr HH))]
     _=_ := c4_quad_sum_rotate (fun a b c d=>if distinctCycle a b c d then f a b c d else 0)
 
 theorem c4Quad_add (f g : V→V→V→V→ℝ) :
@@ -79,8 +79,8 @@ theorem signedC4_exact_motif_polynomial (A : V→V→Bool) (p : ℝ) :
     by_cases h : distinctCycle a b c d
     · have h' := h
       unfold distinctCycle at h'
-      simp only [h,if_true,cycleWeight,centeredAdjacency,if_neg h'.1,if_neg h'.2.2.2.1,
-        if_neg h'.2.2.2.2.2,if_neg h'.2.2.1.symm]
+      simp only [h,ite_true,cycleWeight,centeredAdjacency,ite_eq_right h'.1,ite_eq_right h'.2.2.2.1,
+        ite_eq_right h'.2.2.2.2.2,ite_eq_right h'.2.2.1.symm]
       rfl
     · simp [h]
   rw [hC4]

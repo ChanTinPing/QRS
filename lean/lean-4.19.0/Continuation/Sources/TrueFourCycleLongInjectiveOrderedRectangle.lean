@@ -54,7 +54,7 @@ theorem longInjective_actual_ordered_short_empty
     (he : e.val∈(physicalCompleteGraph N).toFinset.filter (fun e=>e∈G))
     (hout : L<a ∨ L<b) :
     offShortActualOrderedLengthCell N d k B L J a b G base τ e hSort=∅ := by
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro z hz
   obtain ⟨hz,hW,hV⟩ := Finset.mem_filter.mp hz
   have hWin := (off_short_literal_ordered_union_read N d k B L J G base τ e hSort he z hz).2.2.2.1

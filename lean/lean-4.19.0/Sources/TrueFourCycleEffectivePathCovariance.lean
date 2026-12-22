@@ -38,17 +38,17 @@ theorem finite_probe_covariance_sum
       (∫ x, (∑ i, a i*f i x)*(∑ j, b j*g j x) ∂μ) =
         ∑ i, ∑ j, (a i*b j)*(∫ x, f i x*g j x ∂μ) := by
     simp_rw [hdistrib]
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply Finset.sum_congr rfl
       intro i _
-      rw [integral_finset_sum]
+      rw [integral_finsetSum]
       · simp only [integral_const_mul]
       · intro j _
         exact (hfg i j).const_mul _
     · intro i _
-      exact integrable_finset_sum _ (fun j _ => (hfg i j).const_mul _)
-  rw [hmain,integral_finset_sum _ (fun i _ => (hf i).const_mul _),
-    integral_finset_sum _ (fun j _ => (hg j).const_mul _)]
+      exact integrable_finsetSum _ (fun j _ => (hfg i j).const_mul _)
+  rw [hmain,integral_finsetSum _ (fun i _ => (hf i).const_mul _),
+    integral_finsetSum _ (fun j _ => (hg j).const_mul _)]
   simp only [integral_const_mul,mul_sub]
   rw [Finset.sum_mul]
   simp_rw [Finset.mul_sum,← Finset.sum_sub_distrib]
@@ -72,8 +72,8 @@ theorem effective_path_covariance_only_meeting
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [← pow_add]
   by_cases h : L ≤ i.val+j.val
-  · rw [if_pos h]
-  · rw [if_neg h,hsep i j (Nat.lt_of_not_ge h),mul_zero]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h,hsep i j (Nat.lt_of_not_ge h),mul_zero]
 
 end
 end JSP960.TrueFourCycle

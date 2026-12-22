@@ -55,9 +55,9 @@ theorem native_adjacent_open_first_pair_exact (n : ℕ)
   have hW : w.v≠w.a ∧ w.v≠w.c ∧ w.a≠w.c := w.property
   have hD := (distinct_cycle_iff_wedge_and_fourth w.a w.v w.c d).mpr ⟨hW,hd⟩
   by_cases ho : edge w.a.val w.c.val∉g ∧ edge w.v.val d.val∉g
-  · rw [if_pos ho]
+  · rw [ite_eq_left ho]
     unfold nativeAdjacentOpenFixedRim
-    rw [if_pos ⟨hD,ho.1,ho.2⟩]
+    rw [ite_eq_left ⟨hD,ho.1,ho.2⟩]
     unfold suffixPartitionContribution
     have hpairs : ({0,1}:Finset (Fin 4))ᶜ={2,3} := by decide
     have hNe : (2:Fin 4)∉({3}:Finset (Fin 4)) := by decide
@@ -129,10 +129,10 @@ theorem native_adjacent_open_all_eq_four (n : ℕ) (g : Graph) :
       (if K a b c d then _ else 0)+(if K b c d a then _ else 0)+
       (if K c d a b then _ else 0)+(if K d a b c then _ else 0)
     by_cases hg : K a b c d
-    · simp only [if_pos hg,if_pos ((hk a b c d).mp hg),if_pos (h₂.mp hg),if_pos (h₃.mp hg)]
+    · simp only [ite_eq_left hg,ite_eq_left ((hk a b c d).mp hg),ite_eq_left (h₂.mp hg),ite_eq_left (h₃.mp hg)]
       exact native_adjacent_off_four_rotate_unmasked n g (nativePrefixMeanDensity n g) a b c d
-    · simp only [if_neg hg,if_neg (fun u=>hg ((hk a b c d).mpr u)),
-        if_neg (fun u=>hg (h₂.mpr u)),if_neg (fun u=>hg (h₃.mpr u)),add_zero]
+    · simp only [ite_eq_right hg,ite_eq_right (fun u=>hg ((hk a b c d).mpr u)),
+        ite_eq_right (fun u=>hg (h₂.mpr u)),ite_eq_right (fun u=>hg (h₃.mpr u)),add_zero]
   rw [h]
   exact cycleFold_rots4 _
 

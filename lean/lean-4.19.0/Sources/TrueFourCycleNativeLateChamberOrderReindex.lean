@@ -29,7 +29,7 @@ theorem ordered_mixed_slot_values_are_the_original_clock_order
   funext j
   by_cases hj : j∈old
   · change (if hj : j∈old then x (oldPin (eA ⟨j,hj⟩)) else x (newPin (eF ⟨j,hj⟩)))=_
-    rw [dif_pos hj]
+    rw [dite_eq_left hj]
     obtain ⟨i,hi⟩ := (mem_old_slots_iff ord j).mp hj
     have he : eA ⟨j,hj⟩=i := by
       apply (oldPaymentEquiv ord).injective
@@ -38,7 +38,7 @@ theorem ordered_mixed_slot_values_are_the_original_clock_order
     rw [he,(congrArg ord.symm hi).symm.trans (ord.symm_apply_apply (.inl i))]
     rfl
   · change (if hj : j∈old then x (oldPin (eA ⟨j,hj⟩)) else x (newPin (eF ⟨j,hj⟩)))=_
-    rw [dif_neg hj]
+    rw [dite_eq_right hj]
     obtain ⟨i,hi⟩ := (mem_fresh_slots_iff ord j).mp hj
     have he : eF ⟨j,hj⟩=i := by
       apply (freshPaymentEquiv ord).injective

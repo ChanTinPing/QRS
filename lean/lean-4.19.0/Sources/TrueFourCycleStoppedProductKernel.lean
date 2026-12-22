@@ -26,12 +26,12 @@ def stoppedScopeFill (r : Finset O) :
 
 omit [Fintype O] in
 theorem measurable_stoppedScopeFill (r : Finset O) : Measurable (stoppedScopeFill r) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro o
   by_cases h : o ∈ r
-  · simpa only [stoppedScopeFill,JSP960.RemovalTerminalLaw.fillUnread,dif_pos h]
+  · simpa only [stoppedScopeFill,JSP960.RemovalTerminalLaw.fillUnread,dite_eq_left h]
       using (measurable_pi_apply (⟨o,h⟩ : {o : O // o ∈ r}))
-  · simpa only [stoppedScopeFill,JSP960.RemovalTerminalLaw.fillUnread,dif_neg h]
+  · simpa only [stoppedScopeFill,JSP960.RemovalTerminalLaw.fillUnread,dite_eq_right h]
       using (measurable_const : Measurable (fun _ : ({q : O // q ∈ r} → ℝ) => (0:ℝ)))
 
 def stoppedScopeLocal (P : Program O ℝ A) (r : Finset O) (accept : List O × A → Prop) :
@@ -89,7 +89,7 @@ theorem stopped_program_product_kernel [Countable A]
     Measure.restrict_apply hE]
   convert hPres.measure_preimage (hE.inter (hB.prod MeasurableSet.univ)).nullMeasurableSet using 3
   all_goals congr 1
-  all_goals exact Subsingleton.elim _ _
+  exact Subsingleton.elim _ _
 
 end
 end JSP960.TrueFourCycle

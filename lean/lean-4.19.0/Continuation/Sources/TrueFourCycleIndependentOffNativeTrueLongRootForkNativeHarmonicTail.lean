@@ -33,15 +33,15 @@ theorem off_long_root_native_harmonic_accepted_tail
   · intro N i G
     unfold offLongRootActualScore
     split
-    · apply continuous_finset_sum _
+    · apply continuous_finsetSum _
       intro p _
       let R := offNativeTrueLongRootForkRoster N (depth N i) L p.1 p.2 G base
       change Continuous (fun dial =>
         offNativeRetainedDialScore N (depth N i) G R (offShortReleaseActualGradient N base G) dial)
-      simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-        ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-          (off_native_retained_signed_dial_continuous N (depth N i) G R
-            (offShortReleaseActualGradient N base G) 1))
+      simp only [offNativeRetainedDialScore,mul_div_assoc]
+      exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+        (off_native_retained_signed_dial_continuous N (depth N i) G R
+          (offShortReleaseActualGradient N base G) 1)
     · exact continuous_const
   · filter_upwards [hPrice,eventually_ge_atTop (12:ℕ)] with N hp hN
     intro i hi a ha

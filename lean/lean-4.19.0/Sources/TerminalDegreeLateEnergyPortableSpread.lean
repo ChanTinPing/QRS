@@ -65,7 +65,7 @@ theorem t4_arbitrary_cut_spread_limit {a η : ℝ} (ha : 0<a) (hη : 0<η) (hη1
   have hRp := (tendsto_rpow_neg_atTop hb).comp hCast
   have hLp := ((isLittleO_log_rpow_rpow_atTop (2:ℝ) hb).tendsto_div_nhds_zero).comp hCast
   have hL' : Tendsto (fun n : ℕ=>(Real.log (n:ℝ))^2/(n:ℝ)^b) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply,show (2:ℝ)=((2:ℕ):ℝ) by norm_num,Real.rpow_natCast] using hLp
+    simpa only [Function.comp_def, show (2:ℝ)=((2:ℕ):ℝ) by norm_num, Real.rpow_natCast] using hLp
   have hW := hRp.const_mul (2:ℝ) |>.add (hL'.const_mul (C/2))
   simp only [mul_zero,add_zero] at hW
   refine ⟨?_,hS⟩

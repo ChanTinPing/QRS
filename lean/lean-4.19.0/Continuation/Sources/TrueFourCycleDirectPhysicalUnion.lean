@@ -51,8 +51,6 @@ theorem direct_incident_two_scan_budget (g : Graph) (ls : List Offer)
     dsimp only [b,o]
     rw [List.filter_filter]
     congr 1
-    funext T
-    by_cases hA : T=A <;> by_cases hB : T=B <;> simp [hA,hB]
   have ha' : e∈(scan g a).1→e∈(scan g o).1 := by
     rw [←ha]
     exact incident_erase_survives g a hg e B heB
@@ -89,14 +87,14 @@ theorem direct_opened_order_eq_for_set (L K : List Offer) (p : Offer→ℝ) (t :
       intro T
       rw [mem_openedOrder,mem_openedOrder,hMem])
   let R (a b : Offer) := p a<p b ∨ a=b
-  letI : IsAntisymm Offer R := ⟨by
+  let : Std.Antisymm R := ⟨by
     intro A B hAB hBA
     rcases hAB with hAB | hAB
     · rcases hBA with hBA | hBA
       · exact (lt_asymm hAB hBA).elim
       · exact hBA.symm
     · exact hAB⟩
-  apply List.eq_of_perm_of_sorted (r:=R) hPerm
+  refine List.Perm.eq_of_pairwise' (r:=R) ?_ ?_ hPerm
   · exact (openedOrder_sorted hL p hI t).imp Or.inl
   · exact (openedOrder_sorted hK p hi' t).imp Or.inl
 

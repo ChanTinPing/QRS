@@ -20,7 +20,7 @@ theorem off_short_ancestral_birth_is_strict_cone
       (degreeGateResourceAddress C hs e he) := by
   generalize hk : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases hR : e=(0,1)
     · subst e
       simp [degreeGateAncestralBirths] at hA
@@ -28,7 +28,7 @@ theorem off_short_ancestral_birth_is_strict_cone
       have hw := degree_gate_birth_of_spec hs e he hR
       let p := degreeGateBirthParent w
       have hp := degree_gate_tree_parent_decreases C e w hw.1 hw.2
-      rw [degreeGateAncestralBirths,dif_neg hR] at hA
+      rw [degreeGateAncestralBirths,dite_eq_right hR] at hA
       rw [degree_gate_resource_address_step C hs e he hR]
       rcases List.mem_append.mp hA with hOld|hLast
       · obtain ⟨g,L,hL⟩ := ih p.2 (hp.2.trans_le hk.le) p hp.1 hOld rfl
@@ -37,7 +37,7 @@ theorem off_short_ancestral_birth_is_strict_cone
       · have htW : t=w := by simpa using hLast
         subst t
         refine ⟨degreeGatePaintEdge C.φ e,[],?_⟩
-        simp [degreeGateOfferAddress,w,p]
+        simp [degreeGateOfferAddress,w]
 
 /-- The raw clock-cone exclusion supplied by the actual ordered
 window is strong enough for the typed fork test of 9b1ccb48. -/

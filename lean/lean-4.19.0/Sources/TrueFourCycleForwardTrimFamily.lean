@@ -127,7 +127,7 @@ theorem canonical_reduce_clean_forward_family
         exact hDepth J (List.get_mem _ _))
     have hp := hPass J (List.get_mem _ _)
     change (timed J.get catalog nextCall k (nextCall J.offer) (J.get J.offer)).1.Nodup
-    simpa only [timedBook,hp,if_true,List.append_nil] using h
+    simpa only [timedBook,hp,ite_true,List.append_nil] using h
   have hND (j : Fin jobs.length) : (old j).Nodup := by
     have ha : ((reads (blocks j)).map (fun o => o.2.val)).Nodup := by
       apply physically_unique_reads _ (hBND j)

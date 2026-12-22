@@ -33,7 +33,7 @@ theorem degree_gate_base_mean_force (G : Graph) (T : Finset Offer)
     have hEq : Real.exp (Y q e)-1-((∑ f∈q.edges.toFinset,z f)-z e)=
       (Real.exp (Y q e)-1-Y q e)+(Y q e-((∑ f∈q.edges.toFinset,z f)-z e)) := by ring
     rw [hEq]
-    exact (abs_add _ _).trans (add_le_add (hz.trans hSq) H.2)
+    exact (abs_add_le _ _).trans (add_le_add (hz.trans hSq) H.2)
   have hTotal :
       |∑ q∈T,∑ e∈q.edges.toFinset,E q e|≤3*(T.card:ℝ)*(L^2+D) := by
     refine ((abs_sum_le_sum_abs _ _).trans (sum_le_sum (fun q _=>abs_sum_le_sum_abs _ _))).trans ?_

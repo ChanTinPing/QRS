@@ -60,7 +60,7 @@ theorem effective_proxy_local_occupied_positive
     (∑ p : P,|F p|)≤C*(1+nativeDegreeMovingStripe n i)^k*((r:ℝ)/D^2) := by
   classical
   intro D hD ht hs law hLI hQ P L μ ν F C
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   have hC : 0≤C := by
     unfold C
     have hm : 0 ≤ min U V := le_min hU hV

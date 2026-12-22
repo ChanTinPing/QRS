@@ -27,7 +27,7 @@ theorem effective_proxy_native_cone_effective_depth_zero
   · split
     · rfl
     · unfold NativeConeCfg.effectiveScore
-      exact if_pos hDepth
+      exact ite_eq_left hDepth
   · rfl
 
 /-- The signed effective roster's legal length cut precedes phase

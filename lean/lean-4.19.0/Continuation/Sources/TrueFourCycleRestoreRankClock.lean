@@ -24,7 +24,7 @@ theorem restore_clock_score_on_chamber (os : List Offer) (F : List Offer→ℝ)
   rw [Finset.sum_eq_single r]
   · exact Set.indicator_of_mem hr _
   · intro r' _ hne
-    apply Set.indicator_of_not_mem
+    apply Set.indicator_of_notMem
     intro h
     exact hne (PriorityClockLaw.chamber_unique h hr)
   · simp
@@ -38,9 +38,9 @@ theorem restore_clock_score_integral (os : List Offer) (F : List Offer→ℝ) :
   let e : RestoreRanks os := (Fintype.equivFin (OfferType os)).symm
   let G (r : RestoreRanks os) := F (rankList r)
   let μ : Measure (OfferType os → ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let W (r : RestoreRanks os) := (PriorityClockLaw.chamber r).indicator (fun _ => G r)
   have hI (r : RestoreRanks os) : Integrable (W r) μ :=
     (integrable_const _).indicator (PriorityClockLaw.measurable_chamber r)
@@ -52,7 +52,7 @@ theorem restore_clock_score_integral (os : List Offer) (F : List Offer→ℝ) :
     rw [hOut]
     rfl
   change (∫ x, ∑ r, W r x ∂μ) = mean (rankOutcomeLaw e) G
-  rw [hMean, integral_finset_sum _ (fun r _ => hI r)]
+  rw [hMean, integral_finsetSum _ (fun r _ => hI r)]
   apply Finset.sum_congr rfl
   intro r _
   unfold W

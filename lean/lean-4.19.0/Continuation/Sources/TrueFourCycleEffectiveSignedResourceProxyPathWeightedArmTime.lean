@@ -22,7 +22,7 @@ theorem effective_proxy_ordered_arm_Q_squared
         (b-a)^k/((k.factorial:ℝ)*D^k) := by
   let φ := effectiveLinkPhysicalTime D
   let Q := effectiveProxySafeProfile D
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hφ : StrictMono φ := by
     intro x y hxy
     unfold φ effectiveLinkPhysicalTime
@@ -44,10 +44,11 @@ theorem effective_proxy_ordered_arm_Q_squared
     exact (pow_le_pow_left₀ hp hq 2).trans_eq (by norm_num)
   induction k generalizing b with
   | zero =>
-    simp [effectiveOrderedArmMass,EffectiveOrderedMarkWindow,EffectiveOrderedMarkPrefix,Measure.real,Measure.pi_univ]
+    simp [effectiveOrderedArmMass,EffectiveOrderedMarkWindow,EffectiveOrderedMarkPrefix,Measure.real]
   | succ k ih =>
-    rw [effective_finite_ordered_arm_mass_succ _ _ (fun _=>(hC.pow 2).measurable)
-      (fun _=>hBound)]
+    rw [effective_finite_ordered_arm_mass_succ (k := k) (fun _ => clockMeasure)
+      (fun _ t => effectiveProxySafeProfile D t ^ 2) (fun _ => (hC.pow 2).measurable)
+      (fun _ => hBound)]
     let A := fun z=>effectiveOrderedArmMass (fun _ : Fin k=>clockMeasure)
       (fun _ t=>Q t^2) (φ a) z
     have E : (fun z=>if φ a<z ∧ z<φ b then Q z^2*A z else 0) =
@@ -68,6 +69,7 @@ theorem effective_proxy_ordered_arm_Q_squared
       rw [max_eq_right ht0, show 2*(Real.log (1+2*D*t)/2) = Real.log (1+2*D*t) by ring,
         Real.exp_log hLog]
       field_simp [hD.ne']
+      ring
     have huC : Continuous u := by
       unfold u
       have hP : Continuous (fun t : ℝ=>1+2*D*max 0 t) := by fun_prop
@@ -110,7 +112,7 @@ theorem effective_proxy_ordered_arm_Q_squared
       have hn : (k.factorial:ℝ)≠0 := by exact_mod_cast (Nat.factorial_ne_zero k)
       calc
         _ = ((x-a)^k/((k.factorial:ℝ)*(D^k*D)))*(Real.exp (2*x)*Real.exp (-x)^2) := by
-          field_simp [hD.ne',hn]; ring
+          field_simp [hD.ne',hn]
         _ = _ := by rw [hExp,mul_one,pow_succ]
     rw [hI',intervalIntegral.integral_div,intervalIntegral.integral_comp_sub_right
       (f:=fun x : ℝ=>x^k) a,integral_pow,sub_self,zero_pow (by omega),sub_zero]

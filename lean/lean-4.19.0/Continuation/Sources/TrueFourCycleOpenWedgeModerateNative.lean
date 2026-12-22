@@ -122,8 +122,8 @@ theorem eventually_canonical_native_open_wedge_seed_six_moderate (j : ℕ) (hj :
   apply Finset.sum_le_sum
   intro h hh
   apply mul_le_mul_of_nonneg_left _ ((prefixLaw all steps g).weight_nonneg h hh)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure (ν h) := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure (ν h) := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   apply ENNReal.toReal_mono (measure_ne_top (ν h) _)
   apply measure_mono
   intro x hx
@@ -131,7 +131,7 @@ theorem eventually_canonical_native_open_wedge_seed_six_moderate (j : ℕ) (hj :
   have hold := hx
   obtain ⟨hT,hp,_⟩ := hx
   let hl : legal p h := ⟨hg,hT,hp⟩
-  refine ⟨hg,build p h hl,dif_pos hl,?_,?_⟩
+  refine ⟨hg,build p h hl,dite_eq_left hl,?_,?_⟩
   · change ((Fintype.equivFin (OfferType (os h))).symm
       (Fintype.equivFin (OfferType (os h)) ⟨p.val,hp⟩)).val=p.val
     rw [Equiv.symm_apply_apply]

@@ -35,11 +35,11 @@ theorem effective_proxy_rim_field_phase (g : Graph) (u : GraphVertex g)
       (D*Real.exp (-s))*effectiveNativeRimMatrix g u D θ s x y := by
   by_cases h : offEndpoint u.1 x.1.1≠offEndpoint u.1 y.1.1 ∧
       edge (offEndpoint u.1 x.1.1) (offEndpoint u.1 y.1.1)∈g.toFinset
-  · simp only [effectiveProxyRimField,dif_pos h,hP,effectiveNativeRimMatrix,
-      effectivePhysicalLink,if_pos h,effectivePhysicalRimRatio,dif_pos h.2]
-    field_simp [hD.ne']; ring
-  · simp only [effectiveProxyRimField,dif_neg h,effectiveNativeRimMatrix,
-      effectivePhysicalLink,if_neg h,zero_mul,mul_zero]
+  · simp only [effectiveProxyRimField,dite_eq_left h,hP,effectiveNativeRimMatrix,
+      effectivePhysicalLink,ite_eq_left h,effectivePhysicalRimRatio,dite_eq_left h.2]
+    field_simp [hD.ne']
+  · simp only [effectiveProxyRimField,dite_eq_right h,effectiveNativeRimMatrix,
+      effectivePhysicalLink,ite_eq_right h,zero_mul,mul_zero]
 
 theorem effective_proxy_common_arm_chart
     (g : Graph) (u : GraphVertex g) {D : ℝ} (hD : 0<D)

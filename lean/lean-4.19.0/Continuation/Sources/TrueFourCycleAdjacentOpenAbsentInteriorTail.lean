@@ -65,7 +65,7 @@ theorem adjacent_open_two_signed_interior_tail {I : Type*} [Fintype I] [Decidabl
       have hU : |u i| * |u j|≤q^2 := by
         rw [pow_two]
         exact mul_le_mul (hu i) (hu j) (abs_nonneg _) hq
-      have hX := abs_add (H₀ i j) (H₁ i j)
+      have hX := abs_add_le (H₀ i j) (H₁ i j)
       calc
         _= (|u i| * |u j|)*|H₀ i j+H₁ i j| := by ring
         _≤q^2*(|H₀ i j|+|H₁ i j|) :=

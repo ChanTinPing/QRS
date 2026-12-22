@@ -41,7 +41,7 @@ theorem clip_difference_only_when_chord_live
         (∑ j : Fin 4,if live j then 2*dirty j+nonM j+nonZ j else 0) else 0 := by
   classical
   by_cases hF : liveFace
-  · rw [if_pos hF]
+  · rw [ite_eq_left hF]
     have mh : ∀ j,live j=true→|m j-min (m j) (U j)|≤dirty j+nonM j := by
       intro j _
       exact incident_last_actual_clip_cost _ _ _ _ _ _ _ (hIncident j).1
@@ -64,9 +64,9 @@ theorem clip_difference_only_when_chord_live
     congr 1
     apply Finset.sum_congr rfl
     intro j _
-    cases h : live j <;> simp [h]
+    cases h : live j <;> simp
     ring
-  · rw [if_neg hF,hNoFace hF,sub_self,abs_zero]
+  · rw [ite_eq_right hF,hNoFace hF,sub_self,abs_zero]
 
 /-- Exact internal seed, suitable for the actual stopped first-extra
 theorem. Every eligible inserted triangle is part of this seed. Its
@@ -95,7 +95,7 @@ theorem direct_exact_seed_includes_live_chord
     · exact hZ hC
     · exact hS he
   have h := Finset.card_le_card hI
-  rw [Finset.card_insert_of_not_mem hOut] at h
+  rw [Finset.card_insert_of_notMem hOut] at h
   exact ⟨h,by simpa [faceEdges_card] using Finset.card_le_card hZ⟩
 
 end

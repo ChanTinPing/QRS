@@ -123,7 +123,6 @@ theorem actual_mixed_pivotal_priced_packet
   have hMass := mixed_pair_certificate_mass_calibrated L M F hF hOrient ty hTy rfl hTyHost
     B k tag replica hd hEta hLocalM
   refine ⟨(code,(u,v),word),G,hSize,hCode,hPivot,hCard,hHostC,hB,hCert,hMass.trans ?_⟩
-  dsimp only
   apply div_le_div_of_nonneg_right _ (by positivity)
   have hA : 0 ≤ (1+eta)^2*timeBudget d := by
     unfold timeBudget

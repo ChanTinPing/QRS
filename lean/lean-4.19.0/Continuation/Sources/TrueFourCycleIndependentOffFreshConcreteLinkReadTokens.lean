@@ -32,13 +32,13 @@ independence is irrelevant to decoding this catalogue membership. -/
 theorem off_fresh_physical_link_read_tokens
     (G : Graph) (T : Finset Offer) (complete : ∀ τ,Eligible G τ → τ∈T)
     (a : ℕ) (base : Offer) (Y : List ℕ) :
-    ∀ x, (x::Y).Chain' (offFreshPhysicalLink G a) →
+    ∀ x, (x::Y).IsChain (offFreshPhysicalLink G a) →
       offFreshPhysicalAnchoredReads a x (offFreshLinkReads (offFreshTotalFace a base) x Y) := by
   induction Y with
   | nil => intro x _; trivial
   | cons y Y ih =>
     intro x hChain
-    obtain ⟨hxy,hTail⟩ := List.chain'_cons.mp hChain
+    obtain ⟨hxy,hTail⟩ := List.isChain_cons_cons.mp hChain
     have hf := off_fresh_total_face_of_link G a base x y hxy
     have hE := off_fresh_face_exact a x y hxy.2.1.symm hxy.2.2.1.symm hxy.1
     have hL := off_fresh_face_in_live_roster G T complete a x y hxy

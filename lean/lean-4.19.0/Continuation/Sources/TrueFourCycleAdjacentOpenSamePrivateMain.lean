@@ -183,7 +183,7 @@ theorem eventually_adjacent_open_same_suffix_main_bound {a v : ℝ}
   refine ⟨J,?_⟩
   filter_upwards [hOp,eventually_ge_atTop (12:ℕ)] with n hN hn
   intro r g hg hNative D S os Γ K hK hPriv law hProb hLaw u P
-  letI : ∀ e,IsProbabilityMeasure (law e) := hProb
+  let : ∀ e,IsProbabilityMeasure (law e) := hProb
   have hD : 0<D :=
     zero_lt_one.trans_le (native_moving_stripe_pointwise n hn (lowerCommonSteps n) le_rfl).1
   have h₁ : 1≤n := by omega

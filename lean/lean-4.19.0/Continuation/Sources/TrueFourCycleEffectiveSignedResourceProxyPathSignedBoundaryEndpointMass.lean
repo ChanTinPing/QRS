@@ -80,9 +80,7 @@ theorem effective_proxy_signed_physical_boundary_mass
   have hScale (v : GraphVertex g) :
       (8*(c v/(D*Real.exp U)))*D*Q = 8*Q^2*c v := by
     field_simp [hD.ne',Real.exp_ne_zero]
-    calc
-      _ = (8*D*Q*c v)*(Real.exp U*Q) := by rw [hE]; ring
-      _ = _ := by ring
+    linear_combination -(c v * Q) * hE
   calc
     _ ≤ ∑ v,8*Q^2*c v := sum_le_sum fun v _=>(hV v).trans_eq (hScale v)
     _ = 8*Q^2*(∑ v,c v) := (mul_sum _ _ _).symm

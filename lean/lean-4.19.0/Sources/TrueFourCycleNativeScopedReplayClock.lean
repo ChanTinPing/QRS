@@ -84,7 +84,7 @@ theorem actual_clean_old_scoped_keys_match_physical_types_and_leave_untouched_la
       oldTouchedConePort P seed {rs (job i)} (parts (job i)) e.val := by
     by_cases hj : (a i).2.val∈ban
     · simp [key,hj] at hi
-    · simp only [key,dif_neg hj,Prod.mk.injEq,Sum.inr.injEq] at hi
+    · simp only [key,dite_eq_right hj,Prod.mk.injEq,Sum.inr.injEq] at hi
       have hPort : port i hj=e := hi.1.1
       exact hPort ▸ (hOff i hj).choose_spec.1
   refine ⟨key,hRaw,?_,fun i hi=>by simp [key,hi],hHas,?_⟩
@@ -98,7 +98,7 @@ theorem actual_clean_old_scoped_keys_match_physical_types_and_leave_untouched_la
       have hT' : (a i).2.val=(a j).2.val := congrArg Subtype.val hT
       by_cases hi : (a i).2.val∈ban
       · have hj := hT' ▸ hi
-        simp [key,hi,hj,hT,hR']
+        simp [key,hj,hT,hR']
       · have hj : (a j).2.val∉ban := hT' ▸ hi
         have hi' := hParts (job i) (hRead i)
         have hj' := hParts (job j) (hRead j)
@@ -121,7 +121,7 @@ theorem actual_clean_old_scoped_keys_match_physical_types_and_leave_untouched_la
           (rs (job i)) (rs (job j)) (hR (job i)) (hR (job j)) (hW (job i)).1 (hW (job j)).1
           (hLocal (job i)) (hLocal (job j)) (hDepth (job i)) (hDepth (job j))
           (hRead i) (hRead j) hi hj hT' (port i hi)
-        simp only [key,dif_neg hi,dif_neg hj,Prod.mk.injEq,Sum.inr.injEq]
+        simp only [key,dite_eq_right hi,dite_eq_right hj,Prod.mk.injEq,Sum.inr.injEq]
         exact ⟨⟨hLanes,hAddr.trans (congrArg (fun u=>logicalPrivateAddress ban u (a j) hj) hLanes)⟩,hR'⟩
   · intro e he i o s he'
     exact he (job i) (hHas i e o s he')

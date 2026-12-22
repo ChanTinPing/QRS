@@ -66,11 +66,11 @@ theorem ordinary_private_tail_raw_sublist (ban : Finset Offer) (h : List (OfferT
   | nil => exact .slnil
   | cons x xs ih =>
     by_cases hx : x.val∈ban
-    · simp only [ordinaryPrivateTail,hx,dif_pos,List.map_nil]
+    · simp only [ordinaryPrivateTail,hx,dite_eq_left,List.map_nil]
       exact List.nil_sublist _
     · have he : thinType ban (trimmedPresentType ban x hx)=x := Subtype.ext rfl
-      simp only [ordinaryPrivateTail,hx,dif_neg,List.map_cons,he]
-      exact ih.cons₂ x
+      simp only [ordinaryPrivateTail,hx]
+      exact ih.cons_cons x
 
 theorem actual_invoked_old_clock_below_all_private_history_clocks
     (ban : Finset Offer) (prio : OfferType os→ℝ)

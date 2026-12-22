@@ -23,15 +23,15 @@ theorem effective_proxy_coarse_arrival_injective
   have H := congrArg Fin.val h
   apply Fin.ext
   by_cases hj' : j.val<k <;> by_cases hi' : i.val<k <;>
-    simp only [effectiveProxyCoarseArrival,if_true,if_false,hj',hi',Fin.val_succ,
-      Fin.coe_castSucc] at H <;> omega
+    simp only [effectiveProxyCoarseArrival,ite_true,ite_false,hj',hi',Fin.val_succ,
+      Fin.val_castSucc] at H <;> omega
 
 theorem effective_proxy_coarse_left_arrival_deadline {L k : ℕ}
     (marks : Fin L→ℝ) (t : ℝ) (j : Fin L) (hj : j.val<k) :
     effectiveLeftDeadline marks k t (.inl j.succ)=some (marks j) := by
   have hz : j.succ.val≠0 := by simp
   have hb : j.succ.val≤k := by simpa using hj
-  rw [effectiveLeftDeadline,dif_neg hz,if_pos hb]
+  rw [effectiveLeftDeadline,dite_eq_right hz,ite_eq_left hb]
   congr 2
 
 theorem effective_proxy_coarse_right_arrival_deadline {L l : ℕ}
@@ -39,7 +39,7 @@ theorem effective_proxy_coarse_right_arrival_deadline {L l : ℕ}
     effectiveRightDeadline marks l s (.inl j.castSucc)=some (marks j) := by
   have hrev : (j.castSucc).rev=j.rev.succ := by
     apply Fin.ext
-    simp only [Fin.val_rev,Fin.coe_castSucc,Fin.val_succ]
+    simp only [Fin.val_rev,Fin.val_castSucc,Fin.val_succ]
     have h := j.isLt
     omega
   simp only [effectiveRightDeadline,effectivePathLifeRev,Sum.map_inl,hrev,
@@ -54,18 +54,18 @@ theorem effective_proxy_coarse_rim_arrival_covered {L k l : ℕ}
     (a i=some (marks j) ∨ b i=some (marks j)) := by
   intro a b i
   by_cases hj : j.val<k
-  · refine ⟨Or.inl (if_pos hj),Or.inl ?_⟩
+  · refine ⟨Or.inl (ite_eq_left hj),Or.inl ?_⟩
     dsimp [a,i,effectiveProxyCoarseArrival]
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
     exact effective_proxy_coarse_left_arrival_deadline marks t j hj
   · have hr : j.rev.val<l := by
       have hrev := Fin.val_rev j
       have hJ := j.isLt
       omega
     refine ⟨Or.inr ?_,Or.inr ?_⟩
-    · simp only [b,effectiveRightDeadline,effectivePathLifeRev,Sum.map_inr,effectiveLeftDeadline,hr,if_true,Fin.rev_rev]
+    · simp only [b,effectiveRightDeadline,effectivePathLifeRev,Sum.map_inr,effectiveLeftDeadline,hr,ite_true,Fin.rev_rev]
     · dsimp [b,i,effectiveProxyCoarseArrival]
-      rw [if_neg hj]
+      rw [ite_eq_right hj]
       exact effective_proxy_coarse_right_arrival_deadline marks s j hr
 
 #print axioms effective_proxy_coarse_rim_arrival_covered

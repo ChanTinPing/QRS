@@ -81,7 +81,7 @@ theorem actual_old_and_active_block_first_extra_chart
   have hD' c o (h : Action.invoke c o∈xs) := (hLoc xs ⟨[],by simp [xs]⟩ c o h).2
   exact actual_bounded_clean_first_extra_chart hinit seed seen ban offers hAll xs roots hFullCh
     hFullCa hCanon hN hRoots hBan hPos a hSparse hInitial D hD' (fun c o h=>(hD' c o h).trans_le hD)
-    (fun p hp c o h=>(hLoc p hp c o h).1) (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hExtra))
+    (fun p hp c o h=>(hLoc p hp c o h).1) (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hExtra))
 
 end
 end JSP960.TrueFourCycle

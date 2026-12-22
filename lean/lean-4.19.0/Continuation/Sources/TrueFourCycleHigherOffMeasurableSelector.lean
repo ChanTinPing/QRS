@@ -17,7 +17,7 @@ theorem higher_off_measurable_fibres_table {X J A : Type*}
     [MeasurableSpace X] [Fintype J] (f : X→J→A)
     (hf : ∀ j,MeasurableFibers (fun x=>f x j)) : MeasurableFibers f := by
   intro y
-  simp only [funext_iff,Set.setOf_forall]
+  simp only [funext_iff,Set.ofPred_forall]
   exact MeasurableSet.iInter (fun j=>hf j (y j))
 
 def higherOffReadTable {O C K : Type*} [DecidableEq K]

@@ -57,8 +57,9 @@ theorem effective_mapped_path_covariance {X : Type*} [MeasurableSpace X] (Q : Me
     filter_upwards [hF,hG] with x f g
     rw [f,g]
   rw [integral_congr_ae hFG,integral_congr_ae hF,integral_congr_ae hG]
-  rw [effective_integral_under_measure_preserving hpack _ ((effective_left_read_measurable t).mul
-      (effective_right_read_measurable s)),
+  rw [effective_integral_under_measure_preserving hpack
+      (fun z => effectivePathLeftRead t z * effectivePathRightRead s z)
+      ((effective_left_read_measurable t).mul (effective_right_read_measurable s)),
     effective_integral_under_measure_preserving hpack _ (effective_left_read_measurable t),
     effective_integral_under_measure_preserving hpack _ (effective_right_read_measurable s)]
   exact effective_finite_path_covariance_expansion t s μ ν

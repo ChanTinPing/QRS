@@ -44,7 +44,7 @@ theorem off_thin_empty_native_word_ne (N d a b : ℕ) (G : Graph)
 
 theorem off_thin_empty_cell_zero (N d : ℕ) (G : Graph) (base : Offer) (old : Bool) :
     offThinEmptyCell N d 0 0 G base old=∅ := by
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro z hz
   obtain ⟨hZ,hTag⟩ := (off_thin_empty_cell_mem N d 0 0 G base old z).mp hz
   have hRet : let q := offNativeSelectedMarkedSector N d 0 0 0 1 G base ⟨z,hZ⟩

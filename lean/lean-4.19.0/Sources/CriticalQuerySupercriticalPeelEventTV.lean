@@ -17,19 +17,19 @@ private theorem native_prob_difference_three_bad {X : Type*} [Fintype X]
   rw [←sum_sub_distrib,←sum_add_distrib,←sum_add_distrib]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun x _=>?_ )
   by_cases hA : A x <;> by_cases hB : B x
-  · simp only [hA,hB,if_true,sub_self,abs_zero]
+  · simp only [hA,hB,ite_true,sub_self,abs_zero]
     split_ifs <;> linarith only [P.nonneg x]
   · by_cases hc : C x <;> by_cases he : E x <;> by_cases hf : F x
     all_goals try
-      simp only [hA,hB,hc,he,hf,if_true,if_false,sub_zero,abs_of_nonneg (P.nonneg x)]
+      simp only [hA,hB,hc,he,hf,ite_true,ite_false,sub_zero,abs_of_nonneg (P.nonneg x)]
       linarith only [P.nonneg x]
     exact (hB ((h x hc he hf).mp hA)).elim
   · by_cases hc : C x <;> by_cases he : E x <;> by_cases hf : F x
     all_goals try
-      simp only [hA,hB,hc,he,hf,if_true,if_false,zero_sub,abs_neg,abs_of_nonneg (P.nonneg x)]
+      simp only [hA,hB,hc,he,hf,ite_true,ite_false,zero_sub,abs_neg,abs_of_nonneg (P.nonneg x)]
       linarith only [P.nonneg x]
     exact (hA ((h x hc he hf).mpr hB)).elim
-  · simp only [hA,hB,if_false,sub_self,abs_zero]
+  · simp only [hA,hB,ite_false,sub_self,abs_zero]
     split_ifs <;> linarith only [P.nonneg x]
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
@@ -120,7 +120,7 @@ theorem native_seeded_conditioned_peel_to_pgw
   change |eventProb Q φ-eventProb L B|≤_
   refine (abs_sub_le _ (eventProb Q ψ) _).trans ((add_le_add hSame hCmp).trans ?_)
   have hLeft := add_le_add (add_le_add hC hE) hF
-  refine (add_le_add_right hLeft _).trans_eq ?_
+  refine (add_le_add_left hLeft _).trans_eq ?_
   ring
 
 #print axioms native_seeded_conditioned_peel_to_pgw

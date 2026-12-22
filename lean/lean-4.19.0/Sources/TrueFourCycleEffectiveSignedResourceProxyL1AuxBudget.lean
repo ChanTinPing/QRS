@@ -34,7 +34,7 @@ theorem effective_proxy_global_aux_from_mixed (S : T→Finset E) (hS : ∀ q,(S 
   have H := effective_proxy_aux_history_sum S hS hd hu.1 hN z Z hzc hZc l r hL hR
     (fun e q=>|effectiveProxyMixedSource Ψ t e q|/Real.exp (-u))
     (fun e q=>4*|effectiveProxyNeutralSource C t e q|) hLocal
-  refine H.trans (add_le_add_right ?_ _)
+  refine H.trans (add_le_add_left ?_ _)
   have hslot (q : T) (e : E) :
       4*(|effectiveProxyMixedSource Ψ t e q|/Real.exp (-u))+4*|effectiveProxyNeutralSource C t e q|≤
       4*((∫ s in (0:ℝ)..t,|Ψ t s e q|+2*Real.exp (-u)*|C s e q|)/Real.exp (-u)) :=

@@ -31,7 +31,7 @@ theorem effective_resource_weighted_row_apply (g : Graph) (T : Finset Offer)
       have hCh := cutCatalog_children T.attach (physicalFace g T hw) (physicalFace_card g T hw) e q he
       change (physicalFace g T hw q).erase e={C.left e q,C.right e q} ∧
         C.left e q≠C.right e q at hCh
-      rw [if_pos he']
+      rw [ite_eq_left he']
       calc
         _ = ∑ j∈(physicalFace g T hw q).erase e,α t e q*f j := by
           rw [←Finset.sum_filter]
@@ -73,7 +73,7 @@ theorem effective_resource_native_row_normalized (g : Graph) (T : Finset Offer)
   intro q _
   rw [effective_resource_weight_in_window C K D hs]
   unfold effectiveResourceGateWeight privateOmittedTriple
-  simp only [mul_div_assoc,mul_assoc,div_eq_mul_inv,_root_.mul_inv_rev]
+  simp only [mul_assoc,div_eq_mul_inv,_root_.mul_inv_rev]
   ring
 
 #print axioms effective_resource_weighted_row_apply

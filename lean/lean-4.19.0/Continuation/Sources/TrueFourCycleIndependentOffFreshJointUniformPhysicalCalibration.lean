@@ -25,7 +25,7 @@ theorem off_fresh_joint_uniform_physical_calibration
     let η := degreeGateCavityError h (degreeGateNormHorizon h) r δ B P
     let ρ := 8*degreeGateNormHorizon h/h
     (∀ w∈Icc 0 (degreeGateNormHorizon h),
-      ‖NormedSpace.exp ℝ ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
+      ‖NormedSpace.exp ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
     (∀ e,((C.offers e).card:ℝ)/h≤B) →
     (∀ e,|1-((C.offers e).card:ℝ)/h|≤δ) →
     ∃ N,∀ j≥N,

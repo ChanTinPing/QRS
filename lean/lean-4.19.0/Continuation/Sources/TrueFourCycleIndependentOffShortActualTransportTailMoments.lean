@@ -53,8 +53,8 @@ theorem off_short_release_actual_transport_and_tail
     · have hg' : good i G := by simpa using hg
       have hTail := off_short_actual_root_tail_sum N d L J G h ζ hh hζ hSmall hClock hq (hRow G hg')
       refine le_trans ?_ (hTail.trans_eq ?_)
-      · simp only [offShortActualHostDebt,←hEq,dif_pos (hSort G hg'),
-          show (2:Fin 3)≠0 by decide,show (2:Fin 3)≠1 by decide,if_false,le_refl]
+      · simp only [offShortActualHostDebt,←hEq,dite_eq_left (hSort G hg'),
+          show (2:Fin 3)≠0 by decide,show (2:Fin 3)≠1 by decide,ite_false,le_refl]
       · unfold q T R S; ring
     · rw [guardedHostMean_mul]
       exact (mul_le_mul_of_nonneg_left hU (mul_nonneg hq (by unfold T; positivity))).trans_eq (by

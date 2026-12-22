@@ -63,7 +63,7 @@ theorem off_native_paid_chart_paint {N s : ℕ}
     rw [←List.map_append,List.take_append_drop]
   rw [←hFull,←hAppend,List.toFinset_append,hImg]
   ext x
-  simp [or_assoc]
+  simp
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -61,7 +61,7 @@ theorem off_short_native_raw_parts_unique (D E : OffShortRawParts)
   obtain ⟨hTR,hEB⟩ := List.cons.inj hRight
   cases D
   cases E
-  simp_all only [OffShortRawParts.mk.injEq,Prod.mk.injEq]
+  simp_all only [Prod.mk.injEq]
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

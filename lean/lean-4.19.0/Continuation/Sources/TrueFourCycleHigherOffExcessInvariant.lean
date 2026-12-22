@@ -24,7 +24,7 @@ theorem higher_off_birth_log_extra_card {m : ℕ} (L : BirthLog m) :
     unfold BirthLog.ordinary
     rw [Finset.card_union_of_disjoint hDis,hCard,Nat.mul_comm m 2]
   unfold BirthLog.extra
-  rw [Finset.card_sdiff L.ordinaryWithin,hOrd]
+  rw [Finset.card_sdiff_of_subset L.ordinaryWithin,hOrd]
 
 theorem higher_off_birth_log_enrolled_card {m : ℕ} (L : BirthLog m) :
     L.enrolled.card=L.initial.card+m := by

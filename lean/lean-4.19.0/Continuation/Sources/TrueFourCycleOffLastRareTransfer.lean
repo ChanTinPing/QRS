@@ -21,7 +21,7 @@ theorem off_last_rare_transfer {J : Type*} [Fintype J] (m : ℕ)
     PriorityClockLaw.clockMeasure clockMeasure (offClockOne ⁻¹' Bad) ≤
       (m+1:ℝ≥0∞)*PriorityClockLaw.clockMeasure clockMeasure Bad := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let S : Finset (Fin m≃J) := Finset.univ.filter fun e =>
     ∃ x : J→ℝ,x∈PriorityClockLaw.chamber e ∧ (∀ a,x a<1) ∧ offClockOne x∈Bad
   have hFree : (offClockOne ⁻¹' Bad) ≤ᵐ[PriorityClockLaw.clockMeasure clockMeasure]
@@ -57,7 +57,7 @@ theorem off_last_rare_transfer {J : Type*} [Fintype J] (m : ℕ)
   calc
     _ ≤ _ := measure_mono_ae hFree
     _ = _ := fixed_off_one_rank_event_mass S
-    _ ≤ _ := by rw [mul_comm]; exact mul_le_mul_left' (measure_mono_ae hFull) _
+    _ ≤ _ := by rw [mul_comm]; exact mul_le_mul_right (measure_mono_ae hFull) _
 
 end
 end JSP960.TrueFourCycle

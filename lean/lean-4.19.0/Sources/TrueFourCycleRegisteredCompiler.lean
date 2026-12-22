@@ -104,7 +104,7 @@ theorem registered_physical_replay_compiled {m : ℕ} (L : BirthLog m) (offers :
     simp only [effectiveCoreRun,xs,List.foldl_map]
     apply congrArg (fun f => List.foldl f s.actual ls)
     funext P T
-    simp only [Function.comp_apply,effectiveCoreJump,r,registeredPhysicalEvent_resources]
+    simp only [effectiveCoreJump,r,registeredPhysicalEvent_resources]
   rw [←hEq]
   exact separated_core_true_boundary _ _ (physicalLaneOwner_boundary F fallback) xs hs s hValid i
 

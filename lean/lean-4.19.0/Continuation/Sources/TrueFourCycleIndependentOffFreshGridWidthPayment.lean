@@ -44,7 +44,7 @@ theorem off_fresh_grid_width_payment
       _ ≤ (1/(p J)^2)/(2*(1/N^2)) :=
         div_le_div_of_nonneg_left hNon (by positivity)
           (mul_le_mul_of_nonneg_left hΔmin (by norm_num))
-      _ = _ := by field_simp [hN.ne',(hP J le_rfl).ne']; ring
+      _ = _ := by field_simp [hN.ne',(hP J le_rfl).ne']
   have hRewrite (i : ℕ) (hi : i∈range J) :
       K/(H i*√(H i))+K^2/H i =
         (K/(N*√N))*(1/(p i)^3)+(K^2/N)*(1/(p i)^2) := by
@@ -52,7 +52,6 @@ theorem off_fresh_grid_width_payment
     unfold H
     rw [Real.sqrt_mul hN.le,Real.sqrt_sq_eq_abs,abs_of_pos hp]
     field_simp [hN.ne',hS.ne',hp.ne']
-    ring
   have hPj := hP J le_rfl
   have hA : 1/p J≤N^(1/2-κ) := by
     have h := div_le_div_of_nonneg_left (by norm_num : (0:ℝ)≤1) hEndP hEnd

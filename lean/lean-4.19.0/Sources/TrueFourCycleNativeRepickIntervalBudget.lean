@@ -71,7 +71,7 @@ theorem canonical_repicked_seams_card_le
     have hb := hCovered b hbS
     have hNe : canonicalRepickJob lo hi a ha≠canonicalRepickJob lo hi b hb := by
       intro he
-      simp only [canonicalRepickDir,dif_pos ha,dif_pos hb] at hdA hdB
+      simp only [canonicalRepickDir,dite_eq_left ha,dite_eq_left hb] at hdA hdB
       rw [he,hdB] at hdA
       cases hdA
     rcases adjacent_repicked_jobs_differ_at_job_endpoint lo hi ha hb hAB hNe with h|h

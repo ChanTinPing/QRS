@@ -13,7 +13,7 @@ theorem effective_tail_product_bounds {I : Type*} [Fintype I]
     (ν : I→Measure ℝ) [∀ i, IsProbabilityMeasure (ν i)] (d : I→Option ℝ) :
     0≤(∏ i,effectiveDeadlineTail (ν i) (d i)) ∧ (∏ i,effectiveDeadlineTail (ν i) (d i))≤1 := by
   exact ⟨prod_nonneg (fun i _=>(effective_deadline_tail_bounds (ν i) (d i)).1),
-    prod_le_one (fun i _=>(effective_deadline_tail_bounds (ν i) (d i)).1)
+    prod_le_one₀ (fun i _=>(effective_deadline_tail_bounds (ν i) (d i)).1)
       (fun i _=>(effective_deadline_tail_bounds (ν i) (d i)).2)⟩
 
 theorem effective_left_mark_weight_bounds {L : ℕ} (ν : EffectivePathLifeKey L→Measure ℝ)
@@ -62,8 +62,8 @@ theorem effective_integrated_vertex_mark_covariance_auto {L k l : ℕ} (h : k+l=
     filter_upwards [] with x
     have hL := effective_left_mark_weight_bounds ν k t x
     have hR := effective_right_mark_weight_bounds ν l s x
-    rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg hL.1 hR.1)]
-    exact mul_le_one₀ hL.2 hR.1 hR.2
+    rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (mul_nonneg hL.1 hR.1)]
+    exact ((mul_le_of_le_one_left hR.1 hL.2).trans hR.2)
 
 #print axioms effective_integrated_vertex_mark_covariance_auto
 end

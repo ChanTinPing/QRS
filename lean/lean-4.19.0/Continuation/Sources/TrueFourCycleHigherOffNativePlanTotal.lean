@@ -19,8 +19,8 @@ theorem higher_off_least_ignores_inactive {K : Type*} [DecidableEq K]
       higherOffIsolated S pool := by
     ext j
     by_cases hj : j∈S
-    · simp only [higherOffIsolated,Finset.mem_filter,hj,if_pos,true_and]
-      constructor <;> intro hh i hi hne <;> simpa only [if_pos hi] using hh i hi hne
+    · simp only [higherOffIsolated,Finset.mem_filter,hj,ite_eq_left,true_and]
+      constructor <;> intro hh i hi hne <;> simpa only [ite_eq_left hi] using hh i hi hne
     · simp [higherOffIsolated,hj]
   simp only [higherOffLeastIsolated,h]
 
@@ -33,11 +33,11 @@ theorem higher_off_table_plan_involutive {O C : Type*} {os : List Offer} {W : �
   cases h : higherOffLeastIsolated S
       (fun i => higherOffReadTable kind T i false ∪ higherOffReadTable kind T i true) with
   | none =>
-    simp only [h]
+    simp only
     intro x
     rfl
   | some i =>
-    simp only [h]
+    simp only
     intro x
     change (x.1, (if x.1.val∈_ then Equiv.swap shared (priv i) else Equiv.refl _)
       ((if x.1.val∈_ then Equiv.swap shared (priv i) else Equiv.refl _) x.2))=x

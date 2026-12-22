@@ -35,27 +35,27 @@ theorem retained_private_competitor_product_with_replica_selectors
     ∫⁻ t in F,∏ i,failMass (a i) (fuel i) (t (slot i))
        ∂(JSP960.PriorityClockLaw.clockMeasure clockMeasure) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let rep (q : Address R g os B) : Rep :=
     if h : ∃ p,pin p=q then rPin (Classical.choose h)
     else match assignCone a q with | none=>default | some i=>rSide i q
   have hAtPin (p : P) : rep (pin p)=rPin p := by
     have h : ∃ z,pin z=pin p := ⟨p,rfl⟩
     have hh : pin (Classical.choose h)=pin p := Classical.choose_spec h
-    simpa only [rep,dif_pos h] using congrArg rPin (pin.injective hh)
+    simpa only [rep,dite_eq_left h] using congrArg rPin (pin.injective hh)
   have hAtSide (i : I) (q : Address R g os B) (hq : q∈Cone (a i)) : rep q=rSide i q := by
     unfold rep
     have hNo : ¬∃ p,pin p=q := by
       rintro ⟨p,rfl⟩
       exact hPin p i hq
-    rw [dif_neg hNo,assignCone_of_mem a hDis i q hq]
+    rw [dite_eq_right hNo,assignCone_of_mem a hDis i q hq]
   let key : Address R g os B↪(Address R g os B×Rep) := ⟨fun q=>(q,rep q),fun _ _ h=>congrArg Prod.fst h⟩
   let lift (x : Address R g os B×Rep→ℝ) : Address R g os B→ℝ := x∘key
   let S : Set (Address R g os B→ℝ) := {get | PinnedGateClocks pin get∈F ∧
         ∀ i,get (a i)<get (pin (slot i)) → rawFailed (a i) (fuel i) get}
   have hS : MeasurableSet S := by
     have hP : Measurable (PinnedGateClocks pin) :=
-      measurable_pi_lambda _ (fun _=>measurable_pi_apply _)
+      Measurable.of_eval (fun _=>measurable_pi_apply _)
     have hE (i : I) : MeasurableSet {get : Address R g os B→ℝ |
         get (a i)<get (pin (slot i)) → rawFailed (a i) (fuel i) get} := by
       have hU : MeasurableSet {get : Address R g os B→ℝ | get (a i)<get (pin (slot i))} :=
@@ -64,7 +64,7 @@ theorem retained_private_competitor_product_with_replica_selectors
         measurable_pi_apply
       convert hU.compl.union hV using 1
       ext get
-      simp only [mem_setOf_eq,mem_union,mem_compl_iff]
+      simp only [mem_ofPred_eq,mem_union,mem_compl_iff]
       tauto
     have he : S=(PinnedGateClocks pin ⁻¹' F) ∩
         (⋂ i, {get : Address R g os B→ℝ |
@@ -93,7 +93,7 @@ theorem retained_private_competitor_product_with_replica_selectors
         intro q hq
         change x (q,rep q)=_
         rw [hAtSide i q hq])]
-    simp only [mem_preimage,S,mem_setOf_eq,hP,hC,hK,hBr]
+    simp only [mem_preimage,S,mem_ofPred_eq,hP,hC,hK,hBr]
   rw [←hPre]
   have hProjection := (clock_marginal_embedding clockMeasure key).measure_preimage hS.nullMeasurableSet
   calc

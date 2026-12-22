@@ -21,8 +21,8 @@ def rawPhysicalAcceptanceMean (S : Finset Offer) (g : Graph) (T : Offer) (t : �
 theorem raw_physical_acceptance_mem_unit (S : Finset Offer) (g : Graph) (T : Offer) (t : ℝ) :
     rawPhysicalAcceptanceMean S g T t ∈ Icc (0:ℝ) 1 := by
   let μ : Measure (S → ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   change (∫ x,rawAcceptance S g T t x ∂μ) ∈ Icc (0:ℝ) 1
   have hI : Integrable (rawAcceptance S g T t) μ :=
     integrable_scan_bit μ (measurable_rawAcceptance S g T t)
@@ -45,7 +45,7 @@ private theorem raw_proxy_indicator_interval (P : Prop) [Decidable P] :
 private theorem raw_proxy_mem_before_filter {A : Type*} {S : Finset A}
     {P : A→Prop} (d : DecidablePred P) {x : A}
     (h : x∈@Finset.filter A P d S) : x∈S := by
-  letI : DecidablePred P := d
+  let : DecidablePred P := d
   exact (Finset.mem_filter.mp h).1
 
 theorem raw_physical_acceptance_row_le_one (S : Finset Offer) (g : Graph) (hg : g.Nodup)
@@ -87,9 +87,9 @@ theorem raw_proxy_mixed_gate_le_acceptance_integrand (S : Finset Offer) (T : Off
     (g : Graph) (e : Edge) {s t : ℝ} (hst : s ≤ t) :
     rawGateMixedMean S T g e t s ≤ gateEligibilityMean S g T s := by
   let μ : Measure (S → ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hM : Integrable (fun x=>offMixedSurvival S.toList (rosterClock S x) T g e t s) μ :=
     integrable_scan_bit μ ((measurable_offMixedSurvival_joint S T g e t).comp
       (measurable_id.prodMk measurable_const))
@@ -108,10 +108,10 @@ theorem raw_proxy_mixed_gate_le_acceptance_integrand (S : Finset Offer) (T : Off
     intro a ha b hb hab
     have ha' := Finset.mem_toList.mp ha
     have hb' := Finset.mem_toList.mp hb
-    exact congrArg Subtype.val (hI (by simpa only [c,rosterClock,dif_pos ha',dif_pos hb'] using hab))
+    exact congrArg Subtype.val (hI (by simpa only [c,rosterClock,dite_eq_left ha',dite_eq_left hb'] using hab))
   have hCS (a : Offer) (ha : a∈S.toList) : c a≠s := by
     have ha' := Finset.mem_toList.mp ha
-    simpa only [c,rosterClock,dif_pos ha'] using hn ⟨a,ha'⟩
+    simpa only [c,rosterClock,dite_eq_left ha'] using hn ⟨a,ha'⟩
   unfold offMixedSurvival rawGateEligibility
   change pind (e ∈ (scan g (openedOrder S.toList c t)).1 ∧
       Eligible (scan g (beforeClock c (openedOrder S.toList c t) s)).1 T) ≤
@@ -130,8 +130,8 @@ theorem raw_proxy_gate_shift_in_actual_acceptance (S : Finset Offer) (T : Offer)
   let A := S.erase T
   let L := Ioc (0:ℝ) t
   let μ : Measure (A→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hF : (volume : Measure ℝ) L ≠ ⊤ := by simp [L,Real.volume_Ioc]
   have hMm : Measurable (rawGateMixedMean A T g e t) :=
     ((measurable_offMixedSurvival_joint A T g e t).stronglyMeasurable.integral_prod_left'

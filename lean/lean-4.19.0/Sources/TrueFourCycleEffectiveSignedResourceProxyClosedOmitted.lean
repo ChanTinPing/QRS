@@ -61,7 +61,7 @@ theorem effective_proxy_native_clipped_read_cont (Γ : Catalog (E:=E) (T:=T)) (h
   have hb := (continuous_pi_iff.mp ((continuous_pi_iff.mp (continuous_snd.comp hX)) e)) q
   have hmc : Continuous (fun w=>Γ.survive hit e (t w)) := by
     unfold Catalog.survive
-    exact continuous_finset_prod _ fun j _=>continuous_const.sub ((hh e j).comp ht)
+    exact continuous_finsetProd _ fun j _=>continuous_const.sub ((hh e j).comp ht)
   have hJc := (effective_proxy_private_history_continuous Γ hit hh e q).comp ht
   have hRoot : Continuous (fun w=>effectiveProxyMovingRoot (fun s e=>Γ.survive hit e s) ρ (t w) (x (t w)) e) := by
     unfold effectiveProxyMovingRoot effectiveProxyClip

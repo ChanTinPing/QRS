@@ -53,9 +53,9 @@ private theorem scanSignature_measurable {Ω : Type*} [MeasurableSpace Ω]
     (hc : ∀ u, Measurable (fun x => clock x u))
     (ht : Measurable t) (hs : Measurable s) :
     Measurable (fun x => scanSignature L (clock x) (t x) (s x)) := by
-  refine Measurable.prodMk (measurable_pi_lambda _ (fun i => ?_))
-    (Measurable.prodMk (measurable_pi_lambda _ (fun i => ?_))
-      (measurable_pi_lambda _ (fun i => measurable_pi_lambda _ (fun j => ?_))))
+  refine Measurable.prodMk (Measurable.of_eval (fun i => ?_))
+    (Measurable.prodMk (Measurable.of_eval (fun i => ?_))
+      (Measurable.of_eval (fun i => Measurable.of_eval (fun j => ?_))))
   · apply measurable_to_bool
     simpa [Set.preimage] using measurableSet_le (hc i) ht
   · apply measurable_to_bool
@@ -73,7 +73,7 @@ theorem measurable_scan_two_lists {Ω : Type*} [MeasurableSpace Ω]
     (f : List Offer → List Offer → ℝ) :
     Measurable (fun x => f (openedOrder L (clock x) (t x))
       (beforeClock (clock x) (openedOrder L (clock x) (t x)) (s x))) := by
-  letI : Fintype (OfList L) := Fintype.ofFinset L.toFinset (by
+  let : Fintype (OfList L) := Fintype.ofFinset (p := {u : Offer | u ∈ L}) L.toFinset (by
     intro u
     change u ∈ L.toFinset ↔ u ∈ L
     exact List.mem_toFinset)
@@ -88,8 +88,8 @@ def rosterClock (S : Finset Offer) (x : S → ℝ) (u : Offer) : ℝ :=
 theorem measurable_rosterClock (S : Finset Offer) (u : Offer) :
     Measurable (fun x : S → ℝ => rosterClock S x u) := by
   by_cases h : u ∈ S
-  · simpa only [rosterClock,dif_pos h] using (measurable_pi_apply (⟨u,h⟩ : S))
-  · simpa only [rosterClock,dif_neg h] using
+  · simpa only [rosterClock,dite_eq_left h] using (measurable_pi_apply (⟨u,h⟩ : S))
+  · simpa only [rosterClock,dite_eq_right h] using
       (measurable_const : Measurable fun _ : S → ℝ => (0:ℝ))
 
 theorem measurable_onSurvival_joint (S : Finset Offer) (T : Offer)
@@ -98,9 +98,9 @@ theorem measurable_onSurvival_joint (S : Finset Offer) (T : Offer)
   have hc (u : Offer) :
       Measurable (fun z : (S → ℝ) × ℝ => gateClock (rosterClock S z.1) T z.2 u) := by
     by_cases h : u = T
-    · simpa only [gateClock,h,if_true] using
+    · simpa only [gateClock,h,ite_true] using
         (measurable_snd : Measurable fun z : (S → ℝ) × ℝ => z.2)
-    · simpa only [gateClock,h,if_false] using (measurable_rosterClock S u).comp measurable_fst
+    · simpa only [gateClock,h,ite_false,Function.comp_def] using (measurable_rosterClock S u).comp measurable_fst
   exact measurable_scan_two_lists (T :: S.toList)
     (fun z : (S → ℝ) × ℝ => gateClock (rosterClock S z.1) T z.2)
     (fun _ => t) (fun _ => t) hc measurable_const measurable_const
@@ -150,9 +150,9 @@ theorem uniform_gate_joint
   let b (z : (S → ℝ) × ℝ) := onSurvival S.toList (rosterClock S z.1) T g e t z.2
   let c (z : (S → ℝ) × ℝ) := offMixedSurvival S.toList (rosterClock S z.1) T g e t z.2
   let ν := volume.restrict (Ioc (0:ℝ) t)
-  letI : NoAtoms U₁ := by unfold BookPrivateCavity.clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
-  letI : IsFiniteMeasure ν := by
+  let : NullSingletonClass U₁ := by unfold BookPrivateCavity.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsFiniteMeasure ν := by
     unfold ν
     apply isFiniteMeasure_restrict.mpr
     simp
@@ -170,7 +170,7 @@ theorem uniform_gate_joint
     intro u hu v hv hh
     have hu' : u ∈ S := Finset.mem_toList.mp hu
     have hv' : v ∈ S := Finset.mem_toList.mp hv
-    exact congrArg Subtype.val (hx (by simpa only [rosterClock,dif_pos hu',dif_pos hv'] using hh))
+    exact congrArg Subtype.val (hx (by simpa only [rosterClock,dite_eq_left hu',dite_eq_left hv'] using hh))
   change (∫ x, a x ∂μ) - (∫ z, b z ∂(μ.prod U₁)) = ∫ s, ∫ x, c (x,s) ∂μ ∂ν
   rw [integral_prod b hb, ← integral_sub ha hb.integral_prod_left,
     ← integral_prod_symm c hc]

@@ -29,7 +29,7 @@ theorem effective_physical_signed_right_prefix_closing {N Δ : ℕ}
       ∑ l ∈ Finset.range (k+1), orderedLinkDyson true a F (fun _=>E a) l b)
     (∑ i,∑ j,(D*effectivePhysicalLink g u D i j) * |(H*R) i j|) ≤
       (Δ:ℝ)*c*((b-a)^(k+1)/((k+1).factorial:ℝ))*P*Q := by
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   let m : ℝ := Fintype.card (effectivePhysicalSpoke g u)
   have hm : 0 < m := by unfold m; exact_mod_cast Fintype.card_pos
   let mask := fun i j=>D*effectivePhysicalLink g u D i j
@@ -50,7 +50,7 @@ theorem effective_physical_signed_right_prefix_closing {N Δ : ℕ}
   have hz : 0 ≤ c *m⁻¹*(v*P) := mul_nonneg (mul_nonneg hc (inv_nonneg.mpr hm.le)) (mul_nonneg hv hP0)
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hSum hz) hQ0).trans_eq (by
     change m * (Δ:ℝ) * (c*m⁻¹*(v*P)) * Q = (Δ:ℝ)*c*v*P*Q
-    field_simp [hm.ne']; ring)
+    field_simp [hm.ne'])
 
 #print axioms effective_physical_signed_right_prefix_closing
 end

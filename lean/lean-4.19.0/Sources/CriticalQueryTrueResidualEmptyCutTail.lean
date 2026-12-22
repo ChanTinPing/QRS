@@ -60,14 +60,14 @@ theorem trueFIFO_empty_residual_largest_tail
     change (((k:ℝ)+1)/U.card)*(∑ y∈neighbors (residualIsolatedHost G U) x,φ y)≤_
     rw [residualIsolatedHost_neighbors]
     by_cases hx : x∈U
-    · simpa only [if_pos hx] using hRow x hx
+    · simpa only [ite_eq_left hx] using hRow x hx
     · simp [hx]
       exact mul_nonneg (sub_nonneg.mpr hδ1) ((by norm_num : (0:ℝ)≤1/2).trans (hφ x).1)
   · intro x
     change (neighbors (residualIsolatedHost G U) x).card≤Δ
     rw [residualIsolatedHost_neighbors]
     by_cases hx : x∈U
-    · simpa only [if_pos hx] using hΔ x hx
+    · simpa only [ite_eq_left hx] using hΔ x hx
     · simp [hx]
 
 end

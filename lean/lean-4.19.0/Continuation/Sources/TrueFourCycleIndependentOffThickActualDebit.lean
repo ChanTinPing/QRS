@@ -50,7 +50,7 @@ theorem off_thick_actual_debit_price {a v : ℝ}
   have hRaw' : ∀ e∈G.toFinset,
       |degreeGatePhysicalRawDrift N G base e|≤(N:ℝ)^(1000*v)*(√h)⁻¹ := by
     intro e he
-    simpa only [if_pos hEarly,mul_one] using hRaw i hi₀ G hStrong base e he
+    simpa only [ite_eq_left hEarly,mul_one] using hRaw i hi₀ G hStrong base e he
   obtain ⟨hNo,_,hGeo⟩ := complete_accepted_geometry hStrong.1.1.1.2.1
   have hSub (e : Edge) (he : e∈G) : e∈physicalCompleteGraph N :=
     Finset.mem_toList.mpr (mem_physicalCompleteEdges.mpr (hGeo e he))
@@ -110,7 +110,9 @@ theorem off_thick_actual_debit_price {a v : ℝ}
     _ = _ := by
       rw [hNpow,hhpow]
       field_simp [(Real.rpow_pos_of_pos hN0 (3/2:ℝ)).ne',
-        (Real.rpow_pos_of_pos hh (9/4:ℝ)).ne']; ring
+        (Real.rpow_pos_of_pos hh (9/4:ℝ)).ne']
+      ring_nf
+      exact (mul_inv_cancel₀ (show h^(9/4:ℝ) ≠ 0 from (Real.rpow_pos_of_pos hh _).ne')).symm
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

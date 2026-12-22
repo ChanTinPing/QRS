@@ -21,7 +21,7 @@ nonbacktracking of the real link and the one inherited entrance
 exclusion. No restriction on previously unexamined clock rows. -/
 theorem off_fresh_reverse_legal_of_nonbacktrack
     (G : Graph) (a : ℕ) (base : Offer) (Y : List ℕ) :
-    ∀ x p, (x::Y).Chain' (offFreshPhysicalLink G a) →
+    ∀ x p, (x::Y).IsChain (offFreshPhysicalLink G a) →
       offFreshNoBacktrack (x::Y) →
       offFreshEntranceAllowed (offFreshTotalFace a base) x p Y →
       offFreshReverseLegal G a (offFreshTotalFace a base) x p Y := by
@@ -29,7 +29,7 @@ theorem off_fresh_reverse_legal_of_nonbacktrack
   | nil => intro x p _ _ _; trivial
   | cons y Y ih =>
     intro x p hChain hNB hEntrance
-    obtain ⟨hxy,hTail⟩ := List.chain'_cons.mp hChain
+    obtain ⟨hxy,hTail⟩ := List.isChain_cons_cons.mp hChain
     let face := offFreshTotalFace a base
     refine ⟨hxy,hEntrance,?_⟩
     apply ih y (some (face x y)) hTail
@@ -41,7 +41,7 @@ theorem off_fresh_reverse_legal_of_nonbacktrack
       | cons z Y =>
         change some (face x y)≠some (face y z)
         intro hEq
-        have hyz : offFreshPhysicalLink G a y z := (List.chain'_cons.mp hTail).1
+        have hyz : offFreshPhysicalLink G a y z := (List.isChain_cons_cons.mp hTail).1
         have hτ := Option.some.inj hEq
         change offFreshTotalFace a base x y=offFreshTotalFace a base y z at hτ
         rw [off_fresh_total_face_of_link G a base x y hxy,
@@ -74,7 +74,7 @@ theorem off_fresh_no_backtrack_of_simple_close (x y z : ℕ) (W : List ℕ)
     offFreshNoBacktrack ((x::y::z::W)++[x]) := by
   obtain ⟨hx,ht⟩ := List.nodup_cons.mp h
   have hEnd : ((y::z::W)++[x]).Nodup := by
-    refine List.nodup_append.mpr ⟨ht,by simp,?_⟩
+    refine List.nodup_append'.mpr ⟨ht,by simp,?_⟩
     apply List.disjoint_left.mpr
     intro a ha ha'
     have hEq : a=x := by simpa only [List.mem_singleton] using ha'

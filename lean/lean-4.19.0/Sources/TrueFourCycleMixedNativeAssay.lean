@@ -104,12 +104,14 @@ theorem canonical_mixed_native_pair_evidence
     fun z a ha => outsideCanonical_enlarge P L _ _ hCor z (hOld.2.2.2.1 z a ha),
     fun z a ha => outsideCanonical_enlarge P L _ _ hCor z (hOld.2.2.2.2 z a ha)⟩
   have hGet : J.get = prio J ∘ P.kind := hPrio J hJ
+  have hCatalog : P.catalog = catalog := rfl
+  have hNext : P.next = nextCall := rfl
   have hCon' : let block' := (timed (prio J ∘ P.kind) P.catalog P.next k c (prio J (P.kind o))).1
       block' ⊆ xs ∧ Chronology P (advance P seen early) block' ∧
       (∀ z a, Action.invoke z a ∈ block' → P.kind a ∈ offers ∧ L.asEnrollment.admitted (P.kind a)) ∧
       (∀ z a, Action.invoke z a ∈ block' → outsideCanonical P L (L.asResourceForest.retain M) z) ∧
       (∀ z a, Action.read z a ∈ block' → outsideCanonical P L (L.asResourceForest.retain M) z) := by
-    simpa only [block,hGet,ho] using hCon
+    simpa only [block,hGet,ho,hCatalog,hNext] using hCon
   let ev := AssayEvidence.native_pair_marked P L offers M hSub hFocus hParent hBirth hStep hTwin
     hActual (prio J) k hCon' (canonical_catalog_type_injective hinit)
   have hFwd := native_pair_timed_forward_marked P L offers M hSub hFocus hParent hBirth hStep hTwin
@@ -121,7 +123,7 @@ theorem canonical_mixed_native_pair_evidence
     rfl
   refine ⟨J,hJ,⟨pre,post,hJs,hTag⟩,c,hP ▸ hParent,hPass,?_,ev,?_,?_,rfl,hB,rfl⟩
   · have hh := repair_assay_does_not_invoke_retained_types P L M ty hTy hFwd.2.2
-    simpa only [← hGet,ho] using hh
+    simpa only [← hGet,ho,hCatalog,hNext] using hh
   · rw [hB]
     change block <+ mixedTrace P k Js
     rw [hEq]
@@ -130,7 +132,7 @@ theorem canonical_mixed_native_pair_evidence
   · rw [hB]
     change block <+ (timed J.get P.catalog P.next k J.root J.cutoff).1
     rw [hBlock]
-    simpa only [List.append_assoc] using (((List.prefix_append block (gap ++ Action.invoke c o :: after)).sublist).trans
+    simpa only [List.append_assoc,block,hCatalog,hNext] using (((List.prefix_append block (gap ++ Action.invoke c o :: after)).sublist).trans
       ((List.suffix_append before (block ++ (gap ++ Action.invoke c o :: after))).sublist))
 
 end

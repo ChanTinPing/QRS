@@ -76,7 +76,9 @@ theorem restore_ordered_falling_factor_tendsto :
   have h2 (k : ℝ) : Tendsto (fun n : ℕ=>1-k*(n:ℝ)⁻¹) atTop (𝓝 1) := by
     simpa only [mul_zero,sub_zero] using
       (tendsto_const_nhds : Tendsto (fun _ : ℕ=>(1:ℝ)) atTop (𝓝 1)).sub (hInv.const_mul k)
-  simpa only [restoreOrderedFallingFactor,one_mul] using (h1.mul (h2 2)).mul (h2 3)
+  have h := (h1.mul (h2 2)).mul (h2 3)
+  simp only [one_mul] at h
+  exact h
 
 theorem restore_nominal_capacity_eq_diamond_factors (n : ℕ) (hn : 12≤n) :
     restoreOrderedCapacity n (restoreNominalCenter n)=
@@ -86,7 +88,6 @@ theorem restore_nominal_capacity_eq_diamond_factors (n : ℕ) (hn : 12≤n) :
       (n:ℝ)*((n:ℝ)-1)*((n:ℝ)-2)*((n:ℝ)-3)=restoreOrderedFallingFactor n*(n:ℝ)^4 := by
     unfold restoreOrderedFallingFactor
     field_simp [hN.ne']
-    ring
   unfold restoreOrderedCapacity nativeC4DensityCapacity restoreDiamondNorm
   rw [←restore_cut_nominal_cancellation n hn,hShape]
   ring
@@ -108,7 +109,6 @@ theorem restore_diamond_main_scaled_exact (n : ℕ) (hn : 12≤n) (G : Graph) :
   rw [restore_nominal_capacity_eq_diamond_factors n hn]
   unfold restoreOrderedDiamondMain restoreScaledDiamondAmplitude
   field_simp [hM.ne',hw.ne']
-  ring
 
 theorem restore_forecast_capacity_eq_nominal_ratio (n : ℕ) (hn : 0<n) (q : ℝ) :
     restoreOrderedCapacity n q=restoreOrderedCapacity n (restoreNominalCenter n)*
@@ -119,7 +119,6 @@ theorem restore_forecast_capacity_eq_nominal_ratio (n : ℕ) (hn : 0<n) (q : ℝ
     positivity
   unfold restoreOrderedCapacity nativeC4DensityCapacity
   field_simp [hb.ne']
-  ring
 
 #print axioms restore_scaled_diamond_amplitude_tendsto
 #print axioms restore_diamond_main_scaled_exact

@@ -43,10 +43,11 @@ theorem actual_mixed_root_tag_nodup
       have h₁ : (mixedJobTrace P k J).Nodup := by
         have H := timed_canonical_book_nodup J.get k J.cutoff [J.root] (by simp)
           (fun c hc=>by simpa only [List.mem_singleton.mp hc] using hDepth J List.mem_cons_self)
+        change (timed J.get catalog nextCall k J.root J.cutoff).1.Nodup
         cases ht : (timed J.get catalog nextCall k J.root J.cutoff).2 <;>
-          simpa only [timedBook,ht,if_true,if_false,List.append_nil,mixedJobTrace,P] using H
+          simpa [timedBook,ht] using H
       have h₂ := ih hTail (fun Q hQ=>hDepth Q (List.mem_cons_of_mem _ hQ))
-      rw [mixedTrace, List.nodup_append]
+      rw [mixedTrace, List.nodup_append']
       refine ⟨h₁,h₂,List.disjoint_left.mpr ?_⟩
       intro a ha hb
       obtain ⟨Q,hQ,hQA⟩ := timed_mixed_zero_action_source P k Js hb

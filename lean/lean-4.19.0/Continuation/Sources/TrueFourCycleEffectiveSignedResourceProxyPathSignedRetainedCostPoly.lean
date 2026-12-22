@@ -43,7 +43,7 @@ theorem effective_proxy_signed_retained_cost_poly {Z U D S : ℝ}
       calc
         _ ≤ ((L:ℝ)+1)*(2*(U+U+U*U)+2*U)+4 := by nlinarith only [hi,hU]
         _ ≤ (S*Z^2)*(8*Z^2)+4 :=
-          add_le_add_right (mul_le_mul hL hG (by positivity) hMin) _
+          add_le_add_left (mul_le_mul hL hG (by positivity) hMin) _
         _ ≤ _ := by nlinarith only [hZp 4]
     have hp := pow_le_pow_left₀ hLH hL 2
     have hProd := mul_le_mul hh hp (sq_nonneg _) (by positivity : 0≤(8*S+4)*Z^4)

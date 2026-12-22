@@ -28,8 +28,8 @@ theorem effective_ordered_payload_as_restricted {k : ℕ} (S a b : ℝ) (f : (Fi
   apply integral_congr_ae
   filter_upwards [] with x
   by_cases hx : x ∈ {x | EffectiveOrderedMarkWindow x k a b}
-  · exact (if_pos hx).trans (Set.indicator_of_mem hx _).symm
-  · exact (if_neg hx).trans (Set.indicator_of_not_mem hx _).symm
+  · exact (ite_eq_left hx).trans (Set.indicator_of_mem hx _).symm
+  · exact (ite_eq_right hx).trans (Set.indicator_of_notMem hx _).symm
 
 theorem effective_ordered_restricted_mass (k : ℕ) {S a b : ℝ}
     (ha : 0≤a) (hab : a≤b) (hb : b≤S) :
@@ -86,8 +86,9 @@ theorem effective_signed_prefix_occupied
       (effective_ordered_evolution_deriv false a F hF hC hFb t).continuousAt
     have hA : Continuous A := effective_phase_word_product_continuous _ (effective_operator_matrix_continuous.comp hF) _
     have hB : Continuous B := (effective_operator_matrix_continuous.comp hE).comp (continuous_apply _)
-    have hf := ((continuous_apply j).comp ((continuous_apply i).comp (hA.mul hB))).measurable
-    apply (integrable_const (d*P)).mono' hf.aestronglyMeasurable
+    have hf : Continuous (fun x => (A x * B x) i j) :=
+      (continuous_apply j).comp ((continuous_apply i).comp (hA.mul hB))
+    apply (integrable_const (d*P)).mono' hf.measurable.aestronglyMeasurable
     exact hBound.mono fun x hx => by
       simpa [Real.norm_eq_abs] using effective_product_flat_entry_col (A x) (B x) hd hx.1 hx.2 i j
   have hout := effective_occupied_word_against_signed_integral μ M A B (fun _=>P)

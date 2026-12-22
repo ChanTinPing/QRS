@@ -33,7 +33,7 @@ theorem effective_proxy_forecast_center_interval
       (fun i j=>by simp only [signedCenter,hQ i j,eq_comm])
       (fun i=>by simp [signedCenter,hZero i])
       (hEntry z hz') (hRow z hz')
-    have H' := H.trans (add_le_add_right
+    have H' := H.trans (add_le_add_left
       (mul_le_mul_of_nonneg_left (hEnergy z hz') hW₀) _)
     unfold d
     rw [Real.norm_eq_abs,abs_mul,abs_of_nonpos (show -(1/2:ℝ)≤0 by norm_num),neg_neg]
@@ -59,7 +59,7 @@ theorem effective_proxy_forecast_center_row_shift
   congr 1
   have H (b : V) : (if a=b then 0 else q-z)=(q-z)-(if a=b then q-z else 0) := by
     split <;> simp_all
-  simp only [H,sum_sub_distrib,sum_const,card_univ,nsmul_eq_mul,sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [H,sum_sub_distrib,sum_const,card_univ,nsmul_eq_mul,sum_ite_eq,Finset.mem_univ,ite_true]
   ring
 
 /-- Polynomial finite budget, with the baseline energy measured at

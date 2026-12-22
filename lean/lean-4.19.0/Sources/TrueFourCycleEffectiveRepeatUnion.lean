@@ -45,7 +45,7 @@ theorem effective_walk_repeat_union (Ms : List (Matrix V V ℝ))
         (if v∈seen then effectiveWalkMass Ms v else 0) +
           ∑ j∈range Ms.length,effectiveWalkRepeatAt Ms j v (v::seen) := by
       by_cases he : v∈seen
-      · simp only [he,if_true,le_add_iff_nonneg_right]
+      · simp only [he,ite_true,le_add_iff_nonneg_right]
         exact sum_nonneg fun j _=>effective_walk_repeat_at_nonneg Ms hT j v (v::seen)
       · simpa [he] using ih hT v (v::seen)
     simp only [List.length_cons,sum_range_succ']

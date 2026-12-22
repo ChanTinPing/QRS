@@ -29,7 +29,7 @@ theorem finite_chebyshev_about_center {X : Type*} (Q : OutcomeLaw X) (f : X→�
   rw [mul_div_assoc]
   apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg x hx)
   by_cases h : τ≤|f x-c|
-  · simp only [decide_eq_true h,bit,if_true]
+  · simp only [decide_eq_true h,bit,ite_true]
     apply (le_div_iff₀ (by positivity : 0<τ^2)).mpr
     rw [one_mul,←sq_abs (f x-c)]
     exact pow_le_pow_left₀ hτ.le h 2
@@ -59,8 +59,8 @@ theorem mixed_c4_deviation_from_variance (n H : ℕ) (T : Finset Offer) (g : Gra
   rw [mul_div_assoc]
   apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
   by_cases hk : keep h
-  · rw [if_pos hk,native_terminal_variance_rank_exact]
-    simpa only [hk,true_and] using finite_chebyshev_about_center (suffixLaw T (host g h)) (f h) (c h) τ hτ
+  · rw [ite_eq_left hk,native_terminal_variance_rank_exact]
+    simpa only [hk,true_and,prob,f,c] using! finite_chebyshev_about_center (suffixLaw T (host g h)) (f h) (c h) τ hτ
   · simp [hk,bit]
 
 theorem eventually_native_terminal_rank_noise {u a : ℝ} (hu : 0<u) (ha : 0<a)

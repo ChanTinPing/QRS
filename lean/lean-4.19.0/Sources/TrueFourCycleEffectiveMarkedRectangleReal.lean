@@ -27,7 +27,7 @@ theorem effective_marked_lifetime_rectangle_real {I X : Type*} [Fintype I]
   change ((Measure.pi ν) {z : I→ℝ | p x ∧ ∀ i,z i∈effectiveDeadlineSet (l x i) ∧
     z i∈effectiveDeadlineSet (r x i)}).toReal = _
   by_cases hx : p x
-  · simpa only [hx,true_and,if_true] using effectiveDeadline_pi_mass ν (l x) (r x)
+  · simpa only [hx,true_and,ite_true] using effectiveDeadline_pi_mass ν (l x) (r x)
   · simp [hx]
 
 #print axioms effective_marked_lifetime_rectangle_real

@@ -118,7 +118,7 @@ theorem off_thin_positive_fresh_clock_bill (q L : ℕ) :
       show (2*sharedCutEta)*(1/2:ℝ)=sharedCutEta by ring] at hLo
     exact (Real.rpow_le_rpow_of_exponent_le hN1 hbη.le).trans hLo
   have hBsmall : 4*η'+2*ξ+10*Y≤1 := by
-    apply (mul_le_mul_right hSqrt).mp
+    apply (mul_le_mul_iff_left₀ hSqrt).mp
     rw [one_mul]
     exact hBudget.trans hSq
   have hγ0 : 0≤γ := by unfold γ offThinPositiveTipError; positivity
@@ -154,7 +154,7 @@ theorem off_thin_positive_fresh_clock_bill (q L : ℕ) :
     exact (le_abs_self _).trans (H.trans_eq (by ring))
   have hβY : β≤ξ+8*Y := by
     unfold β offThinPositiveRimError
-    apply add_le_add_left
+    apply add_le_add_right
     have H : ((J+3:ℕ):ℝ)^2≤K^2 := pow_le_pow_left₀ (by positivity) hJK 2
     calc
       _ ≤ 8*K^2/h := by gcongr

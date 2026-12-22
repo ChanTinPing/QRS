@@ -55,7 +55,7 @@ theorem effective_two_time_meeting_coupled_integral_limit
       exact ae_restrict_mem (measurableSet_Ioc.prod measurableSet_Ioc)
     filter_upwards [hMem] with z hz p
     by_cases hz' : z.1<t ∧ z.2<s
-    · rw [effectiveTwoTimeMeetingTerm,if_pos hz']
+    · rw [effectiveTwoTimeMeetingTerm,ite_eq_left hz']
       let P := orderedLinkDyson l z.1 F (fun _=>1) p.1 t
       let Q := orderedLinkDyson r z.2 G (fun _=>1) p.2 s
       have hL (d : Bool) (W : ℝ→EffectiveEucEnd I) (hW : Continuous W)
@@ -84,22 +84,23 @@ theorem effective_two_time_meeting_coupled_integral_limit
       refine (mul_le_mul_of_nonneg_left hh (Real.sqrt_nonneg _)).trans ?_
       unfold effectiveFactorialLengthWeight
       exact le_of_eq (by ring)
-    · rw [effectiveTwoTimeMeetingTerm,if_neg hz',abs_zero]
+    · rw [effectiveTwoTimeMeetingTerm,ite_eq_right hz',abs_zero]
       unfold effectiveFactorialLengthWeight
       positivity
   · filter_upwards [] with z
     by_cases hz : z.1<t ∧ z.2<s
-    · simp_rw [effectiveTwoTimeMeetingTerm,if_pos hz,Finset.sum_product,←Matrix.sum_apply]
+    · simp_rw [effectiveTwoTimeMeetingTerm,ite_eq_left hz,Finset.sum_product,←Matrix.sum_apply]
       have hL := effective_signed_arm_matrix_partial_sums l z.1 t F hF hU hUF
       have hR := effective_signed_arm_matrix_partial_sums r z.2 s G hG hV hVG
       have hT : Continuous (fun M : Matrix I I ℝ=>Mᵀ) := by
         exact continuous_pi (fun i=>continuous_pi (fun j=>(continuous_apply i).comp (continuous_apply j)))
       have h := (hL.mul (show Tendsto (fun _ : ℕ=>C z) atTop (𝓝 (C z)) from tendsto_const_nhds)).mul
         (hT.continuousAt.tendsto.comp hR)
-      have h' := ((continuous_apply v).continuousAt.tendsto.comp
-        ((continuous_apply u).continuousAt.tendsto.comp h))
+      have hEntry : Continuous (fun M : Matrix I I ℝ => M u v) :=
+        (continuous_apply v).comp (continuous_apply u)
+      have h' := hEntry.continuousAt.tendsto.comp h
       simpa only [effective_signed_rectangular_arms,Function.comp_def] using h'
-    · simp only [effectiveTwoTimeMeetingTerm,if_neg hz,sum_const_zero]
+    · simp only [effectiveTwoTimeMeetingTerm,ite_eq_right hz,sum_const_zero]
       exact tendsto_const_nhds
 
 #print axioms effective_two_time_meeting_coupled_integral_limit

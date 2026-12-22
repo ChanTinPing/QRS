@@ -1,7 +1,12 @@
 module
 
 -- Source-only: a positive chronological word with one designated later landing.
-public import Mathlib
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -85,7 +90,7 @@ theorem adjacent_positive_later_landing_bound (target : V→V→Prop)
           apply Finset.sum_le_sum
           intro y _
           by_cases hy : target x y
-          · simp only [if_pos hy]
+          · simp only [ite_eq_left hy]
             exact mul_le_mul_of_nonneg_left (by simpa only [mul_one] using (hRest y).2)
               (M.weight_nonneg u y)
           · simp [hy]

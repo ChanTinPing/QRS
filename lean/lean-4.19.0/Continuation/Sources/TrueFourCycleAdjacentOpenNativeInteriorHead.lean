@@ -25,7 +25,7 @@ theorem adjacent_open_native_missing_face_order_zero
     rw [←map_one (effectiveMatrixCLM (I:=I)),effective_operator_matrix_clm]
   have hLink : effectivePhysicalLink g u D a b=0 := by
     unfold effectivePhysicalLink
-    exact if_neg (fun hArg=>h.2 hArg.2)
+    exact ite_eq_right (fun hArg=>h.2 hArg.2)
   unfold effectiveEntryIntegral
   simp only [orderedLinkDyson,hOne,Matrix.one_mul,Matrix.transpose_one,Matrix.mul_one,
     Matrix.smul_apply,effectiveNativeRimMatrix,hLink,zero_mul,smul_zero,integral_zero]

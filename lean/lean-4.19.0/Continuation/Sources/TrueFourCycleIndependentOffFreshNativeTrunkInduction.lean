@@ -46,9 +46,9 @@ theorem off_fresh_native_trunk_signed_sound
     rw [off_fresh_native_trimmed_shared_relay T d e p C s t l r ht hPair hDistinct m n hc]
     simp only [List.length_cons,List.prod_cons,pow_succ]
     by_cases h : 0<C ([],t) ∧ C ([],t)≤s
-    · rw [if_pos h,if_pos h,ih]
+    · rw [ite_eq_left h,ite_eq_left h,ih]
       ring
-    · rw [if_neg h,if_neg h]
+    · rw [ite_eq_right h,ite_eq_right h]
       simp
 
 #print axioms off_fresh_native_trunk_signed_sound

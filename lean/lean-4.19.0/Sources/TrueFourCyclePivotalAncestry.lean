@@ -28,24 +28,24 @@ theorem winning_entry (call : O → V → List (Event O) × Bool) (t : V)
     by_cases ht : v < t
     · cases h : (call p v).2
       · obtain ⟨a,T,b,hL,hT,hWin,hPre,hSub⟩ :=
-          ih (by simpa only [orderedVisits,if_pos ht,h,Bool.false_eq_true,if_false] using bad)
+          ih (by simpa only [orderedVisits,ite_eq_left ht,h,Bool.false_eq_true,ite_false] using bad)
         refine ⟨(p,v)::a,T,b,by simp [hL], hT,hWin,?_,?_⟩
         · intro q hq hq'
           rcases List.mem_cons.mp hq with rfl | hq
           · exact h
           · exact hPre q hq hq'
-        · simpa only [orderedVisits,if_pos ht,h,Bool.false_eq_true,if_false] using
+        · simpa only [orderedVisits,ite_eq_left ht,h,Bool.false_eq_true,ite_false] using
             hSub.trans (List.sublist_append_right (.enter p :: (call p v).1) _)
       · exact ⟨[],(p,v),L,rfl,ht,h,by simp,
           by simp [orderedVisits,ht,h]⟩
     · obtain ⟨a,T,b,hL,hT,hWin,hPre,hSub⟩ :=
-        ih (by simpa only [orderedVisits,if_neg ht] using bad)
+        ih (by simpa only [orderedVisits,ite_eq_right ht] using bad)
       refine ⟨(p,v)::a,T,b,by simp [hL],hT,hWin,?_,?_⟩
       · intro q hq hq'
         rcases List.mem_cons.mp hq with rfl | hq
         · exact (ht hq').elim
         · exact hPre q hq hq'
-      · simpa only [orderedVisits,if_neg ht] using hSub
+      · simpa only [orderedVisits,ite_eq_right ht] using hSub
 
 theorem winning_entry_earlier_fail (call : O → V → List (Event O) × Bool) (t : V)
     (L : List (O × V)) (hs : L.Pairwise (fun u v => u.2 ≤ v.2))
@@ -78,15 +78,15 @@ theorem winning_side_reads_and_rejects (call : O → V → List (Event O) × Boo
         · rfl
         · simp [orderedVisits,h,he] at good
       have hs : (orderedVisits call t L).2 = true :=
-        by simpa only [orderedVisits,if_pos h,hp,Bool.false_eq_true,if_false] using good
+        by simpa only [orderedVisits,ite_eq_left h,hp,Bool.false_eq_true,ite_false] using good
       rcases List.mem_cons.mp hm with he | hm
       · subst T
         refine ⟨hp,?_⟩
-        simpa only [orderedVisits,if_pos h,hp,Bool.false_eq_true,if_false] using
+        simpa only [orderedVisits,ite_eq_left h,hp,Bool.false_eq_true,ite_false] using
           List.sublist_append_left (.enter p :: (call p v).1) (orderedVisits call t L).1
       · obtain ⟨ht',hSub⟩ := ih hs hm
         refine ⟨ht',?_⟩
-        simpa only [orderedVisits,if_pos h,hp,Bool.false_eq_true,if_false] using
+        simpa only [orderedVisits,ite_eq_left h,hp,Bool.false_eq_true,ite_false] using
           hSub.trans (List.sublist_append_right (.enter p :: (call p v).1) _)
     · have hs : (orderedVisits call t L).2 = true := by simpa [orderedVisits,h] using good
       rcases List.mem_cons.mp hm with he | hm
@@ -117,7 +117,7 @@ private theorem mem_menu (p : O → V) (L : List O) (q : O × V) :
 private theorem sorted_menu (p : O → V) (L : List O) :
     (menu p L).Pairwise (fun x y => x.2 ≤ y.2) := by
   unfold menu
-  simpa only [decide_eq_true_eq] using List.sorted_mergeSort
+  simpa only [decide_eq_true_eq] using List.pairwise_mergeSort
     (le := fun (x y : O × V) => decide (x.2 ≤ y.2))
     (fun a b c h₁ h₂ => decide_eq_true ((of_decide_eq_true h₁).trans (of_decide_eq_true h₂)))
     (fun a b => by simp [le_total]) _

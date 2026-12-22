@@ -19,7 +19,7 @@ theorem effective_native_anchor_fixed_semigroup {a v : ℝ}
       let h := sharedBFLD N i
       ∀ (u : GraphVertex g) β,0≤β → β≤degreeGateNormHorizon h →
         let P := effectiveMatrixCLM (I:=effectivePhysicalSpoke g u) (effectivePhysicalLink g u h)
-        effectiveTwoMarginals (NormedSpace.exp ℝ ((-β) • P)) (2*(J:ℝ)*(1+20*Real.log N)^J+2) := by
+        effectiveTwoMarginals (NormedSpace.exp ((-β) • P)) (2*(J:ℝ)*(1+20*Real.log N)^J+2) := by
   let b : ℝ := a/(8*((2^(37:ℕ):ℕ):ℝ))
   let η := min b (canonicalBFLGamma-3*v)/2
   obtain ⟨hη,hScalar⟩ := effective_anchor_actual_scalar_budget ha hv hvε
@@ -80,7 +80,7 @@ theorem effective_native_anchor_fixed_semigroup {a v : ℝ}
     have h6 : 3*ε*((Δ:ℝ)*h⁻¹)≤6*ε :=
       (mul_le_mul_of_nonneg_left hCap (by positivity)).trans_eq (by ring)
     exact (add_le_add hW h6).trans hNum
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hI : (Fintype.card (effectivePhysicalSpoke g u):ℝ)≤N := by
     exact_mod_cast effective_physical_spoke_card_le N g u hSort hBounds
   let θ : CutEdge g→ℝ→ℝ := fun _ _=>1
@@ -94,7 +94,7 @@ theorem effective_native_anchor_fixed_semigroup {a v : ℝ}
     funext t
     congr 1
     ext x y
-    simp [P,θ,effectiveWeightedLink,effectivePhysicalArrivalRatio,effectivePhysicalRimRatio]
+    simp [θ,effectiveWeightedLink,effectivePhysicalArrivalRatio,effectivePhysicalRimRatio]
   dsimp only at hD
   rw [HC,effective_constant_ordered_evolution,show β-α=β by simp [α]] at hD
   have hCap2 : (1+3*ε)*((Δ:ℝ)*h⁻¹)+2≤10 := by
@@ -111,7 +111,7 @@ theorem effective_native_anchor_fixed_semigroup {a v : ℝ}
       linarith only [hP]
     have hΔt : 0≤β-α := sub_nonneg.mpr hαβ
     have hBase0 : 0≤1+2*(β-α)*((1+3*ε)*((Δ:ℝ)*h⁻¹)+2) := by positivity
-    exact add_le_add_right (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hBase0 hBase J) (by positivity)) 2
+    exact add_le_add_left (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hBase0 hBase J) (by positivity)) 2
   rw [show β-α=β by simp [α]] at hMono
   exact ⟨fun j=>(hD.1 j).trans hMono,fun j=>(hD.2 j).trans hMono⟩
 

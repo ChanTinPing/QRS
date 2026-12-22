@@ -29,7 +29,7 @@ theorem restore_homo_extension_has_literal_bins (n : ℕ) (w : PrefixTrace (lowe
     have hZero (h : edge a.val c.val∉G) : restoreHomogeneousAxisTerm n G a b c d=0 := by
       have h₁ : prefixAdjacency G a c=0 := by
         unfold prefixAdjacency
-        exact if_neg (fun H => h H.2)
+        exact ite_eq_right (fun H => h H.2)
       have h₂ : prefixAdjacency G c a=0 := by rw [prefixAdjacency_symm G c a]; exact h₁
       unfold restoreHomogeneousAxisTerm restoreSingleGateActualAxis
       simp only [restoreSingleAxis,restoreTWeight,h₁,h₂,mul_zero,zero_mul,zero_add]

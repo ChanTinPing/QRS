@@ -30,7 +30,7 @@ theorem off_exposing_deficit_monotone {A B : Type*} (φ : A → B)
         rw [←Finset.image_union,hSet]
       _ ≤ (S.image φ).card+((P \ S).image φ).card := Finset.card_union_le _ _
       _ ≤ _ := Nat.add_le_add_left Finset.card_image_le _
-  rw [Finset.card_sdiff hSP] at hIm
+  rw [Finset.card_sdiff_of_subset hSP] at hIm
   have hCard := Finset.card_le_card hSP
   omega
 

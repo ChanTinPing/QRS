@@ -57,15 +57,15 @@ theorem native_actual_terminal_degree_energy_portable_cut
         terminalVectorEnergy (lateDegreePredictor n (host g w) (lateDegreeRootPay n base (host g w)))))+
       4/t*(C+3*E) := by
   intro T g P
-  letI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   let Q (G : Graph) := lateDegreePredictor n G (lateDegreeRootPay n base G)
   let B (G : Graph) := C+3*lateDegreeAllWedgeRisk q n G
   rw [portable_late_degree_terminal_eq_ranks n H t]
   have hTail := terminal_late_prefix_predictor_tail T H g good (lateDegreeActual n) Q B t ht hLate
   dsimp only at hTail
   have hB := (late_degree_prefix_const_add_scale T good (lateDegreeAllWedgeRisk q n) H g C 3 hC).trans
-    (add_le_add_left (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
-  exact hTail.trans (add_le_add_left (mul_le_mul_of_nonneg_left hB (by positivity)) _)
+    (add_le_add_right (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
+  exact hTail.trans (add_le_add_right (mul_le_mul_of_nonneg_left hB (by positivity)) _)
 
 theorem late_degree_sameM_thinner_exponents :
     let η : ℝ := 1/100000000000000000

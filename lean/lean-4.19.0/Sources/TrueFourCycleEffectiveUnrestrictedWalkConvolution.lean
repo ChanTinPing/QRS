@@ -43,7 +43,8 @@ theorem effective_walk_step_cons_succ {k : ℕ} (W : ℝ→Matrix I I ℝ)
 theorem effective_unrestricted_arm_zero (W : ℝ→Matrix I I ℝ) (a b : ℝ) :
     effectiveUnrestrictedArm W 0 a b=1 := by
   ext u v
-  simp [effectiveUnrestrictedArm,effectiveWalkTarget,effectiveArmOrderedConvolution,Matrix.one_apply]
+  by_cases h : u = v <;>
+    simp [effectiveUnrestrictedArm,effectiveWalkTarget,effectiveArmOrderedConvolution,Matrix.one_apply,h]
 
 omit [Fintype I] [DecidableEq I] in
 theorem effective_arm_walk_step_continuous (W : ℝ→Matrix I I ℝ)
@@ -76,7 +77,7 @@ theorem effective_unrestricted_arm_succ (W : ℝ→Matrix I I ℝ) (hW : Continu
           effectiveArmOrderedConvolution (effectiveWalkStep W z x) a t else 0)
       have hI (x : Fin k→I) : IntervalIntegrable (F x) volume a b := by
         by_cases hx : effectiveWalkTarget z x=v
-        · simp only [F,hx,if_true]
+        · simp only [F,hx,ite_true]
           exact (((continuous_apply z).comp ((continuous_apply u).comp hW)).mul
             (effective_arm_convolution_continuous _ (effective_arm_walk_step_continuous W hW z x) a)).intervalIntegrable a b
         · simp [F,hx,_root_.intervalIntegrable_const]
@@ -84,26 +85,26 @@ theorem effective_unrestricted_arm_succ (W : ℝ→Matrix I I ℝ) (hW : Continu
         unfold D F
         rw [effective_target_cons]
         by_cases hx : effectiveWalkTarget z x=v
-        · simp only [hx,if_true,effectiveArmOrderedConvolution,effective_walk_step_cons_zero]
+        · simp only [hx,ite_true,effectiveArmOrderedConvolution,effective_walk_step_cons_zero]
           congr 1
         · simp [hx,intervalIntegral.integral_zero]
       simp_rw [hJ]
-      rw [←intervalIntegral.integral_finset_sum (fun x _=>hI x)]
+      rw [←intervalIntegral.integral_finsetSum (fun x _=>hI x)]
       apply intervalIntegral.integral_congr
       intro t _
       exact (Finset.mul_sum _ _ _).symm
     _ = _ := by
-      rw [←intervalIntegral.integral_finset_sum]
+      rw [←intervalIntegral.integral_finsetSum]
       · rfl
       · intro z _
         apply Continuous.intervalIntegrable
         apply Continuous.mul ((continuous_apply z).comp ((continuous_apply u).comp hW))
-        apply continuous_finset_sum
+        apply continuous_finsetSum
         intro x _
         by_cases hx : effectiveWalkTarget z x=v
-        · simp only [hx,if_true]
+        · simp only [hx,ite_true]
           exact effective_arm_convolution_continuous _ (effective_arm_walk_step_continuous W hW z x) a
-        · simp only [hx,if_false]
+        · simp only [hx,ite_false]
           exact continuous_const
 
 #print axioms effective_unrestricted_arm_succ

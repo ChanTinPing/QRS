@@ -54,7 +54,7 @@ theorem off_thin_positive_short_global_bank_eq
     mem_filter.mpr ⟨List.mem_toFinset.mpr (hG.subset (List.mem_toFinset.mp e.property)),
       List.mem_toFinset.mp e.property⟩
   unfold offShortActualAllRootRoster
-  rw [dif_pos hSort]
+  rw [dite_eq_left hSort]
   ext z
   constructor
   · intro hz

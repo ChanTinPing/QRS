@@ -65,7 +65,7 @@ def adjacentOpenLabelsToWord (g : Graph) (v : GraphVertex g) (L : ℕ) {D : ℝ}
     omega
   have hR := x.property.2 j
   unfold effectivePhysicalLink
-  rw [adjacent_open_labels_embedding_offendpoint,adjacent_open_labels_embedding_offendpoint,if_pos ⟨hNe,hR⟩]
+  rw [adjacent_open_labels_embedding_offendpoint,adjacent_open_labels_embedding_offendpoint,ite_eq_left ⟨hNe,hR⟩]
   exact inv_ne_zero hD
 
 def adjacentOpenWordToLabels (g : Graph) (v : GraphVertex g) (L : ℕ) (D : ℝ)

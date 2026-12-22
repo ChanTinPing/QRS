@@ -29,11 +29,11 @@ theorem restore_active_clock_relative_integrated {X : Type*} [MeasurableSpace X]
       Integrable (fun z=>if on then benchmark D (w z) else 0) ν ∧
       (∫ z,(if on then benchmark D (w z) else 0) ∂ν)≤Q := by
     cases h : on
-    · simpa only [h,Bool.false_eq_true,if_false,integral_zero] using
+    · simpa only [h,Bool.false_eq_true,ite_false,integral_zero] using
         (show Integrable (fun _ : X=>(0:ℝ)) ν ∧ 0≤Q from ⟨integrable_zero _ _ _,hQ⟩)
     · have hw' := hw h
       have hI' := restore_clock_benchmark_integrable D hD
-      simp only [h,if_true]
+      simp only [ite_true]
       refine ⟨(hw'.integrable_comp hI'.aestronglyMeasurable).mpr hI',?_⟩
       have hP : (∫ z,benchmark D (w z) ∂ν)=∫ t,benchmark D t ∂clockMeasure := by
         rw [←hw'.map_eq]
@@ -53,7 +53,7 @@ theorem restore_active_clock_relative_integrated {X : Type*} [MeasurableSpace X]
       (∫ z, qL z ∂ν) + ∫ z, qR z ∂ν := integral_add hL.1 hR.1
   rw [hAdd, integral_const_mul, hPair, integral_const, Measure.real, measure_univ,
     ENNReal.toReal_one, one_smul]
-  exact (add_le_add_right (mul_le_mul_of_nonneg_left (add_le_add hL.2 hR.2) hB) _).trans_eq (by unfold Q; ring)
+  exact (add_le_add_left (mul_le_mul_of_nonneg_left (add_le_add hL.2 hR.2) hB) _).trans_eq (by unfold Q; ring)
 
 end
 end JSP960.TrueFourCycle

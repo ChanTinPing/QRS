@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveSignedResourceProxyTetraTailClamp
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -22,7 +23,7 @@ theorem effective_life_tail_continuous_at_no_atom
       funext x
       simp [F,Set.indicator]
     rw [H,MeasureTheory.integral_indicator measurableSet_Ioi]
-    simp [offLifetimeTail,Measure.real,Measure.restrict_apply_univ]
+    simp [offLifetimeTail,Measure.real]
   rw [show offLifetimeTail μ = (fun s=>∫ x,F s x ∂μ) from funext (fun s=>(hE s).symm)]
   refine tendsto_integral_filter_of_dominated_convergence (fun _=>(1:ℝ))
     (Filter.Eventually.of_forall (fun s=>(hF s).aestronglyMeasurable)) ?_

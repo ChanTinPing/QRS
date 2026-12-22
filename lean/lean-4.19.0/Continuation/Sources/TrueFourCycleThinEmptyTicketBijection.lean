@@ -77,12 +77,12 @@ theorem off_thin_empty_native_reads_ticket
       change z∈offShortActualCompleteFreshTipRow T z.1 W W'
         (degreeGateWordEnd z.1 W).1 (degreeGateWordEnd z.1 W).2 at H
       rw [hEnd,hRoot] at H
-      simpa only [Bool.false_eq_true,if_false,hz'] using H
+      simpa only [Bool.false_eq_true,ite_false,hz'] using H
     · have H := off_thin_old_selected_mem_complete_row N d a b 0 (a+b+1) G base z hZ hTag
       change z∈offThinActualCompleteOldTipRow T z.1 W W'
         (degreeGateWordEnd z.1 W).1 (degreeGateWordEnd z.1 W).2 at H
       rw [hEnd,hRoot] at H
-      simpa only [if_true,hz'] using H
+      simpa only [ite_true,hz'] using H
   have hTip : z.2.2∈offThinEmptyRimTipSet N G e side a R old := by
     unfold offThinEmptyRimTipSet
     dsimp only
@@ -105,7 +105,7 @@ theorem off_thin_empty_native_reads_ticket
       off_thin_empty_native_word_ne N d a b G z hZ,hCut,?_,?_,?_⟩
   · simpa only [hs] using hYL
   · simpa only [hs] using hYR
-  · simpa only [hs,R] using hJoin.symm
+  · simpa only [hs,R] using! hJoin.symm
   · simpa only [hx,hs] using hTraceL
   · simpa only [hx,hs] using hTraceR
   · simpa only [hRoot] using hAllowL
@@ -114,7 +114,7 @@ theorem off_thin_empty_native_reads_ticket
   · simpa only [hx] using hRow
   · exact Prod.ext hRoot rfl
 
-private theorem off_thin_empty_ticket_mark_unique
+theorem off_thin_empty_ticket_mark_unique
     {N : ℕ} {G : Graph} {e : Edge} {he : e∈G.toFinset}
     {hSort : ∀ f∈G.toFinset,f.1<f.2} {a b : ℕ} {old : Bool}
     (q : OffThinEmptyEnvelopes N G e he hSort a b old) (z z' : DegreeGateHostMarkedObject)
@@ -129,7 +129,7 @@ private theorem off_thin_empty_ticket_mark_unique
   have h₂ := off_thin_words_unique_from_rim _ _ _ W' U' hWR hUR
   simpa only [←h₁,←h₂] using hZ.symm
 
-private theorem off_thin_empty_mark_ticket_unique
+theorem off_thin_empty_mark_ticket_unique
     {N : ℕ} {G : Graph} {e : Edge} {he : e∈G.toFinset}
     {hSort : ∀ f∈G.toFinset,f.1<f.2} {a b : ℕ} {old : Bool}
     (hm : 0<a+b) (q q' : OffThinEmptyEnvelopes N G e he hSort a b old)
@@ -155,7 +155,7 @@ private theorem off_thin_empty_mark_ticket_unique
   have hSide : side=side' := by
     have hNe := (hSort e he).ne
     unfold x x' offThinEmptyAnchor at hx
-    cases side <;> cases side' <;> simp_all [Ne.symm hNe]
+    cases side <;> cases side' <;> simp_all
   subst side'; subst L'; subst V'
   have hTape : R=R' := (List.cons.inj (hJoin.trans hJoin'.symm)).2
   subst R'; subst τ'

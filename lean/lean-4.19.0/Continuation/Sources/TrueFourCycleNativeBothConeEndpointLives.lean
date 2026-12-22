@@ -50,7 +50,7 @@ theorem actual_right_routed_cone_equals_separated_path
   have hτ' (j : Fin L) : faceVerts (τ' j).val={v,ys j.castSucc,ys j.succ} := by
     rw [show τ' j=τ j.rev from rfl,hτ]
     ext z
-    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm,or_left_comm]
+    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm]
   have hBan' (U : Offer) (hU : U∈os) : U∈ban↔∃ j,(τ' j).val=U := by
     rw [hBan U hU]
     exact ⟨fun ⟨i,hi⟩=>⟨i.rev,by simpa [τ'] using hi⟩,fun ⟨i,hi⟩=>⟨i.rev,hi⟩⟩

@@ -82,8 +82,8 @@ theorem actual_geometry_checked_pin_density_of_readable_positive_assays
         (stoppedScopeLocal G read good))≤
       (PriorityClockLaw.clockMeasure clockMeasure).withDensity (fun u=>if u∈box then ω u else ⊤) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   intro P G₀ G good hKnown hActual ω box
   obtain ⟨hG₀,hTrace₀,hNoAlias₀⟩ := actual_geometry_stop_fibers_and_clean_raw_owner hinit seed seen ban D Js
     hLen hRoot hWord hCap hCanon hAll hBan
@@ -102,17 +102,18 @@ theorem actual_geometry_checked_pin_density_of_readable_positive_assays
       (withDensity_overwrites_bad_pin_ties_irrelevant clockMeasure w)
   intro u
   by_cases hu : Function.Injective u
-  · rw [show w' u=w u from if_pos hu]
+  · rw [show w' u=w u from ite_eq_left hu]
     by_cases hBox : u∈box
-    · rw [show w u=ω u from if_pos hBox]
+    · rw [show w u=ω u from ite_eq_left hBox]
       let A := {z : freeIndices key→ℝ |
         (fun o=>overwritePinned key u z (scopedReplayClockPhysical ban o))∈stoppedScopeCell G read good}
       let A' := {z∈A | Function.Injective (overwritePinned key u z)}
       have hEq : (PriorityClockLaw.clockMeasure clockMeasure) A =
           (PriorityClockLaw.clockMeasure clockMeasure) A' := by
         apply measure_congr
-        exact (physical_pins_ae_injective_completion clockMeasure key u hu).mono (fun z h=>propext (show z∈A ↔ z∈A∧Function.Injective (overwritePinned key u z) from
-            ⟨fun hz=>⟨hz,h⟩,And.left⟩))
+        exact (physical_pins_ae_injective_completion clockMeasure key u hu).mono fun z h =>
+          show z ∈ A ↔ z ∈ A ∧ Function.Injective (overwritePinned key u z) from
+            ⟨fun hz => ⟨hz, h⟩, And.left⟩
       change (PriorityClockLaw.clockMeasure clockMeasure) A≤_
       rw [hEq]
       refine (genuine_clean_old_section_with_variable_call_histories hinit enlargedSeen preplant roots hCanon
@@ -128,11 +129,11 @@ theorem actual_geometry_checked_pin_density_of_readable_positive_assays
           refine ⟨hD,hCap,hFocus,?_,hRead⟩
           intro a b he
           exact congrArg Prod.fst (hz.2 he))).trans ?_
-      exact (Finset.prod_le_prod' (fun j _=>hPrice j (u j) (hBox j))).trans
+      exact (Finset.prod_le_prod (fun j _=>hPrice j (u j) (hBox j))).trans
         (by rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ])
-    · rw [show w u=⊤ from if_neg hBox]
+    · rw [show w u=⊤ from ite_eq_right hBox]
       exact le_top
-  · rw [show w' u=⊤ from if_neg hu]
+  · rw [show w' u=⊤ from ite_eq_right hu]
     exact le_top
 
 end

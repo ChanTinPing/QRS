@@ -18,7 +18,7 @@ theorem off_short_root_fork_other_edge (e : Edge) (x : ℕ) (hx : x∈offExposeE
   · simp [h,offShortFormalOther,offExposeEndpoints,canonicalEdge,min_eq_left he.le,
       max_eq_right he.le,he.ne]
   · simp [h,offShortFormalOther,offExposeEndpoints,canonicalEdge,min_eq_right he.le,
-      max_eq_left he.le,he.ne,he.ne.symm,Finset.pair_comm]
+      max_eq_left he.le,he.ne.symm,Finset.pair_comm]
 
 private theorem off_short_root_fork_nodup_painted (U : Finset ℕ) (φ : ℕ→ℕ)
     (hInj : Set.InjOn φ (↑U : Set ℕ)) (R : List ℕ) (hND : R.Nodup) (hU : ∀ v∈R,v∈U) :
@@ -97,7 +97,7 @@ theorem off_short_true_root_fork_chart_rim
     omega
   have hsle : s≤1 := by
     have h := hsM
-    simp only [offExposeEndpoints,Prod.fst,Prod.snd,Finset.mem_insert,Finset.mem_singleton] at h
+    simp only [offExposeEndpoints,Finset.mem_insert,Finset.mem_singleton] at h
     omega
   have hNDL := (off_short_actual_atlas_arm_tops C (0,1) e W hW).1
   have hNDR := (off_short_actual_atlas_arm_tops C (0,1) f V hV).1
@@ -112,7 +112,7 @@ theorem off_short_true_root_fork_chart_rim
     rcases List.mem_cons.mp hm with hm|hm
     · exact hvs (hInj hvU hsU hm)
     · obtain ⟨j,hj,hjv⟩ := List.mem_map.mp hm
-      exact (hBig j hj).not_le ((hInj (hL j hj) hvU hjv).symm ▸ hvle)
+      exact not_le_of_gt (hBig j hj) ((hInj (hL j hj) hvU hjv).symm ▸ hvle)
   have hAll (j : ℕ) (hj : j∈v::offShortRootForkRim s A B) : j∈U := by
     rcases List.mem_cons.mp hj with rfl|hj
     · exact hvU
@@ -129,14 +129,14 @@ theorem off_short_true_root_fork_chart_rim
       rcases List.mem_append.mp hv with hv|hv
       · rcases List.mem_cons.mp (List.mem_reverse.mp hv) with h|h
         · exact hvs h
-        · exact (hBigL v h).not_le hvle
-      · exact (hBigR v hv).not_le hvle
-    · apply List.nodup_append.mpr
-      refine ⟨List.nodup_reverse.mpr (List.nodup_cons.mpr ⟨fun h=>(hBigL s h).not_le hsle,hNDL⟩),
+        · exact not_le_of_gt (hBigL v h) hvle
+      · exact not_le_of_gt (hBigR v hv) hvle
+    · apply List.nodup_append'.mpr
+      refine ⟨List.nodup_reverse.mpr (List.nodup_cons.mpr ⟨fun h=>not_le_of_gt (hBigL s h) hsle,hNDL⟩),
         hNDR,?_⟩
       intro j hJ hK
       rcases List.mem_cons.mp (List.mem_reverse.mp hJ) with h|h
-      · exact (hBigR j hK).not_le (h.symm ▸ hsle)
+      · exact not_le_of_gt (hBigR j hK) (h.symm ▸ hsle)
       · exact Finset.disjoint_left.mp hDis (List.mem_toFinset.mpr h) (List.mem_toFinset.mpr hK)
   have hLv := off_short_old_atlas_rim_is_top_list C (0,1) e W hW v hv₀ hvW
   have hRv := off_short_old_atlas_rim_is_top_list C (0,1) f V hV v hv₀ hvV
@@ -178,13 +178,15 @@ theorem off_short_true_root_fork_chart_rim
     have hLabels : (W.map (fun q=>offShortFormalOther v q.2)).map C.φ = A.map C.φ :=
       congrArg (List.map C.φ) hLv
     rw [←hLabels]
-    simpa only [s,List.map_map,Function.comp_def] using hTraceL
+    simp only [s,List.map_map,Function.comp_def]
+    exact hTraceL
   · dsimp only at hTraceR
     rw [hPV] at hTraceR
     have hLabels : (V.map (fun q=>offShortFormalOther v q.2)).map C.φ = B.map C.φ :=
       congrArg (List.map C.φ) hRv
     rw [←hLabels]
-    simpa only [s,List.map_map,Function.comp_def] using hTraceR
+    simp only [s,List.map_map,Function.comp_def]
+    exact hTraceR
   · simpa only [offShortRootForkRim,List.map_cons,List.map_append,List.map_reverse] using
       off_short_root_fork_nodup_painted U C.φ hInj _ hN hAll
 

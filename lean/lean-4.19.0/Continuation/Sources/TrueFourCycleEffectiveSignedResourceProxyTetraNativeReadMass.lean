@@ -26,14 +26,14 @@ theorem effective_tetra_native_packed_read_prod_indicator (J : Finset (Fin 3))
   · have h' : w∈⋂ i∈J,(effectiveTetraNativeSeedEvent τ i\effectiveTetraNativeWinnerEvent τ i) := by
       simpa only [mem_iInter] using h
     rw [Set.indicator_of_mem h']
-    exact Finset.prod_eq_one (fun i hi=>if_pos (h i hi))
-  · push_neg at h
+    exact Finset.prod_eq_one (fun i hi=>ite_eq_left (h i hi))
+  · push Not at h
     obtain ⟨i,hi,hBad⟩ := h
     have h' : w∉⋂ i∈J,(effectiveTetraNativeSeedEvent τ i\effectiveTetraNativeWinnerEvent τ i) := by
       simp only [mem_iInter]
       exact fun H=>hBad (H i hi)
-    rw [Set.indicator_of_not_mem h']
-    exact Finset.prod_eq_zero hi (if_neg hBad)
+    rw [Set.indicator_of_notMem h']
+    exact Finset.prod_eq_zero hi (ite_eq_right hBad)
 
 theorem effective_tetra_native_packed_read_mass (Ω : Measure EffectiveProxyPackedTetra)
     [IsFiniteMeasure Ω] (J : Finset (Fin 3)) (τ : Fin 3→ℝ) :

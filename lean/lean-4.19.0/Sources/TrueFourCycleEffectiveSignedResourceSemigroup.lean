@@ -19,7 +19,7 @@ theorem effective_resource_matrix_conjugate_entry
     effectiveOperatorMatrix (resourceOpEuclidean B) i j=degreeGateOperatorEntry B i j := by
   have he : resourceEuclidean.symm (EuclideanSpace.single j (1:ℝ))=Pi.single j 1 := by
     ext k
-    simp [Pi.single_apply,EuclideanSpace.single_apply]
+    simp only [resourceEuclidean_symm_coord, PiLp.single_apply, Pi.single_apply]
   change B (resourceEuclidean.symm (EuclideanSpace.single j 1)) i=B (Pi.single j 1) i
   rw [he]
 
@@ -31,7 +31,7 @@ theorem effective_resource_symmetric_two_marginals
       effectiveOperatorMatrix (resourceOpEuclidean B) j i := by
     have H := hB (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
     simp only [EuclideanSpace.inner_single_left,EuclideanSpace.inner_single_right,
-      starRingEnd_apply,star_trivial,one_mul,mul_one] at H
+      starRingEnd_apply,star_trivial,one_mul] at H
     exact H
   have hRow (i : I) : rowAbs (effectiveOperatorMatrix (resourceOpEuclidean B)) i≤‖B‖ := by
     unfold rowAbs
@@ -45,18 +45,20 @@ theorem effective_resource_symmetric_two_marginals
 theorem effective_resource_fixed_semigroup (g : Graph) (T : Finset Offer)
     (hw : ∀ t∈T,Eligible g t) (D t : ℝ) :
     let B := physicalTransition g T hw D
-    effectiveTwoMarginals (exp ℝ ((-t) • resourceOpEuclidean B)) ‖exp ℝ ((-t) • B)‖ := by
+    effectiveTwoMarginals (exp ((-t) • resourceOpEuclidean B)) ‖exp ((-t) • B)‖ := by
   intro B
+  let : NormedAlgebra ℚ (ResourceOp (CutEdge g)) := NormedAlgebra.restrictScalars ℚ ℝ _
+  let : NormedAlgebra ℚ (EffectiveEucEnd (CutEdge g)) := NormedAlgebra.restrictScalars ℚ ℝ _
   let U := resourceOpEuclidean B
   have hSelf : IsSelfAdjoint U := ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
     (fun x y=>(physicalTransition_symmetric g T hw D x y).symm)
   have hExp := ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
     (degree_gate_signed_selfadjoint_exp U t hSelf)
-  rw [←map_smul,←map_exp ℝ _ resourceOpEuclidean_continuous]
+  rw [←map_smul, ←map_exp _ resourceOpEuclidean_continuous]
   apply effective_resource_symmetric_two_marginals
   intro x y
   have h := (hExp x y).symm
-  rw [←map_smul,←map_exp ℝ _ resourceOpEuclidean_continuous] at h
+  rw [←map_smul, ←map_exp _ resourceOpEuclidean_continuous] at h
   exact h
 
 theorem effective_resource_base_norm (g : Graph) (T : Finset Offer)

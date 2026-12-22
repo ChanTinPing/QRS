@@ -26,7 +26,7 @@ theorem higher_off_birth_anchor_parent {m : ℕ} (L : BirthLog m)
     {e p : Edge} (he : e∈within L.enrolled L.host)
     (hp : L.resourceParent e=some p) :
     higherOffBirthAnchor L e=higherOffBirthAnchor L p := by
-  rw [higherOffBirthAnchor, dif_pos he, hp]
+  rw [higherOffBirthAnchor, dite_eq_left he, hp]
 
 theorem higher_off_birth_anchor_born {m : ℕ} (L : BirthLog m) (i : Fin m) (b : Bool) :
     higherOffBirthAnchor L (bornResource L i b)=higherOffBirthAnchor L (pivotResource L i) := by

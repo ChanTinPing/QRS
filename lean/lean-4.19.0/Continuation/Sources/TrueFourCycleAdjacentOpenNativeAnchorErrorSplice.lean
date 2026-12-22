@@ -52,10 +52,10 @@ theorem adjacent_open_physical_pullback_mask_eq {n : ℕ} (G : Graph)
       change edge (offEndpoint w.v.val a.val.val) (offEndpoint w.v.val b.val.val)∉G.toFinset
       rw [hA,hB]
       exact h.2.2
-    simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dif_pos h,dif_pos hv]
+    simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dite_eq_left h,dite_eq_left hv]
     change (if adjacentOpenPhysicalMissingPair G ⟨w.v.val,hv⟩ a b then A ⟨w.v.val,hv⟩ a b else 0)=A ⟨w.v.val,hv⟩ a b
-    rw [if_pos hKeep]
-  · simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dif_neg h]
+    rw [ite_eq_left hKeep]
+  · simp only [adjacentOpenActualSignedStars,adjacentOpenSignedStarPullback,dite_eq_right h]
 
 set_option maxHeartbeats 4500000 in
 /-- Literal native effective kernel versus any signed physical

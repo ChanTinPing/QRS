@@ -41,7 +41,7 @@ theorem effective_proxy_actual_slot_occupied_bound
   have hDist : ∀ x,(w x).val=(if passive then (r x 2).val else (r x 0).val) := by
     intro x
     cases passive <;>
-      simpa only [Bool.false_eq_true,if_false,if_true,r,w] using
+      simpa only [Bool.false_eq_true,ite_false,ite_true,r,w] using
         congrArg (fun j=> (rawProxyPhysicalIncidence g T hT x.1 j).val)
           (hRow x.1 x.2).symm
   have hInj : Function.Injective (fun x : X=>(x.1.val,(w x).val)) := by

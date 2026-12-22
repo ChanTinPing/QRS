@@ -13,7 +13,7 @@ theorem relative_book_error {z ε : ℝ} {j : ℕ}
     |z-1| ≤ Real.exp ((j:ℝ)*ε)-1 := by
   have hL := (binomial_decay_bounds j hε hε1).2
   have hR : (1+ε)^j ≤ Real.exp ((j:ℝ)*ε) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp ε |>.trans_eq' (by ring)) _
   have hExp := Real.add_one_le_exp ((j:ℝ)*ε)
   have hH := hHi.trans hR

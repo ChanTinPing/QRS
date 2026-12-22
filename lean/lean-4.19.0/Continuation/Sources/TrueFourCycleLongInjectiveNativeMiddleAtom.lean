@@ -76,7 +76,7 @@ theorem longInjective_native_middle_atom_upper
     unfold degreeGateNativeMarkedCoefficient
     dsimp only
     change (if h : (m.1,m.2)∈degreeGateDirectRoster T d e none then _ else _)=_
-    rw [dif_pos (show (m.1,m.2)∈degreeGateDirectRoster T d e none from hm),hN',dif_pos hn]
+    rw [dite_eq_left (show (m.1,m.2)∈degreeGateDirectRoster T d e none from hm),hN',dite_eq_left hn]
   obtain ⟨k',hk'L,hk'R,hK',hPaid⟩ := hBound
   have hCount : (degreeGatePositiveSelected (degreeGateDirectRoster T d e none) m n).card =
       (m.1.length-k)+(n.1.length-k)+k := by rw [hCard]; omega

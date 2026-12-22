@@ -29,8 +29,7 @@ theorem effective_integral_mark_functions_from_disjoint_readsets {I : Type*} [Fi
   have hJ := effective_integral_disjoint_mark_weights μ p F G
   have hF := effective_integral_disjoint_mark_weights μ p F (fun _=>1)
   have hG := effective_integral_disjoint_mark_weights μ p (fun _=>1) G
-  simp only [hfEq,hgEq,one_mul,mul_one,integral_const,measure_univ,ENNReal.toReal_one,
-    one_smul] at hJ hF hG
+  simp only [hfEq,hgEq,one_mul,mul_one,integral_const] at hJ hF hG
   simp [Measure.real] at hF hG
   rw [hF,hG,hJ]
 

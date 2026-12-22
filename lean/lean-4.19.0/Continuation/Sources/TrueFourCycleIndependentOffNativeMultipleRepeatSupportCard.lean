@@ -50,8 +50,8 @@ theorem off_native_chart_fork_support_card
   have h0 : 0∉insert 1 (L.toFinset.image Offer.c) := by
     simp [hOut 0 (by decide)]
   change (degreeGateEdgeVertices (degreeGatePositiveSupport (X.toFinset∪Y.toFinset))).card=_
-  rw [←hL,degree_gate_ancestral_vertices_eq _ hAnc,Finset.card_insert_of_not_mem h0,
-    Finset.card_insert_of_not_mem (hOut 1 (by decide)),hTops]
+  rw [←hL,degree_gate_ancestral_vertices_eq _ hAnc,Finset.card_insert_of_notMem h0,
+    Finset.card_insert_of_notMem (hOut 1 (by decide)),hTops]
   simp [L,hLenV,hLenW,Nat.add_assoc]
 
 end

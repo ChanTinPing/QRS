@@ -1,6 +1,9 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -39,7 +42,7 @@ theorem effective_proxy_tetra_contrast_sharp_phase
     have hBr : |-xyz+x+xy-x*xy|≤224*Real.exp u/D^2 := by
       have h := (abs_sub (-xyz+x+xy) (x*xy)).trans
         (add_le_add (hLin) (show |x*xy|≤x*xy by rw [abs_of_nonneg hX']))
-      exact (h.trans (add_le_add_left h12 _)).trans_eq (by ring)
+      exact (h.trans (add_le_add_right h12 _)).trans_eq (by ring)
     have hP : a*b*c≤(2*Real.exp (-u))*(2*Real.exp (-v))*(2*Real.exp (-v)) :=
       mul_le_mul (mul_le_mul hA.2 hB.2 hB.1 (by positivity)) hC.2 hC.1 (by positivity)
     exact (mul_le_mul hP hBr (abs_nonneg _) (by positivity)).trans_eq (by ring)
@@ -51,7 +54,7 @@ theorem effective_proxy_tetra_contrast_sharp_phase
     have hBr : |-Δ+s+t-s*t|≤128*Real.exp v/D^2 := by
       have h := (abs_sub (-Δ+s+t) (s*t)).trans
         (add_le_add (hNeu) (show |s*t|≤s*t by rw [abs_of_nonneg hST']))
-      exact (h.trans (add_le_add_left h12 _)).trans_eq (by ring)
+      exact (h.trans (add_le_add_right h12 _)).trans_eq (by ring)
     refine (mul_le_mul (mul_le_mul hB.2 hC.2 hC.1 (by positivity)) hBr (abs_nonneg _) (by positivity)).trans_eq ?_
     have H : Real.exp (-v)*Real.exp v=1 := by rw [←Real.exp_add,neg_add_cancel,Real.exp_zero]
     calc

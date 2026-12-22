@@ -39,7 +39,8 @@ theorem off_thin_empty_short_fresh_score_original (N d J L : ℕ) (G : Graph) (b
     · have hFull := longInjective_original_root_mark_native_sector N d G e τ
         (Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr (hG.subset (List.mem_toFinset.mp he)),
           List.mem_toFinset.mp he⟩) z hz
-      simpa only [Finset.mem_filter,hz,true_and,decide_eq_true_eq,offThinOriginalShortEmptyFresh,if_false,
+      simp only [Finset.mem_filter,hz,true_and,decide_eq_true_eq]
+      simpa only [offThinOriginalShortEmptyFresh,ite_false,
         Bool.false_eq_true] using off_thin_empty_short_original_membership N d J L G base false z hFull
     · simp [hz]
   dsimp only [offThinEmptyShortScore,offThinNativeSignedSector]
@@ -73,11 +74,11 @@ theorem off_thin_original_empty_old_score_split (N d J L : ℕ) (G : Graph) (bas
           List.mem_toFinset.mp he⟩) z hz
     have hS (z : DegreeGateHostMarkedObject) (hz : z∈A e τ) :
         z∈V e τ true ↔ offThinOriginalEmptyOld N d J L G base z∧longInjectiveRawRect L z := by
-      simpa only [V,if_true,Finset.mem_filter,hz,true_and,offThinOriginalEmptyOld,and_assoc] using
+      simpa only [V,ite_true,Finset.mem_filter,hz,true_and,offThinOriginalEmptyOld,and_assoc] using
         off_thin_empty_short_original_membership N d J L G base true z (hFields z hz)
     have hL (z : DegreeGateHostMarkedObject) (hz : z∈A e τ) :
         z∈V e τ false ↔ offThinOriginalEmptyOld N d J L G base z∧¬longInjectiveRawRect L z := by
-      simpa only [V,Bool.false_eq_true,if_false,Finset.mem_filter,hz,true_and,offThinOriginalEmptyOld,and_assoc] using
+      simpa only [V,Bool.false_eq_true,ite_false,Finset.mem_filter,hz,true_and,offThinOriginalEmptyOld,and_assoc] using
         off_thin_empty_old_long_original_membership N d J L G base z (hFields z hz)
     refine ⟨?_,?_⟩
     · ext z
@@ -92,7 +93,7 @@ theorem off_thin_original_empty_old_score_split (N d J L : ℕ) (G : Graph) (bas
   let f (e : Edge) (τ : Offer) (q : Bool) (b : ℝ) := (1-b)*(2*∑ z∈V e τ q,c b z)
   have hCont (e : Edge) (τ : Offer) (q : Bool) : Continuous (f e τ q) :=
     (continuous_const.sub continuous_id).mul (continuous_const.mul
-      (continuous_finset_sum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
+      (continuous_finsetSum _ (fun z _=>longInjective_native_mark_dial_continuous N d G 1 z)))
   have hInt (e : Edge) (he : e∈G.toFinset) (τ : Offer) :
       (∫ b in (0:ℝ)..1,(1-b)*(2*∑ z∈U e τ,c b z)) =
         (∫ b in (0:ℝ)..1,f e τ true b)+(∫ b in (0:ℝ)..1,f e τ false b) := by

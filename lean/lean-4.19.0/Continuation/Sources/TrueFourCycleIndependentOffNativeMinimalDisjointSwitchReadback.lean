@@ -32,7 +32,7 @@ theorem off_native_minimal_forced_plan_from_four_slots (k a b : ℕ)
     have hb : P.1 ⟨candidates i,hlt⟩=false := by
       have he : (⟨candidates i,hlt⟩ : Fin u)=j := Fin.ext hi
       exact he.symm ▸ h
-    simp only [E,dif_pos hlt,if_pos hb]
+    simp only [E,dite_eq_left hlt,ite_eq_left hb]
     exact hi
   · rintro ⟨i,hi⟩
     have hju : j.val<u := j.isLt

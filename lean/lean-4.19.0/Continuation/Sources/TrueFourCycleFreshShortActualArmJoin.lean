@@ -18,13 +18,13 @@ theorem off_fresh_short_physical_link_symm (G : Graph) (u a b : ℕ)
 until their common terminal label is present. Only the copy of the
 meeting label on the second arm is dropped. -/
 theorem off_fresh_short_join_real_arms (G : Graph) (u z : ℕ) (L R : List ℕ)
-    (hL : (L++[z]).Chain' (offFreshPhysicalLink G u))
-    (hR : (R++[z]).Chain' (offFreshPhysicalLink G u)) :
-    (L++z::R.reverse).Chain' (offFreshPhysicalLink G u) := by
-  have hRev : (R++[z]).reverse.Chain' (offFreshPhysicalLink G u) :=
-    List.chain'_reverse.mpr (hR.imp (fun a b h => off_fresh_short_physical_link_symm G u a b h))
+    (hL : (L++[z]).IsChain (offFreshPhysicalLink G u))
+    (hR : (R++[z]).IsChain (offFreshPhysicalLink G u)) :
+    (L++z::R.reverse).IsChain (offFreshPhysicalLink G u) := by
+  have hRev : (R++[z]).reverse.IsChain (offFreshPhysicalLink G u) :=
+    List.isChain_reverse.mpr (hR.imp (fun a b h => off_fresh_short_physical_link_symm G u a b h))
   rw [List.reverse_append,List.reverse_singleton,List.singleton_append] at hRev
-  exact List.chain'_split.mpr ⟨hL,hRev⟩
+  exact List.isChain_split.mpr ⟨hL,hRev⟩
 
 theorem off_fresh_short_join_end_labels (L R : List ℕ) (z : ℕ)
     (x y : ℕ) (hL : (L++[z]).head?=some x) (hR : (R++[z]).head?=some y) :

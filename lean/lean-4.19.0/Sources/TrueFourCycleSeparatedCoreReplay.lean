@@ -140,13 +140,15 @@ theorem separatedReplayStep_valid_actual
       effectiveCoreJump (SeparatedCoreEvent.resources root) (fun _ => true) s.actual e := by
   cases e with
   | branch i F =>
-    exact ⟨h.branch i F he, by
+    refine ⟨h.branch i F he, ?_⟩
+    by_cases hSub : F ⊆ s.actual <;>
       simp [separatedReplayStep,SeparatedCoreReplayState.branch,SeparatedCoreEvent.resources,
-        effectiveCoreJump]⟩
+        effectiveCoreJump,hSub]
   | core F =>
     refine ⟨h.core hOwn F, ?_⟩
     have hh := h.core_actual hOwn F
-    simpa [separatedReplayStep,SeparatedCoreEvent.resources,effectiveCoreJump] using hh
+    by_cases hSub : F.map root ⊆ s.actual <;>
+      simpa [separatedReplayStep,SeparatedCoreEvent.resources,effectiveCoreJump,hSub] using hh
 
 theorem separated_replay_exact
     (owner : V → K) (root : K ↪ V) (hOwn : ∀ i, owner (root i) = i)

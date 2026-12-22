@@ -109,8 +109,7 @@ theorem actual_rejected_long_named_pivot_has_paid_chart
   obtain ⟨legs,sf,sp,hFA,_,hPA,_,hD,hLeg⟩ :=
     actual_open_link_nonzero_brace_refines_to_the_two_endpoint_legs hinit ban v vs hv hL τ hτ hBanNamed x
       num (num u) q e₀ e₁ e₂ hE₀ hE₁ hE₂ (r 0) (r 1) (r 2) (t 0) (t 1) (t 2)
-      (by simpa only [Equiv.symm_apply_apply] using hReal 0)
-      (by simpa only [Equiv.symm_apply_apply] using hReal 1) hNon
+      (hReal 0) (hReal 1) hNon
   let core := F.decodedScaffold seed ∅
   let enlarged := lateDecodedSeen seen F
   let oldBan := os.toFinset.filter (fun T=>faceEdges T⊆core)

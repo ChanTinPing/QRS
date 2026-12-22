@@ -77,7 +77,7 @@ theorem density_recenter_from_degree_energy
   have hRow (a : V) : (∑ b,|B a b|)≤R := by
     refine (Finset.sum_le_sum fun b _ => absolute_centered_entry A hp0 a b).trans ?_
     rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
-    exact add_le_add_right (hDeg a) (n*p)
+    exact add_le_add_left (hDeg a) (n*p)
   have hSum : ∑ a,signedRows B a=0 := by
     simp_rw [B,centered_signed_rows A h0]
     exact observedDegree_centered_zero A hn

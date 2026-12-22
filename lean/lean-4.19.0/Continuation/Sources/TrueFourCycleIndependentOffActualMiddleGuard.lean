@@ -44,7 +44,7 @@ theorem off_native_actual_middle_on_guard {a : ℝ}
   have hh : 0<h := (Real.rpow_pos_of_pos (by linarith) _).trans_le hLo
   obtain ⟨hL,_,_,hH,_,hζ,hη,hHZ,hLη,hSmall⟩ := hNum h hLo hD.2.2.2
   let w := ENNReal.ofReal b
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
   have hw : w.toReal=b := ENNReal.toReal_ofReal hb.1
   obtain ⟨q,hQ⟩ := hCal i hi G hg w
   refine ⟨q,?_⟩

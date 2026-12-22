@@ -11,7 +11,7 @@ open JSP960.CodegreeMomentAssembly JSP960.TerminalInvariants JSP960.RemovalProce
 open scoped Classical BigOperators Topology Interval
 noncomputable section
 
-private def offShortOldDepthReady (L B N i a b D : ℕ) (base : Offer) : Prop :=
+def offShortOldDepthReady (L B N i a b D : ℕ) (base : Offer) : Prop :=
   ∀ d≥D+offShortReleaseCutoff L N+1,∀ shared : Bool,∀ dial∈Icc (0:ℝ) 1,
     guardedHostMean (physicalCompleteOffers N) (offShortReleaseGood N)
       (fun G=>∑ k∈range (offShortReleaseCutoff L N),
@@ -53,15 +53,15 @@ theorem off_short_old_actual_cell_absolute_tail
     (fun N i=>(2*C N i/M N i)*W N i) ?_ ?_ (off_short_old_actual_harmonic L a.val b.val)
     off_short_release_actual_guard_failure ε hε
   · intro N i G
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
     let d := offShortOldActualDepth L B base N i
     let A := offShortActualOldSelected N d k a.val b.val L B G base shared
     change Continuous (fun dial =>
       offNativeRetainedDialScore N d G A (offShortReleaseActualGradient N base G) dial)
-    simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-      ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-        (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1))
+    simp only [offNativeRetainedDialScore,mul_div_assoc]
+    exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+      (off_native_retained_signed_dial_continuous N d G A (offShortReleaseActualGradient N base G) 1)
   · filter_upwards [off_short_old_actual_selected_stopped_moment L B a.val b.val base,
       off_short_release_actual_gradient_bound,off_short_release_deep_guard_live_lower,
       off_short_release_actual_harmonic_grid,eventually_ge_atTop (12:ℕ)] with N hMom hGrad hLive hGrid hN
@@ -71,9 +71,11 @@ theorem off_short_old_actual_cell_absolute_tail
     let d := offShortOldActualDepth L B base N i
     have hReady : ∃ D,offShortOldDepthReady L B N i a.val b.val D base := hMom i hi.le
     have hD0 : offShortOldDepthReady L B N i a.val b.val (D0 (a,b)) base := by
-      unfold D0; rw [dif_pos hReady]; exact Classical.choose_spec hReady
-    have hDh : D0 (a,b)+offShortReleaseCutoff L N+1≤d :=
-      Nat.add_le_add_right (Nat.add_le_add_right (Finset.le_sup (Finset.mem_univ (a,b))) _) _
+      unfold D0; rw [dite_eq_left hReady]; exact Classical.choose_spec hReady
+    have hDh : D0 (a,b)+offShortReleaseCutoff L N+1≤d := by
+      change D0 (a,b)+offShortReleaseCutoff L N+1≤Finset.univ.sup D0+offShortReleaseCutoff L N+1
+      exact Nat.add_le_add_right (Nat.add_le_add_right
+        (Finset.le_sup (f := D0) (Finset.mem_univ (a,b))) _) _
     have hhWidth := hD0 d hDh shared dial hdial
     have hc : 0≤C N i := by unfold C offShortReleaseGradientBound bflSignedWeight; positivity
     have hm : 0<M N i := by

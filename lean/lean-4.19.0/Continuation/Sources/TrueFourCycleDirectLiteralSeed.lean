@@ -126,11 +126,11 @@ theorem direct_seed_has_chord {n : ℕ} (v : DirectFourLabels n) (S : Finset Edg
   have hV' : directNamedRoots v=({a,b,c,d}:Finset ℕ) := by
     simpa [a,b,c,d,rotatedRoot] using direct_rotated_roots v 0
   have hChA : edge a c∉physicalOrdinaryRim a b c d := by
-    simp [physicalOrdinaryRim,edge_eq_iff,hab,hac,had,hbc,hbd,hcd,hab.symm,hac.symm,
-      had.symm,hbc.symm,hbd.symm,hcd.symm]
+    simp [physicalOrdinaryRim,edge_eq_iff,hab,hac,had,hcd,hac.symm,
+      hbc.symm]
   have hChB : edge b d∉physicalOrdinaryRim a b c d := by
-    simp [physicalOrdinaryRim,edge_eq_iff,hab,hac,had,hbc,hbd,hcd,hab.symm,hac.symm,
-      had.symm,hbc.symm,hbd.symm,hcd.symm]
+    simp [physicalOrdinaryRim,edge_eq_iff,hbc,hbd,hab.symm,
+      had.symm,hbd.symm,hcd.symm]
   have hDiag : ∃ e∈S,e∉R := by
     rw [hV'] at hV
     rcases (F.cover T).mp hV with rfl|rfl|rfl|rfl
@@ -144,7 +144,7 @@ theorem direct_seed_has_chord {n : ℕ} (v : DirectFourLabels n) (S : Finset Edg
         fun h=>hChB (labelled_rim_edges_subset _ _ h)⟩
   obtain ⟨e,he,hEx⟩ := hDiag
   have hC := Finset.card_le_card (Finset.insert_subset he hR)
-  rw [Finset.card_insert_of_not_mem hEx,hRC] at hC
+  rw [Finset.card_insert_of_notMem hEx,hRC] at hC
   exact ⟨h3,hC⟩
 
 end

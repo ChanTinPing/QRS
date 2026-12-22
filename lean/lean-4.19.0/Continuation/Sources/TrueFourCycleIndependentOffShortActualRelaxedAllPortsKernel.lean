@@ -160,20 +160,20 @@ theorem off_short_actual_relaxed_all_ports_kernel
   · exact congrArg (fun z:ℝ => -q*z) (intervalIntegral.integral_congr (fun u _=>hPoint u))
   have hH (a b : ℕ) (p) : Continuous (H a b p) := by
     unfold H
-    exact continuous_finset_sum _ (fun k _=>hI a b k _)
-  rw [intervalIntegral.integral_finset_sum, Finset.mul_sum]
+    exact continuous_finsetSum _ (fun k _=>hI a b k _)
+  rw [intervalIntegral.integral_finsetSum, Finset.mul_sum]
   · apply Finset.sum_congr rfl
     intro a _
-    rw [intervalIntegral.integral_finset_sum, Finset.mul_sum]
+    rw [intervalIntegral.integral_finsetSum, Finset.mul_sum]
     · apply Finset.sum_congr rfl
       intro b _
-      rw [intervalIntegral.integral_finset_sum, Finset.mul_sum]
+      rw [intervalIntegral.integral_finsetSum, Finset.mul_sum]
       · apply Finset.sum_congr rfl
         intro p _
         exact (off_short_actual_relaxed_port_beta_kernel N d a b J G e p h hh).symm
       · exact fun p _=>(hH a b p).intervalIntegrable _ _
-    · exact fun b _=>(continuous_finset_sum _ (fun p _=>hH a b p)).intervalIntegrable _ _
-  · exact fun a _=>(continuous_finset_sum _ (fun b _=>continuous_finset_sum _ (fun p _=>hH a b p))).intervalIntegrable _ _
+    · exact fun b _=>(continuous_finsetSum _ (fun p _=>hH a b p)).intervalIntegrable _ _
+  · exact fun a _=>(continuous_finsetSum _ (fun b _=>continuous_finsetSum _ (fun p _=>hH a b p))).intervalIntegrable _ _
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

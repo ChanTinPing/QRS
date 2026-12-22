@@ -48,7 +48,7 @@ theorem off_long_root_whole_price_normalize
   have hEq : Real.sqrt h=Real.sqrt (N:ℝ)*p := by
     change Real.sqrt ((N:ℝ)*p^2)=_
     rw [Real.sqrt_mul hN0.le,Real.sqrt_sq hp.le]
-  rw [offLongRootActualScore,if_pos hStage,hJ,hDepth]
+  rw [offLongRootActualScore,ite_eq_left hStage,hJ,hDepth]
   simp only [offNativeRetainedDialScore]
   rw [←Finset.sum_div,←Finset.mul_sum,abs_div,abs_of_pos hM,abs_mul,abs_of_nonneg (by norm_num : (0:ℝ)≤2)]
   have hL : 0< m*h/6 := by positivity

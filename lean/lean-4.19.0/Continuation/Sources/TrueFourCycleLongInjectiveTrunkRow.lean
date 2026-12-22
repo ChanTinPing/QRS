@@ -65,7 +65,7 @@ theorem longInjective_two_actual_children (e : Edge) (t : Offer)
     · exact H.1 h.1.symm
   unfold degreeGateFirstChildren
   rw [H.2.2]
-  simp [z,show canonicalEdge e.1 (degreeGateThird e t)≠
+  simp [show canonicalEdge e.1 (degreeGateThird e t)≠
       canonicalEdge e.2 (degreeGateThird e t) from hNe]
 
 /-- Actual row counts give the two-sided one-step trunk law. The old

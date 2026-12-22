@@ -41,7 +41,7 @@ theorem off_native_minimal_forced_plan_of_switches (k a b : ℕ)
     dsimp only
     by_cases hj : j.val<k
     · simp [hj,D]
-    · rw [dif_neg hj]
+    · rw [dite_eq_right hj]
       cases hP : P.1 j
       · have hEx := (h j (by omega)).mp hP
         simp [D,hEx]

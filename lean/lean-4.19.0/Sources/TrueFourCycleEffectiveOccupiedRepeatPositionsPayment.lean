@@ -51,7 +51,7 @@ theorem effective_occupied_repeat_positions_payment (ord : X→Bool) (W : X→Ma
     omega
   have hMem (x : X) : x∈L++B++[C]++A ↔ x∈xs++[C] := by
     rw [←hSplit]
-    simp only [List.mem_append,or_assoc,or_comm,or_left_comm]
+    simp only [List.mem_append,or_comm,or_left_comm]
   have hPay := effective_occupied_repeated_word_with_long_arc ord W K r A L B C hp hq hd hL
     (by rw [hTot]; exact hLen) hBadL hBadO (fun x hx=>hRow x ((hMem x).mp hx))
     (fun x hx=>hCol x ((hMem x).mp hx)) (fun x hx=>hE x ((hMem x).mp hx)) hFlat

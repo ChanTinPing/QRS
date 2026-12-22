@@ -74,7 +74,7 @@ theorem native_C4_prefix_pointwise_center_change (W : Type*) [Fintype W] [Decida
     rw [Fintype.card_fin]
     have hMax : max p q≤3*d⁻¹ := max_le (hp.2.trans (by linarith only [inv_nonneg.mpr hd0.le])) hq
     have hh := mul_le_mul_of_nonneg_left hMax hn0.le
-    have hh' : (n:ℝ)*(3*d⁻¹)=3*d := by rw [←hd]; field_simp; ring
+    have hh' : (n:ℝ)*(3*d⁻¹)=3*d := by rw [←hd]; field_simp
     rw [hh'] at hh
     linarith only [hh,hRows u,hd0]
   have hN := c4_center_lipschitz A p q (4*d) hp.1 hq0 (by positivity) hAll

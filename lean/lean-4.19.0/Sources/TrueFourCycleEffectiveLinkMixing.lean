@@ -117,9 +117,9 @@ theorem time_ordered_link_flat_telescoping
         add_le_add (h1.trans (mul_le_mul_of_nonneg_right (hA t i) (by positivity)))
           (h2.trans (mul_le_mul_of_nonneg_left hV hs))
       _ ≤ L*((ls.length:ℝ)*L^ls.length*s) + s*(L^ls.length*L) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left
+        add_le_add_right (mul_le_mul_of_nonneg_left
           (by simpa using mul_le_mul_of_nonneg_left hL (pow_nonneg hL0 ls.length)) hs) _
-      _ = _ := by simp only [List.length_cons,Nat.cast_add,Nat.cast_one,pow_succ,s]; ring
+      _ = _ := by simp only [Nat.cast_add,Nat.cast_one,pow_succ,s]; ring
 
 theorem time_ordered_link_entry_after_resolution
     (A R : T → Matrix I I ℝ) (ls : List T) {L δ : ℝ} (hL : 1 ≤ L)

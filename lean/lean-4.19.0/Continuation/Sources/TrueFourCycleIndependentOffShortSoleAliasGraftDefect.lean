@@ -26,7 +26,7 @@ theorem off_short_native_defect_additive {G : Graph} {T : Finset Offer}
   let read := s.2 ∪ labels.toFinset
   have hRead' : F.image φ = read := hRead
   have hCount : offBirthRepeats s.2 labels + (F.image φ).card = s.2.card + B.length := by
-    letI : DecidableEq ℕ := Classical.decEq _
+    let : DecidableEq ℕ := Classical.decEq _
     have hReadEq : s.2 ∪ labels.toFinset = read := by
       ext x
       simp [read]

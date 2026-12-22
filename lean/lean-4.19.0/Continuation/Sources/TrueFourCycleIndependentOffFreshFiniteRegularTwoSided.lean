@@ -43,11 +43,9 @@ theorem off_fresh_finite_regular_offpath_two_sided (C : Catalog (E := E) (T := T
     (fun q=>1-C.degGateDepth τ a n e q t) (fun q=>1-degreeGateNormalHit M h e q u) hσ.le
     (fun q _=>by
       obtain ⟨hl,hr⟩ := degree_gate_depth_bounds C τ a n e q t ht
-      change 1-C.degGateDepth τ a n e q t∈Set.Icc 0 1
       exact ⟨by linarith [ht.2],by linarith⟩)
     (fun q hq=>by
       obtain ⟨hl,hr⟩ := hHit u hu e q (mem_sdiff.mp hq).1
-      change 1-degreeGateNormalHit M h e q u∈Set.Icc 0 1
       exact ⟨by linarith,by linarith⟩)
     (fun q hq=>by
       rw [show 1-C.degGateDepth τ a n e q t-(1-degreeGateNormalHit M h e q u)=

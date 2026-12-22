@@ -73,7 +73,7 @@ theorem eventual_nonincident_native_scales
         ring
       _ = _ := by rw [←Real.rpow_add hN]; congr 2; ring
   have hP2 : p^2≤(3*q)^2 := by
-    apply (mul_le_mul_left hN).mp
+    apply (mul_le_mul_iff_right₀ hN).mp
     rw [hCandidate]
     exact hu.trans ((mul_le_mul_of_nonneg_left hDU (by norm_num)).trans
       (by linarith [Real.rpow_nonneg hN.le (2*sharedCutEta)]))

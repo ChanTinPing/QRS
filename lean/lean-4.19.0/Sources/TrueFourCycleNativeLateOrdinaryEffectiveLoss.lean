@@ -79,11 +79,11 @@ theorem actual_ordinary_effective_raw_guards_pay_only_reachable
   let raw := rawMarkerOf (g:=g) (os:=os) (B:=B) ban
   let num := groupedClockOrdinal raw phys localOrd
   let f (j : Fin 3) := routedBraceScore ban num q (r j) (t j)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hSome (u : U) (hu : u∉K) : E u=∅ := by
-    apply Set.eq_empty_iff_forall_not_mem.mpr
+    apply Set.eq_empty_iff_forall_notMem.mpr
     intro x h
     rcases u with a|⟨e,p⟩
     · exact h

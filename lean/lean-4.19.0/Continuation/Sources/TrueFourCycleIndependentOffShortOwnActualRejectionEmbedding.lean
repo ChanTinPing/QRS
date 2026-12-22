@@ -23,7 +23,8 @@ def offShortDecoratedToMoves {G : Graph} {T : Finset Offer}
     apply Subtype.ext
     apply off_native_decorated_raw_injective hw x.val y.val f e e x.property.2 y.property.2
     have hh := congrArg (List.map (fun b : OffFreshBackwardMove G T=> (b.1.val,b.2.val))) h
-    simpa [List.map_map,Function.comp_def,OffNativeTrunkStep.move,OffNativeTrunkStep.raw] using hh
+    simp [List.map_map,Function.comp_def,OffNativeTrunkStep.move] at hh
+    exact hh
 
 /-- Every genuine compatible-window rejection of an actual local
 port is paid by the already constructed native rejected word bank.
@@ -65,7 +66,8 @@ def offShortDecoratedAllRootsToMoves {G : Graph} {T : Finset Offer}
     rintro ⟨e,D⟩ ⟨e',D'⟩ hEq
     have hMap := congrArg (List.map (fun b : OffFreshBackwardMove G T=> (b.1.val,b.2.val))) hEq
     have hRaw : D.val.map OffNativeTrunkStep.raw=D'.val.map OffNativeTrunkStep.raw := by
-      simpa [List.map_map,Function.comp_def,OffNativeTrunkStep.move,OffNativeTrunkStep.raw] using hMap
+      simp [List.map_map,Function.comp_def,OffNativeTrunkStep.move] at hMap
+      exact hMap
     have hEnd := off_native_decorated_raw_end hw D.val f e D.property.2
     have hEnd' := off_native_decorated_raw_end hw D'.val f e' D'.property.2
     have he : e=e' := Subtype.ext (hEnd.symm.trans

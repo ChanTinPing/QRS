@@ -25,8 +25,12 @@ theorem six_brace_raw_selector_slot
   have hLift (f : Fin m→Bool) :
       liftBracePick phys.symm (phys T) f U.val=finTwoEquiv.symm (f (phys U)) := by
     unfold liftBracePick
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     rfl
+  have hThreshold (k j : ℕ) : (if j < k then false else true) = decide (k ≤ j) := by
+    by_cases hj : j < k
+    · rw [ite_eq_left hj, decide_eq_false (not_le_of_gt hj)]
+    · rw [ite_eq_right hj, decide_eq_true (le_of_not_gt hj)]
   fin_cases j
   · refine (hLift (fun _=>false)).trans ?_
     simp [sixSelectorMode,OrdinalPivotSelector.pick,scopedFullSelector]
@@ -34,17 +38,13 @@ theorem six_brace_raw_selector_slot
     by_cases he : phys U=phys T <;>
       simp [sixSelectorMode,OrdinalPivotSelector.pick,scopedFullSelector,he]
   · refine (hLift (fun j=>if j.val<(phys T).val+1 then false else true)).trans ?_
-    simp [sixSelectorMode,OrdinalPivotSelector.pick,scopedPrefixSelector,not_lt]
-    rw [←decide_not]; simp only [not_le]
+    exact congrArg finTwoEquiv.symm (hThreshold ((phys T).val + 1) (phys U).val)
   · refine (hLift (fun j=>if j.val<(phys T).val then false else true)).trans ?_
-    simp [sixSelectorMode,OrdinalPivotSelector.pick,scopedPrefixSelector,not_lt]
-    rw [←decide_not]; simp only [not_le]
+    exact congrArg finTwoEquiv.symm (hThreshold (phys T).val (phys U).val)
   · refine (hLift (fun j=>if j.val<(phys T).val+1 then false else true)).trans ?_
-    simp [sixSelectorMode,OrdinalPivotSelector.pick,scopedPrefixSelector,not_lt]
-    rw [←decide_not]; simp only [not_le]
+    exact congrArg finTwoEquiv.symm (hThreshold ((phys T).val + 1) (phys U).val)
   · refine (hLift (fun j=>if j.val<(phys T).val then false else true)).trans ?_
-    simp [sixSelectorMode,OrdinalPivotSelector.pick,scopedPrefixSelector,not_lt]
-    rw [←decide_not]; simp only [not_le]
+    exact congrArg finTwoEquiv.symm (hThreshold (phys T).val (phys U).val)
 
 
 theorem true_raw_six_jobs_are_canonical

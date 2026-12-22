@@ -41,12 +41,12 @@ theorem adjacent_open_signed_star_pullback_total {n : ℕ}
       by_cases h : a∈H v ∧ c∈H v ∧ openPair a c
       · change |(if hh : a∈H v ∧ c∈H v ∧ openPair a c then
           A v ⟨a,hh.1⟩ ⟨c,hh.2.1⟩ else 0)| ≤ B v a c
-        rw [dif_pos h]
+        rw [dite_eq_left h]
         unfold B
-        rw [dif_pos ⟨h.1,h.2.1⟩]
+        rw [dite_eq_left ⟨h.1,h.2.1⟩]
       · change |(if hh : a∈H v ∧ c∈H v ∧ openPair a c then
           A v ⟨a,hh.1⟩ ⟨c,hh.2.1⟩ else 0)| ≤ B v a c
-        rw [dif_neg h,abs_zero]
+        rw [dite_eq_right h,abs_zero]
         exact hB v a c
     · exact hB v a c
   have hFold (v : Fin n) :
@@ -54,25 +54,25 @@ theorem adjacent_open_signed_star_pullback_total {n : ℕ}
     have hInner (a : Fin n) : (∑ c : Fin n,B v a c)=
         if ha : a∈H v then ∑ c : H v,|A v ⟨a,ha⟩ c| else 0 := by
       by_cases ha : a∈H v
-      · rw [dif_pos ha]
+      · rw [dite_eq_left ha]
         have h := Fintype.sum_subtype_add_sum_subtype (fun c=>c∈H v) (B v a)
         have hOne : (∑ c : H v,B v a c.val)=∑ c : H v,|A v ⟨a,ha⟩ c| := by
           apply Finset.sum_congr rfl
           intro c _
           unfold B
-          rw [dif_pos ⟨ha,c.property⟩]
+          rw [dite_eq_left ⟨ha,c.property⟩]
         have hZero : (∑ c : {c // c∉H v},B v a c.val)=0 := by
           apply Finset.sum_eq_zero
           intro c _
           unfold B
-          rw [dif_neg (fun h=>c.property h.2)]
+          rw [dite_eq_right (fun h=>c.property h.2)]
         rw [Subsingleton.elim (Subtype.fintype (fun c => c∈H v)) (Finset.Subtype.fintype (H v)),hOne,hZero,add_zero] at h
         exact h.symm
-      · rw [dif_neg ha]
+      · rw [dite_eq_right ha]
         apply Finset.sum_eq_zero
         intro c _
         unfold B
-        rw [dif_neg (fun h=>ha h.1)]
+        rw [dite_eq_right (fun h=>ha h.1)]
     simp_rw [hInner]
     let f (a : Fin n) : ℝ := if ha : a∈H v then ∑ c : H v,|A v ⟨a,ha⟩ c| else 0
     have h := Fintype.sum_subtype_add_sum_subtype (fun a=>a∈H v) f
@@ -80,12 +80,12 @@ theorem adjacent_open_signed_star_pullback_total {n : ℕ}
       apply Finset.sum_congr rfl
       intro a _
       unfold f
-      rw [dif_pos a.property]
+      rw [dite_eq_left a.property]
     have hZero : (∑ a : {a // a∉H v},f a.val)=0 := by
       apply Finset.sum_eq_zero
       intro a _
       unfold f
-      rw [dif_neg a.property]
+      rw [dite_eq_right a.property]
     rw [Subsingleton.elim (Subtype.fintype (fun a => a∈H v)) (Finset.Subtype.fintype (H v)),hOne,hZero,add_zero] at h
     exact h.symm
   change (∑ w : AdjacentWedgeKey n,|K w|) ≤ _

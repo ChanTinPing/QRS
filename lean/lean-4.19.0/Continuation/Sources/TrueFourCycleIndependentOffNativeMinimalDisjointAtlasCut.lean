@@ -27,7 +27,7 @@ theorem off_native_actual_atlas_cut_resource
     rename_i m t e V
     cases j with
     | zero =>
-      simpa only [offNativeAtlasCutResource,if_pos rfl,List.take_zero,List.drop_zero] using
+      simpa only [offNativeAtlasCutResource,ite_true,List.take_zero,List.drop_zero] using
         (show OffShortAtlasArm C (degreeGateBirthParent m) [] (degreeGateBirthParent m) ∧
           OffShortAtlasArm C (degreeGateBirthParent m) ((m,t)::V) e from
           ⟨by constructor,OffShortAtlasArm.step hm ht hV⟩)

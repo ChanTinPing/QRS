@@ -45,7 +45,7 @@ theorem eventually_higher_off_native_pad :
         rw [Real.rpow_one,pow_two]
       _ = _ := by rw [←Real.rpow_add hN,←Real.rpow_add hN]; norm_num
   rw [←hpow] at hh
-  exact (sq_le_sq₀ h0 (by positivity)).mp ((mul_le_mul_left hN).mp hh)
+  exact (sq_le_sq₀ h0 (by positivity)).mp ((mul_le_mul_iff_right₀ hN).mp hh)
 
 theorem higher_off_actual_native_keep_negligible :
     Tendsto (fun n=>prob

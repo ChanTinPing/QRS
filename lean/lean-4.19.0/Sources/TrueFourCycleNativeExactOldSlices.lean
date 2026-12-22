@@ -27,12 +27,12 @@ theorem overwrite_pins_after_split_eq (key : J↪K) (v : K→ℝ) :
 theorem measurable_overwrite_split_pair (key : J↪K) :
     Measurable (fun x : (J→ℝ)×(freeIndices key→ℝ)=>overwritePinned key x.1 x.2) := by
   classical
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   by_cases h : k∈range key
-  · simpa only [overwritePinned,dif_pos h] using
+  · simpa only [overwritePinned,dite_eq_left h,Function.comp_def] using
       (measurable_pi_apply (Classical.choose h)).comp measurable_fst
-  · simpa only [overwritePinned,dif_neg h] using
+  · simpa only [overwritePinned,dite_eq_right h,Function.comp_def] using!
       (measurable_pi_apply (⟨k,h⟩ : freeIndices key)).comp measurable_snd
 
 set_option maxHeartbeats 3300000 in
@@ -63,9 +63,9 @@ theorem actual_stopped_read_pin_density_of_exact_slices
   let join (z : (J→ℝ)×(freeIndices key→ℝ)) (o : O) := overwritePinned key z.1 z.2 (kind o)
   let E : Set ((J→ℝ)×(freeIndices key→ℝ)) := join⁻¹'H
   have hH : MeasurableSet H := hRun.event readout
-  have hL : MeasurableSet L := hH.preimage (measurable_pi_lambda _ (fun _=>measurable_pi_apply _))
+  have hL : MeasurableSet L := hH.preimage (Measurable.of_eval (fun _=>measurable_pi_apply _))
   have hJoin : Measurable join := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro o
     change Measurable (fun z : (J→ℝ)×(freeIndices key→ℝ)=>overwritePinned key z.1 z.2 (kind o))
     exact (measurable_pi_apply (kind o)).comp (measurable_overwrite_split_pair key)

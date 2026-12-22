@@ -53,7 +53,6 @@ theorem off_native_actual_common_support_vertex_old_at_fork
   obtain ⟨i,hi⟩ := (degree_gate_ancestor_at_all _ _).mp hCone
   have hiJ : i.val=j := by
     have hI := congrArg (fun z : DegreeGateWordOffer=>z.1.length) hi
-    dsimp only at hI
     rwa [degree_gate_ancestor_at_length, hIndex] at hI
   have hiS : i.val<(degreeGateResourceAddress C hs s hs₀).length := by omega
   have hiT : i.val<(degreeGateResourceAddress C hs t ht₀).length := by omega

@@ -57,9 +57,9 @@ theorem eventually_genuine_open_wedge_to_effective_actual_roster (W : ℝ) :
     rw [←Finset.sum_sub_distrib]
     refine (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum (fun L _=>?_))
     by_cases hLen : 2≤L
-    · rw [if_pos hLen,if_pos hLen,←Finset.sum_sub_distrib]
+    · rw [ite_eq_left hLen,ite_eq_left hLen,←Finset.sum_sub_distrib]
       exact Finset.abs_sum_le_sum_abs ..
-    · rw [if_neg hLen,if_neg hLen,sub_zero]
+    · rw [ite_eq_right hLen,ite_eq_right hLen,sub_zero]
       have hZ (x : V L) : own L x h=0 :=
         native_open_wedge_cell_not_valid_zero n T v x.val.val roots t h (fun h=>hLen h.1)
       simp only [hZ,Finset.sum_const_zero,abs_zero,le_refl]
@@ -71,9 +71,9 @@ theorem eventually_genuine_open_wedge_to_effective_actual_roster (W : ℝ) :
     refine le_trans ?_ (hEff T v a c roots t h0 h1 h2 ht)
     refine Finset.sum_le_sum (fun L _=>?_ )
     by_cases hL : 2≤L
-    · simp only [if_pos hL,Finset.mul_sum]
+    · simp only [ite_eq_left hL,Finset.mul_sum]
       exact (Finset.sum_comm (s:=Q.outcomes)).le
-    · simp only [if_neg hL,mul_zero,Finset.sum_const_zero,le_refl]
+    · simp only [ite_eq_right hL,mul_zero,Finset.sum_const_zero,le_refl]
   have hc : (edge a c).1<(edge a c).2 := by
     unfold edge
     rcases lt_or_gt_of_ne haC with h|h

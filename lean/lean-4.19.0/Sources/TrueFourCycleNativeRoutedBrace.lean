@@ -58,7 +58,7 @@ theorem routed_bool_flip_supplies_active_leg
     exact paired_pivot_path_of_signed_difference (cat∘next) key (num.symm i)
       depth p q hAg t (cat (.inl c)) hp hq
   have hAg (o : RealRoutedEffectiveAddress Root g os ban B) (hn : key o≠num.symm i) : X o=Y o :=
-    hAgree _ (fun hEq=>hn (num.apply_eq_iff_eq_symm_apply.mp hEq))
+    hAgree _ (fun hEq=>hn (num.eq_symm_apply.mpr hEq))
   change (timed X cat next depth (.inl c) t).2≠(timed Y cat next depth (.inl c) t).2 at h
   cases hL:(timed X cat next depth (.inl c) t).2 <;> cases hR:(timed Y cat next depth (.inl c) t).2
   · exact (h (hL.trans hR.symm)).elim

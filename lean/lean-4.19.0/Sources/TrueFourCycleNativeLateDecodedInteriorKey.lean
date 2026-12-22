@@ -78,10 +78,10 @@ theorem old_interior_logical_caller_is_exact_decoded_call
   change c.focus=decodedHostWordHeadFocus (retainedPhysicalBirthRows L M) p.val at hF
   have hDef : logicalPrivateReroot ban e c =
       decodedInteriorLogicalCall ban e (retainedPhysicalBirthRows L M) (w.reverse.take i) := by
-    simp only [logicalPrivateReroot,hTail,hF,hPval,decodedInteriorLogicalCall,dif_pos hLen,hp']
+    simp only [logicalPrivateReroot,hTail,hF,hPval,decodedInteriorLogicalCall,dite_eq_left hLen,hp']
     have hNN : (w.reverse.take i).reverse≠[] := hTail ▸ hNon
-    simp only [hNN,if_false]
-  simp only [predictableScopedReplayClock,dif_neg hOff,hTag,logicalPrivateAddress,hCaller,hDef]
+    simp only [hNN,ite_false]
+  simp only [predictableScopedReplayClock,dite_eq_right hOff,hTag,logicalPrivateAddress,hCaller,hDef]
 
 end
 end JSP960.TrueFourCycle

@@ -102,7 +102,7 @@ theorem off_thin_shared_dirty_owner_partition
           J.sector J.third (longInjectiveCommonCount z) (offThinRectangleCutoff L z) := by
         unfold offThinOriginalMarkTag
         dsimp only
-        rw [hL,hR,hK,dif_pos h]; rfl
+        rw [hL,hR,hK,dite_eq_left h]; rfl
       rw [hTagEq,off_thin_native_mark_sector_readout J (native_mark_sector_root_sorted N d l r k G z h) L,
         off_second_shared_dirty_iff]
       simp [Fork,Common,Same,loss,U,S,T]

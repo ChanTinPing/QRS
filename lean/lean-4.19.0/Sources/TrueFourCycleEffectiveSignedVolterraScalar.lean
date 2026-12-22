@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveDuplicateKernel
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 @[expose] public section
@@ -23,7 +24,9 @@ theorem effective_signed_volterra_scalar (g : ℝ→ℝ) (hg : Continuous g)
   have hH (t : ℝ) : HasDerivAt H
       ((k*(g t-G t))*Real.exp (-k*(t-a))) t := by
     have hf : HasDerivAt (fun t=>Real.exp (-k*(t-a))) ((-k)*Real.exp (-k*(t-a))) t := by
-      convert (((hasDerivAt_id t).sub_const a).const_mul (-k)).exp using 1; simp only [id_eq]; ring
+      have hLinear : HasDerivAt (fun x : ℝ => -k*(x-a)) (-k) t := by
+        simpa using ((hasDerivAt_id t).sub_const a).const_mul (-k)
+      exact mul_comm (Real.exp _) (-k) ▸ hLinear.exp
     convert (hG t).mul hf using 1; ring
   have hMon : AntitoneOn H (Set.Icc a b) := by
     apply antitoneOn_of_deriv_nonpos (convex_Icc a b)

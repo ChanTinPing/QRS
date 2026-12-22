@@ -12,7 +12,7 @@ noncomputable section
 theorem longInjective_hasSum_phase_term (u : ℝ) :
     HasSum (fun n : ℕ=>longInjectivePhaseTerm n u) (Real.exp u) := by
   rw [Real.exp_eq_exp_ℝ]
-  exact NormedSpace.expSeries_div_hasSum_exp ℝ u
+  exact NormedSpace.expSeries_div_hasSum_exp u
 
 theorem longInjective_phase_taylor_tail (J : ℕ) (u : ℝ) (hu : 0≤u) :
     |Real.exp (-u)-longInjectiveAlternatingPhase J u|≤
@@ -27,8 +27,8 @@ theorem longInjective_phase_taylor_tail (J : ℕ) (u : ℝ) (hu : 0≤u) :
   have hB' := (summable_nat_add_iff L).2 hB.summable
   have hC' := (summable_nat_add_iff L).2 hC.summable
   have hNorm (j : ℕ) : ‖A (j+L)‖=B (j+L) := by
-    simp [A,B,longInjectivePhaseTerm,Real.norm_eq_abs,abs_div,abs_pow,abs_of_nonneg,
-      hu,Nat.cast_nonneg]
+    simp [A,B,longInjectivePhaseTerm,Real.norm_eq_abs,abs_of_nonneg,
+      hu]
   have hAbs : Summable (fun j=>‖A (j+L)‖) := by simpa only [hNorm] using hB'
   have hSplit := hA.summable.sum_add_tsum_nat_add L
   rw [hA.tsum_eq] at hSplit

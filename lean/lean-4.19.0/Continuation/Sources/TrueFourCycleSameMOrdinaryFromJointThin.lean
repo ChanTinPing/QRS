@@ -46,7 +46,7 @@ private theorem ordinary_thin_joint_error_pointwise (n r i : ℕ) (a : ℝ)
     calc
       _ = (36480:ℝ)*((n:ℝ)^2*(n:ℝ)^(-10:ℝ)) := by ring
       _ = _ := by rw [←Real.rpow_natCast (n:ℝ) 2,←Real.rpow_add hn']; norm_num
-  exact hStep.trans ((add_le_add_left (mul_le_mul_of_nonneg_left hLoss (by positivity)) _).trans_eq
+  exact hStep.trans ((add_le_add_right (mul_le_mul_of_nonneg_left hLoss (by positivity)) _).trans_eq
     (congrArg (ordinaryJointThinChargeMean r n i charge + ·) hScale))
 
 theorem eventually_ordinary_thin_joint_guard_paid
@@ -85,7 +85,7 @@ theorem eventually_ordinary_thin_joint_guard_paid
       _ = 36480*((n:ℝ)^2*(n:ℝ)^(-8:ℝ)) := by ring
       _ = _ := by rw [←Real.rpow_natCast (n:ℝ) 2,←Real.rpow_add hn']; norm_num
   simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul] at hSum
-  exact hSum.trans (add_le_add_left hError _)
+  exact hSum.trans (add_le_add_right hError _)
 
 
 /-- This is a thin-band condition on the stopped mean of the negative
@@ -152,7 +152,7 @@ theorem ordinary_post_quarter_debit_small_of_joint_thin
     change (_ + _) / (n:ℝ)^(3/2:ℝ) ≤ _
     refine (div_le_div_of_nonneg_right hSum (zero_le_one.trans hD)).trans ?_
     simp only [add_div]
-    exact add_le_add_left (div_le_self (by positivity) hD) _
+    exact add_le_add_right (div_le_self (by positivity) hD) _
 
 theorem actual_static_sameM_TV_one_of_joint_thin
     {W : ℕ→Type*} [∀ i,Fintype (W i)] [∀ i,DecidableEq (W i)]

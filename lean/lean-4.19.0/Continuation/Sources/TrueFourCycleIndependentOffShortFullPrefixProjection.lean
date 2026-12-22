@@ -30,7 +30,7 @@ theorem off_native_full_prefix_to_stopped_host
     intro H i g _
     by_cases hg : good i g
     · change _ ≤ if good i g then f g else 0
-      rw [if_pos hg]
+      rw [ite_eq_left hg]
       calc
         _ ≤ mean (prefixLaw T H g) (fun _=>f g) := by
           unfold mean
@@ -60,15 +60,15 @@ theorem off_native_full_prefix_to_stopped_host
         (fun w=>F w.1 w.2)≤_
       rw [compound_mean _ _ F,liveChoice_mean]
       by_cases hg : good i g
-      · simp only [guardedHostMean,if_pos hg]
+      · simp only [guardedHostMean,ite_eq_left hg]
         by_cases hL : (liveProposals T g).Nonempty
-        · rw [if_pos hL]
+        · rw [ite_eq_left hL]
           apply div_le_div_of_nonneg_right _ (by positivity)
           apply Finset.sum_le_sum
           intro a _
           simpa [F,traceGood,offTraceHostAt,hg,advance] using
             (ih H (i+1) (removeOffer g a) (by omega))
-        · rw [if_neg hL,Finset.not_nonempty_iff_eq_empty.mp hL]
+        · rw [ite_eq_right hL,Finset.not_nonempty_iff_eq_empty.mp hL]
           simp [F,traceGood,mean]
       · simp [guardedHostMean,hg,F,traceGood,mean]
 

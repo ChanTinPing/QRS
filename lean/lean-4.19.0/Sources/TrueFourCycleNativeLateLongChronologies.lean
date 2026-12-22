@@ -87,7 +87,7 @@ theorem fixed_mixed_late_chart_bound_of_ordered_chambers
       exact hClock y hy (ix.symm b) (ix.symm a) hS.symm (by omega))
     bound (fun σ=>hCell (ix.trans σ.val.symm))
   convert hMass using 2
-  simp [Fintype.card_sum,Nat.cast_add,Nat.cast_ofNat,add_assoc,add_comm,add_left_comm]
+  simp [Fintype.card_sum,Nat.cast_add,Nat.cast_ofNat,add_comm,add_left_comm]
 
 end
 end JSP960.TrueFourCycle

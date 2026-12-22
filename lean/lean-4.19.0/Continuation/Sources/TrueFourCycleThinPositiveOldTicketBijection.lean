@@ -10,7 +10,7 @@ open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open scoped Classical BigOperators
 noncomputable section
 
-private theorem off_thin_old_ticket_mark_unique
+theorem off_thin_old_ticket_mark_unique
     {N : ℕ} {G : Graph} {e : Edge} {k a b : ℕ} {hSort : ∀ f∈G.toFinset,f.1<f.2}
     (v : OffThinPositiveOldEnvelopes N G e k a b hSort) (z z' : DegreeGateHostMarkedObject)
     (h : OffThinPositiveOldTicketRepresents v z) (h' : OffThinPositiveOldTicketRepresents v z') :
@@ -25,7 +25,7 @@ private theorem off_thin_old_ticket_mark_unique
   have h₂ := off_thin_words_unique_from_rim _ _ _ W' U' hTraceR hTraceR'
   simpa only [←h₁,←h₂] using hZ.symm
 
-private theorem off_thin_old_mark_ticket_unique
+theorem off_thin_old_mark_ticket_unique
     {N : ℕ} {G : Graph} {e : Edge} {k a b : ℕ} {hSort : ∀ f∈G.toFinset,f.1<f.2}
     (hLong : 0<a+b) (v v' : OffThinPositiveOldEnvelopes N G e k a b hSort)
     (z : DegreeGateHostMarkedObject)
@@ -120,7 +120,7 @@ theorem off_thin_positive_old_actual_cell_card_upper
   have hConst :
       (∑ _R : ↥(offThinTrunkPortRims N G e k (a+b) hSort c p),(k+a+b+2))=
         (offThinTrunkPortRims N G e k (a+b) hSort c p).card*(k+a+b+2) := by
-    simp [Finset.sum_const,nsmul_eq_mul]
+    simp [Finset.sum_const]
   rw [←hConst]
   apply Finset.sum_le_sum
   intro R _

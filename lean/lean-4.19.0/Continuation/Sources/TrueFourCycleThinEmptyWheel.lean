@@ -95,14 +95,14 @@ theorem off_thin_empty_arm_total_ge_three
     exact hn (off_thin_words_unique_from_rim x s V W W' hL hR)
 
 private theorem off_thin_rim_chain_edges_subset (G : Graph) (x : ℕ) (R : List ℕ)
-    (h : R.Chain' (OffThinPhysicalLink G x)) : offShortAliasRimPathEdges R⊆G.toFinset := by
+    (h : R.IsChain (OffThinPhysicalLink G x)) : offShortAliasRimPathEdges R⊆G.toFinset := by
   induction R with
   | nil => simp [offShortAliasRimPathEdges]
   | cons u R ih =>
     cases R with
     | nil => simp [offShortAliasRimPathEdges]
     | cons v R =>
-      have H := List.chain'_cons.mp h
+      have H := List.isChain_cons_cons.mp h
       exact Finset.insert_subset_iff.mpr ⟨H.1.2.2.2.2.2,ih H.2⟩
 
 /-- The unit of the old stopped wheel estimate is exactly the
@@ -130,7 +130,7 @@ theorem off_thin_empty_native_live_wheel
     have ha : a=0 := by omega
     have hb : b=0 := by omega
     rw [ha,hb] at hz
-    simp only [off_thin_empty_cell_zero,Finset.not_mem_empty] at hz
+    simp only [off_thin_empty_cell_zero,Finset.notMem_empty] at hz
   obtain ⟨x,s,y,L,V,I,hE,hL,hV,hTraceL,hTraceR,hYL,hYR,hJoin,hLen,hChain,hRep,hBan⟩ :=
     off_thin_empty_native_selector_read_tape N d a b (a+b+1) G base z hZ hm hRet
   have h3 := off_thin_empty_arm_total_ge_three x s y _ z.1 L V _ _ hYL hYR hTraceL hTraceR
@@ -138,14 +138,14 @@ theorem off_thin_empty_native_live_wheel
   have hD : (s::I).Nodup := by
     obtain ⟨hI,hNot⟩ := off_thin_masked_middle_nodup_disjoint s s {x,s} I hRep hBan
     exact List.nodup_cons.mpr ⟨fun H=>Finset.disjoint_left.mp hNot (show s∈({x,s} : Finset ℕ) by simp)
-      (by letI : DecidableEq ℕ := fun a b => Classical.propDecidable (a=b); exact List.mem_toFinset.mpr H),hI⟩
+      (by let : DecidableEq ℕ := fun a b => Classical.propDecidable (a=b); exact List.mem_toFinset.mpr H),hI⟩
   have hNe (v : ℕ) (hv : v∈s::I) : v≠x :=
     (off_thin_chain_actual_neighbors G x _ (by simp) hChain v
       (List.mem_append.mpr (Or.inl hv))).1
   have hX : x∉s::I := fun h=>(hNe x h) rfl
   have hPath : offShortAliasRimPathEdges (s::I)⊆G.toFinset := by
     apply off_thin_rim_chain_edges_subset G x
-    exact List.Chain'.left_of_append hChain
+    exact List.IsChain.left_of_append hChain
   have hInc : z.2.2∈liveProposals (physicalCompleteOffers N) G ∧ edge x y∈z.2.2.edges := by
     have hEnd : degreeGateWordEnd z.1 z.2.1.1=edge x y := by
       rw [hE,off_thin_rim_word_end x s L _ hTraceL,hYL]
@@ -167,7 +167,7 @@ theorem off_thin_empty_native_live_wheel
     have ht : t∈(s::I).getLast? := by
       rw [hI,←List.cons_append]
       exact List.getLast?_concat
-    have h := (List.chain'_append.mp hChain).2.2 t ht s (by simp)
+    have h := (List.isChain_append.mp hChain).2.2 t ht s (by simp)
     exact edge_comm t s ▸ h.2.2.2.2.2
   have hLive : offShortAliasWheelSeed x s t Q⊆G.toFinset := by
     rw [hI] at hPath
@@ -185,8 +185,8 @@ theorem off_thin_empty_native_live_wheel
     simp only [List.length_append,List.length_singleton] at H
     omega
   obtain ⟨c,hBank,hCode,hSeed⟩ := off_short_old_fixed_distinct_seed_live_code N (a+b) G x s t Q hG
-    (by rw [hI,List.length_append,List.length_singleton] at hLen; simp; omega) hQ (by simpa only [hI] using hD)
-    (by simpa only [hI] using hX) hLive
+    (by rw [hI,List.length_append,List.length_singleton] at hLen; simp; omega) hQ (by simpa only [hI] using! hD)
+    (by simpa only [hI] using! hX) hLive
   exact ⟨x,s,y,L,V,I,c,hE,hL,hV,hYL,hYR,hTraceL,hTraceR,hJoin,hInc.1,hInc.2,hBank,
     by simpa only [hI,List.cons_append] using hCode,hSeed⟩
 

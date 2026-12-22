@@ -138,7 +138,7 @@ theorem coupled_six_completion_disagreement_has_an_old_read
     hTrace.symm.trans ((congrArg Prod.fst hL).trans (congrArg Prod.fst hSame).symm)
   refine ⟨hOld,?_⟩
   have hEmpty0 : extraSnapshot P seed seen []=∅ := by
-    simp [P,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [P,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hGclean : extraSnapshot P seed seen (G.run log).1=∅ := by
     exact U.markerGuard_all_available_prefixes_good
       (fun xs=>extraSnapshot P seed seen xs=∅) log [] hEmpty0 List.prefix_rfl

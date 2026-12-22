@@ -55,11 +55,13 @@ theorem retainedSharedTypeCover_incidence_card (core : Finset Edge) (offers : Fi
   let sel (T : Offer) := if h : T ∈ C then f T h else e
   apply Finset.card_le_card_of_injOn (s:=C) (t:=core) sel
   · intro T hT
-    simp [sel,hT,hK T hT]
+    change T ∈ C at hT
+    change sel T ∈ core
+    simpa only [sel,dite_eq_left hT] using hK T hT
   · intro U hU V hV hEq
     change U ∈ C at hU
     change V ∈ C at hV
-    have heq : f U hU = f V hV := by simpa only [sel,dif_pos hU,dif_pos hV] using hEq
+    have heq : f U hU = f V hV := by simpa only [sel,dite_eq_left hU,dite_eq_left hV] using hEq
     exact offer_eq_of_two_edges (hNe U hU).symm (Finset.mem_filter.mp hU).2
       (hFace U hU) (Finset.mem_filter.mp hV).2 (heq.symm ▸ hFace V hV)
 

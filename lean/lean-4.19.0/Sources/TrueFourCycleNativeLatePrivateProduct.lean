@@ -18,15 +18,15 @@ variable {J W : Type*} [Fintype J] [Fintype W]
 
 def clockCurryEquiv : (J×W→ℝ) ≃ᵐ (J→W→ℝ) where
   toEquiv := Equiv.curry J W ℝ
-  measurable_toFun := measurable_pi_lambda _ (fun j=>measurable_pi_lambda _ (fun w=>measurable_pi_apply (j,w)))
-  measurable_invFun := measurable_pi_lambda _ (fun p=>
+  measurable_toFun := Measurable.of_eval (fun j=>Measurable.of_eval (fun w=>measurable_pi_apply (j,w)))
+  measurable_invFun := Measurable.of_eval (fun p=>
     (measurable_pi_apply p.2).comp (measurable_pi_apply p.1))
 
 theorem curry_product_clock_preserving (μ : Measure ℝ) [IsProbabilityMeasure μ] :
     MeasurePreserving (clockCurryEquiv (J:=J) (W:=W))
       (PriorityClockLaw.clockMeasure μ) (Measure.pi (fun _ : J =>
         (PriorityClockLaw.clockMeasure μ : Measure (W→ℝ)))) := by
-  letI : ∀ _ : J, SigmaFinite (PriorityClockLaw.clockMeasure μ : Measure (W→ℝ)) :=
+  let : ∀ _ : J, SigmaFinite (PriorityClockLaw.clockMeasure μ : Measure (W→ℝ)) :=
     fun _=>by unfold PriorityClockLaw.clockMeasure; infer_instance
   let e := clockCurryEquiv (J:=J) (W:=W)
   apply MeasurePreserving.symm e.symm

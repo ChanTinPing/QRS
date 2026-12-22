@@ -38,9 +38,9 @@ theorem native_reference_conditioned_ball_tail
     apply sum_le_sum
     intro x _
     by_cases h : B x
-    · simp only [h,if_true]
+    · simp only [h,ite_true]
       exact mul_le_mul_of_nonneg_left (by exact_mod_cast (show H≤_ from h.le)) (P.nonneg _)
-    · simp only [h,if_false,zero_mul]
+    · simp only [h,ite_false,zero_mul]
       exact mul_nonneg (P.nonneg _) (Nat.cast_nonneg _)
   exact (le_div_iff₀ (show (0:ℝ)<H by exact_mod_cast hH)).mpr (hL.trans hM)
 

@@ -57,7 +57,7 @@ theorem native_cone_first_named_step
   rw [coneFace_exact_edges v vs hv _ j (hτ j)]
   cases dir
   · ext f
-    simp only [Bool.false_eq_true,if_false,Finset.mem_sdiff,Finset.mem_insert,Finset.mem_singleton]
+    simp only [Bool.false_eq_true,ite_false,Finset.mem_sdiff,Finset.mem_insert,Finset.mem_singleton]
     constructor
     · rintro ⟨h₀|h₁|h₂,hN⟩
       · exact Or.inl h₀
@@ -67,7 +67,7 @@ theorem native_cone_first_named_step
       · exact ⟨Or.inl rfl,hNe⟩
       · exact ⟨Or.inr (Or.inr rfl),hNe₁.symm⟩
   · ext f
-    simp only [if_true,Finset.mem_sdiff,Finset.mem_insert,Finset.mem_singleton]
+    simp only [ite_true,Finset.mem_sdiff,Finset.mem_insert,Finset.mem_singleton]
     constructor
     · rintro ⟨h₀|h₁|h₂,hN⟩
       · exact (hN h₀).elim

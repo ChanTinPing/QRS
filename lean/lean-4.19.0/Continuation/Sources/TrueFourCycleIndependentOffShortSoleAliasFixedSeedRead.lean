@@ -9,7 +9,7 @@ open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw
 open scoped Classical
 noncomputable section
 
-private def offShortAliasSeedOnRim (x : ℕ) (z : Option ℕ) (R : List ℕ) : Finset Edge :=
+def offShortAliasSeedOnRim (x : ℕ) (z : Option ℕ) (R : List ℕ) : Finset Edge :=
   match R with
   | [] => ∅
   | a::rest =>

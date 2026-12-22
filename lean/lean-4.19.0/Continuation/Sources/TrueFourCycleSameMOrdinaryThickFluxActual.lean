@@ -42,14 +42,14 @@ theorem ordinary_thick_actual_occupied_flux (n : ℕ) (T : Finset Offer) (G : Gr
     by_cases h : u=v
     · subst v
       rfl
-    · simp only [B,signedCenter,if_neg h,if_neg (Ne.symm h),hWS u v]
+    · simp only [B,signedCenter,ite_eq_right h,ite_eq_right (Ne.symm h),hWS u v]
   have hD (u : Fin n) : B u u=0 := by simp [B,W,signedCenter,prefixAdjacency]
   have hB (u v : Fin n) : |B u v|≤2 := by
     by_cases h : u=v
     · subst v
       simp [hD]
     · unfold B signedCenter
-      rw [if_neg h,sub_zero]
+      rw [ite_eq_right h,sub_zero]
       rcases hW u v with hw|hw <;> rw [hw]
       · exact abs_le.mpr ⟨by linarith [hp.2],by linarith [hp.1]⟩
       · exact abs_le.mpr ⟨by linarith [hp.2],by linarith [hp.1]⟩
@@ -58,7 +58,7 @@ theorem ordinary_thick_actual_occupied_flux (n : ℕ) (T : Finset Offer) (G : Gr
     · subst v
       simp [hD,W,prefixAdjacency,sq_nonneg]
     · unfold B signedCenter
-      rw [if_neg h,sub_zero]
+      rw [ite_eq_right h,sub_zero]
       rcases hW u v with hw|hw <;> rw [hw] <;> nlinarith only [hp.1]
   have hDrow (u : Fin n) : |signedSquare B u u|≤4*d := by
     have H : signedSquare B u u=∑ v,(B u v)^2 := by
@@ -103,7 +103,7 @@ theorem ordinary_thick_actual_occupied_flux (n : ℕ) (T : Finset Offer) (G : Gr
               (3*((liveProposals T G).card:ℝ)/(G.toFinset.card:ℝ)-h) := by ring
         rw [hEq]
         exact (abs_sub _ _).trans ((add_le_add H hMean).trans_eq (by ring))
-      simpa only [E,ordinaryThickCodegreeCentered,W,prefixAdjacency,if_pos hE,one_mul,mul_one] using hc
+      simpa only [E,ordinaryThickCodegreeCentered,W,prefixAdjacency,ite_eq_left hE,one_mul,mul_one] using hc
     · simp [E,ordinaryThickCodegreeCentered,W,prefixAdjacency,hE]
   have hSupp (v u : Fin n) (hu : u∉U v) : E u v=0 := by
     have hn' : ¬ (v≠u ∧ canonicalEdge v.val u.val∈G) :=

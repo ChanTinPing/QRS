@@ -11,7 +11,7 @@ noncomputable section
 
 theorem higher_off_clock_lt_one_ae {I : Type*} [Fintype I] :
     ∀ᵐ x : I→ℝ ∂(PriorityClockLaw.clockMeasure clockMeasure),∀ i,x i<1 := by
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have h₀ : ∀ᵐ t : ℝ ∂clockMeasure,t≠1 := by
     rw [ae_iff]
     simp

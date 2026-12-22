@@ -35,10 +35,10 @@ theorem actual_nonincident_visit_digits
         rcases le_total (v.pivot false) (v.pivot true) with h|h
         · rw [edge_of_le h]
           ext a
-          simp [or_left_comm,or_comm,or_assoc]
+          simp [or_left_comm,or_comm]
         · rw [edge_comm (v.pivot false) (v.pivot true),edge_of_le h]
           ext a
-          simp [or_left_comm,or_comm,or_assoc]
+          simp [or_comm,or_assoc]
       by_cases hOld : v.third∈seen
       · obtain ⟨j,hj,hGet⟩ := List.mem_iff_getElem.mp hOld
         obtain ⟨d,hD,hBits⟩ := ih seen
@@ -50,7 +50,7 @@ theorem actual_nonincident_visit_digits
       · obtain ⟨d,hD,hBits⟩ := ih (seen++[v.third])
         have hIns : (seen++[v.third]).toFinset=insert v.third seen.toFinset := by
           ext a
-          simp [or_comm]
+          simp
         refine ⟨(sel,.inr v.third)::d,.cons (x:=v.third) ?_ hFace hD,?_⟩
         · simp [decodeVisibleLabel,hOld]
         · simp [isOldDigit,wordOldBits,hOld,hBits,hIns]

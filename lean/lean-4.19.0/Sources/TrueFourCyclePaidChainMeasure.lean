@@ -32,7 +32,7 @@ theorem unit_paid_pair_weight_ordered_pay (D : ℝ) (hD : 0 < D) (m : ℕ) :
     (Measure.pi (fun _ : Fin m => clockMeasure.withDensity (weightENN D)))
       {x : Fin m → ℝ | StrictMono x} =
       (ENNReal.ofReal (paidWindowMass D 1))^m * (m.factorial : ℝ≥0∞)⁻¹ := by
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hm := unit_paid_pair_weight_marginal D hD
   rw [← hm]
   apply density_ordered_simplex
@@ -62,7 +62,7 @@ theorem true_cut_paid_chain_mass_upper {Y : Type*} [MeasurableSpace Y]
   have hJ : MeasurableSet J := by
     classical
     change MeasurableSet {x : Fin m → ℝ | StrictMono x}
-    simp only [StrictMono,setOf_forall]
+    simp only [StrictMono,ofPred_forall]
     apply MeasurableSet.iInter
     intro a
     apply MeasurableSet.iInter

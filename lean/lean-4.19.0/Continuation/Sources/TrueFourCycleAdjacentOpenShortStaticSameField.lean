@@ -76,7 +76,7 @@ theorem eventually_adjacent_open_short_same_field_static_bills {a v : ℝ}
     effective_proxy_actual_retained_near_unit ha haε hv hvε (c:=1) zero_le_one,
     eventually_ge_atTop (12:ℕ)] with n hStatic hKappa hn
   intro r g hg hNative hTriple D U os Γ K hK law hProb hLaw u z L hL hSize I ν Y C P Q Z
-  letI : ∀ e,IsProbabilityMeasure (law e) := hProb
+  let : ∀ e,IsProbabilityMeasure (law e) := hProb
   have hD₁ : 1≤D := (native_moving_stripe_pointwise n hn (lowerCommonSteps n) le_rfl).1
   have hD₀ : 0<D := zero_lt_one.trans_le hD₁
   have hU : 0≤U := (degree_gate_normal_horizon_pos D hD₀).le
@@ -105,7 +105,7 @@ theorem eventually_adjacent_open_short_same_field_static_bills {a v : ℝ}
     (hCase w).1 (fun h=>((hCase w).2 h).le)
   have hB (w : Fin L→I) : |Z w|≤(4*D⁻¹)*F w := by
     let μ := fun _ : Fin L=>clockMeasure
-    letI : ∀ a,IsProbabilityMeasure (ν w a) := by intro a; cases a <;> infer_instance
+    let : ∀ a,IsProbabilityMeasure (ν w a) := by intro a; cases a <;> infer_instance
     have hJ := effective_proxy_indep_overlap_abs μ (ν w) 1 1
     have hν := effective_proxy_full_rim_path_calibrated u hD₀ hκ law hQ (Fin.cons (α:=fun _ : Fin (L+1)=>I) z w)
     have hi := effective_proxy_independent_uniform_word (ν w) hD₁ hU hU hκ hκL ht ht hν

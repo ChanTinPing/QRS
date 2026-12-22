@@ -72,7 +72,7 @@ theorem native_nonincident_original_ordered_rim_small
   have hI := Fintype.card_le_of_injective
     (Subtype.val : LabelledNonincidentRimPattern n L→(Fin 4→Fin n)×(Fin 4→Bool))
     Subtype.val_injective
-  simpa [Nat.mul_comm] using hI
+  simpa [Nat.mul_comm] using! hI
 
 
 /-- For each actual realized prefix, the true Boolean live pattern occurs
@@ -123,7 +123,7 @@ theorem finite_group_markov_union {H : Type*}
       (f:=fun i : Fin 5=>bit (decide (b/5<score i h)))
       (by intro i _; dsimp only [bit]; split <;> norm_num) (Finset.mem_univ L)
     simpa [hH,hL,bit] using hx
-  · simp only [decide_eq_false hH,bit,if_false]
+  · simp only [decide_eq_false hH,bit]
     apply Finset.sum_nonneg
     intro L _
     split <;> norm_num
@@ -149,7 +149,7 @@ theorem native_nonincident_original_all_rims_small
     native_nonincident_original_ordered_rim_small L.val (by omega) s p hs c (ε/5) hc
       (by positivity) hp
   have hSum : Tendsto (fun n=>∑ L,limit n L) atTop (𝓝 0) := by
-    simpa using tendsto_finset_sum Finset.univ (fun L _=>hOne L)
+    simpa using tendsto_finsetSum Finset.univ (fun L _=>hOne L)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hSum
   · apply Filter.Eventually.of_forall
     intro n

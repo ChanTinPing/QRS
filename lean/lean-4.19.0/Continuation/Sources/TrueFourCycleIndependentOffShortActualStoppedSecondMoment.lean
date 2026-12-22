@@ -49,7 +49,7 @@ theorem off_short_actual_second_moment_on_guard
     (fun G=>∑ a∈range (L+1),∑ b∈range (L+1),offShortActualStopRelaxationPortCost N d B J a b G h)
     0 i (physicalCompleteGraph N) (fun G hg=>?_)).trans ?_
   · obtain ⟨hComplete,hSort⟩ := hG G (by simpa using hg)
-    simp only [offShortActualHostDebt,dif_pos hSort,show (1:Fin 3)≠0 by decide,if_false,if_true,←hEq]
+    simp only [offShortActualHostDebt,dite_eq_left hSort,show (1:Fin 3)≠0 by decide,ite_false,ite_true,←hEq]
     refine (Finset.sum_le_sum (s:=Finset.univ)
       (fun e _=>off_short_actual_root_relaxation_debt_rejected_words N d B L J G
         base e hSort hComplete hD h hh hq)).trans_eq ?_

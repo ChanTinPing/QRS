@@ -16,7 +16,7 @@ theorem off_short_positive_tsum_tail (J : ℕ) (x : ℝ) (hx : 0≤x) :
       (2:ℝ)⁻¹^J*Real.exp (2*x) := by
   let f (k : ℕ) := if J≤k then x^k/(k.factorial:ℝ) else 0
   have hP : Summable (fun k : ℕ=>x^k/(k.factorial:ℝ)) :=
-    (NormedSpace.expSeries_div_hasSum_exp ℝ x).summable
+    (NormedSpace.expSeries_div_hasSum_exp x).summable
   have hf : Summable f := Summable.of_nonneg_of_le (fun k=>by unfold f; split <;> positivity)
     (fun k=>by unfold f; split; exact le_rfl; positivity) hP
   change (∑' k,f k) ≤ _

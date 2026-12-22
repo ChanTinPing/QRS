@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveCoarseGram
+import Mathlib.Tactic.FieldSimp
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -41,7 +42,7 @@ theorem effective_adjacent_gram_natural_scale {P V : Type*}
     _ ≤ ρ*A+(C*(c/r)*(c/r))*(A*r) := add_le_add
       (mul_le_mul_of_nonneg_left hSigned hρ)
       (mul_le_mul_of_nonneg_left hUnsigned (by positivity))
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp [hr.ne']
 
 #print axioms effective_adjacent_gram_natural_scale
 end

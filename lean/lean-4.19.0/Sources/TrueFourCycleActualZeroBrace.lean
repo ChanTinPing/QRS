@@ -50,7 +50,7 @@ theorem actual_six_brace_zero_excess_cancels
     distinct_seed_pairedPivots_force_registered_extra P L hBorn qa qa qz hNe hEnabled
       (label i).val hqa hqz hP hQ hAd
   rw [h0] at hf
-  exact Finset.not_mem_empty f hf
+  exact Finset.notMem_empty f hf
 
 end
 end JSP960.TrueFourCycle

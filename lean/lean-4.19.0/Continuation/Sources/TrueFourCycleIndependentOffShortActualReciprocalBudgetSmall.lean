@@ -28,7 +28,7 @@ theorem off_short_log_mulgap_small (γ : ℝ) (hγ : 0<γ) :
     have h := Real.log_le_sub_one_of_pos (Real.rpow_pos_of_pos hp u)
     rw [Real.log_rpow hp] at h
     have hL : Real.log (n:ℝ)≤u⁻¹*(n:ℝ)^u := by
-      apply (mul_le_mul_left hu).mp
+      apply (mul_le_mul_iff_right₀ hu).mp
       rw [←mul_assoc,mul_inv_cancel₀ hu.ne',one_mul]
       linarith
     calc

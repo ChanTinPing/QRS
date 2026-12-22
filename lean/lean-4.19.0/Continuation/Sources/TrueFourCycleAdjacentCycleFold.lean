@@ -58,7 +58,7 @@ theorem cycle_fold_eq_adjacent_key_fourths {n : ℕ} (F : Fin n→Fin n→Fin n�
   apply Finset.sum_congr rfl
   intro c _
   by_cases h : v≠a ∧ v≠c ∧ a≠c
-  · simp only [if_pos h,f]
+  · simp only [ite_eq_left h,f]
     rw [←Finset.sum_filter]
     apply Finset.sum_congr
     · ext d
@@ -67,7 +67,7 @@ theorem cycle_fold_eq_adjacent_key_fourths {n : ℕ} (F : Fin n→Fin n→Fin n�
       exact and_iff_right h
     · intro d hd
       rfl
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     apply Finset.sum_eq_zero
     intro d _
     have hh : ¬distinctCycle a v c d := fun hd=>h ((distinct_cycle_iff_wedge_and_fourth ..).mp hd).1

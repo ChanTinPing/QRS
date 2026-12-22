@@ -33,7 +33,7 @@ theorem t4_uniform_portable_fixed_template_positive (k v : ℕ) (hk : 2≤k)
   have ha : 0<a := by dsimp [a]; positivity
   have haη : a≤2*η := by
     dsimp [a,η]
-    rw [show (1:ℝ)/(96*(M:ℝ))=(1/(M:ℝ))/96 by field_simp; ring]
+    rw [show (1:ℝ)/(96*(M:ℝ))=(1/(M:ℝ))/96 by field_simp]
     linarith only [show 0<1/(M:ℝ) by positivity]
   let good := lateDegreePortableGuard η a j
   let q := (k:ℝ)+1
@@ -56,7 +56,7 @@ theorem t4_uniform_portable_fixed_template_positive (k v : ℕ) (hk : 2≤k)
   have hε : Tendsto ε atTop (𝓝 0) := by
     have h := ((tendsto_rpow_neg_atTop (show 0<a/4 by positivity)).comp
       (tendsto_natCast_atTop_atTop (R:=ℝ))).const_mul (3:ℝ)
-    simpa only [ε,neg_div,mul_zero] using h
+    simpa only [ε, neg_div, mul_zero, Function.comp_def] using h
   have h1 : Tendsto (fun _ : ℕ=>(1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
   have hE : Tendsto (fun n=>(1-ε n)^k) atTop (𝓝 1) := by
     simpa only [sub_zero,one_pow] using (h1.sub hε).pow k
@@ -97,7 +97,6 @@ theorem t4_uniform_portable_fixed_template_positive (k v : ℕ) (hk : 2≤k)
     exact hLoss
   have hTrue' := hTrue F (hF.symm ▸ hk) hStart hFree v labels hKnown hGL
     (show 3*((F.card:ℝ)*((1+(n:ℝ)^(-a))/(1-(n:ℝ)^(-a))))/t4PortableM η n<1 by rw [hF]; exact hbd)
-  try dsimp only at hTrue'
   rw [hF] at hTrue'
   let Q0 := (k:ℝ)^2*((n:ℝ)^(-q)*S*p^k+S*p^(k+1)*
     ((U.card:ℝ)^2+16*((v:ℝ)+4)/((3:ℝ)/4)^2*(scale (actualCodegreeTarget η n))^27))
@@ -118,7 +117,6 @@ theorem t4_uniform_portable_fixed_template_positive (k v : ℕ) (hk : 2≤k)
     change ((1-ε n)^k*(p^t4PortableAlpha η a k n/p^k-ρ n/p^k)-R/(p*Q)^k)*(p*Q)^k=_
     rw [mul_pow]
     field_simp [hp.ne',hQ.ne']
-    ring
   have hBN : P/b^k≤B n := by
     apply (div_le_iff₀ (pow_pos hb _)).mpr
     convert hPhi using 1
@@ -126,7 +124,6 @@ theorem t4_uniform_portable_fixed_template_positive (k v : ℕ) (hk : 2≤k)
       (1+ε n)^k*Q^k*(S*p^k)+R+ρ n
     rw [mul_pow]
     field_simp [hp.ne',hQ.ne']
-    ring
   have hcEq := t4_benchmark_cut_correction hn0 hp (rfl : actualCodegreeTarget η n=(n:ℝ)*p^2)
   have hnEq : P/Nom^k=(P/b^k)*c n := by
     have hbEq : b^k=Nom^k*c n := by
@@ -180,7 +177,10 @@ theorem t4_uniform_any_fixed_template_positive (k v : ℕ) (hk : 2≤k) (τ : �
   have hSize : 1≤(2*η)*((2^j-1:ℕ):ℝ) := by
     have H := hPow j
     have H' : (M:ℝ)≤((2^j-1:ℕ):ℝ) := by exact_mod_cast (show M≤2^j-1 by dsimp [j] at *; omega)
-    refine (show (1:ℝ)≤(2*η)*(M:ℝ) by dsimp [η]; field_simp).trans
+    refine (show (1:ℝ)≤(2*η)*(M:ℝ) by
+      dsimp [η]
+      field_simp
+      norm_num).trans
       (mul_le_mul_of_nonneg_left H' (by positivity))
   obtain ⟨fuel,hFuel⟩ := exists_nat_ge (8/((a/4)/(2*((2^(j+1):ℕ):ℝ))))
   have hDen : 0<(a/4)/(2*((2^(j+1):ℕ):ℝ)) := by positivity

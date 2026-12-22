@@ -32,7 +32,7 @@ private theorem off_thin_empty_code_focus
   have hm : a≤(s::I).length := by
     have h := congrArg List.length hJoin
     simp only [List.length_append,List.length_dropLast,List.length_reverse,List.length_cons,
-      List.length_singleton,List.length_nil,hL,hV] at h
+      List.length_nil,hL,hV] at h
     rw [List.length_cons]
     omega
   rcases lt_or_eq_of_le hm with h|h
@@ -103,7 +103,7 @@ theorem off_thin_empty_short_live_bank_card
   have hMass : (∑ q∈offShortAliasFixedLiveWheelBank N (a+b) false,
       hostSeedIndicator (offShortAliasFixedSeed N (a+b) false q) G)=(K.card:ℝ) := by
     unfold K
-    simp only [Finset.card_eq_sum_ones,Nat.cast_sum,Nat.cast_one,Finset.sum_filter]
+    simp only [Finset.card_eq_sum_ones,Nat.cast_sum,Finset.sum_filter]
     apply Finset.sum_congr rfl
     intro q _
     simp [hostSeedIndicator, Finset.subset_iff]
@@ -149,7 +149,7 @@ theorem off_thin_empty_short_stopped_card (a b : ℕ) :
     have hEq : edgeHitChoices (liveProposals (physicalCompleteOffers N) G) e =
         trackingWedges (physicalCompleteOffers N) G e := by
       ext τ
-      simp [edgeHitChoices,liveProposals,trackingWedges,mem_offerEdges,and_assoc]
+      simp [edgeHitChoices,liveProposals,trackingWedges,and_assoc]
     have hm₀ : 0<lowerCommonM₀ N := by linarith only [hGrid.1,Nat.cast_nonneg (α:=ℝ) (lowerCommonSteps N)]
     have hNorm : h=((N:ℝ)/(lowerCommonM₀ N)^2)*(lowerCommonM₀ N-3*(i:ℝ))^2 := by
       unfold h wheelCutDensity wheelCutMass

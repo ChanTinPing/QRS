@@ -58,7 +58,7 @@ theorem off_short_old_oriented_actual_rims_packed
   have hLastV := off_short_old_actual_atlas_last_other C t f V hv x hxt hAV
   by_cases hSame : s=t
   · subst t
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     cases hV : V with
     | nil =>
       have hc : offShortFormalOther x f=offShortFormalOther x s := by
@@ -98,7 +98,7 @@ theorem off_short_old_oriented_actual_rims_packed
             · exact hSeedS
             · exact hSeedW v h
           · exact hSeedV v (by rw [hM]; exact List.mem_append_left _ (List.mem_reverse.mp h)))
-  · rw [if_neg hSame]
+  · rw [ite_eq_right hSame]
     cases hV : V with
     | nil =>
       have hc : offShortFormalOther x f=offShortFormalOther x t := by

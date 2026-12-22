@@ -23,7 +23,7 @@ theorem off_fresh_short_native_signed_columns {v : ℝ} (hv : 0<v) :
       let hw : ∀ τ∈T, Eligible G τ := fun _ h=> (Finset.mem_filter.mp h).2
       ∀ t∈Set.Icc 0 S, ∀ e : CutEdge G,
         columnAbs (fun e f =>
-          (exp ℝ ((-t) • physicalTransition G T hw D)) (Pi.single f 1) e) e ≤
+          (exp ((-t) • physicalTransition G T hw D)) (Pi.single f 1) e) e ≤
           (N:ℝ)^v := by
   have h := degree_gate_portable_actual_prefix_semigroup
     (η:=offDeepEta) (a:=offDeepA) (v:=v)

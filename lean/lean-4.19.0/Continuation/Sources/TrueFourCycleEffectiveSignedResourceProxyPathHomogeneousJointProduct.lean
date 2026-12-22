@@ -54,10 +54,10 @@ theorem effective_proxy_homogeneous_joint_product_bound
       _ = (∏ i∈(univ : Finset (Fin (L+1)))\S.image A,T (.inl i))*
           (∏ i∈S.image A,T (.inl i)) := (prod_sdiff (subset_univ _)).symm
       _ ≤ 1*(∏ i∈S.image A,T (.inl i)) := mul_le_mul_of_nonneg_right
-        (prod_le_one (fun i _=>(hT (.inl i)).1) (fun i _=>(hT (.inl i)).2))
+        (prod_le_one₀ (fun i _=>(hT (.inl i)).1) (fun i _=>(hT (.inl i)).2))
         (prod_nonneg (fun i _=>(hT (.inl i)).1))
       _ = ∏ j∈S,T (.inl (A j)) := by rw [one_mul,prod_image hInj]
-      _ ≤ _ := prod_le_prod (fun j _=>(hT (.inl (A j))).1) (fun j _=>hArr j)
+      _ ≤ _ := prod_le_prod₀ (fun j _=>(hT (.inl (A j))).1) (fun j _=>hArr j)
   have hTail : q₀≤∏ j∈(univ : Finset (Fin L))\S,Q j := by
     have hCard : ((univ : Finset (Fin L))\S).card≤1 := by
       apply card_le_one.mpr
@@ -71,12 +71,12 @@ theorem effective_proxy_homogeneous_joint_product_bound
             ((univ : Finset (Fin L))\S).card=1 := by omega
         rcases hC with h|h <;> simp [h,hq₁]
       _ = ∏ _j∈(univ : Finset (Fin L))\S,q₀ := by rw [prod_const]
-      _ ≤ _ := prod_le_prod (fun _ _=>hq₀) (fun j _=>hLow j)
+      _ ≤ _ := prod_le_prod₀ (fun _ _=>hq₀) (fun j _=>hLow j)
   have hAll : q₀*(∏ i,T i)≤∏ j : Fin L,(Q j)^2 := by
     rw [Fintype.prod_sum_type]
     calc
       _ ≤ q₀*((∏ j∈S,Q j)*(∏ j,Q j)) := mul_le_mul_of_nonneg_left
-        (mul_le_mul hSpoke (prod_le_prod (fun j _=>(hT (.inr j)).1) (fun j _=>hRim j))
+        (mul_le_mul hSpoke (prod_le_prod₀ (fun j _=>(hT (.inr j)).1) (fun j _=>hRim j))
           (prod_nonneg fun j _=>(hT (.inr j)).1) (prod_nonneg fun j _=>hQ j)) hq₀
       _ ≤ _ := by
         have hProd : 0 ≤ (∏ j∈S,Q j)*(∏ j,Q j) :=
@@ -90,8 +90,8 @@ theorem effective_proxy_homogeneous_joint_product_bound
             simp only [sq]
   unfold effectiveJointMarkWeight
   split <;> rename_i H
-  · simpa only [if_pos H] using hAll
-  · simp only [if_neg H,mul_zero,le_refl]
+  · simpa only [ite_eq_left H] using hAll
+  · simp only [mul_zero,le_refl]
 
 #print axioms effective_proxy_homogeneous_joint_product_bound
 end

@@ -31,9 +31,9 @@ theorem initial_additional_edge_template_card (N L v a b : ℕ) :
     Nat.card (InitialAdditionalEdgeTemplates N L v a b)≤N^(L-1)*(L+2)^2 := by
   classical
   let X := ValidAnchoredInitialLink N L v a b
-  letI : Fintype X := Fintype.ofFinite _
+  let : Fintype X := Fintype.ofFinite _
   let Y (u : X) := {f : ↥(initialExtraNamedPairs v u.val.val) // f.val∉conePathCore v u.val.val}
-  letI (u : X) : Fintype (Y u) := Fintype.ofFinite _
+  let (u : X) : Fintype (Y u) := Fintype.ofFinite _
   have hX : Fintype.card X≤N^(L-1) := by
     have h := Nat.card_le_card_of_injective (fun u : X=>u.val) Subtype.val_injective
     simpa only [Nat.card_eq_fintype_card] using h.trans (anchored_cut_link_card_bound N L a b)
@@ -100,7 +100,7 @@ theorem actual_prefix_weighted_initial_stopped_mass
       rw [mul_assoc]
       apply mul_le_mul_of_nonneg_left _ (P.weight_nonneg w hw)
       cases he : ok c w with
-      | false => simp [he,bit,hZero c w hw he]
+      | false => simp [bit,hZero c w hw he]
       | true => simpa [he,bit] using hMass c w hw he
     _ ≤ ∑ _ : InitialAdditionalEdgeTemplates N L v a b,
         (paddedPrefixDensity cap steps n m₀ δ ell)^(3+2*(L-1)+2)*price :=

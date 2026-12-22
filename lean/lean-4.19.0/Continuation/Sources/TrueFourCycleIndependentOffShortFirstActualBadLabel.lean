@@ -47,9 +47,9 @@ theorem off_short_true_first_reject_fibres
   have hJ : j∈range k := Finset.mem_range.mpr (hLen B hB ▸ hj)
   symm
   rw [Finset.sum_eq_single j]
-  · rw [if_pos ⟨hBad,hFirst⟩]
+  · rw [ite_eq_left ⟨hBad,hFirst⟩]
   · intro i _ hne
-    apply if_neg
+    apply ite_eq_right
     rintro ⟨hi,hMin⟩
     rcases lt_or_gt_of_ne hne with h|h
     · exact hFirst i h hi

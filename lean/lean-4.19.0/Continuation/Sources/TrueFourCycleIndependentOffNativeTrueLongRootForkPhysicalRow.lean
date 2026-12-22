@@ -42,7 +42,7 @@ theorem off_long_root_actual_physical_row
     obtain ⟨hT,he⟩ := mem_filter.mp hq
     have hs' := edge_mem_faceEdges_iff.mp (show edge x.val s∈faceEdges q by
       rw [hEs]; exact mem_faceEdges.mpr he)
-    obtain ⟨y,hy,hNo⟩ := Finset.exists_mem_not_mem_of_card_lt_card
+    obtain ⟨y,hy,hNo⟩ := Finset.exists_mem_notMem_of_card_lt_card
       (show ({x.val,s}:Finset ℕ).card<(faceVerts q).card by simp [hxs,faceVerts_card])
     have hxy : x.val≠y := by intro h; apply hNo; simp [h]
     have hsy : s≠y := by intro h; apply hNo; simp [h]

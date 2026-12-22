@@ -60,8 +60,8 @@ theorem eventually_seed_disabled_six_raw_failure {a : ℝ} (ha : 0≤a) (q : ℝ
       {x | ¬nativeTerminalClockGate k x} := by
     intro r hr h
     exact hr ⟨nativeFin2Tape_injective r h.1,h.2.2⟩
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure
       (PriorityClockLaw.clockMeasure clockMeasure : Measure (OfferType os×Bool→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
@@ -107,7 +107,7 @@ theorem eventually_native_tetra_named_disabled_effective_sum (J : ℕ) :
     rw [←mul_add]
     apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
     by_cases hG : traceGood good 0 g h
-    · rw [if_pos hG]
+    · rw [ite_eq_left hG]
       have hEnd : nativeC4Strong n H (host g h) := by
         simpa only [zero_add] using native_c4_trace_endpoint good h hG
       have hHost : NativeTerminalEndpoint n nativeC4CutA all (host g h) :=
@@ -120,8 +120,8 @@ theorem eventually_native_tetra_named_disabled_effective_sum (J : ℕ) :
           (fun _ hT=>mem_tetraNamedBan hT)
         have hGH : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) h := hG
         simpa only [hEq,hGH,true_and,Option.some.injEq,exists_eq_left'] using hx.trans
-          (add_le_add_left (hRaw all (host g h) T₀ hHost (completeTriangleRoster_card n)) _)
-    · rw [if_neg hG]
+          (add_le_add_right (hRaw all (host g h) T₀ hHost (completeTriangleRoster_card n)) _)
+    · rw [ite_eq_right hG]
       exact add_nonneg ENNReal.toReal_nonneg (by positivity)
   refine (Finset.sum_le_sum (fun i _=>Finset.sum_le_sum (fun j _=>hEach i j))).trans ?_
   simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
@@ -133,7 +133,7 @@ theorem eventually_native_tetra_named_disabled_effective_sum (J : ℕ) :
         _ = _ := by rw [←Real.rpow_add hN]; norm_num
     rw [hAt]
   rw [hPow,mul_add]
-  exact add_le_add_right (hCap T₀ V cfg) _
+  exact add_le_add_left (hCap T₀ V cfg) _
 
 end
 end JSP960.TrueFourCycle

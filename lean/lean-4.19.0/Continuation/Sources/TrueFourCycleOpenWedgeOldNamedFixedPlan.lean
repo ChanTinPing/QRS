@@ -68,8 +68,8 @@ theorem actual_long_chart_named_parts_have_a_common_fixed_plan_physical_parent
       let phase (j : old) := Fin.cast hJs.symm ((longPlanOldPhase plan j.val).getD 0)
       let dirO (j : old) := (mode (phase j)).getD false
       let dirF (j : fresh) := ((longPlanFreshChoice plan j.val).getD (false,false,false,false)).1
-      let pin (j : old) : ScopeKeys g os B ban Bool := (.inl (τ j.val),Js[(phase j).val].select (τ j.val).val)
-      let addr (j : old) := scopedStageClock seed ban Js[(phase j).val]
+      let pin (j : old) : ScopeKeys g os B ban Bool := (.inl (τ j.val),(Js.get (phase j)).select (τ j.val).val)
+      let addr (j : old) := scopedStageClock seed ban (Js.get (phase j))
       let reset (j : old) := decodedNamedOldConeReset (os:=os) (B':=B) v vs live assayBan (dirO j) j.val
       let tag (z : fresh×Bool) := canonicalConePaidTag v vs (dirF z.1) z.1.val (live (dirF z.1) z.1.val) z.2
       let mark (j : fresh) := x (.inl (τ j.val),s (dirF j) (.inl (τ j.val)))

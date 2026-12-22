@@ -37,7 +37,7 @@ theorem off_fresh_link_endpoint_remove_masks {Z A B : Type*}
       ((Finset.sum_le_sum hRepeat).trans_eq (by simp [nsmul_eq_mul]))
       ((Finset.sum_le_sum hBan).trans_eq (by simp [nsmul_eq_mul]))
   have hCard : (good.card:ℝ) = (all.card:ℝ)-((all\good).card:ℝ) := by
-    have hN := Finset.card_sdiff hGood
+    have hN := Finset.card_sdiff_of_subset hGood
     have hGC := Finset.card_le_card hGood
     have hSum : (all.card : ℝ) = (good.card : ℝ) + ((all\good).card : ℝ) := by
       exact_mod_cast (show all.card = good.card + (all\good).card by omega)

@@ -90,7 +90,7 @@ theorem tetra_exterior_against_actual_accepted_prefix
   let slice (j : J) := tetraExteriorPrefixSheetEvent g good seed hSix seen os ban κ cfg j.2.1.val j.2.2.val j.1
   have hF : ∀ h, IsFiniteMeasure (clock h) := fun h=>by
     unfold clock PriorityClockLaw.clockMeasure
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
     infer_instance
   have hCover (h : PrefixTrace steps) (_ : h∈Q.outcomes) (u : I h) :
       event h u⊆⋃ j : J,slice j h u := by
@@ -117,9 +117,9 @@ theorem tetra_exterior_against_actual_accepted_prefix
             (by simpa only [decide_eq_true_eq] using hGood)
         change x∈(if decodedLateChartPrefixGate (host g) (fun h=>decide (traceGood good 0 g h))
             seed seen code h=true then _ else _)
-        rw [if_pos hG,hd]
+        rw [ite_eq_left hG,hd]
         exact hEvent
-    next _ => exact (Set.not_mem_empty _ hx).elim
+    next _ => exact (Set.notMem_empty _ hx).elim
   have hUse := @accepted_prefix_marked_mass_le_finite_deck_sum (PrefixTrace steps) J _
     I X (fun h=>inferInstanceAs (Fintype (EffectiveScopedBase (host g h) (os h) B (ban h))))
     (fun h=>inferInstanceAs (MeasurableSpace (ScopeKeys (host g h) (os h) B (ban h) Bool→ℝ)))

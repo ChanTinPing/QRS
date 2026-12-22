@@ -37,7 +37,6 @@ theorem stamped_padded_rate_polynomial
       dsimp [N,α,timeBudget]
       push_cast
       field_simp [hp.ne']
-      ring
     have hRel : n*p^2/d ≤ 2 := (div_le_iff₀ hp).mpr (by linarith)
     rw [hEq]
     apply (mul_le_mul_of_nonneg_left hRel (mul_nonneg (by positivity) (mul_nonneg (sq_nonneg _) (Real.log_nonneg (by linarith))))).trans

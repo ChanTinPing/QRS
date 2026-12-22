@@ -55,7 +55,7 @@ theorem higher_off_adaptive_clock_swap_cancels_low
     change G.indicator f (readPerm (plan x) x) = _
     by_cases hx : x∈G
     · rw [Set.indicator_of_mem hx,Set.indicator_of_mem ((hGood x).mpr hx),hSigned x hx]
-    · rw [Set.indicator_of_not_mem hx,Set.indicator_of_not_mem (fun h=>hx ((hGood x).mp h)),neg_zero]
+    · rw [Set.indicator_of_notMem hx,Set.indicator_of_notMem (fun h=>hx ((hGood x).mp h)),neg_zero]
   change (∫ x,G.indicator f (E x) ∂(Measure.pi (fun _ : I=>μ))) = _ at hChange
   simp_rw [hNeg,integral_neg] at hChange
   linarith only [hChange]
@@ -67,7 +67,7 @@ theorem higher_off_absolute_integral_after_low_swap
     (hZero : (∫ x,G.indicator f x ∂μ)=0) :
     |∫ x,f x ∂μ|≤(μ Gᶜ).toReal := by
   have hEq (x : X) : f x=G.indicator f x+Gᶜ.indicator f x := by
-    by_cases h : x∈G <;> simp [h,Set.indicator_of_mem,Set.indicator_of_not_mem]
+    by_cases h : x∈G <;> simp [h,Set.indicator_of_mem,Set.indicator_of_notMem]
   have hOnly : (∫ x,f x ∂μ)=(∫ x,Gᶜ.indicator f x ∂μ) := by
     calc
       _ = ∫ x,G.indicator f x+Gᶜ.indicator f x ∂μ :=
@@ -79,10 +79,10 @@ theorem higher_off_absolute_integral_after_low_swap
     ((integrable_const (1:ℝ)).indicator hG.compl) (fun x=>by
       by_cases hx : x∈Gᶜ
       · simpa [Set.indicator_of_mem hx] using hBound x
-      · simp [Set.indicator_of_not_mem hx])
+      · simp [Set.indicator_of_notMem hx])
   refine hB.trans_eq ?_
   rw [integral_indicator hG.compl,integral_const]
-  simp [Measure.real,Measure.restrict_apply_univ]
+  simp [Measure.real]
 
 #print axioms higher_off_adaptive_clock_swap_cancels_low
 #print axioms higher_off_absolute_integral_after_low_swap

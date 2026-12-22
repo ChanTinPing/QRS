@@ -55,9 +55,11 @@ theorem direct_mixed_subroster_mass_eq (g : Graph) (roster full : List Offer)
       apply measure_congr
       filter_upwards [opened_order_roster_projection_ae hR roster (fun _ h=>h) hN 1,
         opened_order_roster_projection_ae hR roster (fun _ h=>h) hN s] with x h1 h2
-      dsimp only [directMixedOnClock,Set.preimage,Set.Mem,setOf,pr,A]
+      change physicalMixedBit g (openedOrder roster (forwardNamedPrio x) 1)
+        (openedOrder roster (forwardNamedPrio x) s) e f d = true ↔
+          physicalMixedBit g (openedOrder roster (forwardNamedPrio (pr x)) 1)
+            (openedOrder roster (forwardNamedPrio (pr x)) s) e f d = true
       rw [h1,h2]
-      rfl
     _ = _ := hM.measure_preimage hA.nullMeasurableSet
 
 /-- Sorting a Finset's canonical list instead of the source list gives
@@ -73,7 +75,7 @@ theorem direct_gate_mixed_mean_on_list
   rw [direct_mixed_gate_mean_eq_three_physical _ _ _ _ _ _ s hs hE]
   congr 1
   apply measure_congr
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os) clockMeasure] with x hx
   have hClock : rosterClock os.toFinset x=forwardNamedPrio x := by
     funext u
@@ -82,12 +84,12 @@ theorem direct_gate_mixed_mean_on_list
     intro A ha B hb he
     have ha' := Finset.mem_toList.mp ha
     have hb' := Finset.mem_toList.mp hb
-    simp only [forwardNamedPrio,dif_pos ha',dif_pos hb'] at he
+    simp only [forwardNamedPrio,dite_eq_left ha',dite_eq_left hb'] at he
     exact congrArg Subtype.val (hx he)
   have hw (r : ℝ) : openedOrder os.toFinset.toList (forwardNamedPrio x) r =
       openedOrder os (forwardNamedPrio x) r :=
     direct_opened_order_eq_for_set _ _ _ _ (Finset.nodup_toList _) hN hi (by intro u; simp)
-  simp [setOf,hClock,hw,directMixedOnClock,physicalMixedBit,physicalEdgeBit,Bool.and_assoc]
+  simp [hClock,hw,directMixedOnClock,physicalMixedBit,physicalEdgeBit,Bool.and_assoc]
 
 end
 end JSP960.TrueFourCycle

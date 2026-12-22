@@ -37,7 +37,7 @@ theorem off_long_root_physical_wheel_reads_closed
     have hRead := hAgainst (a+1)
     change (List.ofFn (fun i => (q i).val))[a+1]? =
       (x'::offShortRootForkRim s' A B)[a+1]? at hRead
-    rw [List.getElem?_ofFn,dif_pos hi,List.getElem?_cons_succ,offShortRootForkRim,
+    rw [List.getElem?_ofFn,dite_eq_left hi,List.getElem?_cons_succ,offShortRootForkRim,
       List.getElem?_append_left hTail,hS] at hRead
     exact Option.some.inj hRead
   have hx : (q 0).val=x := congrArg Prod.fst hxs

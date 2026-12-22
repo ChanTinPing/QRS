@@ -40,13 +40,12 @@ theorem effective_resource_gate_weight_close {q m x y z δ : ℝ} (hq : 0<q)
     have h3 : |1-d|≤δ := by rw [abs_sub_comm]; exact hm
     calc
       _ ≤ (|(a-1)*b*c|+(|(b-1)*c|+|c-1|))+|1-d| :=
-        (abs_add_le _ _).trans (add_le_add_right ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) _)
+        (abs_add_le _ _).trans (add_le_add_left ((abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)) _)
       _ ≤ _ := by linarith only [h1,h2,h3,hz,hδ]
   have hEq : effectiveResourceGateWeight q m x y z = a*b*c/d := by
     have hm₀ : 0 < m := (div_pos_iff.mp hd₀).resolve_right (fun h=>not_lt_of_ge hq.le h.2) |>.1
     unfold effectiveResourceGateWeight a b c d
     field_simp [hq.ne',hm₀.ne']
-    ring
   rw [hEq,div_sub_one hd₀.ne',abs_div,abs_of_nonneg hd₀.le]
   apply (div_le_iff₀ hd₀).mpr
   exact hnum.trans ((by linarith [mul_le_mul_of_nonneg_left hd (by positivity : 0≤16*δ)]) : 8*δ≤16*δ*d)
@@ -71,12 +70,12 @@ theorem effective_resource_weighted_entry_close (g : Graph) (T : Finset Offer)
   unfold effectiveResourceWeightedMatrix
   by_cases h : sharePhysicalOffer g T hw e f
   · obtain ⟨hne,a,ha,hf⟩ := h
-    rw [if_pos ⟨hne,a,ha,hf⟩,Finset.sum_eq_single a,if_pos ⟨ha,hf,Ne.symm hne⟩]
+    rw [ite_eq_left ⟨hne,a,ha,hf⟩,Finset.sum_eq_single a,ite_eq_left ⟨ha,hf,Ne.symm hne⟩]
     · refine ⟨inv_nonneg.mpr hD.le,?_⟩
       rw [show D⁻¹*α t e a-D⁻¹=D⁻¹*(α t e a-1) by ring,abs_mul,abs_of_nonneg (inv_nonneg.mpr hD.le),mul_comm δ]
       exact mul_le_mul_of_nonneg_left (hα e a ha) (inv_nonneg.mpr hD.le)
     · intro b _ hba
-      apply if_neg
+      apply ite_eq_right
       rintro ⟨hb,hb',_⟩
       apply hba
       apply Subtype.ext
@@ -84,7 +83,7 @@ theorem effective_resource_weighted_entry_close (g : Graph) (T : Finset Offer)
         ((mem_physicalFace g T hw b e).mp hb) ((mem_physicalFace g T hw b f).mp hb')
         ((mem_physicalFace g T hw a e).mp ha) ((mem_physicalFace g T hw a f).mp hf)
     · simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hz (a : CutFace T) : ¬(e ∈ physicalFace g T hw a ∧ f ∈ physicalFace g T hw a ∧ f≠e) :=
       fun hb=>h ⟨Ne.symm hb.2.2,a,hb.1,hb.2.1⟩
     simp [hz]

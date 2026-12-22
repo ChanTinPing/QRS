@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveSignedResourceProxyEndpoint
-public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.ExistUnique
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -21,11 +21,15 @@ theorem effective_proxy_bounded_picard {E : Type*} [NormedAddCommGroup E]
     ∃ x : ℝ→E, x 0=x₀ ∧ ContinuousOn x (Icc 0 S) ∧
       (∀ t∈Icc 0 S,HasDerivWithinAt x (F t (x t)) (Icc 0 S) t) ∧
       ∀ t∈Ioo 0 S,HasDerivAt x (F t (x t)) t := by
-  have h : IsPicardLindelof F 0 0 S x₀ L (C*S) C := by
-    refine ⟨⟨le_rfl,hS⟩,mul_nonneg hC hS,fun t ht=>(hLip t ht).lipschitzOnWith,
-      fun x _=>hTime x,fun t ht x _=>hBound t ht x,?_⟩
-    simp only [sub_zero,sub_self,max_eq_left hS,le_refl]
-  obtain ⟨x,hx₀,hx⟩ := h.exists_forall_hasDerivWithinAt_Icc_eq x₀
+  let start : Icc (0 : ℝ) S := ⟨0, le_rfl, hS⟩
+  let cap : ℝ≥0 := ⟨C, hC⟩
+  let radius : ℝ≥0 := ⟨C * S, mul_nonneg hC hS⟩
+  have h : IsPicardLindelof F start x₀ radius 0 cap L := by
+    refine ⟨fun t ht => (hLip t ht).lipschitzOnWith,
+      fun x _ => hTime x, fun t ht x _ => hBound t ht x, ?_⟩
+    change C * max (S - 0) (0 - 0) ≤ C * S - 0
+    simp only [sub_zero,max_eq_left hS,le_refl]
+  obtain ⟨x,hx₀,hx⟩ := h.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   refine ⟨x,hx₀,(fun t ht=>(hx t ht).continuousWithinAt),hx,?_⟩
   intro t ht
   exact (hx t ⟨ht.1.le,ht.2.le⟩).hasDerivAt (Filter.mem_of_superset (Ioo_mem_nhds ht.1 ht.2) Ioo_subset_Icc_self)
@@ -33,7 +37,8 @@ theorem effective_proxy_bounded_picard {E : Type*} [NormedAddCommGroup E]
 def effectiveProxyClip (lo hi x : ℝ) : ℝ := max lo (min hi x)
 
 theorem effective_proxy_clip_lipschitz (lo hi : ℝ) : LipschitzWith 1 (effectiveProxyClip lo hi) := by
-  simpa [effectiveProxyClip,min_comm] using
+  change LipschitzWith 1 (fun x : ℝ => max lo (min hi x))
+  simpa only [id_eq,min_comm,max_eq_right zero_le_one] using
     (LipschitzWith.const lo).max ((LipschitzWith.id : LipschitzWith 1 (id : ℝ→ℝ)).min_const hi)
 
 theorem effective_proxy_clip_bounds {lo hi x : ℝ} (h : lo≤hi) :

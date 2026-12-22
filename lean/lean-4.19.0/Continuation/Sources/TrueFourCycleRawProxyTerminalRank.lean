@@ -26,7 +26,7 @@ theorem actual_query_order_on_rank_chamber {d : ℕ} {S : Finset Offer}
   let f (i : Fin d) := (lab (p i)).val
   let c := queryClock lab x
   let R (a b : Offer) : Prop := c a<c b
-  letI : IsAntisymm Offer R := ⟨fun _ _ h h' => (lt_asymm h h').elim⟩
+  let : Std.Antisymm R := ⟨fun _ _ h h' => (lt_asymm h h').elim⟩
   have hf : Function.Injective f :=
     fun _ _ h=>p.injective (lab.injective (Subtype.ext h))
   have hm : (List.ofFn f).Perm S.toList := by
@@ -53,7 +53,7 @@ theorem actual_query_order_on_rank_chamber {d : ℕ} {S : Finset Offer}
     change c (f a)<c (f b)
     rw [hC,hC]
     exact hx hab
-  exact List.eq_of_perm_of_sorted hP hA hB
+  exact hP.eq_of_pairwise' hA hB
 
 theorem raw_proxy_full_at_one_is_terminal_conditional (T : Finset Offer) (G : Graph) (e : Edge) :
     rawResourceMarginal (liveProposals T G) G e 1 =
@@ -62,8 +62,8 @@ theorem raw_proxy_full_at_one_is_terminal_conditional (T : Finset Offer) (G : Gr
   let d := Fintype.card (OfferType (suffixCatalog T G))
   let lab : Fin d≃S := c4SuffixLabel T G
   let μ : Measure (Fin d→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hS : S=liveProposals T G := by
     unfold S suffixCatalog
     exact Finset.toList_toFinset _

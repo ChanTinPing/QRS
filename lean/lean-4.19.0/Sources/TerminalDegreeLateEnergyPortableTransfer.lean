@@ -60,22 +60,22 @@ theorem native_actual_terminal_degree_energy_portable_risk_family
         terminalVectorEnergy (lateDegreePredictor n (host g w) (lateDegreeRootPay n base (host g w)))))+
       4/t*(C+3*E) := by
   intro T g P
-  letI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   let Q (G : Graph) := lateDegreePredictor n G (lateDegreeRootPay n base G)
   let B (G : Graph) := C+3*risk G
   rw [portable_late_degree_terminal_eq_ranks n H t]
   have hTail := terminal_late_prefix_predictor_tail T H g good (lateDegreeActual n) Q B t ht hLate
   dsimp only at hTail
   have hB := (late_degree_prefix_const_add_scale T good risk H g C 3 hC).trans
-    (add_le_add_left (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
-  exact hTail.trans (add_le_add_left (mul_le_mul_of_nonneg_left hB (by positivity)) _)
+    (add_le_add_right (mul_le_mul_of_nonneg_left hRisk (by norm_num)) C)
+  exact hTail.trans (add_le_add_right (mul_le_mul_of_nonneg_left hB (by positivity)) _)
 
 theorem late_degree_portable_wedge_risk_nonneg (η q : ℝ) (n : ℕ) (G : Graph) (v y z : Fin n) :
     0≤lateDegreePortableWedgeRisk η q n G v y z := by
   by_cases hh : y=z
   · simp [lateDegreePortableWedgeRisk,hh]
   · unfold lateDegreePortableWedgeRisk lateDegreePortableTemplateRisk
-    rw [if_neg hh]
+    rw [ite_eq_right hh]
     unfold t4Risk
     apply sum_nonneg
     intro r _

@@ -30,7 +30,7 @@ private theorem off_thin_old_cut_cost_cases (J L : ℕ) (short : Bool) (w : OffT
     w∈(if short then offThinForkShortRetained J L else offThinForkLongRetained J L) ↔
       offThinForkTotal w+1≤J ∧ decide (w.2.1≤L ∧ w.2.2≤L)=short := by
   cases short
-  · simp only [Bool.false_eq_true,if_false,off_thin_fork_long_retained_mem,
+  · simp only [Bool.false_eq_true,ite_false,off_thin_fork_long_retained_mem,
       decide_eq_false_iff_not,not_and_or,not_le]
   · simp [off_thin_fork_short_retained_mem]
 
@@ -45,7 +45,7 @@ theorem off_thin_positive_old_original_member_iff
       offThinOriginalPositiveOldRetained N d J L G base short z := by
   unfold offThinOriginalPositiveOldRetained offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos hNative]
+  rw [dite_eq_left hNative]
   constructor
   · intro hz
     obtain ⟨⟨k,a,b⟩,hw,hCell⟩ := Finset.mem_biUnion.mp hz

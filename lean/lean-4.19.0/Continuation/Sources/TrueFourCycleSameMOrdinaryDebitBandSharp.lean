@@ -53,7 +53,7 @@ theorem ordinary_native_guarded_debit_le_sharp_plus_failure
       (if traceGood O 0 G w then ordinaryNativeNegativeDebit n base q₀ i (host G w) else 0)≤
         B+C*bit (loss w) := by
     by_cases hO : traceGood O 0 G w
-    · rw [if_pos hO]
+    · rw [ite_eq_left hO]
       by_cases hS : traceGood S 0 G w
       · have hAt : S i (host G w) := by
           simpa only [Nat.zero_add] using native_c4_trace_endpoint S w hS
@@ -73,9 +73,9 @@ theorem ordinary_native_guarded_debit_le_sharp_plus_failure
         change _≤B+C*1
         rw [mul_one]
         exact (max_le hCrude.1 (by linarith only [hD])).trans (le_add_of_nonneg_left hSharp.1)
-    · rw [if_neg hO]
+    · rw [ite_eq_right hO]
       have hZ : loss w=false := by simp [loss,hO]
-      simpa only [hZ,bit,Bool.false_eq_true,if_false,mul_zero,add_zero] using hSharp.1
+      simpa only [hZ,bit,Bool.false_eq_true,ite_false,mul_zero,add_zero] using hSharp.1
   unfold mean prob
   refine (Finset.sum_le_sum (fun w hw=>mul_le_mul_of_nonneg_left (hPoint w)
     (Q.weight_nonneg w hw))).trans_eq ?_

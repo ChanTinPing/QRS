@@ -34,7 +34,6 @@ theorem effective_resource_weight_in_window {E T : Type} [DecidableEq T]
   by_cases hh : C.survive (extendMap K) e (degreeGateTime h s)=0
   · simp [hh]
   · field_simp [hh,Real.exp_ne_zero]
-    ring
 
 set_option maxHeartbeats 3300000 in
 theorem effective_resource_native_weight {a v : ℝ}
@@ -97,7 +96,7 @@ theorem effective_resource_native_weight {a v : ℝ}
     (Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul
       ((hJ e q).continuousOn.div (hmC e).continuousOn (hNZ e))
   refine ⟨K,hK,fun e q=>?_,?_⟩
-  · exact continuous_iff_continuousOn_univ.mpr ((hFC e q).comp huC.continuousOn (fun s _=>hu s))
+  · exact continuousOn_univ.mp ((hFC e q).comp huC.continuousOn (fun s _=>hu s))
   intro s e q he
   have he' : q∈C.offers e := (mem_physicalCatalog g T hw q e).mpr ((mem_physicalFace g T hw q e).mp he)
   obtain ⟨hl,hr⟩ := degree_gate_physical_catalog_incident g T hw e q he'

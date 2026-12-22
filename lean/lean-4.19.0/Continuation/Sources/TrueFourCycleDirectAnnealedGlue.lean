@@ -35,7 +35,7 @@ theorem direct_single_replica_measure {I : Type*} [Fintype I] (A : Set (I→ℝ)
       exact ⟨r x,rfl⟩
   let e : (I×Fin 1→ℝ)≃(I→ℝ) :=
     ⟨f,r,fun x=>he.1 (show f (r (f x))=f x from rfl),fun _=>rfl⟩
-  have hR : Measurable r := measurable_pi_lambda _ (fun u=>measurable_pi_apply u.1)
+  have hR : Measurable r := Measurable.of_eval (fun u=>measurable_pi_apply u.1)
   let E : (I×Fin 1→ℝ)≃ᵐ(I→ℝ) := ⟨e,hf.measurable,hR⟩
   change (PriorityClockLaw.clockMeasure clockMeasure) (E ⁻¹' A) = _
   rw [← E.measurableEmbedding.map_apply _ A]
@@ -60,7 +60,7 @@ theorem direct_seed_stopped_average {H : Type*} (Q : OutcomeLaw H)
     intro h hh
     apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
     cases e : ok h
-    · simp [e]
+    · simp
     · simpa [e] using hM h hh e
   simp only [mul_add,Finset.sum_add_distrib] at h1
   have hW : (∑ h∈Q.outcomes,Q.weight h*(if ok h then C else 0))=prob Q ok*C := by
@@ -68,7 +68,7 @@ theorem direct_seed_stopped_average {H : Type*} (Q : OutcomeLaw H)
     rw [Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro h _
-    cases e : ok h <;> simp [e,bit,mul_assoc]
+    cases e : ok h <;> simp [bit]
   rw [hW] at h1
   exact h1.trans (add_le_add (add_le_add (mul_le_mul_of_nonneg_right hP hC) hD) hR)
 

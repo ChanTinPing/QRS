@@ -1,6 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.GCongr
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -59,9 +63,9 @@ theorem effective_proxy_signed_roster_partition_abs {X : Type*}
           |∑ x∈short.filter good,f x|+
           |∑ x∈L.filter (fun x=>¬simple x),f x|+
           |∑ x∈L.filter (fun x=>simple x∧¬induced x),f x| := by
-      refine (abs_sub _ _).trans (add_le_add_right ?_ _)
-      refine (abs_sub _ _).trans (add_le_add_right ?_ _)
-      exact (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      refine (abs_sub _ _).trans (add_le_add_left ?_ _)
+      refine (abs_sub _ _).trans (add_le_add_left ?_ _)
+      exact (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     _ ≤ _ := by gcongr <;> exact Finset.abs_sum_le_sum_abs _ _
 
 #print axioms effective_proxy_signed_roster_partition

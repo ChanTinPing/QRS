@@ -54,15 +54,15 @@ theorem longInjective_actual_whole_row_budget
     simp only [Nat.zero_le,true_and]
     have H := longInjective_actual_phase_fold S hS0 J J L J hL α ε δ hα hε hε1 hδ hK hJ F
       (fun k hk a ha b hb hOut hTot=>hCell' k hk (Nat.zero_le _) a ha b hb hOut hTot)
-    refine H.trans (mul_le_mul_of_nonneg_left (add_le_add_right
-      (add_le_add_right ?_ _) _) hα)
+    refine H.trans (mul_le_mul_of_nonneg_left (add_le_add_left
+      (add_le_add_left ?_ _) _) hα)
     have hB0 : (0:ℝ)=((0:ℕ):ℝ) := by norm_num
     simp only [←hB0,pow_zero,zero_mul,add_zero]
     nlinarith only [mul_nonneg hS0 (sq_nonneg ε)]
   · have H := longInjective_actual_phase_band_fold S hS0 J J L J B hL
       (Nat.pos_of_ne_zero hB) hBJ α ε δ hα hε hε1 hδ hK hJ F hCell'
     refine H.trans (mul_le_mul_of_nonneg_left
-      (add_le_add_right (add_le_add_right ?_ _) _) hα)
+      (add_le_add_left (add_le_add_left ?_ _) _) hα)
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     linarith only [hε]
 end

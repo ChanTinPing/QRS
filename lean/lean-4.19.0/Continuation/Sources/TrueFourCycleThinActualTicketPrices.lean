@@ -16,7 +16,7 @@ theorem off_thin_trunk_rim_labels
     (hSort : ∀ f∈G.toFinset,f.1<f.2) (hm : 0< m)
     (c : OffThinActualTrunk N G e k) (p : ↥(offThinTrunkPorts N G e k c))
     (R : ↥(offThinTrunkPortRims N G e k m hSort c p)) :
-    R.val.length=m ∧ (p.val.2.1::R.val).Chain' (OffThinPhysicalLink G p.val.1) ∧
+    R.val.length=m ∧ (p.val.2.1::R.val).IsChain (OffThinPhysicalLink G p.val.1) ∧
       R.val.getLast?.getD p.val.2.1=p.val.2.2 ∧
       (∀ (i j : ℕ) (hi : i<(p.val.2.1::R.val).length)
         (hj : j<(p.val.2.1::R.val).length), i<j →
@@ -73,7 +73,7 @@ theorem off_thin_actual_rim_fresh_tip_width
       (canonicalEdge (edge p.val.1 (U[a]?.getD p.val.2.1)).1
         (edge p.val.1 (U[a]?.getD p.val.2.1)).2) τ∉B)).card- h|≤_
   rw [hY]
-  exact hPrice.trans ((add_le_add_left (by exact_mod_cast hB) _))
+  exact hPrice.trans ((add_le_add_right (by exact_mod_cast hB) _))
 
 theorem off_thin_actual_fresh_ticket_port_schedule (r : ℕ) :
     ∃ q : ℕ,∀ᶠ N : ℕ in atTop,∀ i G,offLongRootJointGuard r N i G →

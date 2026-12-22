@@ -41,11 +41,11 @@ theorem eventually_annealed_native_C4_variance_from_high_control {a : ℝ} (ha :
   have hOne (h : PrefixTrace H) :
       (if keep h then nativeTerminalC4Variance n T (host g h) p else 0)≤ L*(S+2*F h) := by
     by_cases hk : keep h
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have hV := hVar T (host g h) p (hKeep h hk).2 hp hp'
       have hC := hRep T (host g h) (hKeep h hk).1
-      exact hV.trans (mul_le_mul_of_nonneg_left (by simpa only [F,if_pos hk] using hC) hL)
-    · simp only [F,if_neg hk,mul_zero,add_zero]
+      exact hV.trans (mul_le_mul_of_nonneg_left (by simpa only [F,ite_eq_left hk] using hC) hL)
+    · simp only [F,ite_eq_right hk,mul_zero,add_zero]
       exact mul_nonneg hL hS
   have hN : 2≤N := by change (2:ℝ)≤(n:ℝ); exact_mod_cast hn
   have hN0 : 0<N := by linarith
@@ -71,8 +71,8 @@ theorem eventually_annealed_native_C4_variance_from_high_control {a : ℝ} (ha :
       rw [Finset.sum_add_distrib,←Finset.sum_mul,Q.total,one_mul,←Finset.mul_sum]
       ring
     _ ≤ L*(S+2*N^(-12:ℝ)) := by
-      exact mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left hHigh (by norm_num)) S) hL
-    _ ≤ L*(S+S) := mul_le_mul_of_nonneg_left (add_le_add_left hR S) hL
+      exact mul_le_mul_of_nonneg_left (add_le_add_right (mul_le_mul_of_nonneg_left hHigh (by norm_num)) S) hL
+    _ ≤ L*(S+S) := mul_le_mul_of_nonneg_left (add_le_add_right hR S) hL
     _ = _ := by
       have h : L*(S+S)=N^(53/50:ℝ)*S := by unfold L; ring
       rw [h]

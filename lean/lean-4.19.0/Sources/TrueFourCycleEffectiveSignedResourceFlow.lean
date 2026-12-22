@@ -16,7 +16,7 @@ theorem effective_resource_weighted_flow (g : Graph) (T : Finset Offer)
     (hw : ∀ t∈T,Eligible g t) {D R a b δ P : ℝ}
     (hD : 0<D) (hR : 0≤R) (hδ : 0≤δ) (hP : 0≤P) (hab : a≤b)
     (hCard : ∀ e : CutEdge g,((edgeHitChoices T e.val).card:ℝ)/D≤R)
-    (hFix : ∀ t∈Set.Icc 0 (b-a),‖exp ℝ ((-t) • physicalTransition g T hw D)‖≤P)
+    (hFix : ∀ t∈Set.Icc 0 (b-a),‖exp ((-t) • physicalTransition g T hw D)‖≤P)
     (α : ℝ→CutEdge g→CutFace T→ℝ)
     (hα : ∀ e q,Continuous (fun t=>α t e q))
     (hBand : ∀ t e q,e∈physicalFace g T hw q→|α t e q-1|≤δ) :
@@ -36,7 +36,7 @@ theorem effective_resource_weighted_flow (g : Graph) (T : Finset Offer)
     intro f
     unfold A effectiveResourceWeightedMatrix
     apply continuous_const.mul
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro q _
     split_ifs
     · exact hα e q
@@ -64,8 +64,8 @@ theorem effective_resource_weighted_flow (g : Graph) (T : Finset Offer)
     have hEq : A t-M+M=A t := sub_add_cancel _ _
     rw [hEq] at H
     apply signed_operator_absolute_row_column _ (by positivity)
-    · simpa only [W,effective_euclidean_matrix_entry] using H.1
-    · simpa only [W,effective_euclidean_matrix_entry] using H.2
+    · simpa only [W,A,effective_euclidean_matrix_entry,rowAbs] using H.1
+    · simpa only [W,A,effective_euclidean_matrix_entry,columnAbs] using H.2
   have hWE (t : ℝ) : effectiveTwoMarginals (W t-B) (2*R*δ) := by
     have h (i j : CutEdge g) :
         effectiveOperatorMatrix (W t-B) i j=(A t-M) i j := by

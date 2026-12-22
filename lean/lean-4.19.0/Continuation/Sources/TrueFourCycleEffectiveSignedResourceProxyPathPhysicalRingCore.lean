@@ -35,18 +35,18 @@ theorem effective_proxy_physical_ring_has_cone_resources
     apply H
     change (if w j≠w (rimNext j) ∧
       edge (w j) (w (rimNext j))∈g.toFinset then D⁻¹ else 0)=0
-    exact if_neg (fun H=>h H.2)
+    exact ite_eq_right (fun H=>h H.2)
   have hArc (i : Fin (k+2)) : rimNext i.castSucc=i.succ := by
     unfold rimNext
     have hilt : i.castSucc.val + 1 < k+3 := by
       change i.val + 1 < k+3
       have H := i.isLt
       omega
-    rw [dif_pos hilt]
+    rw [dite_eq_left hilt]
     rfl
   have hEnd : rimNext (Fin.last (k+2))=(0:Fin (k+3)) := by
     unfold rimNext
-    rw [dif_neg (by simp)]
+    rw [dite_eq_right (by simp)]
     rfl
   refine ⟨w,(fun _=>rfl),hNe,?_⟩
   intro f hf

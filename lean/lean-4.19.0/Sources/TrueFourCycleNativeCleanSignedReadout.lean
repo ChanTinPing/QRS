@@ -20,11 +20,11 @@ theorem marker_guard_query_prefix
   | stop _ => exact List.prefix_rfl
   | emit e p ih =>
     cases h : guard pref e
-    · simpa only [stopAtMarkerGuard,h,Bool.false_eq_true,if_false,queryProgram] using ih (pref++[e])
+    · simpa only [stopAtMarkerGuard,h,Bool.false_eq_true,ite_false,queryProgram] using ih (pref++[e])
     · simp [stopAtMarkerGuard,h,queryProgram,Program.run]
   | ask q e p ih =>
     cases h : guard pref e
-    · simp only [stopAtMarkerGuard,h,Bool.false_eq_true,if_false,queryProgram,Program.run]
+    · simp only [stopAtMarkerGuard,h,Bool.false_eq_true,ite_false,queryProgram,Program.run]
       exact (List.prefix_cons_inj q).mpr (ih (get q) (pref++[e]))
     · simp [stopAtMarkerGuard,h,queryProgram,Program.run]
 

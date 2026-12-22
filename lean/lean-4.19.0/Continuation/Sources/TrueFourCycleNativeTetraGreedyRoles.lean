@@ -31,7 +31,7 @@ theorem tetra_seed_vertex_injective (T : Offer) :
 theorem tetra_seed_vertices (T : Offer) :
     Finset.univ.image (tetraSeedVertex T)=faceVerts T := by
   ext z
-  simp [Finset.mem_image,tetraSeedVertex,faceVerts,Fin.exists_fin_succ,or_left_comm,or_assoc,eq_comm]
+  simp [Finset.mem_image,tetraSeedVertex,faceVerts,Fin.exists_fin_succ,eq_comm]
 
 def tetraLeft : Fin 3→Fin 3 := ![1,0,0]
 def tetraRight : Fin 3→Fin 3 := ![2,2,1]
@@ -145,7 +145,7 @@ def make_native_disabled_tetra_roles
         (hzAway _) (hzAway _) (hPair i)
       rw [hShape]
       ext e
-      simp [tetraRoleEdge,or_comm,or_left_comm,or_assoc]
+      simp [tetraRoleEdge,or_comm,or_assoc]
     have hOK : Eligible g U := by
       rw [eligible_iff_edges]
       intro e he
@@ -206,8 +206,9 @@ def make_native_disabled_tetra_roles
     change e.val ∈ faceEdges (τ i).val ↔ _
     rw [hShape]
     simp only [tetraGreedyResources,←tetra_named_base_pair,Finset.map_insert,Finset.map_singleton,
-      Finset.mem_insert,Finset.mem_singleton,Function.Embedding.inr]
-    simp [ports,tetraRoleEdge,Subtype.ext_iff,or_comm,or_left_comm,or_assoc]
+      Finset.mem_insert,Finset.mem_singleton,Function.Embedding.inr_apply]
+    simp only [ports,tetraRoleEdge,Subtype.ext_iff,Function.Embedding.coeFn_mk]
+    tauto
 
 end
 end JSP960.TrueFourCycle

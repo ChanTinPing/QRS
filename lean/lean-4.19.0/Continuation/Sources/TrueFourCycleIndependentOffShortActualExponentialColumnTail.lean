@@ -22,7 +22,7 @@ theorem off_short_actual_exponential_column_tail
       if e∈physicalFace G T hw τ ∧ j∈physicalFace G T hw τ ∧ j≠e
       then (1:ℝ) else 0) ≤ 2*(1+ζ)) :
     let P := physicalTransition G T hw h
-    ∑ e : CutEdge G, |(exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e -
+    ∑ e : CutEdge G, |(exp ((-(S-u)) • P)) (Pi.single f 1) e -
       (∑ k∈range J, ((-(S-u))^k/(k.factorial:ℝ))*(P^k) (Pi.single f 1) e)| ≤
       (2:ℝ)⁻¹^J*(9*Real.exp 4)*h^2 := by
   intro P
@@ -48,7 +48,7 @@ theorem off_short_actual_exponential_column_tail
       unfold B offShortTrueIncidenceMatrix
       positivity
   let A (k : ℕ) (e : CutEdge G) := ((-(S-u))^k/(k.factorial:ℝ))*(P^k) v e
-  let E (e : CutEdge G) := (exp ℝ Z) v e
+  let E (e : CutEdge G) := (exp Z) v e
   have hLim (e : CutEdge G) : Tendsto (fun n : ℕ=>∑ k∈range n,A k e) atTop (𝓝 (E e)) := by
     have hLim := off_fresh_signed_trunk_power_series P (S-u) v e
     apply hLim.congr'

@@ -41,10 +41,10 @@ theorem effective_proxy_native_canonical_cone_readout
   intro g os q ban y hy
   unfold nativeConeCanonicalEffectiveCell
   dsimp only
-  rw [if_pos ⟨hGood,hT,hValid⟩,hy]
+  rw [ite_eq_left ⟨hGood,hT,hValid⟩,hy]
   unfold NativeConeCfg.effectiveScore
   dsimp only
-  rw [if_neg (not_lt_of_ge hLen)]
+  rw [ite_eq_right (not_lt_of_ge hLen)]
 
 #print axioms effective_proxy_native_canonical_cone_readout
 end

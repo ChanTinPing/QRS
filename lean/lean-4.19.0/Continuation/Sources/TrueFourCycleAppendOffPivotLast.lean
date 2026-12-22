@@ -2,6 +2,7 @@ module
 
 public import PriorityClockLaw
 public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -35,7 +36,7 @@ def appendOffPivotLast {J : Type*} (m : ℕ) :
 /-- With the extra clock last, every retained order has probability
 1/(m+1) times the probability without that extra coordinate. -/
 theorem append_off_pivot_last_ranking_mass {J : Type*} [Fintype J] {m : ℕ}
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ]
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     (S : Finset (Fin m ≃ J)) :
     PriorityClockLaw.clockMeasure μ (PriorityClockLaw.rankingEvent (S.map (appendOffPivotLast m))) =
       PriorityClockLaw.clockMeasure μ (PriorityClockLaw.rankingEvent S) *

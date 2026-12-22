@@ -14,7 +14,7 @@ def offFreshPhysicalLink (G : Graph) (a x y : ℕ) : Prop :=
   edge a y∈G.toFinset ∧ edge x y∈G.toFinset
 
 theorem off_fresh_physical_link_symm (G : Graph) (a : ℕ) :
-    Symmetric (offFreshPhysicalLink G a) := by
+    ∀ ⦃x y⦄, offFreshPhysicalLink G a x y → offFreshPhysicalLink G a y x := by
   rintro x y ⟨hxy,hxa,hya,hax,hay,hxyE⟩
   exact ⟨hxy.symm,hya,hxa,hay,hax,by rwa [edge_comm]⟩
 
@@ -30,10 +30,10 @@ theorem off_fresh_join_decode {V : Type*} (L R : List V) (v : V) :
     (offFreshJoin L R v).length-1=L.length+R.length := by
   have he : offFreshJoin L R v=(L++[v])++R := by simp [offFreshJoin]
   refine ⟨?_,?_,?_⟩
-  · rw [he,List.take_append_eq_append_take]
+  · rw [he,List.take_append]
     simp
   · unfold offFreshJoin
-    rw [List.drop_append_eq_append_drop]
+    rw [List.drop_append]
     simp
   · simp [offFreshJoin]
 
@@ -41,16 +41,16 @@ theorem off_fresh_join_decode {V : Type*} (L R : List V) (v : V) :
 chronological outward right arm is the reverse of the return segment.
 The only linking edge is already in the left outward arm. -/
 theorem off_fresh_join_physical_chain (G : Graph) (a v : ℕ) (L R : List ℕ)
-    (hL : (L++[v]).Chain' (offFreshPhysicalLink G a))
-    (hR : ((v::R).reverse).Chain' (offFreshPhysicalLink G a)) :
-    (offFreshJoin L R v).Chain' (offFreshPhysicalLink G a) := by
+    (hL : (L++[v]).IsChain (offFreshPhysicalLink G a))
+    (hR : ((v::R).reverse).IsChain (offFreshPhysicalLink G a)) :
+    (offFreshJoin L R v).IsChain (offFreshPhysicalLink G a) := by
   let q := offFreshPhysicalLink G a
-  have hR' : (v::R).Chain' q := by
-    have H : (v::R).Chain' (flip q) := List.chain'_reverse.mp (by simpa [q] using hR)
+  have hR' : (v::R).IsChain q := by
+    have H : (v::R).IsChain (flip q) := (List.isChain_reverse (R := q)).mp hR
     exact H.imp (fun _ _ h=>off_fresh_physical_link_symm G a h)
-  have hLeft := List.chain'_append.mp hL
-  change (L++v::R).Chain' q
-  rw [List.chain'_append]
+  have hLeft := List.isChain_append.mp hL
+  change (L++v::R).IsChain q
+  rw [List.isChain_append]
   refine ⟨hLeft.1,hR',?_⟩
   simpa using hLeft.2.2
 
@@ -58,7 +58,7 @@ theorem off_fresh_join_nodup {V : Type*} (L R : List V) (v : V)
     (hL : L.Nodup) (hR : R.Nodup) (hvL : v∉L) (hvR : v∉R)
     (hDisjoint : L.Disjoint R) :
     (offFreshJoin L R v).Nodup := by
-  apply List.nodup_append.mpr
+  apply List.nodup_append'.mpr
   refine ⟨hL,List.nodup_cons.mpr ⟨hvR,hR⟩,?_⟩
   apply List.disjoint_left.mpr
   intro w hw h

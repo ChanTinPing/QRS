@@ -52,9 +52,9 @@ theorem freeze_stopWithMarkers_run_of_valid
     have hS' (j : K) (r : Q) (d : E)
         (h : rememberMarker s (kind q) q e j=some (r,d)) : kind r=j ∧ valid r := by
       by_cases hj : j=kind q
-      · have hr : q=r := congrArg Prod.fst (Option.some.inj (by simpa only [rememberMarker,hj,if_true] using h : some (q,e)=some (r,d)))
+      · have hr : q=r := congrArg Prod.fst (Option.some.inj (by simpa only [rememberMarker,hj,ite_true] using h : some (q,e)=some (r,d)))
         exact ⟨hr ▸ hj.symm,hr ▸ hq⟩
-      · exact hS j r d (by simpa only [rememberMarker,hj,if_false] using h)
+      · exact hS j r d (by simpa only [rememberMarker,hj,ite_false] using h)
     cases hClock : pins (kind q) with
     | none =>
       have hTq := hT (kind q) hClock
@@ -71,7 +71,7 @@ theorem freeze_stopWithMarkers_run_of_valid
         have ht := hTq.trans hs
         by_cases hr : r=q <;>
           simp only [freezeAnnotated,Function.comp_apply,hClock,stopWithMarkers,hs,ht,hr,
-            if_true,if_false,run,frozenGet,Option.getD_none,ih (get q) (hNext _) s t hS hT]
+            ite_true,ite_false,run,frozenGet,Option.getD_none,ih (get q) (hNext _) s t hS hT]
     | some v =>
       have hNP : pins (kind q)≠none := by simp [hClock]
       cases hs : s (kind q) with
@@ -79,14 +79,14 @@ theorem freeze_stopWithMarkers_run_of_valid
         have hT' (j : K) (hj : pins j=none) :
             t j=rememberMarker s (kind q) q e j := by
           have hne : j≠kind q := fun h => hNP (h ▸ hj)
-          simp only [rememberMarker,hne,if_false,hT j hj]
+          simp only [rememberMarker,hne,ite_false,hT j hj]
         simp only [freezeAnnotated,Function.comp_apply,hClock,stopWithMarkers,hs,run,
           frozenGet,Option.getD_some,ih v (hNext v) _ _ hS' hT']
       | some re =>
         obtain ⟨r,d⟩ := re
         obtain ⟨hk,hR⟩ := hS (kind q) r d hs
         have hr := hPin r q hR hq hk hNP
-        simp only [freezeAnnotated,Function.comp_apply,hClock,stopWithMarkers,hs,hr,if_true,run,
+        simp only [freezeAnnotated,Function.comp_apply,hClock,stopWithMarkers,hs,hr,ite_true,run,
           frozenGet,Option.getD_some,ih v (hNext v) s t hS hT]
 
 theorem freeze_first_alias_unchanged [DecidableEq Q] [DecidableEq K]

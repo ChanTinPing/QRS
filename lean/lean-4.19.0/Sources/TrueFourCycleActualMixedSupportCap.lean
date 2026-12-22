@@ -64,9 +64,9 @@ theorem actual_mixed_retained_birth_count
       (L.resourceType ty e) (L.resourceType ty f) hs0
       (hBorn e he ▸ hOwn e he) (hBorn f hf ▸ hOwn f hf)
     have hTagE : (tag e).val = mixedBirthJobTag P k seen Js (born e he).1 := by
-      simp only [tag,dif_pos he]
+      simp only [tag,dite_eq_left he]
     have hTagF : (tag f).val = mixedBirthJobTag P k seen Js (born f hf).1 := by
-      simp only [tag,dif_pos hf]
+      simp only [tag,dite_eq_left hf]
     refine ⟨?_,?_⟩
     · change (tag e).val ≤ (tag f).val
       rw [hTagE,hTagF]
@@ -75,7 +75,7 @@ theorem actual_mixed_retained_birth_count
       have heq := congrArg Fin.val hEq
       rw [hTagE,hTagF] at heq
       have hL := hh.2 heq
-      simpa only [clockAtPhysicalBirthJob,clock,tag,dif_pos he,dif_pos hf] using hL
+      simpa only [clockAtPhysicalBirthJob,clock,tag,dite_eq_left he,dite_eq_left hf] using hL
   have hLen (r : L.chainRootType M) : (L.clockChains M ty r.val).length ≤ Js.length*D := by
     let ls := T.pathComponent T.nodes r.val
     let U := (L.retainedBirths M).image (L.clockRepresentative M)
@@ -92,15 +92,15 @@ theorem actual_mixed_retained_birth_count
       simpa [BirthLog.clockChains,U,ls,T] using hLe
     apply hRL.trans
     have hChain := T.full_component_chain (fun _ hh => L.asResourceForest.chain_degree_at_most_one M hh) r.val
-    have hLinks : ls.Chain' (fun a b => OfferAdj (L.resourceType ty a) (L.resourceType ty b)) :=
-      List.Chain'.imp (fun _ _ hs => L.raw_offer_link M ty hTy hs) hChain
-    have hTagSteps : ls.Chain' (fun a b => tag a ≤ tag b) :=
-      List.Chain'.imp (fun a b hs => (hStep a b hs).1) hChain
-    have hLocalSteps : ls.Chain' (fun a b => tag a = tag b → clock b < clock a) :=
-      List.Chain'.imp (fun a b hs => (hStep a b hs).2) hChain
+    have hLinks : ls.IsChain (fun a b => OfferAdj (L.resourceType ty a) (L.resourceType ty b)) :=
+      List.IsChain.imp (fun _ _ hs => L.raw_offer_link M ty hTy hs) hChain
+    have hTagSteps : ls.IsChain (fun a b => tag a ≤ tag b) :=
+      List.IsChain.imp (fun a b hs => (hStep a b hs).1) hChain
+    have hLocalSteps : ls.IsChain (fun a b => tag a = tag b → clock b < clock a) :=
+      List.IsChain.imp (fun a b hs => (hStep a b hs).2) hChain
     have hTagOrder : ls.Pairwise (fun a b => tag a ≤ tag b) := by
-      letI : IsTrans Edge (fun a b => tag a ≤ tag b) := ⟨fun _ _ _ x y => x.trans y⟩
-      exact List.chain'_iff_pairwise.mp hTagSteps
+      let : IsTrans Edge (fun a b => tag a ≤ tag b) := ⟨fun _ _ _ x y => x.trans y⟩
+      exact List.isChain_iff_pairwise.mp hTagSteps
     have hOrder := true_birth_chain_mixed_clock_split tag clock ls hTagSteps hLocalSteps
     apply actual_mixed_chain_length_under_job_caps tag (L.resourceType ty) ls
       (fun j => prio (Js.get j)) offers D hLinks hTagOrder
@@ -113,8 +113,7 @@ theorem actual_mixed_retained_birth_count
     · intro e he
       have hM := (T.pathComponent_mem T.nodes r.val e).mp he
       obtain ⟨i,b,rfl,_⟩ := hOwn e hM.1
-      rw [L.resourceType_born]
-      exact hTyOff i
+      exact (L.resourceType_born ty i b).symm ▸ hTyOff i
     · intro j
       exact hCap (Js.get j) (List.get_mem _ _)
   have hK : Fintype.card (L.chainRootType M) ≤ 2*M.card := by
@@ -124,7 +123,7 @@ theorem actual_mixed_retained_birth_count
   simp only [Fintype.card_fin]
   calc
     _ ≤ ∑ _r : L.chainRootType M, Js.length*D := Finset.sum_le_sum fun r _ => hLen r
-    _ = _ * (Js.length*D) := by simp [nsmul_eq_mul]
+    _ = _ * (Js.length*D) := by simp
     _ ≤ _ := Nat.mul_le_mul_right _ hK
 
 end

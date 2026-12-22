@@ -19,7 +19,7 @@ theorem higher_off_incident_edge_iff (x a b : ℕ) :
 
 theorem higher_off_anchor_seed {m : ℕ} (L : BirthLog m) {e : Edge} (he : e∈L.seed) :
     higherOffBirthAnchor L e=e := by
-  rw [higherOffBirthAnchor, dif_pos (L.ordinaryWithin (Finset.mem_union_left _ he)),
+  rw [higherOffBirthAnchor, dite_eq_left (L.ordinaryWithin (Finset.mem_union_left _ he)),
     seed_resource_parent_none L he]
 
 /-- A seed corner incident to an ordinary physical resource is incident
@@ -31,7 +31,7 @@ theorem higher_off_anchor_contains_seed_corner {m : ℕ} (L : BirthLog m)
     higherOffIncident x (higherOffBirthAnchor L e) := by
   generalize hR : L.resourceRank e = r
   induction r using Nat.strong_induction_on generalizing e with
-  | h r ih =>
+  | ind r ih =>
     by_cases hExtra : e∈L.extra
     · have hn : L.resourceParent e=none := by
         unfold BirthLog.resourceParent
@@ -42,7 +42,7 @@ theorem higher_off_anchor_contains_seed_corner {m : ℕ} (L : BirthLog m)
           change edge (L.label i) (L.parent i b)∈L.ordinary at hOrd
           exact (((Finset.mem_sdiff.mp hExtra).2) (hB ▸ hOrd)).elim
         · rfl
-      rw [higherOffBirthAnchor,dif_pos he,hn]
+      rw [higherOffBirthAnchor,dite_eq_left he,hn]
       exact hxe
     have hOrd : e∈L.ordinary := by
       have h := he

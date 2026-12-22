@@ -32,7 +32,7 @@ theorem t4_fixed_bound_host_upper_portable (K : ℕ)
         have hn0 : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
         have hp : 0<(t4Nominal n)^k := by unfold t4Nominal; positivity
         exact ((div_lt_iff₀ hp).mp (by linarith only [hUp])).le
-      · push_neg at hTF
+      · push Not at hTF
         obtain ⟨t,ht⟩ := hTF
         rw [forest_native_template_triangle_zero n F t ht]
         unfold t4Nominal

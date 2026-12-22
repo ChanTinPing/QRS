@@ -27,12 +27,12 @@ theorem effective_proxy_native_cone_closed_path_chart
       have hji : j.castSucc=i := Fin.ext rfl
       have hjs : rimNext i=j.succ := by
         unfold rimNext
-        rw [dif_pos H]
+        rw [dite_eq_left H]
         rfl
       rw [hjs,←hji,hSide]
       exact inv_ne_zero hD
     · have hLast : i=Fin.last (k+2) := Fin.ext (by change i.val=k+2;omega)
-      have hFirst : rimNext i=0 := by unfold rimNext;rw [dif_neg H];rfl
+      have hFirst : rimNext i=0 := by unfold rimNext;rw [dite_eq_right H];rfl
       rw [hFirst,hLast,hClose]
       exact inv_ne_zero hD
   exact ⟨⟨u,⟨y,hRing⟩⟩,rfl,hy⟩

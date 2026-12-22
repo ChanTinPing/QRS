@@ -21,7 +21,7 @@ theorem adjacent_open_sum_empty_boundary_cost (S : Finset ℕ) {U : ℝ} (hU : 0
       (fun x : ℝ=>Real.exp x*((U-x)^p/(p.factorial:ℝ))) volume 0 U :=
     (by fun_prop : Continuous (fun x : ℝ=>Real.exp x*((U-x)^p/(p.factorial:ℝ)))).intervalIntegrable _ _
   unfold effectiveProxyRepeatBoundaryPhaseCost
-  rw [←intervalIntegral.integral_finset_sum (fun p _=>hInt p)]
+  rw [←intervalIntegral.integral_finsetSum (fun p _=>hInt p)]
   simpa only [Finset.mul_sum] using effective_proxy_positive_boundary_phase_sum S hU
 
 /-- Per fixed genuine start, length summation occurs BEFORE bounding
@@ -45,7 +45,7 @@ theorem adjacent_open_signed_empty_boundaries_free_start
     let V p w := effectiveProxySignedSpokePiece (fun _=>clockMeasure) (ν p w) t t
     (∑ p∈S,∑ w,(|V p w 0|+|V p w (Fin.last (p+1))|))≤8*U*Real.exp (-U) := by
   intro I ν t V
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let A := effectivePhysicalLink g u D
   let F (p : ℕ) (w : Fin (p+1)→I) := ∏ j : Fin (p+1),effectiveWalkStep (fun _=>A) z w j 0
   let C (p : ℕ) := 2*Real.exp (-(U+U))*effectiveProxyRepeatBoundaryPhaseCost p U
@@ -63,7 +63,7 @@ theorem adjacent_open_signed_empty_boundaries_free_start
   have hOne (p : ℕ) (hp : p∈S) (w : Fin (p+1)→I) :
       |V p w 0|+|V p w (Fin.last (p+1))|≤(2*C p)*F p w := by
     let μ := fun _ : Fin (p+1)=>clockMeasure
-    letI : ∀ i,IsProbabilityMeasure (ν p w i) := by intro i; cases i <;> infer_instance
+    let : ∀ i,IsProbabilityMeasure (ν p w i) := by intro i; cases i <;> infer_instance
     have hν := effective_proxy_full_rim_path_calibrated u hD hκ law hQ (Fin.cons z w)
     have h := effective_proxy_repeat_boundary_word_amplitudes (ν p w) hD hU hU hκ (hκL p hp) ht ht hν
     dsimp only at h

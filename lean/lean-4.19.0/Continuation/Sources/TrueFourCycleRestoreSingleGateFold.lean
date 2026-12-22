@@ -26,13 +26,13 @@ theorem restore_single_axis_gram_exact (A X : V→V→ℝ) (C : ℝ)
   refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => sum_congr rfl fun c _ => ?_
   by_cases hab : a=b
   · subst b
-    simp [distinctCycle,restoreSingleAxis,restoreTWeight,hA]
+    simp [distinctCycle,restoreTWeight,hA]
   by_cases hac : a=c
   · subst c
-    simp [distinctCycle,restoreSingleAxis,restoreTWeight,hA]
+    simp [distinctCycle,restoreTWeight,hA]
   by_cases hbc : b=c
   · subst c
-    simp [distinctCycle,restoreSingleAxis,restoreTWeight,hA]
+    simp [distinctCycle,restoreTWeight,hA]
   have hD (d : V) : distinctCycle a b c d ↔ d∉({a,b,c}:Finset V) := by
     simp [distinctCycle,hab,hac,hbc,eq_comm,not_or]
   simp_rw [hD]

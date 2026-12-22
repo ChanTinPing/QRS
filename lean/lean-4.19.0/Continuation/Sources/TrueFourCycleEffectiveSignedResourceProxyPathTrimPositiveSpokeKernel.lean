@@ -65,7 +65,7 @@ theorem effective_proxy_trim_positive_spoke_kernel_exact {L p q : ℕ} (h : p+1+
     {t s : ℝ} (ht : t∈Icc (0:ℝ) 1) (hs : s∈Icc (0:ℝ) 1) :
     effectiveProxyProbeProbability (fun _=>clockMeasure) ν (p+1) (q+1) t s =
       ∫ a in (0:ℝ)..t,∫ b in (0:ℝ)..s,effectiveProxyTrimPositiveSpokeKernel h ν t s a b := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   unfold effectiveProxyProbeProbability
   rw [effective_probe_joint_probability_integral (p+1) (q+1)]
   rw [effective_proxy_joint_spoke_conditional_arm_integral h (fun _=>clockMeasure) ν t s]
@@ -79,8 +79,8 @@ theorem effective_proxy_trim_positive_spoke_kernel_exact {L p q : ℕ} (h : p+1+
     (p:=p) (q:=q) (by omega) (by omega) ν t s a b
   rw [hL,hR]
   by_cases H : a<t ∧ b<s
-  · simp only [effectiveProxyJointSpokePhysicalCenter,effectiveProxyTrimPositiveSpokeKernel,if_pos H]
-  · simp only [effectiveProxyJointSpokePhysicalCenter,if_neg H,zero_mul]
+  · simp only [effectiveProxyJointSpokePhysicalCenter,effectiveProxyTrimPositiveSpokeKernel,ite_eq_left H]
+  · simp only [effectiveProxyJointSpokePhysicalCenter,ite_eq_right H,zero_mul]
 
 #print axioms effective_proxy_trim_positive_spoke_kernel_exact
 end

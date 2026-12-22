@@ -20,7 +20,7 @@ theorem degree_gate_scalar_damped_one_sided (z F : ℝ→ℝ) (S E : ℝ) (hS : 
   have hP (t : ℝ) (ht : t∈Set.Ioo 0 S) :
       HasDerivAt W (Real.exp (2*t)*(F t-E)) t := by
     have he : HasDerivAt (fun x : ℝ=>Real.exp (2*x)) (Real.exp (2*t)*2) t := by
-      simpa only [mul_one,smul_eq_mul,mul_comm (2:ℝ) (Real.exp (2*t))] using (Real.hasDerivAt_exp (2*t)).scomp t ((hasDerivAt_id t).const_mul 2)
+      simpa only [mul_one,smul_eq_mul,mul_comm (2:ℝ) (Real.exp (2*t))] using! (Real.hasDerivAt_exp (2*t)).scomp t ((hasDerivAt_id t).const_mul 2)
     convert he.mul ((hD t ht).sub_const (E/2)) using 1
     ring
   have HW : AntitoneOn W (Set.Icc 0 S) := by
@@ -46,7 +46,7 @@ theorem degree_gate_scalar_damped_symmetric (z F : ℝ→ℝ) (S E : ℝ) (hS : 
   have h₁ := degree_gate_scalar_damped_one_sided z F S E hS hC (by rw [h0]; positivity) hD
     (fun t ht=>(le_abs_self (F t)).trans (hF t ht))
   have h₂ := degree_gate_scalar_damped_one_sided (fun t=>-z t) (fun t=>-F t) S E hS hC.neg
-    (by change -z 0≤E/2; rw [h0,neg_zero]; positivity) (fun t ht=>by convert (hD t ht).neg using 1; ring)
+    (by rw [h0,neg_zero]; positivity) (fun t ht=>by convert (hD t ht).neg using 1; ring)
     (fun t ht=>(neg_le_abs (F t)).trans (hF t ht))
   exact fun t ht=>abs_le.mpr ⟨(neg_le).mp (h₂ t ht),h₁ t ht⟩
 

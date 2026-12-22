@@ -25,7 +25,7 @@ theorem native_effective_path_read_measurable [Fintype Root]
   let I := EffectiveScopedBase g os B ban
   let num : I≃Fin (Fintype.card I) := Fintype.equivFin I
   let e (x : I→ℝ) := x∘num.symm
-  have he : Measurable e := measurable_pi_lambda _ (fun _=>measurable_pi_apply _)
+  have he : Measurable e := Measurable.of_eval (fun _=>measurable_pi_apply _)
   have h := (measurable_routedBraceScore ban num q r s).comp he
   convert h using 1
   funext x
@@ -82,8 +82,8 @@ theorem actual_pre_stable_cone_covariance_le_factorial [Fintype Root]
     |(∫ x,f x*g x ∂ν)-(∫ x,f x ∂ν)*(∫ x,g x ∂ν)|≤4/(d.factorial:ℝ) := by
   classical
   intro I ν f g
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   let ys := reverseConeLabels xs
   let σ (j : Fin L) := τ j.rev
   let A := nativeLeftConePrefixKeys ban l τ d
@@ -99,7 +99,7 @@ theorem actual_pre_stable_cone_covariance_le_factorial [Fintype Root]
         (fun x : I→ℝ=>nativePrefixFill S (fun i : S=>x i.val)) :=
       funext (native_clipped_prefix_is_restrict_then_fill S)
     rw [hEq]
-    exact (native_prefix_fill_measurable S).comp (measurable_pi_lambda _ fun x=>measurable_pi_apply x.val)
+    exact (native_prefix_fill_measurable S).comp (Measurable.of_eval fun x=>measurable_pi_apply x.val)
   have hBound := effective_bounded_covariance_mismatch ν f g f' g' hFm hGm
     (hFm.comp (hClipM A)) (hGm.comp (hClipM C))
     (native_effective_path_read_unit ban q l t) (native_effective_path_read_unit ban q r s)
@@ -114,7 +114,7 @@ theorem actual_pre_stable_cone_covariance_le_factorial [Fintype Root]
   have hσ (j : Fin L) : faceVerts (σ j).val={v,ys j.castSucc,ys j.succ} := by
     rw [show σ j=τ j.rev from rfl,hτ]
     ext z
-    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm,or_left_comm]
+    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm]
   have hBan' (U : Offer) (hU : U∈os) : U∈ban↔∃ j,(σ j).val=U := by
     rw [hBan U hU]
     exact ⟨fun ⟨j,hj⟩=>⟨j.rev,by simpa [σ] using hj⟩,fun ⟨j,hj⟩=>⟨j.rev,hj⟩⟩

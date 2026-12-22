@@ -107,7 +107,7 @@ theorem exists_native_adjacent_joint_local_keep :
         · simp [A,B,hB]
       · simp [A,Bool.eq_false_of_not_eq_true hA])
   refine hSub.trans ((finite_prob_or_bound Q (fun w=>A w || B w) D).trans ?_)
-  refine (add_le_add_right (finite_prob_or_bound Q A B) _).trans ?_
+  refine (add_le_add_left (finite_prob_or_bound Q A B) _).trans ?_
   exact add_le_add (add_le_add hA hB') hC'
 
 /-- Genuine jointly-open adjacent OFF tends to zero at the same

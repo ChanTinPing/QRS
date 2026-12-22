@@ -86,7 +86,7 @@ theorem declared_core_signed_sum_error_le_exact_exterior_mass
         (μ (effectiveCoreExteriorEvent hinit seed seen ban phys localOrd q r t u)).toReal := by
   classical
   intro μ ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let raw := rawMarkerOf (g:=g) (os:=os) (B:=B) ban
   let Q := ScopeKeys g os B ban Bool
   let K := RealKeys os Bool

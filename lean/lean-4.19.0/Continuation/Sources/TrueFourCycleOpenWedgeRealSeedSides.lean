@@ -43,7 +43,7 @@ theorem nonempty_actual_open_arm_seed_in_real_offer
   | nil => exact (hRest hList).elim
   | cons b bs =>
     rw [hList] at hAsc
-    have hAB := lift_trimmed_ascending_anchorLink L R hP (List.chain'_cons.mp hAsc).1
+    have hAB := lift_trimmed_ascending_anchorLink L R hP (List.isChain_cons_cons.mp hAsc).1
     have hSlot := ordinary_anchor_link_is_two_actual_backslots hvR hAB
     have hA : ordinaryAnchorLink L.asEnrollment v a b := hAB.1
     have hbR : 0<L.rank b := by
@@ -53,7 +53,6 @@ theorem nonempty_actual_open_arm_seed_in_real_offer
     obtain ⟨W,hW⟩ := offer_exists_on_three b v a hA.2.1 hA.2.2.1 hA.1
     have hB : L.asEnrollment.birthFace W := by
       refine ⟨b,by rw [hW]; simp,hbR,?_⟩
-      change faceVerts W=insert b (L.asEnrollment.parents b)
       rw [hW,hSlot]
     obtain ⟨c,o,ho,he⟩ := h.birthFace_was_invoked P hHost hCanon hSeed hB
     obtain ⟨pre,suf,hFull⟩ := List.append_of_mem ho
@@ -82,7 +81,7 @@ theorem nonempty_open_arm_seed_from_physical_birth_pool
   | nil => exact (hRest hList).elim
   | cons b bs =>
     rw [hList] at hAsc
-    have hAB := lift_trimmed_ascending_anchorLink L R hP (List.chain'_cons.mp hAsc).1
+    have hAB := lift_trimmed_ascending_anchorLink L R hP (List.isChain_cons_cons.mp hAsc).1
     have hSlot := ordinary_anchor_link_is_two_actual_backslots hvR hAB
     have hA : ordinaryAnchorLink L.asEnrollment v a b := hAB.1
     have hbR : 0<L.rank b := by
@@ -92,7 +91,6 @@ theorem nonempty_open_arm_seed_from_physical_birth_pool
     obtain ⟨W,hW⟩ := offer_exists_on_three b v a hA.2.1 hA.2.2.1 hA.1
     have hB : L.asEnrollment.birthFace W := by
       refine ⟨b,by rw [hW]; simp,hbR,?_⟩
-      change faceVerts W=insert b (L.asEnrollment.parents b)
       rw [hW,hSlot]
     have hWo : W∈offers := hPool _ hB
     exact ⟨W,hWo,edge_mem_faceEdges_iff.mpr

@@ -36,8 +36,7 @@ theorem scoped_stopped_answer_erasure_preserves_reads_and_geometry
   apply Prod.ext
   · unfold G
     rw [projected_readProgram_reads,←hErase,mapOutcome_query_reads]
-  · change (G.run x).2=_
-    rw [show (G.run x).2=((scopedTimedHistory seed ban D Js).stopAtMarkerGuard guard pre).run x from
+  · rw [show (G.run x).2=((scopedTimedHistory seed ban D Js).stopAtMarkerGuard guard pre).run x from
       readProgram_run x _]
     exact scoped_answer_geometry_erase seed ban D Js x guard pre
 

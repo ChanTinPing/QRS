@@ -125,7 +125,7 @@ theorem native_adjacent_open_tail_of_remaining_debts
     · have hBad : higherOffNativeKeep n w=false := Bool.eq_false_of_not_eq_true hGood
       simp [B,hBad])
   refine hMono.trans ((finite_prob_or_bound Q (fun w=>B w || X w) Y).trans ?_)
-  exact add_le_add_right (finite_prob_or_bound Q B X) _
+  exact add_le_add_left (finite_prob_or_bound Q B X) _
 
 #print axioms native_adjacent_open_tail_of_remaining_debts
 end

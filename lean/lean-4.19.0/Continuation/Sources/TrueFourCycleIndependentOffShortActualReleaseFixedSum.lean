@@ -75,8 +75,9 @@ theorem off_short_release_endpoint_fixed_hSum (B L : ℕ) :
     rw [he]
     unfold Ce
     field_simp [Real.sqrt_ne_zero'.mpr hh']
-    linear_combination -(30000 * (Real.exp 2)^2 * (N:ℝ)^(4*offShortReleaseV) *
-      bflSignedWeight offDeepM 1 0 * (N:ℝ)^offFreshShortSigma) * (Real.sq_sqrt hh'.le)
+    ring_nf
+    rw [Real.sq_sqrt hh'.le]
+    ring
   have hTail := (hCut.2 h hh hUp).2
   have hSlack := Real.one_le_rpow hn1 (show 0≤offDeepEta/20 by norm_num [offDeepEta])
   have hScale := mul_le_mul_of_nonneg_left hSlack (show 0≤9*Real.exp 4 by positivity)

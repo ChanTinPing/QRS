@@ -100,13 +100,13 @@ theorem adjacent_occupied_four_rotations (n : ℕ) (g : Graph) (a b c d : Fin n)
     (if K a b c d then _ else 0)+(if K b c d a then _ else 0)+
     (if K c d a b then _ else 0)+(if K d a b c then _ else 0)
   by_cases h : K a b c d
-  · simp only [if_pos h,if_pos ((hK a b c d).mp h),if_pos (hguard₂.mp h),if_pos (hguard₃.mp h)]
+  · simp only [ite_eq_left h,ite_eq_left ((hK a b c d).mp h),ite_eq_left (hguard₂.mp h),ite_eq_left (hguard₃.mp h)]
     unfold nativeRimAdjacentOff
     rw [hPairs,Finset.sum_insert hD₁,Finset.sum_insert hD₂,Finset.sum_insert hD₃,Finset.sum_singleton,
       h₁,h₂a.trans h₂b,h₃a.trans (h₃b.trans h₃c)]
     ring
-  · simp only [if_neg h,if_neg (fun hn=>h ((hK a b c d).mpr hn)),
-      if_neg (fun hn=>h (hguard₂.mpr hn)),if_neg (fun hn=>h (hguard₃.mpr hn)),add_zero]
+  · simp only [ite_eq_right h,ite_eq_right (fun hn=>h ((hK a b c d).mpr hn)),
+      ite_eq_right (fun hn=>h (hguard₂.mpr hn)),ite_eq_right (fun hn=>h (hguard₃.mpr hn)),add_zero]
 
 theorem adjacent_occupied_full_numerator_eq_four (n : ℕ) (g : Graph) :
     cycleFold (nativeAdjacentOccupiedAllRim n g) = 4*prefixAdjacentOccupiedNumerator n g := by

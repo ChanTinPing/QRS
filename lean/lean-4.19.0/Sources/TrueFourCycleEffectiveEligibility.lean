@@ -39,12 +39,12 @@ theorem connected_effective_expectation_le_simultaneous_eligibility
     · rw [indicator_of_mem hx]
       exact abs_mixedGateDifference_le (fun y => hScore x _) ls ∅
     · have hNeg : ¬ ∀ i ∈ ls, ∃ q, bare x q i = true := hx
-      push_neg at hNeg
+      push Not at hNeg
       obtain ⟨i,hi,hNo⟩ := hNeg
       have hDead (q : Q) : bare x q i = false := Bool.eq_false_iff.mpr (hNo q)
       have h0 : U x = 0 :=
         effective_multiworld_gate_difference_support (bare x) (order x) (score x) ls ∅ i hi hDead
-      rw [h0,abs_zero,indicator_of_not_mem hx]
+      rw [h0,abs_zero,indicator_of_notMem hx]
   have hJ : Integrable (G.indicator (fun _ : X => C)) μ :=
     (integrable_const C).indicator hG
   have hAbs := norm_integral_le_integral_norm U (μ := μ)

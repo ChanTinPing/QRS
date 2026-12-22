@@ -60,8 +60,8 @@ theorem longInjective_raw_local_protected (T : Finset Offer) (e l r : Edge) (t :
     exact hZero
   have hN : L.Nodup := by
     exact Multiset.toFinset_card_eq_card_iff_nodup.mp hEq
-  obtain ⟨hLeft,hY,hDisY⟩ := List.nodup_append.mp hN
-  obtain ⟨_,hX,hDisX⟩ := List.nodup_append.mp hLeft
+  obtain ⟨hLeft,hY,hDisY⟩ := List.nodup_append'.mp hN
+  obtain ⟨_,hX,hDisX⟩ := List.nodup_append'.mp hLeft
   refine ⟨hX,hY,fun u hu hU=>?_ ,fun u hu hU=>?_ ,List.disjoint_left.mpr ?_⟩
   · exact List.disjoint_left.mp hDisX (Finset.mem_toList.mpr hU) hu
   · exact List.disjoint_left.mp hDisY (List.mem_append_left X (Finset.mem_toList.mpr hU)) hu

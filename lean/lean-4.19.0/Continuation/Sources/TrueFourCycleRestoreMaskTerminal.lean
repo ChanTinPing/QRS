@@ -48,7 +48,7 @@ theorem restore_multi_mask_terminal_score
         restoreRimPair q (x i) (x j) w := by
     cases w <;> simp [x,hi,hj,restoreRimPair,bit]
   rw [pair 0 1 _ h0 h1,pair 2 3 _ h2 h3]
-  simp only [restoreRimPair, Bool.false_eq_true, if_false]
+  simp only [restoreRimPair, Bool.false_eq_true, ite_false]
   ring
 
 

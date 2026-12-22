@@ -60,8 +60,6 @@ theorem native_children_indicators_binomial
     funext z
     unfold B m Function.comp forestPositiveSites
     congr 2
-    ext j
-    simp
   rw [hm,←reference_event_mapLaw L m B]
   change eventProb (mapLaw L m) B=_
   change eventProb (mapLaw (piLaw (fun _ : I=>P)) (fun z i=>decide (A (z i)))) B=_
@@ -102,7 +100,7 @@ theorem native_binomial_child_tail_probability (k : ℕ) (x : ℝ) (hx : 0≤x) 
   have hSplit := sum_filter_add_sum_filter_not (range (k+1)) (fun j=>j<d) (forestBinomialMass k x)
   have he : ((range (k+1)).filter fun j=>¬j<d)=((range (k+1)).filter fun j=>d≤j) := by
     ext j
-    simp [Nat.not_lt]
+    simp
   rw [he,hTot] at hSplit
   linarith only [hSplit]
 

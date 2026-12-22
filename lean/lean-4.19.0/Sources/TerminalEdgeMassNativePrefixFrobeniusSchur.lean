@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 @[expose] public section
 
@@ -18,10 +18,10 @@ theorem degree_gate_frobenius_schur {α β γ : Type*}
       (r*c)*(∑ y∈S,∑ t∈T,(F y t)^2) := by
   have hP (x : α) (hx : x∈R) (t : γ) :
       (∑ y∈S,A x y*F y t)^2≤r*(∑ y∈S,|A x y| *(F y t)^2) := by
-    have H := sum_sq_le_sum_mul_sum_of_sq_eq_mul S
+    have H := sum_sq_le_sum_mul_sum_of_sq_le_mul S
       (r:=fun y=>A x y*F y t) (f:=fun y=>|A x y|) (g:=fun y=>|A x y| *(F y t)^2)
       (fun y _=>abs_nonneg (A x y)) (fun y _=>mul_nonneg (abs_nonneg _) (sq_nonneg _))
-      (fun y _=>by rw [mul_pow,←mul_assoc,←pow_two,sq_abs])
+      (fun y _=>le_of_eq (by rw [mul_pow,←mul_assoc,←pow_two,sq_abs]))
     exact H.trans (mul_le_mul_of_nonneg_right (hR x hx)
       (sum_nonneg fun _ _=>mul_nonneg (abs_nonneg _) (sq_nonneg _)))
   have hD (x : α) (y : β) :

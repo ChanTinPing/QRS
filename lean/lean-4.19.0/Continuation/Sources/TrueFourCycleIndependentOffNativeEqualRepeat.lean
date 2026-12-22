@@ -29,7 +29,7 @@ theorem off_native_equal_actual_repeat_floor
   have hA : A.card=2 := off_native_birth_parent_card t
   have hB : B.card=2 := off_native_birth_parent_card u
   have hCover : (A∪B).image C.φ ⊆ A.image C.φ := by
-    rw [Finset.image_union,←hEq,Finset.union_idempotent]
+    rw [Finset.image_union,←hEq,Finset.union_self]
   have hTwo : (A.image C.φ).card≤2 := Finset.card_image_le.trans_eq hA
   have hImg (s : Finset ℕ) :
       @Finset.image ℕ ℕ (fun a b => Classical.propDecidable (a = b)) C.φ s = s.image C.φ := by

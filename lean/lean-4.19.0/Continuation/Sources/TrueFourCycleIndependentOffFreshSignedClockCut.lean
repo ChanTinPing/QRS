@@ -40,13 +40,13 @@ theorem off_fresh_signed_exp_cut_error (x : ℝ) (hx : 0≤x) (J : ℕ) :
   let b := fun m : ℕ=> (2*x)^m/(Nat.factorial m:ℝ)
   have fS : HasSum f (Real.exp (-x)) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ _
+    exact NormedSpace.expSeries_div_hasSum_exp _
   have gS : HasSum g (Real.exp x) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ _
+    exact NormedSpace.expSeries_div_hasSum_exp _
   have bS : HasSum b (Real.exp (2*x)) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ _
+    exact NormedSpace.expSeries_div_hasSum_exp _
   have hNorm (m : ℕ) : ‖f (m+J)‖=g (m+J) := by
     dsimp [f,g]
     rw [abs_div,abs_pow,abs_neg,abs_of_nonneg hx,

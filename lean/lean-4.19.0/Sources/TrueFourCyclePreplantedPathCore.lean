@@ -91,7 +91,7 @@ theorem conePathCore_card {L : ℕ} (v : ℕ) (xs : Fin (L+1) ↪ ℕ)
     (hv : ∀ i, v ≠ xs i) (hL : 2 ≤ L) :
     (conePathCore v xs).card = 3+(2*(L-1)+1) := by
   unfold conePathCore
-  rw [Finset.card_insert_of_not_mem,Finset.card_union_of_disjoint
+  rw [Finset.card_insert_of_notMem,Finset.card_union_of_disjoint
     (conePathSpokes_rims_disjoint v xs hv),conePathSpokes_card,conePathRims_card]
   · omega
   · simp only [Finset.mem_union,not_or]
@@ -111,7 +111,7 @@ theorem conePathSeed_subset_core {L : ℕ} (v : ℕ) (xs : Fin (L+1) ↪ ℕ) :
 theorem conePathVertices_card {L : ℕ} (v : ℕ) (xs : Fin (L+1) ↪ ℕ)
     (hv : ∀ i, v ≠ xs i) : (conePathVertices v xs).card = L+2 := by
   unfold conePathVertices
-  rw [Finset.card_insert_of_not_mem,Finset.card_image_of_injective _ xs.injective]
+  rw [Finset.card_insert_of_notMem,Finset.card_image_of_injective _ xs.injective]
   · simp
   · simp [hv,ne_comm]
 
@@ -125,7 +125,7 @@ theorem conePath_additional_old_label_diagnostic {L : ℕ} (v : ℕ) (xs : Fin (
     (insert (edge x y) (conePathCore v xs)).card = 3+2*(L-1)+2 ∧
       (insert x (insert y (conePathVertices v xs))).card = L+2 := by
   constructor
-  · rw [Finset.card_insert_of_not_mem he,conePathCore_card v xs hv hL]
+  · rw [Finset.card_insert_of_notMem he,conePathCore_card v xs hv hL]
     omega
   · rw [Finset.insert_eq_of_mem hy,Finset.insert_eq_of_mem hx,conePathVertices_card v xs hv]
 

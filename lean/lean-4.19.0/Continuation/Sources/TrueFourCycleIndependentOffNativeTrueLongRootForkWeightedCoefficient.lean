@@ -26,12 +26,12 @@ theorem off_long_root_wheel_edge_match
   have hL : (s::A).reverse[l]?=some s := by
     have hEq : (s::A).reverse=A.reverse++[s] := by simp
     rw [hEq]
-    simp [List.getElem?_append_right,hg.2.1]
+    simp [hg.2.1]
   have hs : (q ⟨l+1,by omega⟩).val=s := by
     have hi : l+1 < 1+l+r+1 := by omega
     change (List.ofFn (fun i => (q i).val))[l+1]? =
       (x::offShortRootForkRim s A B)[l+1]? at hS
-    rw [List.getElem?_ofFn,dif_pos hi,List.getElem?_cons_succ,offShortRootForkRim,
+    rw [List.getElem?_ofFn,dite_eq_left hi,List.getElem?_cons_succ,offShortRootForkRim,
       List.getElem?_append_left hT,hL] at hS
     exact Option.some.inj hS
   rw [offLongRootWheelEdge,hx,hs,he]
@@ -67,7 +67,7 @@ theorem off_long_root_wheel_weighted_coefficient
   apply Finset.sum_le_sum
   intro z hz
   have hz' : z∈offShortTrueRootForkRoster N d (max l r) l r G base := by
-    simpa only [R,offNativeTrueLongRootForkRoster,if_pos hLong,offNativeTrueRootForkAnyLength] using hz
+    simpa only [R,offNativeTrueLongRootForkRoster,ite_eq_left hLong,offNativeTrueRootForkAnyLength] using hz
   have hg := hGrad z.1 (off_short_true_root_fork_roster_literal N d (max l r) l r G base z hz').1
   rw [show grad z.1*degreeGateNativeMarkedCoefficient N d G 1 a z-c*grad z.1 =
     grad z.1*(degreeGateNativeMarkedCoefficient N d G 1 a z-c) by ring, abs_mul]

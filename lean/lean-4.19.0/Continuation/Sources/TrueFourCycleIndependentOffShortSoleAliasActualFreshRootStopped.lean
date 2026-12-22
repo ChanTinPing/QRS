@@ -65,8 +65,8 @@ theorem off_short_fresh_actual_root_row_stopped (L B a b : ℕ) (ha : a≤L) (hb
     let w := I G e
     change |x|≤|w|+|x-y|+|y-z|+|z-w|
     conv_lhs => rw [show x=w+(x-y)+(y-z)+(z-w) by ring]
-    exact (abs_add_le _ _).trans (add_le_add_right ((abs_add_le _ _).trans
-      (add_le_add_right (abs_add_le _ _) _)) _)
+    exact (abs_add_le _ _).trans (add_le_add_left ((abs_add_le _ _).trans
+      (add_le_add_left (abs_add_le _ _) _)) _)
   · rw [degree_gate_guarded_mean_add,degree_gate_guarded_mean_add,degree_gate_guarded_mean_add]
     have hA := hD d hd B base shared dial hDial
     have hR := hRelax i hi d base shared (show J<d by dsimp [J]; omega) hh hζ hSmall hδ hδS

@@ -20,7 +20,7 @@ theorem degree_gate_portable_actual_prefix_semigroup {a v η : ℝ} (ha : 0<a) (
       let hT : ∀ t∈T,Eligible G t := fun _ ht=>(mem_filter.mp ht).2
       let D := wheelCutDensity N (lowerCommonM₀ N) i
       ∀ (_w : CutEdge G),∀ t∈Set.Icc 0 (degreeGateNormHorizon D),
-        ‖exp ℝ ((-t) • physicalTransition G T hT D)‖ ≤ (N:ℝ)^v := by
+        ‖exp ((-t) • physicalTransition G T hT D)‖ ≤ (N:ℝ)^v := by
   let γ := (a/4)/(2*((2^(j+1):ℕ):ℝ))
   have hγ : 0<γ := by dsimp [γ]; positivity
   obtain ⟨k,hk⟩ := exists_nat_ge ((8:ℝ)/γ)

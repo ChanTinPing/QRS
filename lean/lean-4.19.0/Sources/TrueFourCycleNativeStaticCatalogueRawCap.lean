@@ -41,7 +41,7 @@ theorem actual_raw_catalogue_slot_exists {C O Q : Type*}
   change (if h : v.val<s.card then
       let a := (s.equivFin.symm ⟨v.val,h⟩).val
       some (key a,next a) else none)=some (key o,next o)
-  rw [dif_pos hV]
+  rw [dite_eq_left hV]
   have hEq : (⟨v.val,hV⟩ : Fin s.card)=u := rfl
   simp [hEq,u]
 
@@ -56,8 +56,8 @@ theorem actual_raw_catalogue_cutoff_mass
       {x : Q→ℝ | ∃ a,RawReach (x∘key) catalogue next d (root a) (t a)}≤
       ((R*B^d : ℕ):ℝ≥0∞)*(d.factorial:ℝ≥0∞)⁻¹ := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let slot := actualRawCatalogueSlots catalogue next key B
   have hEncode (x : Q→ℝ) (d : ℕ) (c : C) (hc : Good c) (s : ℝ)
       (h : RawReach (x∘key) catalogue next d c s) :

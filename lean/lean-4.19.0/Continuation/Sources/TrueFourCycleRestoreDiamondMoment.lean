@@ -37,7 +37,7 @@ theorem restore_weightedTest_eq_prob {X : Type*} [Fintype X] [DecidableEq X]
     _ = _ := by
       apply sum_congr rfl
       intro x hx
-      cases hb : e x <;> simp [fullWeight,hx,hb,bit]
+      cases hb : e x <;> simp [fullWeight,hx,bit]
 
 /-- Use the actual finite outcome support for moments of an accepted prefix. -/
 abbrev restoreOutcomeWeight {X : Type*} (Q : OutcomeLaw X) (x : Q.outcomes) : ℝ :=
@@ -56,7 +56,7 @@ theorem restore_weightedTest_on_support_eq_prob {X : Type*}
   rw [univ_eq_attach, sum_attach Q.outcomes (fun x => if e x then Q.weight x else 0)]
   apply sum_congr rfl
   intro x _
-  cases h : e x <;> simp [h, bit]
+  cases h : e x <;> simp [bit]
 
 theorem restore_weightedTest_and_eq_union (n : ℕ) (a : ℝ) (F G : Finset Edge) :
     weightedTest (restoreOutcomeWeight (restorePrefixLaw n))
@@ -94,7 +94,7 @@ theorem restore_diamond_m2_from_guarded_spread (n : ℕ) (a : ℝ) (hn : 12≤n)
       (fun w=>(restoreGuardedDiamondCount n a w.val/((n:ℝ)^4*(t4CutP n)^5)-1)^2) ≤
       3*ε+32/(n:ℝ)+ (Fintype.card RestoreDiamondOverlap:ℝ)*2/((n:ℝ)*t4CutP n) := by
   classical
-  letI : Fintype RestoreDiamondOverlap := Fintype.ofFinite _
+  let : Fintype RestoreDiamondOverlap := Fintype.ofFinite _
   let N := (n:ℝ)
   let p := t4CutP n
   let A := N^4*p^5
@@ -179,14 +179,14 @@ theorem restore_diamond_m2_from_guarded_spread (n : ℕ) (a : ℝ) (hn : 12≤n)
   have hOver : (∑ f,∑ g,if ov f g then weightedTest (restoreOutcomeWeight Q) (fun w=>ok f w && ok g w) else 0) ≤
       C*(2*(A^2/(N*p))) := by
     have h := exactPositiveOverlapCell_weight_sum W hW B hP hCells
-    simp only [Fintype.sum_prod_type, W,ov,decide_eq_true_eq,Fintype.card_fin,Nat.cast_pow] at h
+    simp only [Fintype.sum_prod_type, W,Fintype.card_fin,Nat.cast_pow] at h
     simp only [ov,decide_eq_true_eq]
     refine h.trans ?_
     rw [show C*(2*(A^2/(N*p))) = ∑ _c : RestoreDiamondOverlap,2*(A^2/(N*p)) by simp [C,nsmul_eq_mul]]
     apply sum_le_sum
     intro c _
     by_cases hc : c.1.Nonempty
-    · simp only [if_pos hc,B]
+    · simp only [ite_eq_left hc,B]
       have hv := Finset.Nonempty.card_pos hc
       have h4 : c.1.card≤4 := (card_le_univ c.1).trans_eq (Fintype.card_fin 4)
       have hs := restore_diamond_overlap_scalar N p hN hp' hD c.1.card hv h4
@@ -194,7 +194,7 @@ theorem restore_diamond_m2_from_guarded_spread (n : ℕ) (a : ℝ) (hn : 12≤n)
         _ = 2*(N^(8-c.1.card)*p^(10-(2*c.1.card-1))) :=
           mul_left_comm (N^(8-c.1.card)) 2 (p^(10-(2*c.1.card-1)))
         _ ≤ _ := mul_le_mul_of_nonneg_left hs (by norm_num)
-    · simp only [if_neg hc]
+    · simp only [ite_eq_right hc]
       positivity
   have hL := literalPositiveCount_normalized_L2_bound (restoreOutcomeWeight Q) (restore_outcome_weight_total Q) ok ov
     A 1 (ε+16/N) ((1+ε)*p^10) (C*(2*(A^2/(N*p)))) hA (by norm_num) (by positivity) hm hTwo hOver
@@ -203,9 +203,9 @@ theorem restore_diamond_m2_from_guarded_spread (n : ℕ) (a : ℝ) (hn : 12≤n)
       (by positivity : 0≤(1+ε)*p^10)).trans_eq ?_
     unfold A
     ring
-  have hLe := div_le_div_of_nonneg_right (add_le_add_right hGlobal (C*(2*(A^2/(N*p))))) (sq_nonneg A)
+  have hLe := div_le_div_of_nonneg_right (add_le_add_left hGlobal (C*(2*(A^2/(N*p))))) (sq_nonneg A)
   refine hL.trans (by
-    refine (sub_le_sub_right hLe _ |> fun h=>add_le_add_right h _).trans_eq ?_
+    refine (sub_le_sub_right hLe _ |> fun h=>add_le_add_left h _).trans_eq ?_
     field_simp [hA.ne',hN.ne',hp'.ne']
     ring)
 

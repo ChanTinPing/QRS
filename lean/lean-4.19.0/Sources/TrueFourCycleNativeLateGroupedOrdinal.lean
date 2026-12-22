@@ -34,7 +34,7 @@ def groupedClockOrdinal (raw : Q→P) (phys : P≃Fin m) (within : Q≃Fin d) : 
 theorem grouped_clock_ordinal_preserves_strict_physical_order (raw : Q→P) (phys : P≃Fin m)
     (within : Q≃Fin d) (u v : Q) (h : phys (raw u)<phys (raw v)) :
     groupedClockOrdinal raw phys within u<groupedClockOrdinal raw phys within v := by
-  letI : LinearOrder Q := LinearOrder.lift' (groupedClockOrdinalKey raw phys within)
+  let : LinearOrder Q := LinearOrder.lift' (groupedClockOrdinalKey raw phys within)
     (groupedClockOrdinalKey_injective raw phys within)
   apply (Fintype.orderIsoFinOfCardEq Q
     (Fintype.card_congr within |>.trans (Fintype.card_fin d))).symm.strictMono

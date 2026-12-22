@@ -25,7 +25,7 @@ theorem recorded_cone_indices
     (hp : (P.data r).parent=some (τ i))
     (hf : (P.data r).focus⊆coneIncomingCharge v vs dir i)
     {c : C} {ls : List (Fin L×O)} (hR : recordedConeRoute P τ xs r ls c) :
-    (i::ls.map Prod.fst).Chain' (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
+    (i::ls.map Prod.fst).IsChain (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
     ∀ k (hk : k<ls.length),
       if dir then (ls[k]).1.val=i.val+k+1 else (ls[k]).1.val+k+1=i.val := by
   have hA := hR.actual hCh
@@ -54,7 +54,7 @@ theorem actual_directed_prefix_has_maximal_witnessed_port_interval
     (hp : (P.data r).parent=some (τ i))
     (hf : (P.data r).focus⊆coneIncomingCharge v vs dir i) :
     ∃ c ls, recordedConeRoute P τ xs r ls c ∧
-      (i::ls.map Prod.fst).Chain' (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
+      (i::ls.map Prod.fst).IsChain (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
       ∀ a,oldTouchedConePort P seed ({r} : Set C) xs a →
         ∃ j∈i::ls.map Prod.fst,a∈coneIncomingCharge v vs dir j := by
   classical

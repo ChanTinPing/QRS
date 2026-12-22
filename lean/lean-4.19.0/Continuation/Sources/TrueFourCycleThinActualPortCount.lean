@@ -68,7 +68,7 @@ theorem off_thin_actual_spoke_rim_count_schedule (r : ℕ) :
   refine hCount.trans ?_
   have hB : (F.card:ℝ)≤B.card := by exact_mod_cast off_thin_spoke_bans_card_le G u hs B
   apply mul_le_mul_of_nonneg_right _ (by positivity)
-  apply add_le_add_left
+  apply add_le_add_right
   calc
     _ ≤ ((m+1:ℕ):ℝ)*(((m+1:ℕ):ℝ)+(B.card:ℝ))*2^2/h := by gcongr
     _ = _ := by ring
@@ -93,7 +93,7 @@ theorem off_thin_actual_tip_width (N i : ℕ) (hN : 12≤N) (G : Graph)
     Prod.ext (min_eq_left hEnt.1.le) (max_eq_right hEnt.1.le)
   have hEq : A=edgeHitChoices T f.val := by
     ext τ
-    simp [A,offFreshIncidentOffers,edgeHitChoices,hCanon,mem_faceEdges,and_comm]
+    simp [A,offFreshIncidentOffers,edgeHitChoices,hCanon]
   have hRow := (sharedBFL_state_live hN (by norm_num [canonicalBFLM])
     (by norm_num [canonicalBFLM]) hSharp).2.2.2.2 f.val (List.mem_toFinset.mp f.property)
   rw [←incidence_live_eq_tracking,incidence_eq_edgeHitChoices,←hEq] at hRow

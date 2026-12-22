@@ -17,7 +17,7 @@ theorem effective_heterogeneous_product_projection
       (Measure.pi fun j=>μ (e j)) := by
   classical
   have hM : Measurable (fun x : I→ℝ=>x ∘ e) :=
-    measurable_pi_lambda _ (fun j=>measurable_pi_apply (e j))
+    Measurable.of_eval (fun j=>measurable_pi_apply (e j))
   refine ⟨hM,?_⟩
   symm
   apply Measure.pi_eq
@@ -26,7 +26,7 @@ theorem effective_heterogeneous_product_projection
   have hU (j : J) : U (e j)=S j := by
     have hx : ∃ k,e k=e j := ⟨j,rfl⟩
     unfold U
-    rw [dif_pos hx,e.injective (Classical.choose_spec hx)]
+    rw [dite_eq_left hx,e.injective (Classical.choose_spec hx)]
   have hPre : (fun x : I→ℝ=>x ∘ e) ⁻¹' (Set.univ.pi S)=Set.univ.pi U := by
     ext x
     simp only [Set.mem_preimage,mem_univ_pi,Function.comp_apply]

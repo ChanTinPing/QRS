@@ -89,7 +89,7 @@ theorem eventually_adjacent_open_native_interior_tail_scale (B : ℝ) :
   have hEq : (264*N^8)*(Real.exp (32*Real.log N)/(2:ℝ)^(adjacentOpenNativeLongStart n-2)) =
       264*Real.exp (40*Real.log N)/(2:ℝ)^(adjacentOpenNativeLongStart n-2) := by
     have hPow : N^8=Real.exp (8*Real.log N) := by
-      simpa only [Real.exp_log hn₀,Nat.cast_ofNat] using (Real.exp_nat_mul (Real.log N) 8).symm
+      simpa only [Real.exp_log hn₀,Nat.cast_ofNat] using (Real.exp_natCast_mul 8 (Real.log N)).symm
     rw [hPow,←mul_div_assoc,mul_assoc,←Real.exp_add]
     rw [show 8*Real.log N+32*Real.log N=40*Real.log N by ring]
   exact hEq.le.trans hTail

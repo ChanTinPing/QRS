@@ -39,14 +39,14 @@ theorem off_fresh_short_chart_close
     (i : Fin (r+3)) :
     edge (rim i).val (rim (rimNext i)).val∈g.toFinset := by
   by_cases hi : i.val+1<r+3
-  · rw [rimNext,dif_pos hi]
+  · rw [rimNext,dite_eq_left hi]
     exact hPath i hi
   · have hlast : i = Fin.last (r+2) := by
       apply Fin.ext
       have := i.isLt
       change i.val = r+2
       omega
-    rw [rimNext,dif_neg hi,hlast]
+    rw [rimNext,dite_eq_right hi,hlast]
     exact hClose
 
 /-- Every label on a literal wheel edge is the hub or on the rim. -/
@@ -104,8 +104,8 @@ theorem off_fresh_short_wheel_add_parent {N r u : ℕ} (g : Graph)
   · simpa only [List.mem_toFinset] using h₂
   · simpa only [Finset.subset_iff,List.mem_toFinset] using hG
   change (insert (edge u x) (insert (edge (W.rim j).val x) (wheelRequired W))).card=_
-  rw [Finset.card_insert_of_not_mem (by simp [hNe,hNew]),
-    Finset.card_insert_of_not_mem (hNew _), wheelRequired_card]
+  rw [Finset.card_insert_of_notMem (by simp [hNe,hNew]),
+    Finset.card_insert_of_notMem (hNew _), wheelRequired_card]
   omega
 
 /-- Turn the literal list of actual rim labels into the typed wheel

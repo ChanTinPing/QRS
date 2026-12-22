@@ -25,6 +25,5 @@ theorem degree_gate_mass_grid_scaled_five (m C : ℝ) (j : ℕ)
   refine (mul_le_mul_of_nonneg_left hS (by positivity)).trans_eq ?_
   dsimp [p]
   field_simp [hm.ne',hj.ne']
-  ring
 
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

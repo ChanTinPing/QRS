@@ -64,10 +64,10 @@ theorem native_pgw_known_overflow_probability (s W H T : ℕ) (hT : 0<T) (μ : �
       apply sum_le_sum
       intro t _
       by_cases ht : T<seededReferenceKnown s W (finalHistory H [] t)
-      · simp only [ht,if_true]
+      · simp only [ht,ite_true]
         apply mul_le_mul_of_nonneg_left _ (L.nonneg _)
         exact_mod_cast ht.le
-      · simp only [ht,if_false,zero_mul]
+      · simp only [ht,ite_false,zero_mul]
         exact mul_nonneg (L.nonneg _) (Nat.cast_nonneg _))
   exact hP.trans (div_le_div_of_nonneg_right hM (Nat.cast_nonneg _))
 

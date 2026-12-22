@@ -14,7 +14,7 @@ noncomputable local instance (g : Graph) (os : Finset Offer)
 theorem forwardSideFan_predecessor_succ {k : ℕ} (F : ForwardSideFan k) (j : Fin k) :
     F.predecessor j.succ = F.label j.castSucc := by
   have h : j.succ ≠ (0:Fin (k+1)) := by simp
-  rw [ForwardSideFan.predecessor,if_neg h]
+  rw [ForwardSideFan.predecessor,ite_eq_right h]
   congr 1
 
 theorem true_side_path_of_live_test_map {k : ℕ} (F : ForwardSideFan k)
@@ -58,7 +58,7 @@ theorem true_side_path_of_live_test_map {k : ℕ} (F : ForwardSideFan k)
   · apply hG
     have h := hP 0
     change edge (f (F.predecessor 0)) (f (F.label 0)) ∈ g at h
-    rw [ForwardSideFan.predecessor,if_pos rfl,edge_comm] at h
+    rw [ForwardSideFan.predecessor,ite_eq_left rfl,edge_comm] at h
     exact h
   · intro j
     apply (actual_link_spokes g os hw hpool hsort u _ _).mpr

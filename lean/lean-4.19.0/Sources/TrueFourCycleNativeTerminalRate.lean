@@ -130,7 +130,7 @@ theorem eventually_native_terminal_low_budget {a : ℝ} (ha : 0<a) :
   have hN0 : 0<N := by change (0:ℝ)<(n:ℝ); exact_mod_cast (show 0<n by omega)
   have hD0 : 0<D := by linarith
   have hβ : β≤4 := by
-    have hE' : 3*N^(-a/4)≤1 := by simpa only [show -(a/4)=-a/4 by ring] using hE
+    have hE' : 3*N^(-a/4)≤1 := by simpa only [Function.comp_def, show -(a/4)=-a/4 by ring] using! hE
     exact (pow_le_pow_left₀ (by dsimp [N]; positivity : (0:ℝ)≤1+3*N^(-a/4))
       (by linarith : (1+3*N^(-a/4))≤2) 2).trans_eq (by norm_num)
   have hLn : 0≤Real.log (1+2*D) := Real.log_nonneg (by linarith)

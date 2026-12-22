@@ -1,7 +1,10 @@
 module
 
 -- Unverified source: scalar constituents of the actual-to-proxy bound.
-public import Mathlib
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 /-! True-to-proxy, rather than proxy-to-private. The gate denominator
@@ -25,7 +28,7 @@ theorem raw_proxy_gate_slot_abs {G Δ e J L V b E B : ℝ}
         rw [abs_mul L V] at hs
         have heJ : |e+J*Δ|≤|e|+|J| * |Δ| := by
           simpa only [abs_mul] using abs_add_le e (J*Δ)
-        exact hs.trans (add_le_add_right heJ _)
+        exact hs.trans (add_le_add_left heJ _)
       _ ≤ _ := add_le_add (add_le_add he (mul_le_mul_of_nonneg_right hJabs (abs_nonneg _)))
         ((mul_le_mul_of_nonneg_right hL (abs_nonneg _)).trans (by simpa only [one_mul] using hV))
   linarith only [h]

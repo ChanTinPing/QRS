@@ -30,8 +30,6 @@ theorem off_fresh_grid_inverse_two_three
       change v=u-Δ at h
       rw [show Δ = u-v by linarith only [h]]
       field_simp [hu.ne',hv.ne']
-      ring_nf
-      simp
     have hL : Δ/u^2≤Δ/(u*v) :=
       div_le_div_of_nonneg_left hΔ.le (mul_pos hu hv) (by
         rw [pow_two]
@@ -40,7 +38,7 @@ theorem off_fresh_grid_inverse_two_three
     have hH : (2*Δ)/u^3≤(Δ/(u*v))*(1/v+1/u) := by
       calc
         _ = (Δ/u^2)*(1/u+1/u) := by field_simp [hu.ne']; ring
-        _ ≤ _ := mul_le_mul hL (add_le_add_right hInv _) (by positivity) (by positivity)
+        _ ≤ _ := mul_le_mul hL (add_le_add_left hInv _) (by positivity) (by positivity)
     have hS : (Δ/(u*v))*(1/v+1/u)=1/v^2-1/u^2 := by
       rw [←hEq]
       field_simp [hu.ne',hv.ne']

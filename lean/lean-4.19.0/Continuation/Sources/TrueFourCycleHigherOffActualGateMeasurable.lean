@@ -22,7 +22,7 @@ private theorem higher_off_measurable_list_strict {X I : Type*} [MeasurableSpace
   induction l with
   | nil => simp
   | cons a l ih =>
-    simp only [List.pairwise_cons,Set.setOf_and,Set.setOf_forall]
+    simp only [List.pairwise_cons,Set.ofPred_and,Set.ofPred_forall]
     refine .inter ?_ ih
     apply MeasurableSet.iInter
     intro b
@@ -33,10 +33,10 @@ private theorem higher_off_measurable_list_strict {X I : Type*} [MeasurableSpace
 theorem higher_off_raw_replica_priority_measurable {W : ℕ} (os : List Offer) (pick : Offer→Fin W) (T : Offer) :
     Measurable (fun x : OfferType os×Fin W→ℝ => rawReplicaPriority os x pick T) := by
   by_cases h : T∈os.toFinset
-  · simpa only [rawReplicaPriority,dif_pos h] using
+  · simpa only [rawReplicaPriority,dite_eq_left h] using
       (measurable_pi_apply ((⟨T,h⟩ : OfferType os),pick T) :
         Measurable (fun x : OfferType os×Fin W→ℝ => x (⟨T,h⟩,pick T)))
-  · simp only [rawReplicaPriority,dif_neg h]
+  · simp only [rawReplicaPriority,dite_eq_right h]
     exact measurable_const
 
 theorem higher_off_actual_clock_guard_measurable (os : List Offer) (k W : ℕ) (hW : 0<W) :
@@ -45,7 +45,7 @@ theorem higher_off_actual_clock_guard_measurable (os : List Offer) (k W : ℕ) (
   let Y := OfferType os×Fin W→ℝ
   have hRaw (pick : Offer→Fin W) :
       MeasurableSet {x : Y | rawOfferWalkWithin os.toFinset (rawReplicaPriority os x pick) k} := by
-    simp only [rawOfferWalkWithin,Set.setOf_exists,Set.setOf_and]
+    simp only [rawOfferWalkWithin,Set.ofPred_exists,Set.ofPred_and]
     apply MeasurableSet.iUnion
     intro l
     refine .inter (MeasurableSet.const _) (.inter (MeasurableSet.const _) (.inter (MeasurableSet.const _) ?_))
@@ -59,14 +59,14 @@ theorem higher_off_actual_clock_guard_measurable (os : List Offer) (k W : ℕ) (
     have hEq : rawReplicaPriority os x pick = rawReplicaPriority os x (lift fun u => pick u.val) := by
       funext U
       by_cases hu : U∈os.toFinset
-      · simp only [rawReplicaPriority,lift,dif_pos hu]
-      · simp only [rawReplicaPriority,dif_neg hu]
+      · simp only [rawReplicaPriority,lift,dite_eq_left hu]
+      · simp only [rawReplicaPriority,dite_eq_right hu]
     rw [hEq]
     exact H (fun u => pick u.val)
-  simp only [higherOffTerminalClockGate,hE,Set.setOf_and,Set.setOf_forall]
+  simp only [higherOffTerminalClockGate,hE,Set.ofPred_and,Set.ofPred_forall]
   refine .inter ?_ (.inter ?_ (MeasurableSet.iInter (fun f => (hRaw (lift f)).compl)))
   · unfold Function.Injective
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro u
     apply MeasurableSet.iInter
@@ -102,7 +102,7 @@ theorem higher_off_actual_fixed_excess_measurable {Root : Type*} [Fintype Root]
   have h := actual_mixed_trace_measurable P k Js hGet hRoot hCut
   convert h.event (fun xs=>2≤(extraSnapshot P seed seen xs).card) using 1
   ext x
-  simp [Js,higherOffPhysicalJobs,List.map_ofFn,Set.mem_setOf_eq,Function.comp_def]
+  simp [Js,higherOffPhysicalJobs,List.map_ofFn,Set.mem_ofPred_eq,Function.comp_def]
   rfl
 
 #print axioms higher_off_actual_fixed_excess_measurable

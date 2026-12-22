@@ -97,13 +97,13 @@ theorem adjacent_open_actual_signed_stars_mass {n : ℕ} (g : Graph)
       have hSum : (∑ a : H v,∑ c : H v,|A v a c|) =
           ∑ a : effectivePhysicalSpoke g u,∑ c : effectivePhysicalSpoke g u,|M u a c| := by
         calc
-          _ = ∑ a : H v,∑ c : H v,|M u (e a) (e c)| := by simp only [A,dif_pos hv,u,e]
+          _ = ∑ a : H v,∑ c : H v,|M u (e a) (e c)| := by simp only [A,dite_eq_left hv,u,e]
           _ = ∑ a : H v,∑ c : effectivePhysicalSpoke g u,|M u (e a) c| :=
             Finset.sum_congr rfl (fun a _=>Equiv.sum_comp e (fun c=>|M u (e a) c|))
           _ = _ := Equiv.sum_comp e (fun a=>∑ c : effectivePhysicalSpoke g u,|M u a c|)
       rw [hSum]
       exact (hM u).trans (by rw [hE]; exact mul_le_mul_of_nonneg_right (hDeg v) hB)
-    · simpa only [A,dif_neg hv,abs_zero,Finset.sum_const_zero] using mul_nonneg hD hB
+    · simpa only [A,dite_eq_right hv,abs_zero,Finset.sum_const_zero] using mul_nonneg hD hB
   exact (Finset.sum_le_sum (fun v _=>hP v)).trans_eq
     (by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]; ring)
 

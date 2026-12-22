@@ -86,7 +86,7 @@ theorem longInjective_true_child_started
     · rw [edge_of_le h]
     · rw [edge_comm u x,edge_of_le h]
       ext v
-      simp [or_comm,or_left_comm,or_assoc]
+      simp [or_left_comm]
   have hZ0 : z≠u ∧ z≠x := by
     have H := degree_gate_third_desc (edge u x) t hX
     rcases le_total u x with h|h

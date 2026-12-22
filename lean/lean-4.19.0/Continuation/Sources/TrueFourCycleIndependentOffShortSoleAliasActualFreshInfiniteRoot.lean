@@ -27,7 +27,7 @@ def offShortFreshFixedInfiniteRoot
   let S := degreeGateNormHorizon h
   Neg.neg (degreeGateModelQ h 1 *
     ∫ u in (0:ℝ)..S, ∑ f : CutEdge G,
-      (exp ℝ ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e *
+      (exp ((-(S-u)) • physicalTransition G T hw h)) (Pi.single f 1) e *
         (∑ m∈range (a+b+1),(-u)^m*offShortFreshFixedForcing N d L a b G base shared h m f))
 
 /-- No new matrix norm estimate for fresh. Apply the literal
@@ -50,7 +50,7 @@ theorem off_short_fresh_actual_infinite_root_l1 {v : ℝ} (hv : 0<v)
     (offShortFreshFixedInfiniteRoot N d L a b G base shared h)
     q 0 hS hq (by simp)
   have hRead := hBound (fun e=>by
-    simp [offShortFreshFixedInfiniteRoot,K,S,q,h,sub_eq_add_neg,mul_neg])
+    simp [offShortFreshFixedInfiniteRoot,K,q,h,sub_eq_add_neg,mul_neg])
   simpa [K] using hRead
 
 /-- Every real local port has a single incoming physical pivot.

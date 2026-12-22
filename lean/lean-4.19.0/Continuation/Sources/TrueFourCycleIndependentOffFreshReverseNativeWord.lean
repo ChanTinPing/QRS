@@ -49,7 +49,7 @@ theorem off_fresh_reverse_word_allowed (G : Graph) (T : Finset Offer) (a : ℕ)
     obtain ⟨hxy,hp,hrest⟩ := h
     obtain ⟨hT,h₀,h₁,hneq⟩ := localFace x y hxy
     refine ⟨hT,?_,h₀,h₁,hneq,ih y (some (face x y)) hrest⟩
-    first | exact hp | exact Ne.symm hp
+    exact Ne.symm hp
 
 /-- Parent exclusion on the tail follows from non-backtracking, once a
 fixed anchor triangle determines its two non-anchor vertices. -/
@@ -84,7 +84,7 @@ theorem off_fresh_reverse_word_readback (G : Graph) (a : ℕ)
       rw [third x y hxy]
       simp [degreeGateOrderedState]
     simp only [offFreshReverseWord,degreeGateOrientedWords,hb,
-      degreeGateOrientedNext,if_true,List.map_cons]
+      degreeGateOrientedNext,ite_true,List.map_cons]
     rw [ih y (some (face x y)) hTail]
 
 #print axioms off_fresh_reverse_word_readback

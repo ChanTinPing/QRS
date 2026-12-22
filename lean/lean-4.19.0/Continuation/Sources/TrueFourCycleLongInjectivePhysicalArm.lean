@@ -101,7 +101,7 @@ theorem longInjective_physical_arm_exists_unique
       refine ⟨x,hx.2.1,hxN,?_⟩
       rw [hVert]
       ext z
-      simp [or_comm,or_left_comm,or_assoc]
+      simp [or_comm]
     obtain ⟨W,⟨hRead,hAllowed⟩,_⟩ := ih y (some t)
       (fun z hz=>hV z (List.mem_cons_of_mem x hz)) hTailN hWalk.2 hNew
     have ⟨hFirst,hChild⟩ :=
@@ -127,7 +127,7 @@ def longInjectiveProtectedArms (old : Finset ℕ) (as bs : List ℕ) : Prop :=
 theorem longInjective_protected_concat (old : Finset ℕ) (as bs : List ℕ)
     (h : longInjectiveProtectedArms old as bs) :
     (as++bs).Nodup ∧ ∀ x∈as++bs,x∉old := by
-  refine ⟨List.nodup_append.mpr ⟨h.1,h.2.1,h.2.2.2.2⟩,?_⟩
+  refine ⟨List.nodup_append'.mpr ⟨h.1,h.2.1,h.2.2.2.2⟩,?_⟩
   intro x hx
   exact (List.mem_append.mp hx).elim (h.2.2.1 x) (h.2.2.2.1 x)
 

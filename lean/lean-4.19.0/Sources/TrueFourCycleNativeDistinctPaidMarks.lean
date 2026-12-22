@@ -79,7 +79,7 @@ theorem canonical_repicked_shared_marks_card_le
     have hb := hCovered b hbS
     have hNe : canonicalRepickJob lo hi a ha≠canonicalRepickJob lo hi b hb := by
       intro he
-      simp only [canonicalRepickDir,dif_pos ha,dif_pos hb] at hdA hdB
+      simp only [canonicalRepickDir,dite_eq_left ha,dite_eq_left hb] at hdA hdB
       rw [he,hdB] at hdA
       cases hdA
     rcases two_apart_repicked_jobs_differ_near_endpoint lo hi ha hb hAB hNe with h|h|h|h
@@ -100,7 +100,7 @@ theorem canonical_repicked_shared_marks_card_le
 theorem actual_cone_repick_has_distinct_ports_and_clock_types
     (v : ℕ) (vs : Fin (L+1)↪ℕ) (hv : ∀ i,v≠vs i)
     (dir : J→Bool) (jobs : J→List (Fin L))
-    (hRoute : ∀ j,(jobs j).Chain' (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
+    (hRoute : ∀ j,(jobs j).IsChain (fun a b=>if dir j then b.val=a.val+1 else a.val=b.val+1)) :
     let W := Finset.univ.biUnion (fun j=>(jobs j).toFinset)
     ∃ (old : Finset (Fin L)) (pick : old→J),
       old⊆W ∧ (W\old).card≤7*Fintype.card J ∧
@@ -124,7 +124,7 @@ theorem actual_cone_repick_has_distinct_ports_and_clock_types
       (hCov _ (Finset.mem_sdiff.mp i.property).1))).2
   have hRole (i : S) : role i.val=dir (pick i) := by
     unfold role canonicalRepickDir
-    rw [dif_pos (hCov _ (Finset.mem_sdiff.mp i.property).1)]
+    rw [dite_eq_left (hCov _ (Finset.mem_sdiff.mp i.property).1)]
   have hSub : S⊆W := by
     intro i hi
     let w : S := ⟨i,hi⟩

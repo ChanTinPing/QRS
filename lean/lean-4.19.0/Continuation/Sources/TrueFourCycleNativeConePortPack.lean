@@ -70,14 +70,13 @@ def nativeEffectivePortLifeLaw (ban : Finset Offer) (d : ℕ) (e : HostEdge g) :
 
 instance native_effective_port_life_probability (ban : Finset Offer) (d : ℕ) (e : HostEdge g) :
     IsProbabilityMeasure (nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d e) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure
       (I:=Address Unit g (trimOffers os ban) B) clockMeasure) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   unfold nativeEffectivePortLifeLaw
-  exact isProbabilityMeasure_map (measurable_effective_port_life_on_block ban e d).aemeasurable
-
+  infer_instance
 def nativeEffectiveConePortPack (ban : Finset Offer) (d : ℕ)
     (τ : Fin L→OfferType os) (sp : Fin (L+1)→HostEdge g) (ri : Fin L→HostEdge g) (clos : HostEdge g)
     (x : EffectiveScopedBase g os B ban→ℝ) : EffectiveProbeTape L×ℝ :=
@@ -96,15 +95,16 @@ theorem native_effective_cone_port_pack_preserves
         (Measure.pi fun i : EffectivePathLifeKey L =>
           nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d (nativePathPort sp ri i))).prod
         (nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d clos)) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let eN : Fin L↪OfferType os := ⟨τ,hτ⟩
   let eP : EffectivePathLifeKey L↪HostEdge g := ⟨nativePathPort sp ri,hR⟩
   have h := effective_used_named_active_and_passive_deaths_preserve
     (fun _ : EffectiveScopedBase g os B ban=>clockMeasure) eN eP clos hC
     (fun e=>effectivePortLifeOnBlock (os:=os) (B:=B) ban e d)
     (fun e=>measurable_effective_port_life_on_block ban e d)
-  simpa only [eN,eP,nativeEffectiveConePortPack,nativeEffectivePortLifeLaw,
-    effective_port_life_is_its_block,PriorityClockLaw.clockMeasure] using h
+  unfold nativeEffectiveConePortPack nativeEffectivePortLifeLaw
+  simp only [effective_port_life_is_its_block,PriorityClockLaw.clockMeasure]
+  exact h
 
 end
 end JSP960.TrueFourCycle

@@ -35,11 +35,11 @@ theorem longInjective_endpoint_clean_lower_window (K : Matrix I I ℝ)
       ∃ j,tag j f := by
     by_cases h : Function.Injective f
     · have h' : ¬∀ i,f i∉Old := fun h'=>H ⟨h,h'⟩
-      push_neg at h'
+      push Not at h'
       obtain ⟨i,hi⟩ := h'
       exact ⟨Sum.inr (i,⟨f i,hi⟩),rfl⟩
     · unfold Function.Injective at h
-      push_neg at h
+      push Not at h
       obtain ⟨i,j,he,hne⟩ := h
       rcases lt_or_gt_of_ne hne with hlt|hgt
       · exact ⟨Sum.inl (i,j),hlt,he⟩
@@ -52,7 +52,7 @@ theorem longInjective_endpoint_clean_lower_window (K : Matrix I I ℝ)
         have hTime : q≤j.val-i.val ∨ q≤i.val+1+(m-j.val) := by omega
         exact longInjective_anchored_repeat_bill_window K hK A B q x z (i.val+1) (j.val-i.val)
           (m-j.val) (m+1) (by omega) (by omega) hShort hLong (by omega) (by omega) hTime
-      · simpa only [tag,h,false_and,if_false,Finset.sum_const_zero] using mul_nonneg hA hB
+      · simpa only [tag,h,false_and,ite_false,Finset.sum_const_zero] using mul_nonneg hA hB
     · have hTime : q≤i.val+1 ∨ q≤m-i.val := by omega
       refine le_trans (le_of_eq ?_) (longInjective_anchored_forbidden_bill_window K hK A B q x p.val z
         (i.val+1) (m-i.val) (m+1) (by omega) (by omega) hShort hLong (by omega) (by omega) hTime)

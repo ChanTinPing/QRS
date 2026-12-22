@@ -27,9 +27,9 @@ theorem active_tagged_of_exact_split
   | cons a pre ih =>
     have hNext := ih (commonDeleteStep G (f a)) h
     by_cases hA : acceptLeft G.1 (f a)≠acceptRight G.2 (f a)
-    · simpa only [List.cons_append,activeTaggedDeleteTrace,if_pos hA] using
+    · simpa only [List.cons_append,activeTaggedDeleteTrace,ite_eq_left hA] using
         (List.mem_cons_of_mem a hNext)
-    · simpa only [List.cons_append,activeTaggedDeleteTrace,if_neg hA] using hNext
+    · simpa only [List.cons_append,activeTaggedDeleteTrace,ite_eq_right hA] using hNext
 
 set_option maxHeartbeats 1250000 in
 theorem native_actual_mark_acceptance_matches_raw

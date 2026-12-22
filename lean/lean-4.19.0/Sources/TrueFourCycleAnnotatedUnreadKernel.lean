@@ -25,7 +25,7 @@ theorem mem_stoppedMarkedScopeCell_iff (kind : Q→K) (P : AnnotatedProgram Q �
       (∀ q∈(S.queryProgram.run x).1,q∈r) ∧ accept (S.run x) := by
   intro S
   unfold stoppedMarkedScopeCell stoppedScopeCell
-  simp only [Set.mem_setOf_eq,projected_readProgram_reads,readProgram_run,S]
+  simp only [Set.mem_ofPred_eq,projected_readProgram_reads,readProgram_run,S]
 
 theorem stopped_marked_exact_unread_kernel (kind : Q→K) (P : AnnotatedProgram Q ℝ E A)
     (r : Finset Q) (accept : List E×(A⊕((Q×E)×(Q×E)))→Prop)

@@ -42,7 +42,7 @@ theorem actual_suffix_edge_mass_variance_from_cascade
     (∫ x,(F x-rootMean μ F)^2 ∂(PriorityClockLaw.clockMeasure μ)) ≤ (1/2:ℝ)*∑ i,cascade i := by
   intro F
   let ν : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   obtain ⟨A,hA⟩ := Finite.bddAbove_range (fun G : Finset (Sym2 (Fin n)) => |(G.card:ℝ)|)
   have hBound (x : Fin d → ℝ) : |F x|≤A := hA ⟨c4PhaseOutput n d g label x,rfl⟩
   have hA0 : 0≤A := (abs_nonneg (F (fun _ => 0))).trans (hBound _)
@@ -94,7 +94,7 @@ theorem native_terminal_edge_variance_le_repivot (n : ℕ) (T : Finset Offer) (g
   let d := Fintype.card (OfferType os)
   let ν : Measure (RawTwoTape d) := PriorityClockLaw.clockMeasure clockMeasure
   let cost (i : Fin d) := ∫ x,(c4PhaseRepivot n d g (fun j => (lab j).val) i x)^2 ∂ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   exact actual_suffix_edge_mass_variance_from_cascade n d g _ clockMeasure cost (fun _=>le_rfl)
 
 #print axioms native_terminal_edge_variance_le_repivot

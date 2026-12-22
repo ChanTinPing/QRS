@@ -46,7 +46,7 @@ theorem effective_proxy_duplicate_term_matrix
       (show Continuous (fun z : Z=>(z.2 0,V)) by unfold Z; fun_prop)
   have hB (x : X) (y : Y) (w : B) : Continuous (Bc x y w) := by
     unfold Bc effectiveDuplicateWeightOnWalk effectiveWalkStep
-    apply continuous_finset_prod _
+    apply continuous_finsetProd _
     intro i _
     exact (((continuous_apply _).comp ((continuous_apply _).comp hW)).comp
       ((continuous_apply i).comp continuous_fst)).mul
@@ -55,15 +55,15 @@ theorem effective_proxy_duplicate_term_matrix
   have hI (x : X) (y : Y) (w : B) : Integrable (K x y w) μ :=
     effective_duplicate_ordered_integrable_continuous (k+1) U V _ (((hA x).mul (hB x y w)).mul (hR y))
   change (∑ x : X,∑ y : Y,∑ w : B,∫ z,K x y w z ∂μ)=_
-  have hSum₁ (x : X) (y : Y) := (integral_finset_sum Finset.univ (fun w _=>hI x y w)).symm
+  have hSum₁ (x : X) (y : Y) := (integral_finsetSum Finset.univ (fun w _=>hI x y w)).symm
   refine Eq.trans (Finset.sum_congr rfl (fun x _=>Finset.sum_congr rfl (fun y _=>hSum₁ x y))) ?_
   have hI₂ (x : X) (y : Y) : Integrable (fun z=>∑ w : B,K x y w z) μ :=
-    integrable_finset_sum _ (fun w _=>hI x y w)
-  have hSum₂ (x : X) := (integral_finset_sum Finset.univ (fun y _=>hI₂ x y)).symm
+    integrable_finsetSum _ (fun w _=>hI x y w)
+  have hSum₂ (x : X) := (integral_finsetSum Finset.univ (fun y _=>hI₂ x y)).symm
   refine Eq.trans (Finset.sum_congr rfl (fun x _=>hSum₂ x)) ?_
   have hI₃ (x : X) : Integrable (fun z=>∑ y : Y,∑ w : B,K x y w z) μ :=
-    integrable_finset_sum _ (fun y _=>hI₂ x y)
-  rw [←integral_finset_sum Finset.univ (fun x _=>hI₃ x)]
+    integrable_finsetSum _ (fun y _=>hI₂ x y)
+  rw [←integral_finsetSum Finset.univ (fun x _=>hI₃ x)]
   unfold effectiveEntryIntegral
   apply integral_congr_ae
   filter_upwards [] with z

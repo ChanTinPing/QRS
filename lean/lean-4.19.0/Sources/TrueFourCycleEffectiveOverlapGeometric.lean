@@ -1,6 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -18,7 +22,7 @@ theorem effective_overlap_geometric {x : ℝ} (hx : 0 ≤ x) (hhalf : x ≤ 1/2)
       have hId (j : ℕ) : (∑ k ∈ range (j+1), x^(k+1)) =
           x + x * (∑ k ∈ range j, x^(k+1)) := by
         rw [Finset.sum_range_succ', Finset.mul_sum]
-        simp [pow_add,mul_assoc,mul_comm,mul_left_comm,add_comm]
+        simp [pow_add,mul_comm,add_comm]
       rw [hId]
       nlinarith [mul_le_mul_of_nonneg_left ih hx, mul_le_mul_of_nonneg_left hhalf hx]
   refine (sum_le_sum fun k _ => ?_).trans (hGeom M)

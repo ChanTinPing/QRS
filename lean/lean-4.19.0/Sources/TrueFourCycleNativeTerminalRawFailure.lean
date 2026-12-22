@@ -36,21 +36,21 @@ theorem native_all_selector_failure_in_doubled_walk {os : List Offer}
     (r : OfferType os×Bool→ℝ) (k : ℕ) (pick : Offer→Fin 2)
     (h : rawOfferWalkWithin os.toFinset (rawReplicaPriority os (nativeFin2Tape r) pick) k) :
     ∃ ls : List (OfferType os×Bool),
-      ls.length=k ∧ ls.Chain' nativeReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a) := by
+      ls.length=k ∧ ls.IsChain nativeReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a) := by
   obtain ⟨ls,hLen,hMem,hChain,hTime⟩ := h
   let key (q : {T // T∈ls}) : OfferType os×Bool :=
     (⟨q.val,hMem q.val q.property⟩,decide ((pick q.val).val=1))
   let C := ls.attach.map key
   have hC : C.map (fun t => t.1.val) = ls := by simp [C,key,List.map_map,Function.comp_def]
   refine ⟨C,by simpa only [List.length_map] using (congrArg List.length hC).trans hLen,?_,?_⟩
-  · rw [←hC,List.chain'_map] at hChain
+  · rw [←hC,List.isChain_map] at hChain
     exact hChain
   · rw [List.pairwise_map]
     rw [←List.attach_map_subtype_val ls,List.pairwise_map] at hTime
     apply hTime.imp
     intro a b hab
-    simpa only [key,rawReplicaPriority,dif_pos (hMem _ a.property),
-      dif_pos (hMem _ b.property),nativeFin2Tape] using hab
+    simpa only [key,rawReplicaPriority,dite_eq_left (hMem _ a.property),
+      dite_eq_left (hMem _ b.property),nativeFin2Tape] using hab
 
 theorem native_terminal_clock_gate_failure
     (os : List Offer) (k row : ℕ) (hk : 0<k) (hr : 0<row)
@@ -59,11 +59,11 @@ theorem native_terminal_clock_gate_failure
     (ν {r | ¬nativeTerminalClockGate k r}).toReal ≤
       (2*(os.toFinset.card:ℝ))*(6*(row:ℝ))^k/(k.factorial:ℝ) := by
   intro ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let A : Set (OfferType os×Bool→ℝ) := {r | ¬Function.Injective r ∨ ¬(∀ q,r q∈Icc (0:ℝ) 1)}
   let F : Set (OfferType os×Bool→ℝ) := {r | ∃ ls : List (OfferType os×Bool),
-      ls.length=k ∧ ls.Chain' nativeReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a)}
+      ls.length=k ∧ ls.IsChain nativeReplicaAdj ∧ ls.Pairwise (fun a b => r b<r a)}
   have hA : ν A=0 := by
     have hAE : ∀ᵐ r ∂ν,r∉A := by
       filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os×Bool) clockMeasure,
@@ -78,7 +78,7 @@ theorem native_terminal_clock_gate_failure
       · right
         have hR : ¬(∀ pick : Offer→Fin 2,¬rawOfferWalkWithin os.toFinset
           (rawReplicaPriority os (nativeFin2Tape r) pick) k) := fun h => hr ⟨hi,hu,h⟩
-        push_neg at hR
+        push Not at hR
         obtain ⟨pick,hP⟩ := hR
         exact native_all_selector_failure_in_doubled_walk r k pick hP
       · exact Or.inl (Or.inr hu)

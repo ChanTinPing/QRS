@@ -43,14 +43,13 @@ theorem actual_initial_marked_code_count
   classical
   let Ports := ExistingInitialLinkPort g v xs
   let W (e : Ports) := ↥(existingInitialLinkWords (os:=os) ban B e.val k)
-  letI (i : Fin L) : Fintype (optionalNamedSite (actualDirectionalHostTags (g:=g) v xs i)) := Fintype.ofFinite _
-  letI : Fintype (namedLinePortfolio (actualDirectionalHostTags (g:=g) v xs)) :=
+  let (i : Fin L) : Fintype (optionalNamedSite (actualDirectionalHostTags (g:=g) v xs i)) := Fintype.ofFinite _
+  let : Fintype (namedLinePortfolio (actualDirectionalHostTags (g:=g) v xs)) :=
     inferInstanceAs (Fintype (∀ i : Fin L,optionalNamedSite (actualDirectionalHostTags (g:=g) v xs i)))
   have hPorts : Fintype.card Ports≤2*L+2 := by
     rw [←Nat.card_eq_fintype_card]
     exact count_physical_ports_within_declared_core (g:=g) v xs hv hL
   have hWords (e : Ports) : Fintype.card (W e)≤(3*D)^k := by
-    change _ ≤ _
     rw [Fintype.card_coe]
     exact actual_private_catalogue_word_count hw D hW k
       (rootCall (L:=B) () {e.val}) (by change ({e.val}:Finset (HostEdge g)).card≤1; simp)

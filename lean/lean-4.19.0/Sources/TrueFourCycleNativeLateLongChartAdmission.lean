@@ -19,6 +19,7 @@ local instance : DecidableEq Offer := Classical.decEq _
 variable {Root : Type*} {g : Graph} {os : List Offer} {B L d : ℕ}
 local instance (ban : Finset Offer) : DecidableEq (ScopeKeys g os B ban Bool) := Classical.decEq _
 
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 26000000 in
 theorem literal_actual_long_chart_admits_a_single_paid_plan
     (hinit : ∀ T∈os,Eligible g T)
@@ -115,8 +116,8 @@ theorem literal_actual_long_chart_admits_a_single_paid_plan
   let dirF (j : fresh) := ((longPlanFreshChoice plan j.val).getD (false,false,false,false)).1
   let dirO (j : old) := (mode (phaseN j)).getD false
   let live := named_cone_host_ports_live hinit v vs hv τ hτ
-  let pn (j : old) : ScopeKeys g os B ban Bool := (.inl (τ j.val),Js[(phaseN j).val].select (τ j.val).val)
-  let an (j : old) := scopedStageClock seed ban Js[(phaseN j).val]
+  let pn (j : old) : ScopeKeys g os B ban Bool := (.inl (τ j.val),(Js.get (phaseN j)).select (τ j.val).val)
+  let an (j : old) := scopedStageClock seed ban (Js.get (phaseN j))
   let dn (j : old) := decodedNamedOldConeReset (os:=os) (B':=B) v vs live assayBan (dirO j) j.val
   let tag (z : fresh×Bool) := canonicalConePaidTag v vs (dirF z.1) z.1.val (live (dirF z.1) z.1.val) z.2
   let ports := Finset.univ.image tag

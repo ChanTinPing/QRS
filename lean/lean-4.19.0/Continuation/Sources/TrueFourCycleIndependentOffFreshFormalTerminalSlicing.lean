@@ -26,7 +26,7 @@ theorem off_fresh_actual_top_read_snoc
   refine ⟨P.map Offer.c,?_,?_⟩
   · rw [List.length_map,degree_gate_resource_address_step S hs e he hne,List.length_append,List.length_singleton]
     exact congrArg (fun l : ℕ=>l+1) (off_fresh_actual_ancestor_length_eq_word S hs p hp.1)
-  · rw [degreeGateAncestralBirths,dif_neg hne]
+  · rw [degreeGateAncestralBirths,dite_eq_right hne]
     change (P++[t]).map Offer.c=P.map Offer.c++[e.2]
     rw [List.map_append,List.map_cons,List.map_nil,degree_gate_child_top t e ht.2]
 
@@ -53,7 +53,7 @@ theorem off_fresh_actual_formal_lists_trunk_and_terminal
   have hP : (L.take k).map Offer.c = Z.take k := by
     change L.take k=R.take k at hTake
     rw [hTake,List.map_take,hR]
-    rw [List.take_append_eq_append_take,Nat.sub_eq_zero_of_le hkZ,List.take_zero,List.append_nil]
+    rw [List.take_append,Nat.sub_eq_zero_of_le hkZ,List.take_zero,List.append_nil]
   refine ⟨Z.take k,(L.drop k).map Offer.c,Z.drop k,?_,?_,?_⟩
   · rw [←hP,←List.map_append,List.take_append_drop]
   · change R.map Offer.c=_

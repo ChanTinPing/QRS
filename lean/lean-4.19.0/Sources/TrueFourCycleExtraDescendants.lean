@@ -32,7 +32,7 @@ theorem registry_root_iff_outsideRoot {m : ℕ} (L : BirthLog m) (e : Edge) :
           rintro ⟨⟨i,b⟩,rfl⟩
           exact (Finset.mem_sdiff.mp hx).2 (bornResource_ordinary L i b)
         simp [BirthLog.resourceParent,hH]
-    refine ⟨hNode,Finset.not_mem_empty _,?_⟩
+    refine ⟨hNode,Finset.notMem_empty _,?_⟩
     intro a ha
     have hP : L.resourceParent e = some a := ha.2.2.2.2
     rw [hNo] at hP
@@ -50,7 +50,7 @@ theorem registry_root_iff_outsideRoot {m : ℕ} (L : BirthLog m) (e : Edge) :
         have hPar : pivotResource L i ∈ L.asResourceForest.nodes :=
           L.asResourceForest.closed _ hChild _ hP
         exact h.2.2 (pivotResource L i)
-          ⟨hChild,hPar,Finset.not_mem_empty _,Finset.not_mem_empty _,hP⟩
+          ⟨hChild,hPar,Finset.notMem_empty _,Finset.notMem_empty _,hP⟩
     · exact Finset.mem_union_right _ hX
 
 def registryAncestor {m : ℕ} (L : BirthLog m) (e root : Edge) : Prop :=
@@ -58,7 +58,7 @@ def registryAncestor {m : ℕ} (L : BirthLog m) (e root : Edge) : Prop :=
 
 theorem registryAncestor_exists {m : ℕ} (L : BirthLog m) {e : Edge}
     (he : e ∈ L.asResourceForest.nodes) : ∃ root, registryAncestor L e root := by
-  obtain ⟨root,hr,hB⟩ := L.asResourceForest.outside_root_exists ∅ e he (Finset.not_mem_empty _)
+  obtain ⟨root,hr,hB⟩ := L.asResourceForest.outside_root_exists ∅ e he (Finset.notMem_empty _)
   exact ⟨root,(registry_root_iff_outsideRoot L root).mpr hr,hB⟩
 
 theorem registryAncestor_unique {m : ℕ} (L : BirthLog m) {e a b : Edge}
@@ -79,8 +79,8 @@ theorem registryAncestor_ordinary_birth_face {m : ℕ} (L : BirthLog m) {T : Off
     L.asResourceForest.closed _ (hC false) _ (hP false)
   obtain ⟨a,ha⟩ := registryAncestor_exists L hPar
   have hb (b : Bool) : registryAncestor L (bornResource L i b) a :=
-    ⟨ha.1,hC b,Finset.not_mem_empty _,ha.2.2.2.head
-      ⟨hC b,hPar,Finset.not_mem_empty _,Finset.not_mem_empty _,hP b⟩⟩
+    ⟨ha.1,hC b,Finset.notMem_empty _,ha.2.2.2.head
+      ⟨hC b,hPar,Finset.notMem_empty _,Finset.notMem_empty _,hP b⟩⟩
   refine ⟨a,fun e he => ?_⟩
   rw [L.birthFace_edges _ hI] at he
   simp only [Finset.mem_insert,Finset.mem_singleton] at he

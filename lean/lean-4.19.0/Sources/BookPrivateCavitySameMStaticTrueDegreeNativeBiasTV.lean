@@ -20,7 +20,7 @@ theorem degree_energy_prob_three_gate {X : Type*} (D : OutcomeLaw X)
   simp only [←mul_add]
   apply mul_le_mul_of_nonneg_left _ hn
   cases h1 : b₁ x <;> cases h2 : b₂ x <;> cases h3 : b₃ x <;>
-    cases hp : p x <;> try simp [bit,h1,h2,h3,hp]
+    cases hp : p x <;> simp [bit]
   all_goals first | exact Bool.noConfusion (hp.symm.trans (h x hx h1 h2 h3)) | norm_num
 
 theorem degree_energy_bias_rate_eventual (ε : ℝ)

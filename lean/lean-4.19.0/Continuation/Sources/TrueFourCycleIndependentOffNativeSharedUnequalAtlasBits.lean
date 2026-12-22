@@ -27,7 +27,7 @@ theorem off_native_atlas_oriented_letter (C : DegreeGateCoverChart)
       rw [off_short_old_painted_sigma_edges C t ht]; simp
     exact (edge_mem_faceEdges_iff.mp h).2.2
   rcases hf with rfl|rfl
-  · simp [degreeGateOrientedLabel,hThird,degreeGatePaintEdge,edge,canonicalEdge]
+  · simp [degreeGateOrientedLabel,hThird,degreeGatePaintEdge,canonicalEdge]
   · have hNe : edge (C.φ t.b) (C.φ t.c)≠edge (C.φ t.a) (C.φ t.c) := by
       intro h
       rcases edge_eq_iff.mp h with h|h
@@ -52,7 +52,7 @@ theorem off_native_atlas_oriented_word (C : DegreeGateCoverChart)
   | empty => rfl
   | step ht hc hTail ih =>
     rename_i t e f W
-    simp only [offShortAtlasPaintArm,degreeGateOrientedWords,degreeGateBirthParent,Prod.fst,Prod.snd,
+    simp only [offShortAtlasPaintArm,degreeGateOrientedWords,degreeGateBirthParent,
       List.map_cons]
     simp only [offShortAtlasPaintArm] at ih
     rw [off_native_atlas_oriented_next C t ht e hc,ih,off_native_atlas_oriented_letter C t ht e hc]
@@ -74,7 +74,7 @@ theorem off_native_atlas_anchor_bits_true (C : DegreeGateCoverChart)
       rcases hc with he|he
       · exact he
       · rw [he,←hx0] at hX
-        simp only [offExposeEndpoints,Prod.fst,Prod.snd,mem_insert,mem_singleton] at hX
+        simp only [offExposeEndpoints,mem_insert,mem_singleton] at hX
         exact (hX.elim t.ab.ne (t.ab.trans t.bc).ne).elim
     have heX : e.1=x := by simpa only [he] using hx0
     intro j hj

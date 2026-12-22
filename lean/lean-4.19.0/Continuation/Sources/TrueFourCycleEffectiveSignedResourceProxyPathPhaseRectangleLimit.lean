@@ -29,7 +29,7 @@ theorem effective_proxy_phase_rectangle_integral_limit
     simpa only [Real.norm_eq_abs] using hz p
   have hSum (K : ℕ) : (∑ p∈range K ×ˢ range K,∫ z,f p z ∂μ)=
       ∫ z,∑ p∈range K ×ˢ range K,f p z ∂μ :=
-    (integral_finset_sum _ (fun p _=>hI p)).symm
+    (integral_finsetSum _ (fun p _=>hI p)).symm
   simp_rw [hSum]
   refine tendsto_integral_of_dominated_convergence (fun _=>B) ?_ (integrable_const _) ?_ hRect
   · intro K

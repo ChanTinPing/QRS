@@ -47,7 +47,7 @@ theorem degree_gate_actual_weighted_mean_error (G : Graph) (T : Finset Offer)
     have Hs : x^2≤P^2 := by simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hx 2
     constructor
     · rw [show Real.exp x-1=(Real.exp x-1-x)+x by ring]
-      refine (abs_add _ _).trans ((add_le_add (Ha.trans Hs) hx).trans ?_)
+      refine (abs_add_le _ _).trans ((add_le_add (Ha.trans Hs) hx).trans ?_)
       nlinarith only [mul_le_mul_of_nonneg_left hP ((abs_nonneg x).trans hx)]
     · exact Ha.trans Hs
   have hU (q : Offer) (hq : q∈T) : |u q|≤2*L := (hExp (X q) L (hX q hq).1 hLL).1
@@ -56,7 +56,7 @@ theorem degree_gate_actual_weighted_mean_error (G : Graph) (T : Finset Offer)
     have H := (hExp (X q) L (hX q hq).1 hLL).2
     change |u q-X q|≤L^2 at H
     rw [show u q-(∑ e∈q.edges.toFinset,z e)=(u q-X q)+(X q-(∑ e∈q.edges.toFinset,z e)) by ring]
-    exact (abs_add _ _).trans (add_le_add H (hX q hq).2)
+    exact (abs_add_le _ _).trans (add_le_add H (hX q hq).2)
   have hV (e : Edge) (he : e∈G.toFinset) : |v e|≤2*L ∧ |v e+z e|≤Z^2 ∧ |z e|≤2*L := by
     have H := hExp (-z e) Z (by simpa only [abs_neg] using hz e he) (hZL.trans hLL)
     exact ⟨H.1.trans (by linarith),by

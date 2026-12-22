@@ -26,7 +26,7 @@ theorem effective_occupied_flat_word_difference_integrated (μ : Measure X)
   have hTerm (i j : I) : Integrable (fun x=>M i j*|Z x i j|) μ := (hI i j).abs.const_mul _
   have hR : Integrable r μ := by
     unfold r effectiveOccupiedAbs
-    exact integrable_finset_sum _ (fun i _=>integrable_finset_sum _ (fun j _=>hTerm i j))
+    exact integrable_finsetSum _ (fun i _=>integrable_finsetSum _ (fun j _=>hTerm i j))
   have hRHS : Integrable (fun x=>(∑ i,∑ j,M i j)*(d*(κ*P x+q x))) μ :=
     (hQ.const_mul d).const_mul _
   have hR₀ : ∀ᵐ x ∂μ,r x≤(∑ i,∑ j,M i j)*(d*(κ*P x+q x)) := by
@@ -40,11 +40,11 @@ theorem effective_occupied_flat_word_difference_integrated (μ : Measure X)
       exact mul_le_mul_of_nonneg_left abs_integral_le_integral_abs (hM i j)
     _ = ∫ x,r x ∂μ := by
       unfold r effectiveOccupiedAbs
-      rw [integral_finset_sum (s:=Finset.univ) (f:=fun i (x : X)=>∑ j,M i j*|Z x i j|)
-        (fun i _=>integrable_finset_sum _ fun j _=>hTerm i j)]
+      rw [integral_finsetSum (s:=Finset.univ) (f:=fun i (x : X)=>∑ j,M i j*|Z x i j|)
+        (fun i _=>integrable_finsetSum _ fun j _=>hTerm i j)]
       apply Finset.sum_congr rfl
       intro i _
-      rw [integral_finset_sum (s:=Finset.univ) (f:=fun j (x : X)=>M i j*|Z x i j|)
+      rw [integral_finsetSum (s:=Finset.univ) (f:=fun j (x : X)=>M i j*|Z x i j|)
         (fun j _=>hTerm i j)]
       simp only [integral_const_mul]
     _ ≤ ∫ x,(∑ i,∑ j,M i j)*(d*(κ*P x+q x)) ∂μ :=

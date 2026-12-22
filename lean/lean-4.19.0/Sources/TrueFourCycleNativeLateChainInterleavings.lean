@@ -66,8 +66,8 @@ theorem chronological_permutation_of_fixed_clocks_respects_declared_chains
     simp [l',clockColorSlice,hi]
   have hPerm : l'.Perm (word j) :=
     (List.perm_ext_iff_of_nodup (nodup_of_chain _ hl') (nodup_of_chain _ (hMon j))).mpr hMem
-  letI : IsAntisymm (Fin m) (fun a b=>x a≤x b) := ⟨fun a b h₁ h₂=>hx (le_antisymm h₁ h₂)⟩
-  exact List.eq_of_perm_of_sorted hPerm (hl'.imp (fun h=>le_of_lt h))
+  let : Std.Antisymm (fun a b=>x a≤x b) := ⟨fun a b h₁ h₂=>hx (le_antisymm h₁ h₂)⟩
+  exact hPerm.eq_of_pairwise' (hl'.imp (fun h=>le_of_lt h))
     ((hMon j).imp (fun h=>le_of_lt h))
 
 /-- The charged old, named, and private subchains need only their

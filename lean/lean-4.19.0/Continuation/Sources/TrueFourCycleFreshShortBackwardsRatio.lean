@@ -14,7 +14,7 @@ theorem off_fresh_short_marked_width_ratio
     ((k:ℝ)+1) * (2*d) * (2*h)^k =
       (((k:ℝ)+1)*d/h) * (2*h)^(k+1) := by
   rw [pow_succ]
-  field_simp [hh.ne']; ring
+  field_simp [hh.ne']
 
 end
 end JSP960.TrueFourCycle

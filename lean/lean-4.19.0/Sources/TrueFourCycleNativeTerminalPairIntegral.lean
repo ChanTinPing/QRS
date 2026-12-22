@@ -133,15 +133,15 @@ theorem integrate_square_via_two_pair_covers
   have hZ' : (∫ x,Z x ∂ν)=M^2*(ν bad).toReal := by
     dsimp only [Z]
     rw [integral_indicator (measurableSet_toMeasurable _ _)]
-    simp [measure_toMeasurable,Measure.real,mul_comm]
+    simp [Measure.real,mul_comm]
   have hC' (E : I×I→Set X) (p : I×I) : (∫ x,C E p x ∂ν)=(ν (E p)).toReal := by
     dsimp only [C]
     rw [integral_indicator (measurableSet_toMeasurable _ _)]
-    simp [measure_toMeasurable,Measure.real]
+    simp [Measure.real]
   have hSI (E : I×I→Set X) : Integrable (fun x => ∑ p,C E p x) ν :=
-    integrable_finset_sum _ (fun p _ => hCI E p)
+    integrable_finsetSum _ (fun p _ => hCI E p)
   have hS' (E : I×I→Set X) : (∫ x,∑ p,C E p x ∂ν)=∑ p,(ν (E p)).toReal := by
-    rw [integral_finset_sum _ (fun p _ => hCI E p)]
+    rw [integral_finsetSum _ (fun p _ => hCI E p)]
     exact Finset.sum_congr rfl (fun p _ => hC' E p)
   have h2I : Integrable (fun x => 2*((∑ p,C L p x)+(∑ p,C H p x))) ν :=
     ((hSI L).add (hSI H)).const_mul _
@@ -184,7 +184,7 @@ theorem native_terminal_repivot_integral
   have hInt := integral_map (μ:=ν) hPost.measurable.aemeasurable (hMeas.pow_const 2).aestronglyMeasurable
   rw [hPost.map_eq] at hInt
   rw [hInt]
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   apply integrate_square_via_two_pair_covers ν {r | ¬nativeTerminalClockGate k r} R ok L H f
     (hMeas.comp hPost.measurable)
   · intro r
@@ -206,7 +206,7 @@ theorem native_terminal_repivot_integral
     ext q
     simp only [Finset.mem_filter,ok]
   · intro r hr p hp
-    have hG : nativeTerminalClockGate k r := by simpa only [Set.mem_setOf_eq,not_not] using hr
+    have hG : nativeTerminalClockGate k r := by simpa only [Set.mem_ofPred_eq,not_not] using hr
     obtain ⟨hm,hOk⟩ : p∈R r×ˢR r ∧ ok p := by simpa only [Finset.mem_filter] using hp
     obtain ⟨h₁,h₂⟩ := Finset.mem_product.mp hm
     have hA := (Finset.mem_filter.mp h₁).2

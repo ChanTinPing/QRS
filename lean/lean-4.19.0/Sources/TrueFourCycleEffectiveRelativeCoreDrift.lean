@@ -38,8 +38,10 @@ theorem effective_relative_core_root_drift (C D : Catalog (E:=E) (T:=T)) (J J' :
   intro z Z w
   have hC := private_survive_hasDerivAt C J hJ hc e ht
   have hD := private_survive_hasDerivAt D J' hJ' hd e ht
-  convert ((hD.div hC hm).sub_const (1:ℝ)) using 1
-  simp only [sub_zero,mul_neg,neg_mul,sub_neg_eq_add]
+  have hDer := (hD.div hC hm).sub_const (1:ℝ)
+  change HasDerivAt (effectiveCoreRootRatio C D J J' e) _ t at hDer
+  convert hDer using 1
+  simp only [mul_neg,neg_mul,sub_neg_eq_add]
   let m := C.survive J e t
   let b := D.survive J' e t
   let V := fun a=>privateOmittedTriple C J e a t
@@ -53,7 +55,6 @@ theorem effective_relative_core_root_drift (C D : Catalog (E:=E) (T:=T)) (J J' :
     have hCancel {a b c A B C m : ℝ} (ha : a≠0) (hb : b≠0) (hc : c≠0) (hm : m≠0) :
         (a*(b*c)/m)*((A/a)*(B/b)*(C/c))=A*(B*C)/m := by
       field_simp [ha,hb,hc,hm]
-      ring
     have hProd : w a*((1+Z e a)*(1+Z (C.left e a) a)*(1+Z (C.right e a) a))=U a/m := by
       have hRatio (f : E) : 1+Z f a=D.omit J' f a t/C.omit J f a t := by
         unfold Z effectiveCoreOmittedRatio

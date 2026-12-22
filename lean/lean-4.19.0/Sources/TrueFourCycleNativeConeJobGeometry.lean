@@ -41,7 +41,7 @@ theorem coneIncomingCharge_subset_gate
     coneIncomingCharge v vs dir i⊆faceEdges T := by
   rw [coneFace_exact_edges v vs hv T i hT]
   intro e he
-  cases dir <;> simp only [coneIncomingCharge,coneChargeSpoke,Bool.false_eq_true,if_false,if_true,
+  cases dir <;> simp only [coneIncomingCharge,coneChargeSpoke,Bool.false_eq_true,ite_false,ite_true,
     Finset.mem_insert,Finset.mem_singleton] at he ⊢ <;> rcases he with rfl|rfl <;> simp
 
 theorem cone_interior_pair_avoids_all_initial_ports
@@ -64,8 +64,8 @@ theorem cone_interior_pair_avoids_all_initial_ports
     have val := congrArg Fin.val (coneSpoke_injective v vs hv h')
     apply hi
     cases b <;> cases dir <;>
-      simp only [coneChargeSpoke,Bool.false_eq_true,if_false,if_true,Fin.val_zero,Fin.val_last,
-        Fin.val_succ,Fin.coe_castSucc] at val
+      simp only [coneChargeSpoke,Bool.false_eq_true,ite_false,ite_true,Fin.val_zero,Fin.val_last,
+        Fin.val_succ,Fin.val_castSucc] at val
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩)
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩)
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩)
@@ -82,7 +82,7 @@ theorem actual_cone_one_job_geometry
     (mode : Option Bool) (hFocus : (P.data r).focus⊆{coneInitialPort v vs mode}) :
     let dir := mode.getD false
     ∃ ord : List (Fin L),
-      ord.Chain' (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
+      ord.IsChain (fun a b=>if dir then b.val=a.val+1 else a.val=b.val+1) ∧
       (∀ a,oldTouchedConePort P seed {r} xs a → a=coneInitialPort v vs mode ∨
         ∃ i∈ord,a∈coneIncomingCharge v vs dir i) ∧
       (∀ i∈ord.dropLast,∃ c o j,Action.invoke c o∈xs ∧ P.kind o=τ j ∧

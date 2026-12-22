@@ -109,7 +109,7 @@ theorem long_named_catalogued_uniform_mass_at_tags
             (by simpa only [Nat.add_zero] using hPaid))
       next _ => simpa only [measure_empty,ENNReal.toReal_zero] using hNon
     next _ => simpa only [measure_empty,ENNReal.toReal_zero] using hNon
-  all_goals simpa only [measure_empty,ENNReal.toReal_zero] using hNon
+  simpa only [measure_empty,ENNReal.toReal_zero] using hNon
 
 end
 end JSP960.TrueFourCycle

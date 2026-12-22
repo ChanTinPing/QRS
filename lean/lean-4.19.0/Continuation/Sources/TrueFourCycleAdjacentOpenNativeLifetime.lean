@@ -33,11 +33,11 @@ theorem adjacent_private_survive_antitone_unit (Γ : Catalog (E:=E) (T:=T))
         ((h.bounds u hu (Γ.right e q)).2.2 q).2.2.1.le
   intro s hs t ht hst
   unfold Catalog.survive
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro q hq
     obtain ⟨u,hu,rfl⟩ := effective_proxy_phase_surj hD ht
     have hCap := ((h.bounds u hu e).2.2 q).2.1
-    rw [effectiveProxyPrivateHistory,if_pos hq] at hCap
+    rw [effectiveProxyPrivateHistory,ite_eq_left hq] at hCap
     linarith
   · exact fun q _=>sub_le_sub_left (hHit q hs ht hst) _
 

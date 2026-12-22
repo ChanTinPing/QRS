@@ -25,11 +25,11 @@ private theorem ordinary_raw_stopped_scalar_smul (T : Finset Offer) (active : �
     obtain ⟨t,w⟩ := w
     by_cases h : active i G ∧ (liveProposals T G).Nonempty
     · cases t with
-      | none => simp only [ordinaryStoppedScalar,if_pos h]
+      | none => simp only [ordinaryStoppedScalar,ite_eq_left h]
       | some t =>
-        simp only [ordinaryStoppedScalar,if_pos h,←mul_add]
+        simp only [ordinaryStoppedScalar,ite_eq_left h,←mul_add]
         exact ih (i+1) (removeOffer G t) (z+f i G t) w
-    · simp only [ordinaryStoppedScalar,if_neg h]
+    · simp only [ordinaryStoppedScalar,ite_eq_right h]
 
 theorem ordinary_true_rank_quarter_raw_oriented_tail (n : ℕ) (hn : 12≤n)
     (active : ℕ→Graph→Prop) (P s : ℝ) (hP : 1≤P) (hs : |s|=1) {u : ℝ} (hu : 0<u) :
@@ -87,9 +87,9 @@ theorem ordinary_true_rank_quarter_raw_oriented_tail (n : ℕ) (hn : 12≤n)
         unfold ordinaryLiveMean f
         rw [←mul_sum,mul_div_assoc]
       have hA : |ordinaryLiveMean T raw i S|≤c i := by
-        simpa only [raw,ordinaryLiveMean,ordinaryThickRawJump,if_pos hi,c] using hD i hi S h
+        simpa only [raw,ordinaryLiveMean,ordinaryThickRawJump,ite_eq_left hi,c] using hD i hi S h
       change -(if i<A then c i else 0)≤_
-      rw [if_pos hi,hMean]
+      rw [ite_eq_left hi,hMean]
       have hAbs : |s*ordinaryLiveMean T raw i S|≤c i := by rwa [abs_mul,hs,one_mul]
       exact (abs_le.mp hAbs).1
     · simp [C,f,raw,ordinaryLiveMean,ordinaryThickRawJump,hi]
@@ -99,7 +99,7 @@ theorem ordinary_true_rank_quarter_raw_oriented_tail (n : ℕ) (hn : 12≤n)
     · have hpi := hIndexPos i hi
       have H := pow_le_pow_left₀ (abs_nonneg _) (hJ i hi S h t ht) 2
       rw [sq_abs,mul_pow,inv_pow,←Real.rpow_two (p i),←Real.rpow_neg hpi.le] at H
-      simpa only [B,f,raw,ordinaryThickRawJump,b,if_pos hi,mul_pow,hs2,one_mul] using H
+      simpa only [B,f,raw,ordinaryThickRawJump,b,ite_eq_left hi,mul_pow,hs2,one_mul] using H
     · simp [B,f,raw,ordinaryThickRawJump,hi]
   let e := (Fintype.equivFin (OfferType T.toList)).symm
   have hL := ordinary_actual_stopped_raw_rank_lower_tail T active f C A G
@@ -133,7 +133,7 @@ theorem ordinary_true_rank_quarter_raw_oriented_tail (n : ℕ) (hn : 12≤n)
   have huB : (∑ i∈range A,B i)≤(262144^2:ℝ)*(n:ℝ)^(9/4:ℝ) := by
     have HB : (∑ i∈range A,B i)=(262144^2:ℝ)*(∑ i∈range A,(p i)^(-(2:ℝ))) := by
       rw [mul_sum]
-      exact sum_congr rfl (fun i hi=>by simp only [B,b,if_pos (mem_range.mp hi)])
+      exact sum_congr rfl (fun i hi=>by simp only [B,b,ite_eq_left (mem_range.mp hi)])
     rw [HB]
     exact mul_le_mul_of_nonneg_left h2 (sq_nonneg _)
   have huC : (∑ i∈range A,guardedHostMean T good (C i) i 0 G)≤
@@ -141,7 +141,7 @@ theorem ordinary_true_rank_quarter_raw_oriented_tail (n : ℕ) (hn : 12≤n)
     calc
       _ ≤ ∑ i∈range A,c i := sum_le_sum (fun i hi=>by
         have H := degree_gate_guarded_mean_const_le T good (c i) (hc i (mem_range.mp hi)) i 0 G
-        simpa only [C,if_pos (mem_range.mp hi)] using H)
+        simpa only [C,ite_eq_left (mem_range.mp hi)] using H)
       _ ≤ _ := by
         unfold c
         simp only [←mul_sum,sum_add_distrib]

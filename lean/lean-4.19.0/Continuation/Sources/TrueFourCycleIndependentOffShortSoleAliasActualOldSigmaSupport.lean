@@ -56,7 +56,7 @@ theorem off_short_old_first_exit_full_support
   have hRoster := (degree_gate_ancestral_births_geom C hs f hf).1
     (List.mem_toFinset.mpr hBirth)
   have hEq : X[i.val]=t := degree_gate_candidate_code_inj C hs hRoster ht.1
-    (hCX.trans (hi.trans (by unfold degreeGateCandidateCode; rw [dif_pos ht.1])))
+    (hCX.trans (hi.trans (by unfold degreeGateCandidateCode; rw [dite_eq_left ht.1])))
   have hT : t∈X := hEq ▸ hBirth
   refine ⟨t,ht.1,hT,ht.2,hType,hAddr,?_⟩
   intro j hj

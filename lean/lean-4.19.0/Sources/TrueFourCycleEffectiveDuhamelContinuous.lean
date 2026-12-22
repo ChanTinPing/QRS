@@ -25,8 +25,10 @@ theorem effective_duhamel_base_continuous (right : Bool) {R f : ℝ→A}
     (hR : Continuous R) (hf : Continuous f) :
     Continuous (effectiveDuhamelBase right R f) := by
   cases right
-  · simpa [effectiveDuhamelBase] using hR.mul hf
-  · simpa [effectiveDuhamelBase] using hf.mul hR
+  · change Continuous (R * f)
+    exact hR.mul hf
+  · change Continuous (f * R)
+    exact hf.mul hR
 
 omit [NormedAlgebra ℝ A] [CompleteSpace A] in
 theorem effective_duhamel_insert_continuous (right : Bool) (P : A) {R f : ℝ→A}
@@ -34,8 +36,10 @@ theorem effective_duhamel_insert_continuous (right : Bool) (P : A) {R f : ℝ→
     Continuous (effectiveDuhamelInsert right P R f) := by
   have hG := effective_duhamel_base_continuous right hR hf
   cases right
-  · simpa [effectiveDuhamelInsert] using continuous_const.mul hG
-  · simpa [effectiveDuhamelInsert] using hG.mul continuous_const
+  · change Continuous ((fun _ : ℝ => P) * effectiveDuhamelBase false R f)
+    exact continuous_const.mul hG
+  · change Continuous (effectiveDuhamelBase true R f * (fun _ : ℝ => P))
+    exact hG.mul continuous_const
 
 omit [CompleteSpace A] in
 theorem effective_duhamel_integrand_expand (right : Bool) (P : A) (R f : ℝ→A) (b s : ℝ) :
@@ -45,8 +49,11 @@ theorem effective_duhamel_integrand_expand (right : Bool) (P : A) (R f : ℝ→A
       Real.exp (-b) • (Real.exp s • effectiveDuhamelInsert right P R f s) -
       effectiveDuhamelInsert right P R f s := by
   have h : Real.exp (s-b)=Real.exp (-b)*Real.exp s := by rw [sub_eq_add_neg,add_comm,Real.exp_add]
-  cases right <;> simp [effectiveFlatBackward,effectiveDuhamelBase,effectiveDuhamelInsert,
-    h, smul_smul,sub_smul,add_mul,mul_add,mul_smul_comm,smul_mul_assoc,mul_assoc,add_sub_assoc,sub_mul,mul_sub]
+  cases right
+  · simp [effectiveFlatBackward,effectiveDuhamelBase,effectiveDuhamelInsert,
+      h, smul_smul,sub_smul,add_mul,mul_assoc,add_sub_assoc,sub_mul]
+  · simp [effectiveFlatBackward,effectiveDuhamelBase,effectiveDuhamelInsert,
+      h, smul_smul,sub_smul,mul_add,mul_assoc,add_sub_assoc,mul_sub]
 
 omit [CompleteSpace A] in
 theorem effective_duhamel_kernel_expand (right : Bool) (P : A) (R f : ℝ→A)
@@ -58,12 +65,17 @@ theorem effective_duhamel_kernel_expand (right : Bool) (P : A) (R f : ℝ→A)
   have hG := effective_duhamel_base_continuous right hR hf
   have hJ := effective_duhamel_insert_continuous right P hR hf
   have hE := Real.continuous_exp.smul hJ
+  have hWeighted : Continuous (fun s : ℝ =>
+      Real.exp (-b) • (Real.exp s • effectiveDuhamelInsert right P R f s)) :=
+    continuous_const.smul hE
+  have hSum : Continuous (fun s : ℝ => effectiveDuhamelBase right R f s +
+      Real.exp (-b) • (Real.exp s • effectiveDuhamelInsert right P R f s)) :=
+    hG.add hWeighted
   unfold effectiveDuhamelKernel
   simp_rw [effective_duhamel_integrand_expand]
-  rw [intervalIntegral.integral_sub
-    ((hG.add (continuous_const.smul hE)).intervalIntegrable a b) (hJ.intervalIntegrable a b),
-    intervalIntegral.integral_add (hG.intervalIntegrable a b)
-      ((continuous_const.smul hE).intervalIntegrable a b), intervalIntegral.integral_smul]
+  rw [intervalIntegral.integral_sub (hSum.intervalIntegrable a b) (hJ.intervalIntegrable a b),
+    intervalIntegral.integral_add (hG.intervalIntegrable a b) (hWeighted.intervalIntegrable a b),
+    intervalIntegral.integral_smul]
 
 omit [CompleteSpace A] in
 theorem effective_duhamel_kernel_continuous (right : Bool) (P : A) (R f : ℝ→A)

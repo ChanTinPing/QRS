@@ -56,8 +56,8 @@ theorem eventually_nonincident_native_catalogue_budget :
       simpa only [wheel_completeMass_choose,lowerCommonSteps,sharedCutEta] using
         lowerCommonD_matches_wheelDensity n
     have hMask : (faceVerts z∪{y}).card≤4 := by
-      rw [show faceVerts z∪{y} = insert y (faceVerts z) by ext x; simp [or_comm],
-        Finset.card_insert_of_not_mem hy,faceVerts_card]
+      rw [show faceVerts z∪{y} = insert y (faceVerts z) by ext x; simp,
+        Finset.card_insert_of_notMem hy,faceVerts_card]
     have hCal := hPrice g full K.os k k
       (c4_suffix_catalog_eligible _ _) hIn
       (fun u=>native_nonincident_mask_removed_rows full _ z hMask u.val)

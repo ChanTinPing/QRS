@@ -52,14 +52,14 @@ theorem off_short_fresh_actual_relaxation_root_le (L : ℕ) :
     apply Finset.sum_congr rfl
     intro k _
     by_cases hk : ok k
-    · rw [if_pos hk]; simp only [keep,hk,true_and]
-    · rw [if_neg hk]; simp [keep,hk]
+    · rw [ite_eq_left hk]; simp only [keep,hk,true_and]
+    · rw [ite_eq_right hk]; simp [keep,hk]
   change |(∑ k∈offShortFreshKeptDepths J B a b,
         (((A k).filter (fun R=>∀ j,¬offFreshActualBadLabelAt s R j)).card:ℝ)*W k) -
       ∑ k∈range J,((A k).card:ℝ)*W k|≤_
   rw [hSum,←Finset.sum_sub_distrib]
   refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _=>?_ )
-  have hc := Finset.filter_card_add_filter_neg_card_eq_card (s:=A k) (p:=keep k)
+  have hc := Finset.card_filter_add_card_filter_not (s:=A k) (p:=keep k)
   have he : ((A k).card:ℝ) = (((A k).filter (keep k)).card:ℝ) +
       ((offShortFreshActualRemovedWords hw e s J B a b k).card:ℝ) := by
     have heq : (A k).filter (fun x=>¬keep k x) = offShortFreshActualRemovedWords hw e s J B a b k := by

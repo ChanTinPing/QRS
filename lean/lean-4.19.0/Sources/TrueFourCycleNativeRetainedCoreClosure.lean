@@ -21,7 +21,7 @@ theorem preplant_retained_resource_endpoints
   classical
   intro e he
   induction h : L.resourceRank e using Nat.strong_induction_on generalizing e with
-  | h n ih =>
+  | ind n ih =>
     intro x hx
     have hNode : e∈within L.enrolled L.host := (Finset.mem_filter.mp he).1
     have ho : e∈L.ordinary := by

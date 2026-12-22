@@ -96,7 +96,7 @@ theorem actual_prefix_fixed_late_extra_chart_annealed_price
       rw [mul_assoc]
       apply mul_le_mul_of_nonneg_left _ (P.weight_nonneg w hw)
       cases he : ok c w with
-      | false => simp [he,bit,hZero c w hw he]
+      | false => simp [bit,hZero c w hw he]
       | true => simpa [he,bit] using hMax c w hw he
     _ ≤ ∑ _ : CappedShapeCode N seed.card b 0 1 C,ρ^(seed.card+1+2*(b+1))*price :=
       Finset.sum_le_sum (fun c _=>mul_le_mul_of_nonneg_right (hSP c) hPrice)

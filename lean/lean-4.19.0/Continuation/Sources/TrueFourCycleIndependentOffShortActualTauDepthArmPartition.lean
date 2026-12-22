@@ -58,7 +58,7 @@ theorem off_short_actual_tau_depth_arm_partition
   symm
   rw [Finset.sum_eq_single a]
   · rw [Finset.sum_eq_single b]
-    · simp only [hza,hzb,true_and,if_true]
+    · simp only [hza,hzb,true_and,ite_true]
     · intro j _ hj
       have hh : z.2.1.2.length≠k+1+j := fun hh=>hj (by omega)
       simp [hh]

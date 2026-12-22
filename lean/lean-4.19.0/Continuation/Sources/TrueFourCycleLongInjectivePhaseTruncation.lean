@@ -29,10 +29,10 @@ theorem longInjective_phase_triangular_tail (S : ℝ) (hS : 0≤S) (K J B : ℕ)
       (if B<k+1+a+b then |longInjectiveSignedPhaseAtom S k a b| else 0) ≤
         (1/2:ℝ)^B*|longInjectiveSignedPhaseAtom (2*S) k a b| := by
     by_cases h : B<k+1+a+b
-    · rw [if_pos h,H]
+    · rw [ite_eq_left h,H]
       exact mul_le_mul_of_nonneg_right
         (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)) (abs_nonneg _)
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       positivity
   calc
     _ ≤ ∑ k∈range (K+1),∑ a∈range (J+1),∑ b∈range (J+1),

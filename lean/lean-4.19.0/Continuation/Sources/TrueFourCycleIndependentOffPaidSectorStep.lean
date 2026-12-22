@@ -60,7 +60,6 @@ theorem off_paid_sector_actual_step
       calc
         _ = (M*Real.sqrt N)*p*(1+h*(p+ζ))/((Real.sqrt h)^2*h) := by
           field_simp [hh.ne',hRoots.ne',hs.ne']
-          ring
         _ = _ := by
           rw [Real.sq_sqrt hh.le]
           have hInv : (1/h+p+ζ)*h=1+h*(p+ζ) := by
@@ -93,7 +92,6 @@ theorem off_paid_step_log_mass
         mul_le_mul_of_nonneg_left h0 (by positivity)
       _ = _ := by
         field_simp [hm.ne',hN.ne']
-        ring
   exact (mul_le_mul_of_nonneg_right hL hA).trans_eq (by ring)
 
 end JSP960.TrueFourCycle

@@ -58,7 +58,7 @@ theorem off_short_actual_fresh_full_row_nonempty (L : ℕ) :
     Prod.ext (min_eq_left hS) (max_eq_right hS)
   have hEqR : offFreshIncidentOffers T f.val.1 f.val.2=trackingWedges (physicalCompleteOffers N) G f.val := by
     ext τ
-    simp [offFreshIncidentOffers,trackingWedges,T,liveProposals,hEq,mem_offerEdges,mem_faceEdges,and_assoc]
+    simp [offFreshIncidentOffers,trackingWedges,T,liveProposals,hEq,and_assoc]
   have hRows := (off_short_alias_actual_wheel_corridor N hN hGrid.1 i G hg).2.2.2.2
     f.val (List.mem_toFinset.mp f.property)
   let m₀ := lowerCommonM₀ N

@@ -154,12 +154,12 @@ theorem off_short_old_actual_selected_packed_nodup
       else (offShortAliasJoinedRim (p::A) (q::B')).Nodup := by
     by_cases he : s=t
     · have hpq : p=q := by unfold p q; rw [he]
-      rw [if_pos hpq]
-      simpa only [if_pos he,List.map_cons] using hPack
+      rw [ite_eq_left hpq]
+      simpa only [ite_eq_left he,List.map_cons] using hPack
     · have hpq : p≠q :=
         (off_short_old_actual_sigma_distinct_roles C σ hσ s t hS hT he x hxs hxt).2.1
-      rw [if_neg hpq]
-      simpa only [if_neg he,List.map_cons] using hPack
+      rw [ite_eq_right hpq]
+      simpa only [ite_eq_right he,List.map_cons] using hPack
   obtain ⟨hNative,_,_,_,_,hOldSector,_⟩ :=
     off_short_old_actual_selected_mem N d k a b L B G base shared z hz
   have hLengths : z.2.1.1.length=k+1+a ∧ z.2.1.2.length=k+1+b := by
@@ -250,14 +250,13 @@ theorem off_short_old_actual_selected_packed_nodup
           rcases hw with rfl|rfl|rfl <;> assumption
         · simp [faceVerts_card,hab,hac,hbc]
       rw [←hMark,hFaceU]
-      simp only [e₁,offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,
+      simp only [e₁,offExposeEndpoints,degreeGateBirthParent,
         Finset.mem_insert,Finset.mem_singleton] at hx₀
       rcases hx₀ with rfl|rfl
       · simp [y,e₁,offShortFormalOther,degreeGateBirthParent]
-      · simp [y,e₁,offShortFormalOther,degreeGateBirthParent,u.ab.ne.symm,Finset.pair_comm,
-          Finset.insert_comm]
+      · simp [y,e₁,offShortFormalOther,degreeGateBirthParent,u.ab.ne.symm,Finset.pair_comm]
         ext z
-        simp only [Finset.mem_insert,Finset.mem_singleton,or_left_comm,or_comm,or_assoc]
+        simp only [Finset.mem_insert,Finset.mem_singleton,or_left_comm,or_comm]
     · rw [←hThird,←hSupport]
       exact hOld
   refine ⟨P,C.φ x,p,q,y,A,B',hLen,hPL,hPR,hTr₁,hTr₂,hLast₁,hY₂,hXA,hXB,
@@ -389,14 +388,15 @@ theorem off_short_old_actual_selected_packed_nodup
       intro h
       exact hvx (hi (Finset.mem_erase.mpr ⟨hvc,hOldV⟩) (Finset.mem_erase.mpr ⟨hxc,hX⟩) h)
     have hND : (offShortAliasJoinedRim (p::A) (p::B')).dropLast.Nodup := by
-      simpa only [←hpq,if_pos rfl] using hPacked
+      simpa only [←hpq,eq_self,ite_true] using hPacked
     have hFace' : faceEdges P.terminal={edge (C.φ x) p,edge (C.φ x) (C.φ v₀),edge p (C.φ v₀)} :=
       hPhys ▸ hFace
     obtain ⟨w,hw,hEq,hLive⟩ := off_short_old_shared_literal_join_live_code N G P.terminal
       (C.φ x) p (C.φ v₀) y P.left P.right A B' hG hLiveσ hFace' hTr₁ hTr₂ hLiveA hLiveB hLast₁
       hY₂ hXA hXB hLong hND (fun h=>hXP (List.mem_of_mem_dropLast h)) hzJ hZX
     dsimp only [wheelLength]
-    rw [←hAL,←hBL,hShared,←hpq]
+    subst a b
+    rw [hShared,←hpq]
     exact ⟨w,hw,hLive,C.φ v₀,hEq,hFace'⟩
   · obtain ⟨_,hpq,hFace⟩ := off_short_old_actual_sigma_distinct_roles C σ hσ s t hS hT he x hxs hxt
     have hRaw : P.leftStart≠P.rightStart := by
@@ -426,18 +426,19 @@ theorem off_short_old_actual_selected_packed_nodup
         have hqX : C.φ x≠q := fun h=>hXB (by simp [h])
         have hNotX : C.φ x ∉ ({p,q}:Finset ℕ) := by simp [hpX,hqX]
         have hNotP : p ∉ ({q}:Finset ℕ) := by simpa using hpq
-        rw [Finset.card_insert_of_not_mem hNotX,Finset.card_insert_of_not_mem hNotP,
+        rw [Finset.card_insert_of_notMem hNotX,Finset.card_insert_of_notMem hNotP,
           Finset.card_singleton]
     have hLong := off_short_old_actual_distinct_length T (canonicalEdge f.1 f.2) P.leftStart
       P.rightStart P.terminal (C.φ x) p q y A B' P.left P.right hpq hVertices
       hTr₁ hTr₂ hLast₁ hY₂ hAdmitA hAdmitB
     have hND : (offShortAliasJoinedRim (p::A) (q::B')).Nodup := by
-      simpa only [if_neg hpq] using hPacked
+      simpa only [ite_eq_right hpq] using hPacked
     obtain ⟨w,hw,hEq,hLive⟩ := off_short_old_distinct_literal_join_live_code N G P.terminal
       (C.φ x) p q y P.left P.right A B' hG hLiveσ hFace' hTr₁ hTr₂ hLiveA hLiveB
       hLast₁ hY₂ hXA hXB hLong hND hXP
     dsimp only [wheelLength]
-    rw [←hAL,←hBL,hShared]
+    subst a b
+    rw [hShared]
     exact ⟨w,hw,hLive,hEq,hFace'⟩
 
 

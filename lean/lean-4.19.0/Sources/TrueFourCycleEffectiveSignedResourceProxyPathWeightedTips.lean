@@ -41,7 +41,7 @@ theorem effective_proxy_accepted_weighted_roster
       apply Finset.sum_le_sum
       intro p _
       by_cases H : ok p.1 p.2
-      · simpa only [H,if_true] using hf p H
+      · simpa only [H,ite_true] using hf p H
       · simp [H]
     _ = K*(∑ p : (Fin k→effectivePhysicalSpoke g center)×effectivePhysicalSpoke g center,if ok p.1 p.2 then
           (∏ j : Fin k,effectiveWalkStep (fun _=>A) u p.1 j 0)*

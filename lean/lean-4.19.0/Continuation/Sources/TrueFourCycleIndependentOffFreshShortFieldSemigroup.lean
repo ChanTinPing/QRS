@@ -23,10 +23,10 @@ theorem off_fresh_short_local_field_integral_bound
   let f (i : I) (u : ℝ) := ∑ j,K u i j*(∑ m∈range M,(-u)^m*g m j)
   let B := ∑ m∈range M,S^m*(∑ j,|g m j|)
   have hContF (i : I) : Continuous (f i) := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro j _
     refine (hCont i j).mul ?_
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro m _
     fun_prop
   have hPt (u : ℝ) (hu : u∈Icc 0 S) : (∑ i,|f i u|)≤P*B := by
@@ -54,9 +54,9 @@ theorem off_fresh_short_local_field_integral_bound
         simp only [Finset.mul_sum]
   change (∑ i,|∫ u in (0:ℝ)..S,f i u|)≤_
   refine (Finset.sum_le_sum (fun i _=>intervalIntegral.abs_integral_le_integral_abs hS)).trans ?_
-  rw [←intervalIntegral.integral_finset_sum (fun i _=>(hContF i).abs.intervalIntegrable _ _)]
+  rw [←intervalIntegral.integral_finsetSum (fun i _=>(hContF i).abs.intervalIntegrable _ _)]
   refine (intervalIntegral.integral_mono_on hS
-    ((continuous_finset_sum _ (fun i _=>(hContF i).abs)).intervalIntegrable _ _)
+    ((continuous_finsetSum _ (fun i _=>(hContF i).abs)).intervalIntegrable _ _)
     (continuous_const.intervalIntegrable _ _) hPt).trans_eq ?_
   rw [intervalIntegral.integral_const,sub_zero,smul_eq_mul]
   ring

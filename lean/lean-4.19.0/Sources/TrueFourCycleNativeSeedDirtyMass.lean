@@ -28,7 +28,7 @@ theorem mixedClockMass_union_le {H : Type*} {X : H→Type*} [∀ h,MeasurableSpa
   refine Finset.sum_le_sum fun h hh => ?_
   rw [←mul_add]
   apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
-  letI := hν h
+  let := hν h
   have hA := measure_ne_top (ν h) (A h)
   have hB := measure_ne_top (ν h) (B h)
   rw [←ENNReal.toReal_add hA hB]
@@ -76,13 +76,13 @@ theorem eventually_native_seed_dirty_mass :
   let C (p : ↑all) (h : PrefixTrace steps) : Set (OfferType (os h)×Fin 2→ℝ) :=
     {x | traceGood good 0 g h ∧
       x∈nativeSeedSixOverflow n all (host g h) T p.val roots horizons}
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hν (h : PrefixTrace steps) : IsFiniteMeasure (ν h) := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance
   have hEq (p : ↑all) (h : PrefixTrace steps) : W p h = A h ∪ (B p h ∪ C p h) := by
     ext x
-    simp only [W,A,B,C,mem_setOf_eq,mem_union,mem_iUnion,nativeSeedSixDirty]
+    simp only [W,A,B,C,mem_ofPred_eq,mem_union,mem_iUnion,nativeSeedSixDirty]
     constructor
     · rintro ⟨hg,h|⟨j,hj,hm⟩|h⟩
       · exact Or.inl ⟨hg,h⟩
@@ -102,7 +102,7 @@ theorem eventually_native_seed_dirty_mass :
         simpa only [zero_add] using native_c4_trace_endpoint good h hK
       have hG := (hPhys _ hEnd.1.1.1 hEnd.1.2 (native_c4_wheels_restrict hEnd.1.1.2)).1
       simpa only [A,hK,true_and] using hR all (host g h) T hG (completeTriangleRoster_card n)
-    · simp [A,hK,Real.rpow_nonneg]
+    · simp [A,hK]
   have hAS : mixedClockMass Q ν A≤2*(n:ℝ)^(-20:ℝ) := by
     unfold mixedClockMass
     calc
@@ -121,7 +121,7 @@ theorem eventually_native_seed_dirty_mass :
     have hF : W p = (fun h => A h ∪ (B p h ∪ C p h)) := funext (hEq p)
     rw [hF]
     exact (mixedClockMass_union_le Q ν hν A (fun h => B p h ∪ C p h)).trans
-      (add_le_add_left (mixedClockMass_union_le Q ν hν (B p) (C p)) _)
+      (add_le_add_right (mixedClockMass_union_le Q ν hν (B p) (C p)) _)
   refine (Finset.sum_le_sum (fun p _ => hEach p)).trans ?_
   rw [Finset.sum_add_distrib,Finset.sum_add_distrib]
   have hB' : (∑ p,mixedClockMass Q ν (B p))≤41*(n:ℝ)^(-9/4:ℝ) := hMod T roots horizons

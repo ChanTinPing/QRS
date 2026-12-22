@@ -83,9 +83,9 @@ theorem effective_shared_spoke_fixed_length_signed
     have hE : E x y w = {z : ℝ×ℝ | z.1<t ∧ z.2<s}.indicator (fun z=>((-1:ℝ)^L*K)*term x y w z) := by
       funext z
       by_cases hz : z.1<t ∧ z.2<s
-      · exact (if_pos hz).trans (indicator_of_mem (show z∈{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
+      · exact (ite_eq_left hz).trans (indicator_of_mem (show z∈{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
           (fun z=>((-1:ℝ)^L*K)*term x y w z)).symm
-      · exact (if_neg hz).trans (indicator_of_not_mem (show z∉{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
+      · exact (ite_eq_right hz).trans (indicator_of_notMem (show z∉{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
           (fun z=>((-1:ℝ)^L*K)*term x y w z)).symm
     rw [hE]
     exact hi.indicator hCond
@@ -112,19 +112,19 @@ theorem effective_shared_spoke_fixed_length_signed
   have hSum (x : X) (y : Y) :
       (∑ w : I,∫ z,E x y w z ∂effectiveClock.prod effectiveClock) =
       ∫ z,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock :=
-    (integral_finset_sum univ (fun w _=>hI x y w)).symm
+    (integral_finsetSum univ (fun w _=>hI x y w)).symm
   have hSumX (y : Y) :
       (∑ x : X,∫ z,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock) =
       ∫ z,∑ x : X,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock :=
-    (integral_finset_sum univ (fun x _=>integrable_finset_sum univ (fun w _=>hI x y w))).symm
+    (integral_finsetSum univ (fun x _=>integrable_finsetSum univ (fun w _=>hI x y w))).symm
   simp_rw [hSum,hSumX]
-  rw [←integral_finset_sum univ
-    (fun y _=>integrable_finset_sum univ (fun x _=>integrable_finset_sum univ (fun w _=>hI x y w))),
+  rw [←integral_finsetSum univ
+    (fun y _=>integrable_finsetSum univ (fun x _=>integrable_finsetSum univ (fun w _=>hI x y w))),
     ←integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with z
   by_cases hz : z.1<t ∧ z.2<s
-  · simp only [E,hz,and_self,if_true]
+  · simp only [E,hz,and_self,ite_true]
     have hFac : (∑ y : Y,∑ x : X,∑ w : I, (-1:ℝ)^L*K*term x y w z) =
         ((-1:ℝ)^L*K)*(∑ y : Y,∑ x : X,∑ w : I,term x y w z) := by
       simp_rw [Finset.mul_sum]

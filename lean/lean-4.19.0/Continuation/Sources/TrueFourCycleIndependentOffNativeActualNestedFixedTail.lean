@@ -17,7 +17,7 @@ def offNativeActualNestedFixedRoster (N d l r k : ℕ) (G : Graph) : Finset Degr
   (degreeGateNativeMarkedSector N d l r k G).filter
     (fun z=>¬offShortTrueNonnested z.2.2 z.2.1.1 z.2.1.2)
 
-private def offNativeActualFixedDepthReady (L N i l r k D : ℕ) : Prop :=
+def offNativeActualFixedDepthReady (L N i l r k D : ℕ) : Prop :=
   ∀ d≥D+l+r+1,∀ (_base : Offer) (dial : ℝ),dial∈Icc (0:ℝ) 1 →
     guardedHostMean (physicalCompleteOffers N) (offShortReleaseGood N)
       (fun G=>∑ z∈degreeGateNativeMarkedSector N d l r k G,
@@ -65,10 +65,10 @@ theorem off_native_actual_nested_fixed_absolute_tail
     let d := offNativeActualNestedFixedDepth L N i l r k
     let A := offNativeActualNestedFixedRoster N d l r k G
     change Continuous (fun dial => offNativeRetainedDialScore N d G A (offShortReleaseActualGradient N base G) dial)
-    simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-      ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-        (off_native_retained_signed_dial_continuous N d G A
-          (offShortReleaseActualGradient N base G) 1))
+    simp only [offNativeRetainedDialScore,mul_div_assoc]
+    exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+      (off_native_retained_signed_dial_continuous N d G A
+        (offShortReleaseActualGradient N base G) 1)
   · filter_upwards [off_native_actual_fixed_marked_shape_moment L l r k hk,
       off_short_release_actual_gradient_bound,off_short_release_deep_guard_live_lower,
       off_short_release_actual_harmonic_grid,eventually_ge_atTop (12:ℕ)] with N hMom hGrad hLive hGrid hN
@@ -77,7 +77,7 @@ theorem off_native_actual_nested_fixed_absolute_tail
     have hReady : ∃ D,offNativeActualFixedDepthReady L N i l r k D := hMom i hi.le
     have hd : Classical.choose hReady+l+r+1≤d := by
       unfold d offNativeActualNestedFixedDepth
-      rw [dif_pos hReady]
+      rw [dite_eq_left hReady]
     have hWidth := Classical.choose_spec hReady d hd base dial hDial
     have hc : 0≤C N i := by unfold C offShortReleaseGradientBound bflSignedWeight; positivity
     let h := wheelCutDensity N (lowerCommonM₀ N) i

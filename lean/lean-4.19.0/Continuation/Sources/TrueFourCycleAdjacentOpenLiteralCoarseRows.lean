@@ -84,7 +84,7 @@ private theorem adjacent_native_open_row_words_bare
     unfold A effectivePhysicalLink at hNZ ⊢
     split at hNZ
     · rename_i hPos
-      rw [if_pos hPos]
+      rw [ite_eq_left hPos]
     · exact False.elim (hNZ rfl)
   have hPort (j : J) (i : Fin (L+1)) (hi : j.2.val.val.val i=e.val) : path j i=u := by
     apply Subtype.ext

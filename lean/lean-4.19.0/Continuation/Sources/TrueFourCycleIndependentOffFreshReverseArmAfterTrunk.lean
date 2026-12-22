@@ -18,7 +18,7 @@ theorem off_fresh_admit_anchored_arm_after_trunk
     (P : DegreeGateWord) (Y : List ℕ) (F : Finset ℕ)
     (hTrunk : degreeGateAllowedWord T e p P)
     (hEntry : degreeGateWordEnd e P=canonicalEdge a x)
-    (hPath : (x::(Y++[v])).Chain' (offFreshPhysicalLink G a))
+    (hPath : (x::(Y++[v])).IsChain (offFreshPhysicalLink G a))
     (hNB : offFreshNoBacktrack (x::(Y++[v])))
     (hEnter : offFreshEntranceAllowed (offFreshTotalFace a base) x
       (degreeGateWordLast p P) (Y++[v]))

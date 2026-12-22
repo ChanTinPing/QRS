@@ -37,7 +37,7 @@ theorem effective_signed_event_sum_mean {I X : Type*} [Fintype I] [MeasurableSpa
     (S : I→Set X) (hS : ∀ i,MeasurableSet (S i)) (a : I→ℝ) :
     (∫ x, ∑ i,a i*effectiveProbeEventWeight (S i) x ∂μ)=
       ∑ i,a i*(μ (S i)).toReal := by
-  rw [integral_finset_sum _ (fun i _=>(effective_event_weight_integrable μ (hS i)).const_mul _)]
+  rw [integral_finsetSum _ (fun i _=>(effective_event_weight_integrable μ (hS i)).const_mul _)]
   simp_rw [integral_const_mul,effective_event_weight_mean μ (hS _)]
 
 /-- Exact finite covariance expansion for the signed endpoint sums.
@@ -64,7 +64,7 @@ theorem effective_signed_event_covariance {I J X : Type*} [Fintype I] [Fintype J
     rw [←effective_event_weights_multiply]
     ring
   simp_rw [hPoint,effective_signed_event_sum_mean μ S hS,effective_signed_event_sum_mean μ T hT]
-  rw [integral_finset_sum _ (fun i _=>integrable_finset_sum _
+  rw [integral_finsetSum _ (fun i _=>integrable_finsetSum _
     (fun j _=>(effective_event_weight_integrable μ ((hS i).inter (hT j))).const_mul _))]
   simp_rw [effective_signed_event_sum_mean μ (fun j=>S _∩T j) (fun j=>(hS _).inter (hT j))]
   rw [sum_mul]

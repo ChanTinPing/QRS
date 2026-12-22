@@ -38,12 +38,12 @@ theorem actual_initial_extra_all_fresh_chart_factorial
       (β*(ENNReal.ofReal (1+2*D))^((Finset.univ \ paid).card)) *
         ((ENNReal.ofReal (paidWindowMass D 1))^m * (m.factorial : ℝ≥0∞)⁻¹) := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro box
   let J : Set (Fin m→ℝ) := {x | StrictMono x}
   have hJ : MeasurableSet J := by
     change MeasurableSet {x : Fin m→ℝ | StrictMono x}
-    simp only [StrictMono,setOf_forall]
+    simp only [StrictMono,ofPred_forall]
     apply MeasurableSet.iInter
     intro a
     apply MeasurableSet.iInter
@@ -53,9 +53,9 @@ theorem actual_initial_extra_all_fresh_chart_factorial
         (measurable_pi_apply a : Measurable (fun x : Fin m→ℝ=>x a)) (measurable_pi_apply b)
     · simp [h]
   have hB : MeasurableSet box := by
+    change MeasurableSet (J ∩ {x : Fin m → ℝ | ∀ j, x j ∈ Icc (0 : ℝ) 1})
     apply hJ.inter
-    change MeasurableSet {x : Fin m→ℝ | ∀ j,x j∈Icc (0:ℝ) 1}
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact MeasurableSet.iInter (fun j=>measurable_pi_apply j measurableSet_Icc)
   have h := actual_unequal_bank_gate_sections clockMeasure key box hB
     (fun i (t : Fin m→ℝ)=>freshCandidateConeMass (a i) (fuel i) (t (slot i)))
@@ -76,17 +76,17 @@ theorem actual_initial_extra_all_fresh_chart_factorial
       have hExtra : (1:ℝ≥0∞)≤A^skip.card * ∏ j∈skip,weightENN D (t j) := by
         rw [←Finset.prod_const,←Finset.prod_mul_distrib]
         simpa only [Finset.prod_const_one] using
-          (Finset.prod_le_prod' (s:=skip) (f:=fun _=>(1:ℝ≥0∞))
+          (Finset.prod_le_prod (s:=skip) (f:=fun _=>(1:ℝ≥0∞))
             (fun j _=>paid_weight_omitted_cost D hD.le (ht.2 j)))
       have hW : (∏ j∈skip,weightENN D (t j))*(∏ j∈paid,weightENN D (t j))=w t :=
         Finset.prod_sdiff (Finset.subset_univ _)
       calc
         _ ≤ β*∏ j∈paid,weightENN D (t j) := hPay t ht.2
         _ ≤ (β*∏ j∈paid,weightENN D (t j))*(A^skip.card*∏ j∈skip,weightENN D (t j)) := by
-          simpa only [mul_one] using mul_le_mul_left' hExtra (β*∏ j∈paid,weightENN D (t j))
+          simpa only [mul_one] using mul_le_mul_right hExtra (β*∏ j∈paid,weightENN D (t j))
         _ = _ := by rw [←hW]; ac_rfl
-    · rw [indicator_of_not_mem ht]
-      exact zero_le _
+    · rw [indicator_of_notMem ht]
+      exact zero_le
   refine (lintegral_mono hP).trans_eq ?_
   have hW : Measurable w := Finset.measurable_prod _ (fun j _=>
     (weightENN_measurable D).comp (measurable_pi_apply j))

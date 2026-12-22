@@ -29,17 +29,18 @@ set_option maxHeartbeats 2100000 in
 theorem effective_signed_propagator_difference_both (B : EffectiveEucEnd I) (W : ℝ→EffectiveEucEnd I)
     (hW : Continuous W) {C P δ a b : ℝ}
     (hC : 0≤C) (hCap : ∀ t,‖W t‖≤C) (hP : 0≤P) (hδ : 0≤δ) (hab : a≤b)
-    (hFix : ∀ t∈Set.Icc 0 (b-a),effectiveTwoMarginals (exp ℝ ((-t) • B)) P)
+    (hFix : ∀ t∈Set.Icc 0 (b-a),effectiveTwoMarginals (exp ((-t) • B)) P)
     (hErr : ∀ t∈Set.Icc a b,effectiveTwoMarginals (W t-B) δ)
     (hSmall : (P*δ)*(b-a)≤Real.log 2) :
     ∀ right : Bool,∀ t∈Set.Icc a b,
       effectiveTwoMarginals
-        (effectiveOrderedEvolution right a W t-exp ℝ ((-(t-a)) • B)) (2*P^2*δ*(t-a)) := by
+        (effectiveOrderedEvolution right a W t-exp ((-(t-a)) • B)) (2*P^2*δ*(t-a)) := by
   intro right t ht
-  let F := fun s : ℝ=>exp ℝ ((-s) • B)
+  let F := fun s : ℝ=>exp ((-s) • B)
   let R := fun s=>W s-B
   let E := effectiveOrderedEvolution right a W
   let K := fun s=>if right then E s*R s*F (t-s) else F (t-s)*R s*E s
+  let : NormedAlgebra ℚ (EffectiveEucEnd I) := NormedAlgebra.restrictScalars ℚ ℝ _
   have hF : Continuous F :=
     exp_continuous.comp ((continuous_neg : Continuous (fun s : ℝ=> -s)).smul continuous_const)
   have hR : Continuous R := hW.sub continuous_const
@@ -48,8 +49,10 @@ theorem effective_signed_propagator_difference_both (B : EffectiveEucEnd I) (W :
   have hF' : Continuous (fun s=>F (t-s)) := hF.comp (continuous_const.sub continuous_id)
   have hK : Continuous K := by
     cases right
-    · simpa only [K,Bool.false_eq_true,if_false] using (hF'.mul hR).mul hE
-    · simpa only [K,if_true] using (hE.mul hR).mul hF'
+    · change Continuous ((fun s : ℝ => F (t-s)) * R * E)
+      exact (hF'.mul hR).mul hE
+    · change Continuous (E * R * (fun s : ℝ => F (t-s)))
+      exact (hE.mul hR).mul hF'
   have hEntry (i j : I) : Continuous (fun s=>effectiveOperatorMatrix (K s) i j) :=
     (effectiveOpEntryCLM i j).continuous.comp hK
   have hE2 (s : ℝ) (hs : s∈Set.Icc a b) : effectiveTwoMarginals (E s) (2*P) := by
@@ -67,7 +70,7 @@ theorem effective_signed_propagator_difference_both (B : EffectiveEucEnd I) (W :
       · exact effective_signed_op_marginals_mul (E s*R s) (F (t-s)) (by positivity) hP
           (effective_signed_op_marginals_mul (E s) (R s) (by positivity) hδ (hE2 s hs') (hErr s hs')) hFs
     convert H using 1
-    cases right <;> simp only [if_true,Bool.false_eq_true,if_false] <;> ring
+    cases right <;> simp only [ite_true,Bool.false_eq_true,ite_false] <;> ring
   have hDiff (i j : I) :
       |effectiveOperatorMatrix (E t-F (t-a)) i j|=
         |∫ s in a..t,effectiveOperatorMatrix (K s) i j| := by
@@ -77,7 +80,7 @@ theorem effective_signed_propagator_difference_both (B : EffectiveEucEnd I) (W :
           effectiveOperatorMatrix (F (t-s))) i j else
           (effectiveOperatorMatrix (F (t-s))*effectiveOperatorMatrix (R s)*
             effectiveOperatorMatrix (E s)) i j)=effectiveOperatorMatrix (K s) i j := by
-      cases right <;> simp only [K,effective_operator_matrix_mul,if_true,Bool.false_eq_true,if_false]
+      cases right <;> simp only [K,effective_operator_matrix_mul,ite_true,Bool.false_eq_true,ite_false]
     change effectiveOperatorMatrix (E t) i j=effectiveOperatorMatrix (F (t-a)) i j-
       (∫ s in a..t,if right then (effectiveOperatorMatrix (E s)*effectiveOperatorMatrix (R s)*
         effectiveOperatorMatrix (F (t-s))) i j else

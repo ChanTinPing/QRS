@@ -30,7 +30,7 @@ theorem RootedBoundaryForest.ownerAt_agrees_of_parent_extension
       cases hE : F.parent e with
       | none => simp [RootedBoundaryForest.ownerAt,hc,hc',hE,←hp]
       | some p =>
-        simp only [RootedBoundaryForest.ownerAt,hc,hc',if_false,hE,←hp]
+        simp only [RootedBoundaryForest.ownerAt,hc,hc',ite_false,hE,←hp]
         exact ih p (F.older e he p hE).1
 
 theorem RootedBoundaryForest.nearestCore_agrees_of_parent_extension
@@ -73,13 +73,13 @@ theorem actual_first_birth_parent_unchanged_by_clean_extension
   rcases Finset.mem_union.mp heOrd with hBase|hBorn
   · have hsOld : old.resourceParent e=none := by
       unfold BirthLog.resourceParent
-      apply dif_neg
+      apply dite_eq_right
       rintro ⟨⟨i,b⟩,he⟩
       change old.bornEdge i b=e at he
       exact old.bornEdge_not_seed i b (he.symm ▸ hBase)
     have hsNew : new.resourceParent e=none := by
       unfold BirthLog.resourceParent
-      apply dif_neg
+      apply dite_eq_right
       rintro ⟨⟨i,b⟩,he⟩
       change new.bornEdge i b=e at he
       exact new.bornEdge_not_seed i b (he.symm ▸ hBase)

@@ -65,7 +65,7 @@ theorem directed_tail_two_profile_relative {x y ε : ℝ}
   rw [show x*y-1=(x-1)+(y-1)+(x-1)*(y-1) by ring]
   calc
     _ ≤ |x-1|+|y-1|+|(x-1)*(y-1)| :=
-      (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
     _ ≤ ε+ε+ε*ε := by
       rw [abs_mul]
       exact add_le_add (add_le_add hx hy) (mul_le_mul hx hy (abs_nonneg _) hε)

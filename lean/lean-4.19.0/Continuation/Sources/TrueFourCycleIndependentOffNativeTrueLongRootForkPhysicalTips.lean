@@ -27,16 +27,16 @@ theorem off_native_three_face_exact_third (q : Offer) (x s y : ℕ)
   rcases hE with hE|hE|hE
   · have h' : edge x s=edge q.a q.b := by rwa [edge_of_le ha.le]
     rcases edge_eq_iff.mp h' with h'|h' <;> obtain ⟨h₁,h₂⟩ := h' <;>
-      rw [degreeGateThird,if_pos hE] <;> omega
+      rw [degreeGateThird,ite_eq_left hE] <;> omega
   · have h' : edge x s=edge q.b q.c := by rwa [edge_of_le hb.le]
     have he₁ : edge x s≠(q.a,q.b) := by rw [hE]; intro hh; have := congrArg Prod.fst hh; omega
     rcases edge_eq_iff.mp h' with h'|h' <;> obtain ⟨h₁,h₂⟩ := h' <;>
-      rw [degreeGateThird,if_neg he₁,if_pos hE] <;> omega
+      rw [degreeGateThird,ite_eq_right he₁,ite_eq_left hE] <;> omega
   · have h' : edge x s=edge q.a q.c := by rwa [edge_of_le (ha.trans hb).le]
     have he₁ : edge x s≠(q.a,q.b) := by rw [hE]; intro hh; have := congrArg Prod.snd hh; omega
     have he₂ : edge x s≠(q.b,q.c) := by rw [hE]; intro hh; have := congrArg Prod.fst hh; omega
     rcases edge_eq_iff.mp h' with h'|h' <;> obtain ⟨h₁,h₂⟩ := h' <;>
-      rw [degreeGateThird,if_neg he₁,if_neg he₂] <;> omega
+      rw [degreeGateThird,ite_eq_right he₁,ite_eq_right he₂] <;> omega
 
 /-- Read birth labels without reordering root endpoints. The
 joined walk specifies exactly all new physical labels. -/

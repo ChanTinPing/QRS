@@ -55,7 +55,7 @@ theorem effective_proxy_signed_actual_long_production {a v : ℝ}
     effective_native_signed_tail_calibration ha haε hv hvε,
     eventually_ge_atTop (12:ℕ)] with n hIn hB hScale hLen hCal hn
   intro r g hg T Γ D K hK hPr law hLI hLawC hLaw U hU t S I F
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   have hDval : D=sharedBFLD n (lowerCommonSteps n) := by
     unfold D
     rw [lowerCommonD_matches_wheelDensity,wheel_completeMass_choose]

@@ -52,9 +52,9 @@ theorem effective_proxy_private_omitted_quotient (C : Catalog (E:=E) (T:=T))
     C.omit hit e q t=C.survive hit e t/(1-effectiveProxyPrivateHistory C hit t e q) := by
   by_cases hq : q∈C.offers e
   · rw [survive_eq_mul_omit C hit hq]
-    simp only [effectiveProxyPrivateHistory,hq,if_true] at hd ⊢
+    simp only [effectiveProxyPrivateHistory,hq,ite_true] at hd ⊢
     field_simp [hd]
-  · simp [effectiveProxyPrivateHistory,hq,Catalog.omit,Catalog.survive,erase_eq_of_not_mem]
+  · simp [effectiveProxyPrivateHistory,hq,Catalog.omit,Catalog.survive,erase_eq_of_notMem]
 
 #print axioms effective_proxy_private_history_deriv
 #print axioms effective_proxy_private_omitted_quotient

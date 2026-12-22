@@ -19,7 +19,7 @@ abbrev longExteriorAlphabet (seed : Finset Edge) := ↑seed × Fin 21 × Bool
 
 theorem long_exterior_alphabet_card (seed : Finset Edge) :
     Fintype.card (longExteriorAlphabet seed)=42*seed.card := by
-  simp [longExteriorAlphabet,Fintype.card_prod,Nat.mul_comm,Nat.mul_left_comm]
+  simp [longExteriorAlphabet,Fintype.card_prod,Nat.mul_comm]
 
 def longFixedExteriorData (seed : Finset Edge)
     (ban : Finset Offer) (F : LabelledPlane PhysicalShapeNode) (M : Finset Edge)
@@ -53,7 +53,7 @@ theorem actual_long_exterior_seam_has_fixed_decoded_data
       omega
   refine ⟨j,?_⟩
   unfold longFixedExteriorData
-  rw [dif_pos (show j.1.val∈g.toFinset from e.property)]
+  rw [dite_eq_left (show j.1.val∈g.toFinset from e.property)]
   change (decodedExteriorOldPrefix seed ban F.visibleBirthList.toFinset M (optionalTetraMark M k)).bind
     (fun v=>some (e,optionalTetraMark M k,v,tetraExteriorReadLength v.length j.2.2))=_
   rw [hk,hV]

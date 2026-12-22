@@ -18,14 +18,14 @@ private theorem strict_sorted_perm_unique (clock : Offer → ℝ) {A B : List Of
     (hP : A.Perm B) (ha : A.Pairwise (fun u v => clock u < clock v))
     (hb : B.Pairwise (fun u v => clock u < clock v)) : A = B := by
   let r (u v : Offer) : Prop := clock u < clock v ∨ u = v
-  letI : IsAntisymm Offer r := ⟨by
+  let : Std.Antisymm r := ⟨by
     intro u v huv hvu
     rcases huv with h | h
     · rcases hvu with h' | h'
       · exact (lt_asymm h h').elim
       · exact h'.symm
     · exact h⟩
-  exact List.eq_of_perm_of_sorted (r:=r) hP (ha.imp Or.inl) (hb.imp Or.inl)
+  exact List.Perm.eq_of_pairwise' (r:=r) (ha.imp Or.inl) (hb.imp Or.inl) hP
 
 theorem openedOrder_remove_internal (R : List Offer) (c c₀ : Offer → ℝ)
     (off : Offer → Bool) (hR : R.Nodup)
@@ -153,12 +153,9 @@ theorem actual_rim_restore_product {J : Type*} [Fintype J]
   dsimp only
   let ordinary := openedOrder (R.filter (fun u => !off u)) c₀ t
   by_cases h : ∀ e ∈ target, e ∈ (scan g ordinary).1
-  · rw [if_pos h,← safe_clock_product μ g c₀ ordinary t label]
+  · rw [ite_eq_left h,← safe_clock_product μ g c₀ ordinary t label]
     apply measure_congr
     filter_upwards [hTies] with x hx
-    apply propext
-    change (∀ e ∈ target, e ∈ (scan g (openedOrder R (c x) t)).1) ↔
-      ∀ j, x j ∈ safeClockSet g c₀ ordinary t (label j)
     have he := actual_rim_restore_clockwise R (c x) c₀ off target g hg hR hx (hOrd x) hTouch t
     dsimp only at he
     rw [he]
@@ -173,10 +170,9 @@ theorem actual_rim_restore_product {J : Type*} [Fintype J]
       subst T₀
       rw [hLabelClock]
       exact H j
-  · rw [if_neg h,← measure_empty (μ:=PriorityClockLaw.clockMeasure (I:=J) μ)]
+  · rw [ite_eq_right h,← measure_empty (μ:=PriorityClockLaw.clockMeasure (I:=J) μ)]
     apply measure_congr
     filter_upwards [hTies] with x hx
-    apply propext
     change (∀ e ∈ target, e ∈ (scan g (openedOrder R (c x) t)).1) ↔ False
     have he := actual_rim_restore_clockwise R (c x) c₀ off target g hg hR hx (hOrd x) hTouch t
     dsimp only at he

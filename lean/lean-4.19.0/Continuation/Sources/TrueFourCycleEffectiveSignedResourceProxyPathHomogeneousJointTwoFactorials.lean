@@ -25,9 +25,9 @@ theorem effective_proxy_homogeneous_joint_two_factorials
       (paidWindowMass D 1)^L*((k.factorial:ℝ)⁻¹*((L-k).factorial:ℝ)⁻¹) := by
   classical
   intro μ ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
-  letI : ∀ i,IsProbabilityMeasure (ν i) := fun _=>by unfold ν;infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
+  let : ∀ i,IsProbabilityMeasure (ν i) := fun _=>by unfold ν;infer_instance
   let W (m : Fin L→ℝ) := effectiveJointMarkWeight ν k l t s m
   let w (m : Fin L→ℝ) := ∏ j,weightENN D (m j)
   let Z := ENNReal.ofReal (paidWindowMass D 1)^L*
@@ -41,14 +41,14 @@ theorem effective_proxy_homogeneous_joint_two_factorials
       hCover (effectiveProxyHomogeneousLife D) m t s q₀ hq₀ (fun j=>hLower _ (hm j)) hq₁)
     by_cases H : EffectiveOrderedMarkPrefix m k t ∧
         EffectiveOrderedMarkPrefix (fun i=>m i.rev) l s
-    · simp only [if_pos H] at h ⊢
+    · simp only [ite_eq_left H] at h ⊢
       refine h.trans_eq ?_
       rw [ENNReal.ofReal_prod_of_nonneg (fun j _=>sq_nonneg _)]
       apply prod_congr rfl
       intro j _
       rw [effective_proxy_homogeneous_life_tail_sq_weight hD (hm j).1]
       rfl
-    · simpa only [if_neg H,ENNReal.ofReal_zero] using h
+    · simpa only [ite_eq_right H,ENNReal.ofReal_zero] using h
   have hInt := effective_proxy_joint_mark_weight_integrable k l μ ν t s
   have hF : ∀ᵐ m ∂Measure.pi μ,0≤q₀*W m :=
     Filter.Eventually.of_forall fun m=>mul_nonneg hq₀
@@ -68,7 +68,7 @@ theorem effective_proxy_homogeneous_joint_two_factorials
       · rename_i H
         have hAc : m∈A := ⟨H.1,effective_ordered_mark_prefix_mono (by omega) H.2⟩
         rw [indicator_of_mem hAc]
-      · exact zero_le _
+      · exact zero_le
     refine hG.trans ?_
     rw [lintegral_indicator hA]
     exact effective_proxy_weighted_disjoint_orders hk D t s hD

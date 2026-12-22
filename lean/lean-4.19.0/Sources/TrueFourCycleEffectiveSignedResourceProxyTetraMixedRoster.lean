@@ -2,6 +2,7 @@ module
 
 public import TrueFourCycleEffectiveSignedResourceProxyTetraMixedPhaseIntegral
 public import TrueFourCycleEffectiveSignedResourceProxyTetraGlobalConversion
+import TrueFourCycleEffectiveSignedResourceProxyPhaseChart
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -33,7 +34,7 @@ theorem effective_proxy_tetra_mixed_roster
     exact div_lt_div_of_pos_right (sub_lt_sub_right (Real.exp_lt_exp.mpr (by linarith)) 1)
       (by positivity)
   refine effective_proxy_tetra_global_mixed_integral hD hu hA _ ?_ ?_
-  · exact continuous_finset_sum _ fun x hx=>
+  · exact continuous_finsetSum _ fun x hx=>
       (hCont x hx).1.abs.add (((hCont x hx).2.2.mul (hCont x hx).2.1).abs)
   · intro s hs
     obtain ⟨v,hv,rfl⟩ := effective_proxy_phase_surj hD ⟨hs.1,hs.2.trans ht.2⟩

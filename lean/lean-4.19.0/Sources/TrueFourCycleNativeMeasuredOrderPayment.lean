@@ -50,7 +50,7 @@ theorem mixed_measured_pin_simplex_payment
   let K := ENNReal.ofReal (1+2*D)
   have hJ : MeasurableSet J := by
     change MeasurableSet {x : Fin m → ℝ | StrictMono x}
-    simp only [StrictMono,setOf_forall]
+    simp only [StrictMono,ofPred_forall]
     apply MeasurableSet.iInter
     intro a
     apply MeasurableSet.iInter
@@ -61,7 +61,7 @@ theorem mixed_measured_pin_simplex_payment
     · simp [h]
   have hU : MeasurableSet U := by
     change MeasurableSet {x : Fin m→ℝ | ∀ j,x j∈Icc (0:ℝ) 1}
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact MeasurableSet.iInter (fun j=>measurable_pi_apply j measurableSet_Icc)
   have hA : MeasurableSet A := split.symm.measurable (hJ.inter hU)
   have huv : Measurable u ∧ Measurable v := by
@@ -72,7 +72,7 @@ theorem mixed_measured_pin_simplex_payment
       apply Finset.measurable_prod
       intro j _
       by_cases h : j.val∈new
-      · simpa only [h,if_true] using (weightENN_measurable D).comp (measurable_pi_apply j)
+      · simpa only [h,ite_true,Function.comp_def] using (weightENN_measurable D).comp (measurable_pi_apply j)
       · simp [h]
   obtain ⟨hu,hv⟩ := huv
   have hP : MeasurePreserving split μ (μO.prod μF) :=
@@ -96,7 +96,7 @@ theorem mixed_measured_pin_simplex_payment
       rfl
     by_cases h : x∈J∩U
     · simp [Function.comp_apply,Set.indicator_of_mem h,Set.indicator_of_mem (heq.mpr h)]
-    · simp [Function.comp_apply,Set.indicator_of_not_mem h,Set.indicator_of_not_mem (fun hz=>h (heq.mp hz))]
+    · simp [Function.comp_apply,Set.indicator_of_notMem h,Set.indicator_of_notMem (fun hz=>h (heq.mp hz))]
   change (∫⁻ x,((A.indicator (fun z=>u z.1*v z.2)) ∘ split) x ∂μ)≤_
   rw [hInd]
   have hNext : ∀ x, (J∩U).indicator (fun x=>u (split x).1*v (split x).2) x ≤
@@ -107,7 +107,7 @@ theorem mixed_measured_pin_simplex_payment
       have hPay : (1:ℝ≥0∞)≤K^skip.card * ∏ j∈skip,weightENN D (x j) := by
         rw [←Finset.prod_const,←Finset.prod_mul_distrib]
         simpa only [Finset.prod_const_one] using
-          (Finset.prod_le_prod' (s:=skip) (f:=fun _=>(1:ℝ≥0∞))
+          (Finset.prod_le_prod (s:=skip) (f:=fun _=>(1:ℝ≥0∞))
             (fun j _=>paid_weight_omitted_cost D hD.le (h.2 j)))
       have h₀ : (∏ j : O,weightENN D ((split x).1 j)) = ∏ j∈old,weightENN D (x j) :=
         (Finset.prod_subtype old (fun _=>Iff.rfl) (fun i=>weightENN D (x i))).symm
@@ -133,11 +133,11 @@ theorem mixed_measured_pin_simplex_payment
       calc
         _ ≤ ((β₀*(∏ j∈old,weightENN D (x j))) * (β₁*(∏ j∈new,weightENN D (x j)))) *
             (K^skip.card * ∏ j∈skip,weightENN D (x j)) := by
-          simpa only [mul_one] using mul_le_mul_left' hPay
+          simpa only [mul_one] using mul_le_mul_right hPay
             ((β₀*(∏ j∈old,weightENN D (x j))) * (β₁*(∏ j∈new,weightENN D (x j))))
         _ = _ := by rw [←hSplit]; ac_rfl
-    · rw [Set.indicator_of_not_mem h]
-      exact zero_le _
+    · rw [Set.indicator_of_notMem h]
+      exact zero_le
   refine (lintegral_mono hNext).trans_eq ?_
   have hW : Measurable w := Finset.measurable_prod _ (fun j _=>
     (weightENN_measurable D).comp (measurable_pi_apply j))

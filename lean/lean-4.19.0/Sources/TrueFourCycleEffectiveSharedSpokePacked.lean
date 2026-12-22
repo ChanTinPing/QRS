@@ -55,11 +55,11 @@ theorem effective_interior_spoke_packed_integrand {L p q : ℕ} (h : p+1+(q+1)=L
   change a=marks ⟨p,by omega⟩ at ha
   change b=marks ⟨p+1,by omega⟩ at hb
   have hx' (i : Fin L) (hi : i.val<p) : effectiveCompleteMarkPrefix x i=marks i := by
-    rw [effectiveCompleteMarkPrefix,dif_pos hi]
+    rw [effectiveCompleteMarkPrefix,dite_eq_left hi]
     exact hx ⟨i.val,hi⟩
   have hy' (i : Fin L) (hi : i.val<q) :
       effectiveCompleteMarkPrefix y i=marks i.rev := by
-    rw [effectiveCompleteMarkPrefix,dif_pos hi]
+    rw [effectiveCompleteMarkPrefix,dite_eq_left hi]
     exact hy ⟨i.val,hi⟩
   have hOrdL := effective_window_prefix_congr _ _ hx' a t
   have hOrdR := effective_window_prefix_congr _ _ hy' b s
@@ -72,13 +72,13 @@ theorem effective_interior_spoke_packed_integrand {L p q : ℕ} (h : p+1+(q+1)=L
   have hidxp : (⟨p+1-1,by omega⟩ : Fin L)=⟨p,by omega⟩ := Fin.ext (by simp)
   have hcp : p+1-1=p := Nat.add_sub_cancel p 1
   have hcq : q+1-1=q := Nat.add_sub_cancel q 1
-  simp only [hcp,hcq,hidxp,←ha,←hb]
+  simp only [hcp,hcq,←ha,←hb]
   unfold effectiveSpokeCenter effectiveSpokeLeftArm effectiveSpokeRightArm
   simp only [hOrdL,hOrdR,hDeadL,hDeadR]
   by_cases ht : a<t <;> by_cases hs : b<s <;>
     by_cases hL : EffectiveOrderedMarkWindow marks p a t <;>
     by_cases hR : EffectiveOrderedMarkWindow (fun i=>marks i.rev) q b s <;>
-    simp only [ht,hs,hL,hR,and_true,and_false,false_and,true_and,if_true,if_false,zero_mul,mul_zero] <;> ring
+    simp only [ht,hs,hL,hR,and_true,and_false,ite_true,ite_false,zero_mul,mul_zero]; ring
 
 #print axioms effective_interior_spoke_packed_integrand
 end

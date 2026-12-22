@@ -40,15 +40,15 @@ theorem restore_timedBatch_replay_invoked
       · have hTail : timedBatch G c t L = timedBatch F c t L := ih (by
           intro p hp hp'
           exact h p (List.mem_cons_of_mem _ hp) (by
-            simp only [timedBatch,if_pos hv,hb,Bool.false_eq_true,if_false,Prod.fst]
+            simp only [timedBatch,ite_eq_left hv,hb,Bool.false_eq_true,ite_false]
             exact List.mem_cons_of_mem _ (List.mem_append_right _ hp')))
-        simp only [timedBatch,if_pos hv,hEq,hb,Bool.false_eq_true,if_false,hTail]
-      · simp only [timedBatch,if_pos hv,hEq,hb,if_true]
+        simp only [timedBatch,ite_eq_left hv,hEq,hb,Bool.false_eq_true,ite_false,hTail]
+      · simp only [timedBatch,ite_eq_left hv,hEq,hb,ite_true]
     · have hTail : timedBatch G c t L = timedBatch F c t L := ih (by
         intro p hp hp'
         apply h p (List.mem_cons_of_mem _ hp)
-        simpa only [timedBatch,if_neg hv] using hp')
-      simp only [timedBatch,if_neg hv,hTail]
+        simpa only [timedBatch,ite_eq_right hv] using hp')
+      simp only [timedBatch,ite_eq_right hv,hTail]
 
 /-- If the additional focus test is true on every call actually entered by the OFF tape,
     replaying it with that test changes neither the trace nor the bit. No assumption on skipped
@@ -60,7 +60,7 @@ theorem restore_forced_timed_eq_of_safe_trace
       ok (next o) (get o)=true) :
     restoreForcedTimed ok get catalog next j c t = timed get catalog next j c t := by
   induction j generalizing c t with
-  | zero => simp only [restoreForcedTimed,hRoot,if_true,timed]
+  | zero => simp only [restoreForcedTimed,hRoot,ite_true,timed]
   | succ j ih =>
     let F (o : O) (v : V) := timed get catalog next j (next o) v
     let G (o : O) (v : V) := restoreForcedTimed ok get catalog next j (next o) v
@@ -89,26 +89,26 @@ theorem restore_forced_timed_eq_of_safe_trace
               ok (next x) (get x)=true := by
             apply hSK p x
             cases hb : (F o v).2
-            · simp only [timedBatch,if_pos hv,hb,Bool.false_eq_true,if_false,Prod.fst]
+            · simp only [timedBatch,ite_eq_left hv,hb,Bool.false_eq_true,ite_false]
               exact List.mem_cons_of_mem _ (List.mem_append_left _ hx)
-            · simp only [timedBatch,if_pos hv,hb,if_true,Prod.fst]
+            · simp only [timedBatch,ite_eq_left hv,hb,ite_true]
               exact List.mem_cons_of_mem _ hx
           have hEq : G o v=F o v := ih (next o) v hRoot' hChild
           cases hb : (F o v).2
           · have hTail : timedBatch G c t K=timedBatch F c t K := ihK hK (by
               intro p x hx
               apply hSK p x
-              simp only [timedBatch,if_pos hv,hb,Bool.false_eq_true,if_false,Prod.fst]
+              simp only [timedBatch,ite_eq_left hv,hb,Bool.false_eq_true,ite_false]
               exact List.mem_cons_of_mem _ (List.mem_append_right _ hx))
-            simp only [timedBatch,if_pos hv,hEq,hb,Bool.false_eq_true,if_false,hTail]
-          · simp only [timedBatch,if_pos hv,hEq,hb,if_true]
+            simp only [timedBatch,ite_eq_left hv,hEq,hb,Bool.false_eq_true,ite_false,hTail]
+          · simp only [timedBatch,ite_eq_left hv,hEq,hb,ite_true]
         · have hTail : timedBatch G c t K=timedBatch F c t K := ihK hK (by
             intro p x hx
             apply hSK p x
-            simpa only [timedBatch,if_neg hv] using hx)
-          simp only [timedBatch,if_neg hv,hTail]
+            simpa only [timedBatch,ite_eq_right hv] using hx)
+          simp only [timedBatch,ite_eq_right hv,hTail]
     unfold restoreForcedTimed
-    rw [if_pos hRoot]
+    rw [ite_eq_left hRoot]
     change ((catalog c).map (Action.read c) ++ (timedBatch G c t L).1,(timedBatch G c t L).2) =
       ((catalog c).map (Action.read c) ++ (timedBatch F c t L).1,(timedBatch F c t L).2)
     rw [hBatch L hC hSS]

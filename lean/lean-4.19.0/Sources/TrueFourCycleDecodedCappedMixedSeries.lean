@@ -87,9 +87,9 @@ theorem decoded_capped_mixed_clock_series
     have hG : gate k h = true := by
       unfold gate
       rw [show dec k = some S from hDec]
-      simp only [k,hCard,if_pos,hg,hSub,decide_true,Bool.and_self]
+      simp only [k,hCard,ite_eq_left,hg,hSub,decide_true,Bool.and_self]
     refine ⟨k,?_⟩
-    rw [show packet k h = event k h from if_pos ⟨hG,hCost⟩]
+    rw [show packet k h = event k h from ite_eq_left ⟨hG,hCost⟩]
     exact he
   have hSup (k : Q) (h : H) (x : X h) (hx : x ∈ packet k h) : gate k h = true := by
     by_cases hc : gate k h = true ∧ (law h (event k h)).toReal ≤ cost k
@@ -98,9 +98,9 @@ theorem decoded_capped_mixed_clock_series
   have hBound (k : Q) (h : H) (_ : h ∈ prefixes.outcomes) (_ : gate k h = true) :
       (law h (packet k h)).toReal ≤ cost k := by
     by_cases hc : gate k h = true ∧ (law h (event k h)).toReal ≤ cost k
-    · rw [show packet k h = event k h from if_pos hc]
+    · rw [show packet k h = event k h from ite_eq_left hc]
       exact hc.2
-    · rw [show packet k h = ∅ from if_neg hc,measure_empty,ENNReal.toReal_zero]
+    · rw [show packet k h = ∅ from ite_eq_right hc,measure_empty,ENNReal.toReal_zero]
       dsimp [cost]
       positivity
   have hS (k : Q) : prob prefixes (gate k) ≤ π*p^(seed.card+q+2*(k.1.val+1)) := by

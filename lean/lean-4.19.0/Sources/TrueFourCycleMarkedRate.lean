@@ -50,7 +50,6 @@ theorem stamped_rate_polynomial
       push_cast
       rw [show (27^3:ℝ)*n*J*p^2 = (27^3:ℝ)*d*J by rw [hD]; ring]
       field_simp [hp.ne']
-      ring
     rw [hEq]
     have h := mul_le_mul hEtaSq (log_one_add_twice_le_three_log hd)
       (Real.log_nonneg (by linarith)) (by norm_num : (0:ℝ) ≤ 4)

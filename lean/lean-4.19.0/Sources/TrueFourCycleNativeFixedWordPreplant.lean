@@ -28,7 +28,7 @@ theorem registeredPortWord_ancestor_has_suffix
     · exact ⟨[],⟨[],rfl⟩,.root hSeed⟩
     · have hNone : L.resourceParent f=none := by
         unfold BirthLog.resourceParent
-        rw [dif_neg]
+        rw [dite_eq_right]
         rintro ⟨⟨i,b⟩,he⟩
         change L.bornEdge i b=f at he
         exact L.bornEdge_not_seed i b (he.symm ▸ hSeed)

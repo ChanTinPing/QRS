@@ -37,7 +37,7 @@ theorem off_native_distinct_mark_formal_endpoint_sets
   have hm' := m.ab
   have hn' := n.ab
   apply off_native_common_type_parents_unequal C m n hm hn hNe hType
-  simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,mem_insert,mem_singleton] at ha hb
+  simp only [offExposeEndpoints,degreeGateBirthParent,mem_insert,mem_singleton] at ha hb
   change (m.a,m.b)=(n.a,n.b)
   rcases ha with ha|ha <;> rcases hb with hb|hb
   · omega

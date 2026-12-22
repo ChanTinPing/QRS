@@ -10,7 +10,7 @@ noncomputable section
 
 theorem effective_unit_finset_prod {I : Type*} (S : Finset I) (f : I→ℝ)
     (h : ∀ i,f i∈Set.Icc (0:ℝ) 1) : (∏ i∈S,f i)∈Set.Icc (0:ℝ) 1 :=
-  ⟨prod_nonneg (fun i _=>(h i).1),prod_le_one (fun i _=>(h i).1) (fun i _=>(h i).2)⟩
+  ⟨prod_nonneg (fun i _=>(h i).1),prod_le_one₀ (fun i _=>(h i).1) (fun i _=>(h i).2)⟩
 
 theorem effective_unit_finset_prod_lipschitz {I : Type*} [DecidableEq I]
     (S : Finset I) (f g : I→ℝ) (hf : ∀ i,f i∈Set.Icc (0:ℝ) 1) (hg : ∀ i,g i∈Set.Icc (0:ℝ) 1) :
@@ -20,7 +20,7 @@ theorem effective_unit_finset_prod_lipschitz {I : Type*} [DecidableEq I]
   | insert a S ha ih =>
     rw [prod_insert ha,prod_insert ha,sum_insert ha]
     exact (effective_unit_product_lipschitz (hf a) (effective_unit_finset_prod S f hf)
-      (hg a) (effective_unit_finset_prod S g hg)).trans (add_le_add_left ih _)
+      (hg a) (effective_unit_finset_prod S g hg)).trans (add_le_add_right ih _)
 
 def effectiveConnectedReadMoment {I X : Type*} [Fintype I] [MeasurableSpace X]
     (P : Measure X) (F : I→X→ℝ) : ℝ :=
@@ -49,10 +49,10 @@ theorem effective_bounded_connected_moment_mismatch {I X : Type*}
     refine (effective_unit_read_mean_l1_bound P _ _ hIF hIG).trans ?_
     calc
       _ ≤ ∫ x,∑ i,|F i x-G i x|∂P :=
-        integral_mono (hIF.sub hIG).abs (integrable_finset_sum _ (fun i _=>((fI i).sub (gI i)).abs))
+        integral_mono (hIF.sub hIG).abs (integrable_finsetSum _ (fun i _=>((fI i).sub (gI i)).abs))
           (fun x=>effective_unit_finset_prod_lipschitz Finset.univ (fun i=>F i x) (fun i=>G i x)
             (fun i=>bF i x) (fun i=>bG i x))
-      _ = ∑ i,∫ x,|F i x-G i x|∂P := integral_finset_sum _ (fun i _=>((fI i).sub (gI i)).abs)
+      _ = ∑ i,∫ x,|F i x-G i x|∂P := integral_finsetSum _ (fun i _=>((fI i).sub (gI i)).abs)
       _ ≤ _ := sum_le_sum (fun i _=>hL i)
   have hProd : |(∏ i,∫ x,F i x∂P)-(∏ i,∫ x,G i x∂P)|≤∑ i,ε i := by
     refine (effective_unit_finset_prod_lipschitz Finset.univ (fun i=>∫ x,F i x∂P)

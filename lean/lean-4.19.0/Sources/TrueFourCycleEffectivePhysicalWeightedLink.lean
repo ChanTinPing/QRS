@@ -26,8 +26,7 @@ theorem effective_euclidean_matrix_entry {I : Type*} [Fintype I] [DecidableEq I]
   change (M *ᵥ WithLp.equiv 2 (I→ℝ) (EuclideanSpace.single j 1)) i = _
   suffices h : WithLp.equiv 2 (I→ℝ) (EuclideanSpace.single j 1)=Pi.single j (1:ℝ) by
     rw [h,Matrix.mulVec_single_one]; rfl
-  ext k
-  simp [EuclideanSpace.single_apply, Pi.single_apply]
+  exact PiLp.ofLp_single (β := fun _ : I => ℝ) 2 j 1
 
 theorem effective_euclidean_matrix_norm_of_vec {I : Type*} [Fintype I] [DecidableEq I]
     (M : Matrix I I ℝ) {d : ℝ} (hd : 0≤d)

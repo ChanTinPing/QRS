@@ -22,13 +22,13 @@ private theorem off_thin_empty_actual_cell_envelope
     |degreeGateNativeMarkedCoefficient N d G 1 dial z|≤
       (4*degreeGateModelQ h 1)*degreeGateForkMass h a b 0 1 := by
   let r := ENNReal.ofReal dial
-  letI : Fact (r≤1) := ⟨by unfold r; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
+  let : Fact (r≤1) := ⟨by unfold r; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
   have hr : r.toReal=dial := ENNReal.toReal_ofReal hDial.1
   have hA : D+a+1≤d := by omega
   have hB : D+b+1≤d := by omega
   have hK := degree_gate_native_sector_coefficient_bound N d D a b 0
     G 1 h H r (by norm_num) hh (by linarith) hA hB hCal z hz
-  simp only [hr,Nat.sub_zero,Nat.zero_add] at hK
+  simp only [hr,Nat.sub_zero] at hK
   have hp : H^(1+2*(a+b))≤2 :=
     (pow_le_pow_right₀ hH (show 1+2*(a+b)≤1+2*J by omega)).trans hEnv
   have hQ : 0≤degreeGateModelQ h 1 := by unfold degreeGateModelQ; positivity
@@ -87,7 +87,7 @@ theorem off_thin_empty_all_dial_sector_envelope (L : ℕ) :
     have hOne : H≤Real.exp δ := by unfold H; linarith [Real.add_one_le_exp δ]
     calc
       _ ≤ (Real.exp δ)^(1+2*J) := pow_le_pow_left₀ (by linarith) hOne _
-      _ = Real.exp (((1+2*J:ℕ):ℝ)*δ) := by rw [←Real.exp_nat_mul]
+      _ = Real.exp (((1+2*J:ℕ):ℝ)*δ) := by rw [←Real.exp_natCast_mul]
       _ ≤ Real.exp (2*((1+2*J:ℕ):ℝ)*δ) := by
         apply Real.exp_le_exp.mpr
         nlinarith only [hPos]
@@ -98,7 +98,7 @@ theorem off_thin_empty_all_dial_sector_envelope (L : ℕ) :
   refine ⟨D,?_⟩
   intro d hd G hg dial hdial a b hk z hz
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hdial.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hdial.2⟩
   have hCal : DegreeGatePhysicalRowCal N D G w h H := by
     intro τ hτ j hj e Z hZ t ht
     let K := degreeGateEdgeCatalog (liveProposals (physicalCompleteOffers N) G)
@@ -110,7 +110,7 @@ theorem off_thin_empty_all_dial_sector_envelope (L : ℕ) :
     calc
       _ ≤ ∏ q∈(K.offers e.val)\Z,
           (1-(K.gatedRegularHit (degreeGateFixedTypeClock τ w) j e.val q t).toReal) := by
-        apply Finset.prod_le_prod (fun _ _ => ENNReal.toReal_nonneg)
+        apply Finset.prod_le_prod₀ (fun _ _ => ENNReal.toReal_nonneg)
         intro q _
         rw [degree_gate_gated_branch_regular_factor K τ w]
         rw [ENNReal.toReal_mul]

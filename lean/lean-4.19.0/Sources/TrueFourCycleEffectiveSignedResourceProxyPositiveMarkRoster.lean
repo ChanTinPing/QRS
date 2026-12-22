@@ -26,11 +26,11 @@ theorem effective_proxy_positive_mark_roster {F : Type*} (s t : Finset ℕ)
   let f := fun x=>(∑ p∈s ×ˢ t,∑ f∈roster p,|mass x p f|)
   let g := fun x=>K*(Real.exp x*(∑ p∈s ×ˢ t,
     α^(p.1+p.2)*effectiveFactorialLengthWeight (U-x) (V-x) p))
-  have hf : Continuous f := continuous_finset_sum _ fun p hp=>
-    continuous_finset_sum _ fun f hf=>(hCont p hp f hf).abs
+  have hf : Continuous f := continuous_finsetSum _ fun p hp=>
+    continuous_finsetSum _ fun f hf=>(hCont p hp f hf).abs
   have hg : Continuous g := by
     unfold g
-    refine continuous_const.mul (Real.continuous_exp.mul (continuous_finset_sum _ fun p _=>?_))
+    refine continuous_const.mul (Real.continuous_exp.mul (continuous_finsetSum _ fun p _=>?_))
     unfold effectiveFactorialLengthWeight
     fun_prop
   have hfg (x : ℝ) (hx : x∈Icc 0 R) : f x≤g x := by
@@ -45,12 +45,12 @@ theorem effective_proxy_positive_mark_roster {F : Type*} (s t : Finset ℕ)
       exact sum_le_sum fun f _=>intervalIntegral.abs_integral_le_integral_abs hR
     _ = ∫ x in (0:ℝ)..R,f x := by
       unfold f
-      rw [intervalIntegral.integral_finset_sum]
+      rw [intervalIntegral.integral_finsetSum]
       · apply sum_congr rfl
         intro p hp
-        rw [intervalIntegral.integral_finset_sum]
+        rw [intervalIntegral.integral_finsetSum]
         exact fun f hf=>(hCont p hp f hf).abs.intervalIntegrable _ _
-      · exact fun p hp=>(continuous_finset_sum _ fun f hf=>(hCont p hp f hf).abs).intervalIntegrable _ _
+      · exact fun p hp=>(continuous_finsetSum _ fun f hf=>(hCont p hp f hf).abs).intervalIntegrable _ _
     _ ≤ ∫ x in (0:ℝ)..R,g x :=
       intervalIntegral.integral_mono_on hR (hf.intervalIntegrable _ _) (hg.intervalIntegrable _ _) hfg
     _ ≤ _ := by

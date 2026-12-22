@@ -54,20 +54,20 @@ theorem marker_guard_comes_from_actual_prefix
   | stop a => simp [stopAtMarkerGuard,run] at he
   | emit w p ih =>
     cases hw : guard pref w
-    · simp only [stopAtMarkerGuard,hw,Bool.false_eq_true,if_false,run] at he ⊢
+    · simp only [stopAtMarkerGuard,hw,Bool.false_eq_true,ite_false,run] at he ⊢
       obtain ⟨hpre,hg⟩ := ih (pref++[w]) he
       exact ⟨(List.prefix_cons_inj w).mpr hpre,
         by simpa only [List.append_assoc,List.singleton_append] using hg⟩
-    · simp only [stopAtMarkerGuard,hw,if_true,run,Sum.inr.injEq] at he ⊢
+    · simp only [stopAtMarkerGuard,hw,ite_true,run,Sum.inr.injEq] at he ⊢
       subst e
       exact ⟨⟨(p.run get).1,rfl⟩,by simpa using hw⟩
   | ask q w p ih =>
     cases hw : guard pref w
-    · simp only [stopAtMarkerGuard,hw,Bool.false_eq_true,if_false,run] at he ⊢
+    · simp only [stopAtMarkerGuard,hw,Bool.false_eq_true,ite_false,run] at he ⊢
       obtain ⟨hpre,hg⟩ := ih (get q) (pref++[w]) he
       exact ⟨(List.prefix_cons_inj w).mpr hpre,
         by simpa only [List.append_assoc,List.singleton_append] using hg⟩
-    · simp only [stopAtMarkerGuard,hw,if_true,run,Sum.inr.injEq] at he ⊢
+    · simp only [stopAtMarkerGuard,hw,ite_true,run,Sum.inr.injEq] at he ⊢
       subst e
       exact ⟨⟨((p (get q)).run get).1,rfl⟩,by simpa using hw⟩
 

@@ -42,7 +42,7 @@ theorem off_native_shared_unequal_forced_clock_sum (J : ℕ) (x : ℝ) (hx : 0�
       intro u hu
       have hU : (u:ℝ)≤J := by exact_mod_cast (Nat.le_of_lt_succ (mem_range.mp hu))
       have hp : 0≤8*((2*x)^u/(u.factorial:ℝ)) := by positivity
-      exact (mul_le_mul_of_nonneg_right (add_le_add_right hU 1) hp).trans_eq (by ring)
+      exact (mul_le_mul_of_nonneg_right (add_le_add_left hU 1) hp).trans_eq (by ring)
     _ = _ * (∑ u∈range (J+1),(2*x)^u/(u.factorial:ℝ)) := by rw [Finset.mul_sum]
     _ ≤ _ := mul_le_mul_of_nonneg_left (Real.sum_le_exp_of_nonneg (by positivity) _) (by positivity)
 

@@ -101,7 +101,7 @@ theorem off_long_root_actual_count_schedule (r : ℕ) :
   change p*(ξ+4*((t.1+t.2+1:ℕ):ℝ)^2/h)≤(ξ+4*((J':ℝ)+3)^2*δ)*p
   calc
     _ ≤ p*(ξ+4*((J':ℝ)+3)^2*δ) :=
-      mul_le_mul_of_nonneg_left (add_le_add_left hGeom ξ) hp.le
+      mul_le_mul_of_nonneg_left (add_le_add_right hGeom ξ) hp.le
     _ = _ := mul_comm _ _
 
 end

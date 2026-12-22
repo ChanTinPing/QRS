@@ -72,7 +72,7 @@ theorem off_thin_joined_interior_footprint
       · rw [←hA,←hK]
         ext i
         simp only [Finset.mem_union,List.mem_toFinset,List.mem_append,
-          List.mem_cons,List.mem_reverse,List.mem_singleton]
+          List.mem_cons,List.mem_reverse]
         tauto
 
 /-- The full native loss of one forces equality in each intermediate
@@ -96,9 +96,9 @@ theorem off_thin_link_trace_actual_edges
     (N : ℕ) (G : Graph) (x s : ℕ) (L : List ℕ) (W : DegreeGateWord) (p : Option Offer)
     (hTrace : OffShortAliasRimTrace x s L W)
     (hAllowed : degreeGateAllowedWord (liveProposals (physicalCompleteOffers N) G) (edge x s) p W) :
-    (s::L).Chain' (OffThinPhysicalLink G x) := by
+    (s::L).IsChain (OffThinPhysicalLink G x) := by
   induction L generalizing s W p with
-  | nil => exact List.chain'_singleton _
+  | nil => exact List.isChain_singleton _
   | cons v L ih =>
     cases W with
     | nil => simp [OffShortAliasRimTrace] at hTrace
@@ -112,28 +112,28 @@ theorem off_thin_link_trace_actual_edges
       have hRim : edge s v∈τ.edges := mem_faceEdges.mp
         (edge_mem_faceEdges_iff.mpr ⟨hXs.2.1,hXv.2.1,hsv⟩)
       have hE := eligible_iff_edges.mp (Finset.mem_filter.mp hLive).2
-      exact List.chain'_cons.mpr ⟨⟨hXs.2.2,hXv.2.2,hsv,
+      exact List.isChain_cons_cons.mpr ⟨⟨hXs.2.2,hXv.2.2,hsv,
         List.mem_toFinset.mpr (hE _ hStart),List.mem_toFinset.mpr (hE _ hOut),
         List.mem_toFinset.mpr (hE _ hRim)⟩,ih v W (some τ) hTrace hNext⟩
 
 theorem off_thin_link_join_actual_edges
     (G : Graph) (x s t y : ℕ) (L R : List ℕ)
     (hL : (s::L).getLast?=some y) (hR : (t::R).getLast?=some y)
-    (hEdgesL : (s::L).Chain' (OffThinPhysicalLink G x))
-    (hEdgesR : (t::R).Chain' (OffThinPhysicalLink G x)) :
-    ((s::L).dropLast++(t::R).reverse).Chain' (OffThinPhysicalLink G x) := by
+    (hEdgesL : (s::L).IsChain (OffThinPhysicalLink G x))
+    (hEdgesR : (t::R).IsChain (OffThinPhysicalLink G x)) :
+    ((s::L).dropLast++(t::R).reverse).IsChain (OffThinPhysicalLink G x) := by
   have hL' : (s::L).dropLast++[y]=s::L := List.dropLast_append_getLast? _ (by simp [hL])
   have hR' : (t::R).dropLast++[y]=t::R := List.dropLast_append_getLast? _ (by simp [hR])
   have hRevEq : (t::R).reverse=[y]++(t::R).dropLast.reverse := by
     calc
       _ = ((t::R).dropLast++[y]).reverse := congrArg List.reverse hR'.symm
       _ = _ := by simp
-  have hFlip : (t::R).Chain' (flip (OffThinPhysicalLink G x)) :=
+  have hFlip : (t::R).IsChain (flip (OffThinPhysicalLink G x)) :=
     hEdgesR.imp (fun a b hh=>off_thin_physical_link_symm G x a b hh)
-  have hRev := List.chain'_reverse.mpr hFlip
+  have hRev := List.isChain_reverse.mpr hFlip
   rw [hRevEq] at hRev ⊢
   rw [←List.append_assoc]
-  exact List.Chain'.append_overlap (hL'.symm ▸ hEdgesL) hRev (by simp)
+  exact List.IsChain.append_overlap (hL'.symm ▸ hEdgesL) hRev (by simp)
 
 /-- Once the exact native footprint loss has forced an injective
 interior, these are precisely the simple-endpoint list masks. -/
@@ -225,7 +225,7 @@ theorem off_thin_native_words_read_masked_tape
       (s::L).dropLast++(t::R).reverse=(s::I)++[t] ∧
       B.card=2+P.length ∧
       let U := (s::I)++[t]
-      U.Chain' (OffThinPhysicalLink G x) ∧
+      U.IsChain (OffThinPhysicalLink G x) ∧
       (∀ (i j : ℕ) (hi : i<U.length) (hj : j<U.length), i<j →
         ¬(i=0 ∧ j=I.length+1) → U[i]≠U[j]) ∧
       (∀ (j : ℕ) (hj : j<U.length), 0<j → j<I.length+1 → U[j]∉B) := by

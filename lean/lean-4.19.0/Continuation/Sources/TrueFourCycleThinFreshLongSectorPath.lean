@@ -29,7 +29,7 @@ private theorem off_thin_zero_fresh_original_tag_at
     (longInjectiveCommonCount z) G base z hNative
   unfold offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos hNative,off_thin_native_selected_sector_at_coordinates N d a b 0 (a+b+1) G base z hZ hNative]
+  rw [dite_eq_left hNative,off_thin_native_selected_sector_at_coordinates N d a b 0 (a+b+1) G base z hZ hNative]
   change M.sector M.third (longInjectiveCommonCount z) (offThinRectangleCutoff L z)=.returnLong ↔
     M.sector M.third (longInjectiveCommonCount z) (a+b+1)=.returnShort ∧ (L<a ∨ L<b)
   rw [off_thin_native_mark_sector_readout M hS L,off_thin_native_mark_sector_readout_at M hS (a+b+1),
@@ -111,12 +111,12 @@ theorem off_thin_actual_fresh_long_host_split
     apply congrArg (fun tag : DegreeGateHostMarkedObject→Bool=>offThinNativeSignedSector N d G base tag true)
     funext z
     apply Bool.eq_iff_iff.mpr
-    simp only [decide_eq_true_eq,P,if_true,J]
+    simp only [decide_eq_true_eq,P,ite_true,J]
   · unfold offThinEmptyFreshLongScore
     apply congrArg (fun tag : DegreeGateHostMarkedObject→Bool=>offThinNativeSignedSector N d G base tag true)
     funext z
     apply Bool.eq_iff_iff.mpr
-    simp only [decide_eq_true_eq,P,Bool.false_eq_true,if_false,J]
+    simp only [decide_eq_true_eq,P,Bool.false_eq_true,ite_false,J]
 
 theorem off_thin_actual_fresh_long_abs_annealed (r : ℕ) (base : Offer) :
     ∃ L₀ : ℕ,∀ L≥L₀,∃ (D : ℕ→ℕ→ℕ) (B : ℕ→ℕ→ℝ),

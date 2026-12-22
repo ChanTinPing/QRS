@@ -41,7 +41,7 @@ theorem effective_proxy_signed_neutral_rebase_common_row {E T : Type*} [Fintype 
       |∑ q∈row e,F e q|+(b*δ)*(∑ q∈row e,|C e q|) := by
     simp_rw [hDecomp]
     rw [sum_add_distrib]
-    refine (abs_add_le _ _).trans (add_le_add_left ((abs_sum_le_sum_abs _ _).trans ?_) _)
+    refine (abs_add_le _ _).trans (add_le_add_right ((abs_sum_le_sum_abs _ _).trans ?_) _)
     rw [mul_sum]
     exact sum_le_sum fun q hq=>hTerm e q hq
   calc
@@ -53,7 +53,6 @@ theorem effective_proxy_signed_neutral_rebase_common_row {E T : Type*} [Fintype 
       unfold b
       rw [show 2*u=u+u by ring,Real.exp_add]
       field_simp [hD.ne']
-      ring
     _ ≤ _ := by
       have H := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hPhase hK) (Real.exp_nonneg u)
       nlinarith only [H]

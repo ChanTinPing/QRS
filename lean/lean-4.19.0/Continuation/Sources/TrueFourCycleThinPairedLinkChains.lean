@@ -42,14 +42,14 @@ theorem off_thin_no_two_step_reverse {I : Type*} {U : List I}
 old parent only concerns the first step of the arm. -/
 theorem off_thin_link_chain_of_tape
     (G : Graph) (x s : ℕ) (p : Option ℕ) (R : List ℕ)
-    (hLink : (s::R).Chain' (OffThinPhysicalLink G x))
+    (hLink : (s::R).IsChain (OffThinPhysicalLink G x))
     (hFirst : ∀ y∈R.head?,some y≠p)
     (hTwo : OffThinNoTwoStepReturn (s::R)) :
     OffThinLinkChain G x s p R := by
   induction R generalizing s p with
   | nil => trivial
   | cons y R ih =>
-    obtain ⟨⟨hxs,hxy,hsy,hs,hy,hsyE⟩,hTail⟩ := List.chain'_cons.mp hLink
+    obtain ⟨⟨hxs,hxy,hsy,hs,hy,hsyE⟩,hTail⟩ := List.isChain_cons_cons.mp hLink
     refine ⟨hxs,hxy,hsy,hFirst y (by simp),hs,hy,hsyE,?_⟩
     apply ih y (some s) hTail
     · intro z hz he
@@ -93,7 +93,7 @@ theorem off_thin_link_chains_of_join
     (hEndR : (t::R).getLast?=some y)
     (hJoin : U=(s::L).dropLast++(t::R).reverse)
     (hU : 2<U.length)
-    (hEdges : U.Chain' (OffThinPhysicalLink G x))
+    (hEdges : U.IsChain (OffThinPhysicalLink G x))
     (hTwo : OffThinNoTwoStepReturn U)
     (hp : ∀ z∈p,z∈B) (hq : ∀ z∈q,z∈B)
     (hBan : ∀ (j : ℕ) (hj : j<U.length), 0<j → j+1<U.length → U[j]∉B) :
@@ -113,9 +113,9 @@ theorem off_thin_link_chains_of_join
     refine ⟨(s::L).dropLast.reverse,?_⟩
     rw [hJoin,List.reverse_append,List.reverse_reverse]
   have hLinkL := hEdges.prefix hLeft
-  have hFlip : U.Chain' (flip (OffThinPhysicalLink G x)) :=
+  have hFlip : U.IsChain (flip (OffThinPhysicalLink G x)) :=
     hEdges.imp (fun a b hh=>off_thin_physical_link_symm G x a b hh)
-  have hLinkR := (List.chain'_reverse.mpr hFlip).prefix hRight
+  have hLinkR := (List.isChain_reverse.mpr hFlip).prefix hRight
   have hBanR (j : ℕ) (hj : j<U.reverse.length) (hpos : 0<j)
       (hj' : j+1<U.reverse.length) : U.reverse[j]∉B := by
     simp only [List.length_reverse] at hj hj'

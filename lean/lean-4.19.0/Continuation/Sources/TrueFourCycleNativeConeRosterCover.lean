@@ -109,7 +109,7 @@ theorem native_owned_open_error_invalid (n : ℕ) (T : Offer)
         Eligible (host (physicalCompleteGraph n) h) T ∧
         (OwnedMarkedCore.cone v L xs).valid T (host (physicalCompleteGraph n) h) (roots 0).val) :=
       fun hGood => hBad hGood.2.2
-    rw [if_neg hTriple,sub_zero,abs_zero]
+    rw [ite_eq_right hTriple,sub_zero,abs_zero]
 
 set_option maxHeartbeats 28000000 in
 theorem eventually_native_owned_open_roster_annealed (W : ℝ) :

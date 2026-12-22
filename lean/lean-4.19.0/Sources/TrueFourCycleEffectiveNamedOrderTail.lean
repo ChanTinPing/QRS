@@ -2,6 +2,7 @@ module
 
 public import TrueFourCycleEffectivePathFactorOrdered
 public import BookJointSurvivalCombineChecks
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -13,7 +14,7 @@ noncomputable section
 ranking chamber. This exact factorial pays long effective paths
 before any sum over possible omitted gate positions. -/
 theorem effective_named_prefix_factorial_bound {L d : ℕ} (hd : d≤L)
-    (ν : Measure ℝ) [IsProbabilityMeasure ν] [NoAtoms ν] (t : ℝ) :
+    (ν : Measure ℝ) [IsProbabilityMeasure ν] [NullSingletonClass ν] (t : ℝ) :
     (PriorityClockLaw.clockMeasure ν) {m : Fin L→ℝ | EffectiveOrderedMarkPrefix m d t}
       ≤ (d.factorial:ℝ≥0∞)⁻¹ := by
   let e : Fin d ↪ Fin L :=

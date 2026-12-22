@@ -21,7 +21,7 @@ theorem higher_off_anchor_before_extra_has_home {m : ℕ} (L : BirthLog m)
     higherOffBirthAnchor L e=higherOffBirthAnchor L (pivotResource L i) := by
   generalize hR : L.resourceRank e = r
   induction r using Nat.strong_induction_on generalizing e with
-  | h r ih =>
+  | ind r ih =>
     rcases ordinary_is_seed_or_birth L he with hSeed|⟨j,b,rfl⟩
     · have hEnd : L.label i∈L.initial := by
         rcases hX with h|h <;> rw [h]

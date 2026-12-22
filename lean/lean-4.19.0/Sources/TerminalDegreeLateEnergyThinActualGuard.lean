@@ -82,7 +82,7 @@ theorem native_actual_terminal_degree_energy_thin_from_predictor (base : Offer)
       (fun r=>decide ((n:ℝ)^(3/2+lateDegreeThinDelta)<nativeActualTerminalEnergy n r))) atTop (𝓝 0) := by
   apply native_actual_terminal_degree_energy_portable_limit (a:=lateDegreeThinA) (η:=lateDegreeThinEta)
     (δ:=lateDegreeThinDelta) _ _ _ _ _ lateDegreeThinJ lateDegreeThinK _ _ _ base _ hPred
-  all_goals try norm_num [lateDegreeThinM,lateDegreeThinEta,lateDegreeThinGamma,lateDegreeThinA,lateDegreeThinDelta]
+  all_goals norm_num [lateDegreeThinM,lateDegreeThinEta,lateDegreeThinGamma,lateDegreeThinA,lateDegreeThinDelta]
   have h := (((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<1)).comp
     (tendsto_natCast_atTop_atTop (R:=ℝ))).const_mul (4:ℝ))
   rw [mul_zero] at h

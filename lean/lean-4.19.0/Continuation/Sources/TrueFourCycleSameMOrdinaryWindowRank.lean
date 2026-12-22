@@ -95,11 +95,11 @@ theorem ordinary_finite_prob_union_of_imp {X : Type*} (Q : OutcomeLaw X) (A B C 
   apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg x hx)
   cases hA : A x with
   | false =>
-    cases hB : B x <;> cases hC : C x <;> simp [hA,hB,hC,bit]
+    cases hB : B x <;> cases hC : C x <;> simp [bit]
   | true =>
     rcases h x hA with hB|hC
-    · cases hC : C x <;> simp [hA,hB,hC,bit]
-    · cases hB : B x <;> simp [hA,hB,hC,bit]
+    · cases hC : C x <;> simp [hB,bit]
+    · cases hB : B x <;> simp [hC,bit]
 
 /-- At a genuine earlier accepted index A, only its initial lower tail
 is required. Drift and jump premises are asked strictly for i≥A. -/
@@ -130,12 +130,12 @@ theorem ordinary_original_rank_window_tail (T : Finset Offer) (active : ℕ→Gr
   have hDrift (i : ℕ) (S : Graph) (hi : active i S) (hS : (liveProposals T S).Nonempty) :
       -C i S≤ordinaryLiveMean T delta i S := by
     by_cases hd : A ≤ i
-    · simpa only [C,if_pos hd,ordinaryLiveMean,delta,ordinaryWindowJump] using hD i S hd hi hS
+    · simpa only [C,ite_eq_left hd,ordinaryLiveMean,delta,ordinaryWindowJump] using hD i S hd hi hS
     · simp [C,hd,ordinaryLiveMean,delta,ordinaryWindowJump]
   have hJump (i : ℕ) (S : Graph) (hi : active i S) (t : Offer) (ht : t∈liveProposals T S) :
       (delta i S t)^2≤B i := by
     by_cases hd : A ≤ i
-    · simpa only [B,delta,ordinaryWindowJump,if_pos hd] using hJ i S hd hi t ht
+    · simpa only [B,delta,ordinaryWindowJump,ite_eq_left hd] using hJ i S hd hi t ht
     · simp [B,delta,ordinaryWindowJump,hd]
   let Y (r : Fin m ≃ OfferType T.toList) :=
     let w := acceptedTrace H (f r)
@@ -161,7 +161,7 @@ theorem ordinary_original_rank_window_tail (T : Finset Offer) (active : ℕ→Gr
       linarith only [hStep,hY'.2,le_of_not_gt hz]
   change prob (rankOutcomeLaw e) Y≤prob (rankOutcomeLaw e) Z+_
   exact (ordinary_finite_prob_union_of_imp (rankOutcomeLaw e) Y Z K hImp).trans
-    (add_le_add_left (ordinary_actual_stopped_raw_rank_lower_tail T active delta C H G hG hC B hB hDrift hJump e hu) _)
+    (add_le_add_right (ordinary_actual_stopped_raw_rank_lower_tail T active delta C H G hG hC B hB hDrift hJump e hu) _)
 
 #print axioms ordinary_actual_stopped_raw_rank_lower_tail
 #print axioms ordinary_original_rank_window_tail

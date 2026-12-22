@@ -34,7 +34,7 @@ theorem degree_gate_hit_time_norm (T : Finset Offer) (s : ℝ) (hs : 0≤s)
   rw [←hE]
   refine (degree_gate_frobenius_integral A s hs G hG).trans ?_
   have hSum : Continuous (fun t=>∑ a∈A,(G a t)^2) :=
-    continuous_finset_sum _ (fun a ha=>(hG a ha).pow 2)
+    continuous_finsetSum _ (fun a ha=>(hG a ha).pow 2)
   have hInt := integral_mono_on (μ:=volume) hs (hSum.intervalIntegrable 0 s) (show IntervalIntegrable (fun _ : ℝ=>B) volume 0 s from continuous_const.intervalIntegrable _ _)
     (fun t ht=>by rw [hI]; exact hB t ht)
   refine (mul_le_mul_of_nonneg_left hInt hs).trans_eq ?_

@@ -46,7 +46,6 @@ theorem restore_forecast_relative_to_cut (n : ℕ) (hn : 12≤n)
     rw [restore_nominal_center_sqrt n (by omega),mul_one,hy,
       Real.sqrt_mul hw.le,hY]
     field_simp [hS,(Real.sqrt_pos.mpr (show 0<1+x by linarith)).ne',hp.ne']
-    ac_rfl
   have hT : 1≤Real.sqrt (1+x) := (Real.le_sqrt (by norm_num) (by linarith)).mpr (by linarith)
   have hU : Real.sqrt (1+x)≤1+x := by
     have hAux : 1+x≤(1+x)^2 := by nlinarith only [hx.le,sq_nonneg x]
@@ -71,7 +70,7 @@ theorem restore_forecast_relative_to_cut (n : ℕ) (hn : 12≤n)
   refine ⟨div_nonneg hC hq.le,?_⟩
   change |c/q-p|≤(2*r+x)*p
   rw [show c/q-p=(c/q-θ/q)+(θ/q-p) by ring]
-  exact (abs_add _ _).trans ((add_le_add hDev hOff).trans_eq (by ring))
+  exact (abs_add_le _ _).trans ((add_le_add hDev hOff).trans_eq (by ring))
 
 end
 end JSP960.TrueFourCycle

@@ -53,14 +53,14 @@ theorem effective_shared_spoke_fixed_path_convolution {I : Type*} {p q : ℕ}
   rw [hL',hR',hL,hR,effectiveSpokeCenter]
   simp only [ν,P,h0,h1,hm,hRL,hRR]
   by_cases hab : a<t ∧ b<s
-  · rw [if_pos hab,if_pos hab]
+  · rw [ite_eq_left hab,ite_eq_left hab]
     rw [effective_uniform_arm_eq_ordered_convolution _ (effective_lifetime_walk_weight_measurable m r u x)
         (effective_lifetime_walk_weight_abs m r u x) ha.1.le hab.1.le ht,
       effective_uniform_arm_eq_ordered_convolution _ (effective_lifetime_walk_weight_measurable m r v y)
         (effective_lifetime_walk_weight_abs m r v y) hb.1.le hab.2.le hs]
     unfold effectiveLifetimeCentral effectivePathSpokeCov
     ring
-  · simp only [if_neg hab,zero_mul]
+  · simp only [ite_eq_right hab,zero_mul]
 
 #print axioms effective_shared_spoke_fixed_path_convolution
 end

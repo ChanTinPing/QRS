@@ -57,7 +57,7 @@ theorem effective_proxy_signed_short_long_independent_norm
       refine sum_le_sum fun x _ => sum_le_sum fun y _ => ?_
       rw [hEq]
       have H := (abs_sub (A v x y+B v x y) (C v x y)).trans
-        (add_le_add_right (abs_add_le (A v x y) (B v x y)) _)
+        (add_le_add_left (abs_add_le (A v x y) (B v x y)) _)
       have hM : 0 ≤ M v x y :=
         mul_nonneg hD.le (effective_physical_link_nonneg g v hD.le x y)
       exact (mul_le_mul_of_nonneg_left H hM).trans_eq (by ring)

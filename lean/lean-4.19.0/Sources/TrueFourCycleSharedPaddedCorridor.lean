@@ -76,6 +76,7 @@ theorem eventually_shared_c4_padded_corridor (δ : ℕ → ℝ) {u : ℝ} (hu : 
     have pu : p ≤ 2*(n:ℝ)^(-(1/2-sharedCutEta)) := by
       rw [show -(1/2-sharedCutEta) = sharedCutEta-(1/2) by ring,
         Real.rpow_sub hn0]
+      change p ≤ _ at pHi
       simpa only [div_eq_mul_inv,mul_assoc] using pHi
     apply pu.trans
     have hpN' : 2*(n:ℝ)^(-(1/2-sharedCutEta)) < Real.exp (-1) := by simpa using hPN
@@ -95,7 +96,7 @@ theorem eventually_shared_c4_padded_corridor (δ : ℕ → ℝ) {u : ℝ} (hu : 
     exact heProd.trans (le_add_of_nonneg_right (by positivity))
   refine ⟨he1.trans (hξτ.trans (min_le_left ..)),hDBN.trans hD,?_⟩
   change (n:ℝ)*(p*Real.exp ξ)^2 ≤ (11/10:ℝ)*(n*p^2)
-  rw [mul_pow,← mul_assoc,← Real.exp_nat_mul]
+  rw [mul_pow,← mul_assoc,← Real.exp_natCast_mul]
   have htime : (2:ℝ)*ξ ≤ Real.log (11/10:ℝ) := by
     linarith [hξτ.trans (min_le_right (1:ℝ) (Real.log (11/10:ℝ)/2))]
   have hExp := Real.exp_le_exp.mpr htime

@@ -49,12 +49,12 @@ theorem fixed_host_actual_stopped_initial_signed_integral_sum [Fintype Root]
         (D^3*((L+k.val+1:ℕ):ℝ)^3*(α^(L+k.val)/((L+k.val).factorial:ℝ))) := by
   classical
   intro a b c clean μ f α
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hF (i : Fin d) : Measurable (f i) :=
     (measurable_activePassiveBrace i _ _ _ (measurable_routedBraceScore ..)
       (measurable_routedBraceScore ..) (measurable_routedBraceScore ..)).comp
-        (measurable_pi_lambda _ (fun _=>measurable_pi_apply _))
+        (Measurable.of_eval (fun _=>measurable_pi_apply _))
   have hB (e : Call Root g os B) (t : ℝ) (y : Fin d→ℝ) :
       routedBraceScore ban num q e t y=0 ∨ routedBraceScore ban num q e t y=1 := by
     unfold routedBraceScore
@@ -65,7 +65,7 @@ theorem fixed_host_actual_stopped_initial_signed_integral_sum [Fintype Root]
     num q hRoom e₀ e₁ e₂ hE₀ hE₁ hE₂ r₀ r₁ r₂ t₀ t₁ t₂ hw Dmax hDm hWidth D hD hC hS
   refine le_trans (Finset.sum_le_sum (fun i _=>abs_integral_guarded_bit_by_support μ clean
     (measurableSet_actualEffectiveInitialGuard ..) (f i) (hF i) (hOne i))) ?_
-  simpa only [clean,f,μ,α,actualEffectiveInitialGuard,Set.setOf_and,Set.inter_assoc,a,b,c] using h
+  simpa only [clean,f,μ,α,actualEffectiveInitialGuard,Set.ofPred_and,Set.inter_assoc,a,b,c] using h
 
 end
 end JSP960.TrueFourCycle

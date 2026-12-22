@@ -62,7 +62,7 @@ theorem off_native_reindexed_chart_support_paint
   have hLenW : W.length=Y.length := degree_gate_chart_word_length C hs T hT f hf
   have hLL : L.length=n := by simp [L,n,hLenV,hLenW]
   have hFL : F.length=L.length := by
-    simp [F,L,degreeGatePhysicalForkMergedTrace,degreeGateRealWordTrace,
+    simp [F,L,degreeGatePhysicalForkMergedTrace,
       degree_gate_oriented_trace_length,hLenV,hLenW]
   have hZ : ∀ i,i∈Z ↔ i<L.length := by
     intro i

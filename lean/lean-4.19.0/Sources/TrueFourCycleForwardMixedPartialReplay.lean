@@ -94,15 +94,15 @@ theorem retained_mixed_forward_certified
     have he := timed_reads (fun a : Address Unit g sub B => r (thinType ban a.2,false))
       catalog nextCall k d (r (key i,false))
     have hNew : new i=(Eager.scanner (catalog ∘ nextCall) k (r (key i,false)) (catalog d)).run
-      (fun a => r (thinType ban a.2,false)) := by simp only [new,roots,if_neg hi]; rfl
+      (fun a => r (thinType ban a.2,false)) := by simp only [new,roots,ite_eq_right hi]; rfl
     rw [hNew,←he]
-    exact ⟨by simpa only [old,if_neg hi] using hPerm,hB.trans (hPass i)⟩
+    exact ⟨by simpa only [old,ite_eq_right hi] using hPerm,hB.trans (hPass i)⟩
   have hBND (i : Fin m) : (block i).Nodup := by
     have h := timed_canonical_book_nodup (get i) k (r (key i,false)) [root i]
       (by simp) (by intro d hd; rw [List.mem_singleton.mp hd]; exact hDepth i)
     have hp : (timed (get i) catalog nextCall k (root i) (r (key i,false))).2=true := hPass i
     change (timed (get i) catalog nextCall k (root i) (r (key i,false))).1.Nodup
-    simpa only [timedBook,hp,if_true,List.append_nil] using h
+    simpa only [timedBook,hp,ite_true,List.append_nil] using h
   have hND (i : Fin m) : (old i).Nodup := by
     by_cases hi : i∈skip
     · simp [old,hi]
@@ -120,8 +120,8 @@ theorem retained_mixed_forward_certified
     · simp [old,hj]
     apply List.disjoint_left.mpr
     intro T hT hU
-    simp only [old,if_neg hi] at hT
-    simp only [old,if_neg hj] at hU
+    simp only [old,ite_eq_right hi] at hT
+    simp only [old,ite_eq_right hj] at hU
     obtain ⟨o,ho,he⟩ := List.mem_map.mp hT
     obtain ⟨p,hp,hf⟩ := List.mem_map.mp hU
     obtain ⟨c,hc⟩ := mem_reads_iff.mp (List.mem_of_mem_filter ho)

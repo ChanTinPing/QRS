@@ -47,7 +47,7 @@ theorem preplanted_long_cone_is_two_sparse {L : ℕ} (v : ℕ) (xs : Fin (L+1)�
         refine Finset.mem_image.mpr ⟨i.castSucc,
           Finset.mem_filter.mpr ⟨Finset.mem_univ _,(cone_induced_edge_endpoints hf).1⟩,?_⟩
         unfold rim
-        rw [dif_pos (show i.castSucc.val<L from i.isLt)]
+        rw [dite_eq_left (show i.castSucc.val<L from i.isLt)]
         rfl
   calc
     _ ≤ (S∪R).card := Finset.card_le_card hSub

@@ -30,8 +30,10 @@ private theorem effective_proxy_vertex_kernel_integrable {L k l : ℕ} (h : k+l=
   have hR := effective_right_mark_weight_bounds ν l s x
   rw [Real.norm_eq_abs]
   refine (abs_sub _ _).trans ?_
+  change |effectiveJointMarkWeight ν k l t s x| +
+    |effectiveLeftMarkWeight ν k t x * effectiveRightMarkWeight ν l s x| ≤ 2
   rw [abs_of_nonneg hJ.1,abs_of_nonneg (mul_nonneg hL.1 hR.1)]
-  linarith only [hJ.2,mul_le_one₀ hL.2 hR.1 hR.2]
+  linarith only [hJ.2,((mul_le_of_le_one_left hR.1 hL.2).trans hR.2)]
 
 /-- Turning the meeting factor into an absolute perturbation costs
 only the *positive joint probe probability* of the reference field.
@@ -66,7 +68,7 @@ theorem effective_proxy_integrated_spoke_relative_to_joint {L k l : ℕ} (h : k+
       change effectiveLeftDeadline x k t i=_ at hL
       change effectiveRightDeadline x l s i=_ at hR
       unfold effectiveJointMarkWeight
-      simp only [if_pos ho]
+      simp only [ite_eq_left ho]
       rw [←prod_erase_mul _ _ (mem_univ i),hL,hR]
       simp only [effectiveDeadlineMerge,effectiveDeadlineTail,effectiveDeadlineSet,S,offLifetimeTail]
       ring

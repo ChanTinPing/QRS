@@ -65,9 +65,9 @@ theorem longInjective_actual_whole_row_exact
       ((longInjective_actual_shape_type_read N d k B L J a b G base τ e hS he z hz).symm.trans
         (longInjective_actual_shape_type_read N d k B L J a b G base σ e hS he z hw)))
   by_cases h : B≤k ∧ (L<a∨L<b) ∧ k+1+a+b≤J
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact (Finset.sum_biUnion hDis).symm
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply sum_eq_zero
     intro τ _
     apply sum_eq_zero
@@ -75,7 +75,7 @@ theorem longInjective_actual_whole_row_exact
     exfalso
     by_cases hl : L<a∨L<b
     · change z∈longInjectiveOrderedCell N d k B L J a b G base τ e hS at hz
-      rw [longInjectiveOrderedCell,if_pos hl] at hz
+      rw [longInjectiveOrderedCell,ite_eq_left hl] at hz
       obtain ⟨hU,hA,hB⟩ := mem_filter.mp hz
       obtain ⟨_,_,_,hWin,_,_⟩ :=
         off_short_literal_ordered_union_read N d k B J J G base τ e hS he z hU

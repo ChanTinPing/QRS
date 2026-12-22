@@ -26,7 +26,7 @@ theorem physicalStage_canonicalMixedPriority
     (x : Offer→Rep→ℝ) (t : OfferType os) :
     canonicalMixedPriority (J.actual (actualPresentation Root g os B hi) x) t.val =
       x t.val (J.select t.val) := by
-  simp only [canonicalMixedPriority,dif_pos t.property,PhysicalTimedStage.actual]
+  simp only [canonicalMixedPriority,dite_eq_left t.property,PhysicalTimedStage.actual]
   rfl
 
 theorem physicalStage_canonicalMixedPriority_get

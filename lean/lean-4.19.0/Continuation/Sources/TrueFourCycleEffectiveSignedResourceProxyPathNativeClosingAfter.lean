@@ -52,7 +52,7 @@ theorem effective_proxy_native_both_closing_after {a v : ℝ}
   let P := 2*(J:ℝ)*(1+20*Real.log N)^J+2
   have hc : 0≤c := by unfold c; positivity
   have hP : 0≤P := by unfold P; positivity
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hEl := (hU u).2.2.1
   obtain ⟨σ,L,hL,hCap⟩ := hNCaps r i g hg
   have hθ (e t) : θ e t=effectiveCavityPhaseRatio C σ L h (degreeGateNormHorizon h) e t :=

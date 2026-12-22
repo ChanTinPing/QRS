@@ -41,8 +41,8 @@ theorem physical_exact_endpoint_multi_weight
   rw [he]
   unfold physicalTwoMarkBudget
   by_cases hEq : ef.1.1=ef.2.1
-  · rw [if_pos hEq,hEq,physical_same_rank_two_hits_exact]
-  · rw [if_neg hEq]
+  · rw [ite_eq_left hEq,hEq,physical_same_rank_two_hits_exact]
+  · rw [ite_eq_right hEq]
     exact physical_distinct_rank_two_hits_upper _ _ _ _ h _ _ hEq
 
 #print axioms physical_exact_endpoint_multi_weight

@@ -13,7 +13,7 @@ private theorem off_fresh_wrong_first_candidate
     ¬DegreeGateClockCone ([],q) (degreeGatePrependCandidate [(t,r)] m) := by
   rintro (he|⟨u,Z,hZ⟩)
   · have hL := congrArg Prod.fst he
-    simp [degreeGatePrependCandidate] at hL
+    simp at hL
   · change (q,u)::Z=(t,r)::m.1 at hZ
     exact h (congrArg Prod.fst (List.cons.inj hZ).1)
 
@@ -66,7 +66,7 @@ theorem off_fresh_clean_common_step
       simpa [degreeGateIncoming,degreeGateWordEnd,degreeGateWordLast] using hRS
     simp [degreeGateTruth,hRs']
   rw [off_fresh_native_trimmed_shared_relay T d e p C s t l r ht hPair hDistinct m n hc.1.le]
-  simp only [H,if_pos hc,hRow,hR',one_mul,neg_mul]
+  simp only [H,ite_eq_left hc,hRow,hR',one_mul,neg_mul]
 
 #print axioms off_fresh_clean_common_step
 end

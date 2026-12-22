@@ -35,7 +35,6 @@ def cycleTupleToDirectLabels {n : ℕ} (v : DirectCycleTuple n) : DirectFourLabe
   obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆⟩ := v.property
   intro i j e
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.cons_val_zero,Matrix.cons_val_succ] at e <;>
     first | rfl | (exfalso; exact h₁ e) | (exfalso; exact h₁ e.symm) |
       (exfalso; exact h₂ e) | (exfalso; exact h₂ e.symm) |
       (exfalso; exact h₃ e) | (exfalso; exact h₃ e.symm) |
@@ -69,7 +68,7 @@ theorem direct_label_sum_eq_cycleFold (n : ℕ) (f : Fin n → Fin n → Fin n �
     (Finset.sum_subtype _ (fun x=>by simp [p]) F).symm
   change (∑ x : DirectCycleTuple n,F x.val)=_
   rw [h,Finset.sum_filter]
-  simp only [Fintype.sum_prod_type,p,F,cycleFold]
+  simp only [Fintype.sum_prod_type,F,cycleFold]
 
 theorem suffix_filtered_singleton_clock_rank
     (T : Finset Offer) (g : Graph) (keep : Offer → Bool) (e : Edge) :

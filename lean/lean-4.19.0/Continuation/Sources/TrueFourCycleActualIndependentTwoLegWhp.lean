@@ -186,7 +186,9 @@ theorem actual_independent_on_minus_private_abs_tail (base : Offer) (ε : ℝ) (
   have hR : nativeRawProxyErrorAmount n h≤(n:ℝ)^(7/8:ℝ) :=
     le_of_not_gt (fun B=>hSafe (Or.inr (Or.inr (Or.inr (Or.inr B)))))
   have hK' : degreeGateStrongPrefix n k nativeC4CutA (lowerCommonSteps n) (rawProxyHost n h) := by
-    simpa only [zero_add] using native_c4_trace_endpoint _ h hK
+    have hEndpoint := native_c4_trace_endpoint _ h hK
+    simp only [zero_add] at hEndpoint
+    exact hEndpoint
   have hDiff := hWitness ξ hT hS hK' hP hR
     (le_of_not_gt (fun B=>hGood (Or.inr (Or.inl B))))
     (fun u=>le_of_not_gt (fun B=>hGood (Or.inr (Or.inr (Or.inl ⟨u,B⟩)))))

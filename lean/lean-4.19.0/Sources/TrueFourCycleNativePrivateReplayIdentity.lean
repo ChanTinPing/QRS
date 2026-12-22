@@ -28,7 +28,7 @@ theorem ordinary_tail_at_effective_child (ban : Finset Offer) (o : Address Root 
     ordinaryPrivateTail ban (nextCall o).history.back=
       trimmedPresentType ban o.2 hOff::ordinaryPrivateTail ban o.1.history.back := by
   have hPush : (nextCall o).history.back=o.2::o.1.history.back := History.push_back_of_lt _ _ hLen
-  rw [hPush,ordinaryPrivateTail,dif_neg hOff]
+  rw [hPush,ordinaryPrivateTail,dite_eq_right hOff]
 
 set_option maxHeartbeats 4200000 in
 theorem effective_replayed_port_preserved

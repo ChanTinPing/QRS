@@ -62,7 +62,7 @@ theorem effective_proxy_local_source_from_pointwise (Γ : Catalog (E:=E) (T:=T))
       _ = (p/D^2)*Real.exp u*(Real.exp (-v))^2 := by
         rw [←he]; ring
       _ ≤ (p/D^2)*Real.exp u := mul_le_of_le_one_right (by positivity) hQv
-      _ ≤ _ := (mul_le_mul_of_nonneg_left hU (by positivity : 0≤p/D^2)).trans_eq (by field_simp [hd.ne']; ring)
+      _ ≤ _ := (mul_le_mul_of_nonneg_left hU (by positivity : 0≤p/D^2)).trans_eq (by field_simp [hd.ne'])
   · intro t h e q
     exact (hc t h e q).trans (div_le_div_of_nonneg_right (by linarith) (by positivity))
   · intro u hu e q
@@ -71,13 +71,13 @@ theorem effective_proxy_local_source_from_pointwise (Γ : Catalog (E:=E) (T:=T))
     have H := effective_mixed_two_source_normalized_budget (A:=p/D^3) hd hu.1 K (fun _=>0)
       hKC continuous_const (fun v hv=>by
         simp only [mul_zero,add_zero]
-        exact (hA u hu v hv e q).trans_eq (by field_simp [hd.ne']; ring))
+        exact (hA u hu v hv e q).trans_eq (by field_simp [hd.ne']))
     simp only [mul_zero,add_zero] at H
     rw [intervalIntegral.integral_div] at H
     have HX : (∫ s in (0:ℝ)..effectiveLinkPhysicalTime D u,K s)/Real.exp (-u) ≤
         (p/D^3)*Real.exp (2*u)*u := by
       have H' := mul_le_mul_of_nonneg_right H hd.le
-      convert H' using 1 <;> field_simp [hd.ne',Real.exp_ne_zero] <;> ring
+      convert H' using 1 <;> field_simp [hd.ne',Real.exp_ne_zero]
     have he : Real.exp (2*u)*u≤Real.exp (3*u) := by
       have H := Real.add_one_le_exp u
       have h := mul_le_mul_of_nonneg_left (show u≤Real.exp u by linarith) (Real.exp_nonneg (2*u))
@@ -110,10 +110,7 @@ theorem effective_proxy_local_source_from_pointwise (Γ : Catalog (E:=E) (T:=T))
       have hh := effective_proxy_phase_square u
       change Real.exp (2*u)*Q^2=1 at hh
       field_simp [hd.ne',hQ.ne']
-      calc
-        _ = (6*p*D^3*Q)*(1:ℝ) := by ring
-        _ = (6*p*D^3*Q)*(Real.exp (2*u)*Q^2) := by rw [hh]
-        _ = _ := by ring
+      linear_combination -(6 * p) * hh
     rw [hE]
     exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith only [hu.1])) (by positivity)
 

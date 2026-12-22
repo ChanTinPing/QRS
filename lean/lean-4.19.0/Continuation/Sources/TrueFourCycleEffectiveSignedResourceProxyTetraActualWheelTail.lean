@@ -19,10 +19,9 @@ theorem effective_proxy_tetra_actual_tuple_prefix_tail_eventually {a : ℝ} (ha 
           then 1 else 0) (lowerCommonSteps N) 0 (physicalCompleteGraph N)≤2/L := by
   filter_upwards [effective_occupied_wheel_prefix_tail_eventually 0 ha] with N hN L hL
   refine (guardedHostMean_mono _ _ _ (fun g=>if L*(N:ℝ)*(lowerCommonD N)^3≤effectiveCountOccupiedWheels N 0 g then 1 else 0) (fun g=>?_) _ _ _).trans ?_
-  · dsimp only
-    split
+  · split
     · rename_i h
-      rw [if_pos (h.trans (effective_proxy_tetra_actual_tuple_count_le_wheels N _ g))]
+      rw [ite_eq_left (h.trans (effective_proxy_tetra_actual_tuple_count_le_wheels N _ g))]
     · split <;> norm_num
   · simpa using hN L hL
 

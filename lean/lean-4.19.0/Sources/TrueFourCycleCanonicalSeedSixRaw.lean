@@ -53,8 +53,8 @@ theorem eventually_native_seed_raw_failure {a : ℝ} (ha : 0≤a) (q : ℝ) :
       {x | ¬nativeTerminalClockGate k x} := by
     intro r hr h
     exact hr ⟨nativeFin2Tape_injective r h.1,h.2.2⟩
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure
       (PriorityClockLaw.clockMeasure clockMeasure : Measure (OfferType os×Bool→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance

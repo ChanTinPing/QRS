@@ -54,12 +54,12 @@ theorem marker_guard_observed_prefix_actual
   | stop a => exact List.prefix_rfl
   | emit e p ih =>
     cases hg : guard pre e
-    · simpa only [stopAtMarkerGuard,hg,if_false,Bool.false_eq_true,observedRun,List.prefix_cons_inj]
+    · simpa only [stopAtMarkerGuard,hg,ite_false,Bool.false_eq_true,observedRun,List.prefix_cons_inj]
         using ih (pre++[e])
     · simp [stopAtMarkerGuard,hg,observedRun]
   | ask q e p ih =>
     cases hg : guard pre e
-    · simpa only [stopAtMarkerGuard,hg,if_false,Bool.false_eq_true,observedRun,List.prefix_cons_inj]
+    · simpa only [stopAtMarkerGuard,hg,ite_false,Bool.false_eq_true,observedRun,List.prefix_cons_inj]
         using ih (get q) (pre++[e])
     · simp [stopAtMarkerGuard,hg,observedRun]
 

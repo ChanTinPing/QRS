@@ -13,11 +13,12 @@ noncomputable section
 theorem degree_gate_convolution_remove_semigroup_frobenius {α τ : Type*} [Fintype α]
     (T : Finset τ) (A : EucOp α) (S B C : ℝ) (hS : 0≤S) (hB : 0≤B)
     (F : τ→ℝ→EuclideanSpace ℝ α) (hF : ∀ τ∈T,Continuous (F τ))
-    (hOp : ∀ t∈Set.Icc 0 S,‖exp ℝ ((-t) • A)‖≤B)
+    (hOp : ∀ t∈Set.Icc 0 S,‖exp ((-t) • A)‖≤B)
     (hFA : ∀ t∈Set.Icc 0 S,(∑ j∈T,‖A (F j t)‖^2)≤C) :
     (∑ j∈T,‖degreeGateLinearConvolution (-A) (F j) S-(∫ t in (0:ℝ)..S,F j t)‖^2)≤
       S^4*B^2*C := by
-  let U (t : ℝ) := exp ℝ ((-(S-t)) • A)
+  let +nondep : NormedAlgebra ℚ (EucOp α) := NormedAlgebra.restrictScalars ℚ ℝ _
+  let U (t : ℝ) := exp ((-(S-t)) • A)
   let D (j : τ) (t : ℝ) := U t (F j t)-F j t
   have hC : Continuous U :=
     exp_continuous.comp ((continuous_const.sub continuous_id).neg.smul continuous_const)

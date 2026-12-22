@@ -90,7 +90,7 @@ theorem off_thin_positive_fresh_cell_coefficient
   have h := hReady dial hDial (k+1+a) (k+1+b) (k+1) (by omega) (by omega)
     (by omega) u.val u.property hClean
   simpa only [offThinForkTotal,show k+1+a-(k+1)=a by omega,
-    show k+1+b-(k+1)=b by omega,show k+1+a+b=k+a+b+1 by omega] using h
+    show k+1+b-(k+1)=b by omega,show k+1+a+b=k+a+b+1 by omega] using! h
 
 /-- Signed retained prefix and arm sum at one real root and one dial.
 The cardinality estimate is needed for the literal selector. No

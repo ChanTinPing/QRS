@@ -39,13 +39,13 @@ theorem effective_proxy_native_half_brace_roster_by_opposite
       f (.cone v L xs)=
         if (OwnedMarkedCore.cone v L xs).valid T g (roots 0).val then A L v xs else 0 := by
     by_cases hv : (OwnedMarkedCore.cone v L xs).valid T g (roots 0).val
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       rfl
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       change A L v xs=0
       unfold A nativeConeCanonicalEffectiveCell
       dsimp only
-      exact if_neg (fun ha=>hv ha.2.2)
+      exact ite_eq_right (fun ha=>hv ha.2.2)
   simp only [hA]
   exact effective_proxy_native_opposite_partition_all_lengths n H roots hRoots A
 

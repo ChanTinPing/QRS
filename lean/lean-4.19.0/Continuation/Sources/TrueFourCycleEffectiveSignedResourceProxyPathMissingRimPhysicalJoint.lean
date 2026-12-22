@@ -29,13 +29,13 @@ theorem effective_proxy_missing_rim_physical_joint
   have hAB : ¬(A≠B ∧ edge A B∈g.toFinset) := by
     intro hab
     have hz : effectivePhysicalLink g u D (x j.castSucc) (x j.succ)=D⁻¹ :=
-      if_pos hab
+      ite_eq_left hab
     exact inv_ne_zero hD (hz.symm.trans hm)
   have hν : ∀ z≥0,offLifetimeTail (ν (.inr j)) z=0 := by
     intro z hz
     change offLifetimeTail (if h : A≠B ∧ edge A B∈g.toFinset
       then law ⟨edge A B,h.2⟩ else effectiveProxyAbsentRimLaw) z=0
-    rw [dif_neg hAB]
+    rw [dite_eq_right hAB]
     exact effective_proxy_absent_rim_law_zero hz
   have hμj : ∀ᵐ m ∂Measure.pi μ,0 ≤ m j := by
     filter_upwards [hμ] with m hm

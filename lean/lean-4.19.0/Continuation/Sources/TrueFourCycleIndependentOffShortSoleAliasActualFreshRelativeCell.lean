@@ -61,7 +61,7 @@ theorem off_short_actual_fresh_relative_cell (L : ℕ) :
   refine ⟨D,?_⟩
   intro d hd a b k hk G hg dial hb base shared B A hA M
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
   have hw : w.toReal=dial := ENNReal.toReal_ofReal hb.1
   have hl : D+(k+1+a)+1≤d := by omega
   have hr : D+(k+1+b)+1≤d := by omega

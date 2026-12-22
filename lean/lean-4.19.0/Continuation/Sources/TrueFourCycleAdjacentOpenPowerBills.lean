@@ -1,7 +1,11 @@
 module
 
 -- Source-only: numerical scale of the exact passive, trim and signed-Gram bills.
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -43,13 +47,12 @@ theorem adjacent_open_target_scale
       (n*p)*D⁻¹=(Real.sqrt n*Real.sqrt D)*((Real.sqrt D)^2)⁻¹ := by rw [hProd,hD₂]
       _=Real.sqrt n / Real.sqrt D := by
         field_simp [hR.ne']
-        rw [mul_assoc, ←pow_two, hD₂]
       _≤Real.sqrt n / n^γ := div_le_div_of_nonneg_left hS.le (Real.rpow_pos_of_pos hn0 _) hDlow
       _=n^(1/2-γ) := by rw [Real.sqrt_eq_rpow,Real.rpow_sub hn0]
   have hTwo : (n*p)*c≤C*n^(1/2-γ) := by
     calc
       (n*p)*c≤(n*p)*(C/Real.sqrt n) := mul_le_mul_of_nonneg_left hcC (mul_nonneg hn0.le hp)
-      _=C*Real.sqrt D := by rw [hProd]; field_simp [hS.ne']; ring
+      _=C*Real.sqrt D := by rw [hProd]; field_simp [hS.ne']
       _≤C*n^(1/2-γ) := mul_le_mul_of_nonneg_left hDhigh hC
   rw [mul_add]
   exact (add_le_add hOne hTwo).trans_eq (by ring)
@@ -75,7 +78,7 @@ theorem adjacent_open_three_bills_power
       _≤(n^(3/2:ℝ)*Real.sqrt D)*(n^(-d)/Real.sqrt D) :=
         mul_le_mul hS.2 hInv (by positivity) (by positivity)
       _=n^(3/2-d) := by
-        rw [show (n^(3/2:ℝ)*Real.sqrt D)*(n^(-d)/Real.sqrt D)=n^(3/2:ℝ)*n^(-d) by field_simp [hD0.ne']; ring,
+        rw [show (n^(3/2:ℝ)*Real.sqrt D)*(n^(-d)/Real.sqrt D)=n^(3/2:ℝ)*n^(-d) by field_simp [hD0.ne'],
           ←Real.rpow_add hn0]
         congr 1
   have hSEps : S*ε≤n^(3/2-ζ) := by
@@ -83,7 +86,7 @@ theorem adjacent_open_three_bills_power
       _≤(n^(3/2:ℝ)*Real.sqrt D)*(n^(-ζ)/Real.sqrt D) :=
         mul_le_mul hS.2 hε.2 hε.1 (by positivity)
       _=n^(3/2-ζ) := by
-        rw [show (n^(3/2:ℝ)*Real.sqrt D)*(n^(-ζ)/Real.sqrt D)=n^(3/2:ℝ)*n^(-ζ) by field_simp [hD0.ne']; ring,
+        rw [show (n^(3/2:ℝ)*Real.sqrt D)*(n^(-ζ)/Real.sqrt D)=n^(3/2:ℝ)*n^(-ζ) by field_simp [hD0.ne'],
           ←Real.rpow_add hn0]
         congr 1
   have hL₀ := hL.1

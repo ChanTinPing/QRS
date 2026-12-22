@@ -30,14 +30,14 @@ private theorem orders_agree (L R : List Offer) (c d : Offer → ℝ)
     exact ⟨fun ⟨h,h'⟩ => ⟨h, (hd _ h).symm ▸ h'⟩,
       fun ⟨h,h'⟩ => ⟨h, hd _ h ▸ h'⟩⟩
   let r (u v : Offer) : Prop := c u < c v ∨ u = v
-  letI : IsAntisymm Offer r := ⟨by
+  let : Std.Antisymm r := ⟨by
     intro u v huv hvu
     rcases huv with h | h
     · rcases hvu with h' | h'
       · exact (lt_asymm h h').elim
       · exact h'.symm
     · exact h⟩
-  apply List.eq_of_perm_of_sorted (r:=r) hP
+  refine List.Perm.eq_of_pairwise' (r:=r) ?_ ?_ hP
   · exact (openedOrder_sorted hL c hc s).imp Or.inl
   · apply (openedOrder_sorted hR d hi s).imp_of_mem
     intro u v hu hv h
@@ -105,7 +105,7 @@ theorem rawAcceptance_eq_split (S : Finset Offer) (g : Graph) (T : Offer)
     intro u hu v hv hE
     have hu' : u ∈ A := Finset.mem_toList.mp hu
     have hv' : v ∈ A := Finset.mem_toList.mp hv
-    exact congrArg Subtype.val (hy (by simpa only [rosterClock,dif_pos hu',dif_pos hv'] using hE))
+    exact congrArg Subtype.val (hy (by simpa only [rosterClock,dite_eq_left hu',dite_eq_left hv'] using hE))
   have hOrd : T ∉ S'.toList := by simp [S']
   have hEq := orders_agree S.toList (T :: S'.toList) C (gateClock c T s)
     (Finset.nodup_toList _) (List.nodup_cons.mpr ⟨hOrd,Finset.nodup_toList _⟩)
@@ -137,7 +137,7 @@ theorem rawAcceptance_eq_split (S : Finset Offer) (g : Graph) (T : Offer)
     change pind (_) = pind (Eligible (scan g (openedOrder S'.toList c s)).1 T)
     congr 1
     exact propext hAcc
-  · rw [Set.indicator_of_not_mem (show s ∉ Iic t from hs)]
+  · rw [Set.indicator_of_notMem (show s ∉ Iic t from hs)]
     simp only [hs,false_and,iff_false] at hAcc
     simp [pind,hAcc]
 
@@ -155,10 +155,10 @@ theorem uniform_gate_acceptance_integral (S : Finset Offer) (g : Graph) (T : Off
   let η : Measure (↥(S.erase T) → ℝ) := PriorityClockLaw.clockMeasure U₁
   let f (z : (↥(S.erase T) → ℝ) × ℝ) := rawGateEligibility (S.erase T) g T z.2 z.1
   let ν := volume.restrict (Ioc (0:ℝ) t)
-  letI : NoAtoms U₁ := by unfold BookPrivateCavity.clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
-  letI : IsProbabilityMeasure η := by unfold η PriorityClockLaw.clockMeasure; infer_instance
-  letI : IsFiniteMeasure ν := by
+  let : NullSingletonClass U₁ := by unfold BookPrivateCavity.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure η := by unfold η PriorityClockLaw.clockMeasure; infer_instance
+  let : IsFiniteMeasure ν := by
     unfold ν
     exact isFiniteMeasure_restrict.mpr (by simp)
   have hSplit := measurePreserving_splitGateCoordinate U₁ S T hT
@@ -176,7 +176,7 @@ theorem uniform_gate_acceptance_integral (S : Finset Offer) (g : Graph) (T : Off
     funext z
     by_cases hz : z.2 ∈ Iic t
     · simp [f,c,hz,Set.indicator_of_mem]
-    · simp [f,c,hz,Set.indicator_of_not_mem]
+    · simp [f,c,hz,Set.indicator_of_notMem]
   have hRest : (BookPrivateCavity.clockMeasure.restrict (Iic t)) = ν := by
     unfold BookPrivateCavity.clockMeasure ν
     rw [Measure.restrict_restrict measurableSet_Iic]

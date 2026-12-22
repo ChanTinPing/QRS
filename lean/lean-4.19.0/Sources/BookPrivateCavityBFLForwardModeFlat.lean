@@ -25,12 +25,12 @@ theorem physical_link_true_mode_flat (g : Graph) (os : Finset Offer)
   let b := (Real.sqrt (incidenceDegree (graphLeft g) (graphRight g) x))⁻¹
   obtain ⟨z,ell,hz,hEig,hEll,hHi,hCos,hE⟩ :=
     physical_link_true_mode g os hw D eps x hn he (by linarith) hC
-  have hC' : (1/2:ℝ) ≤ |(inner z u:ℝ)| := by
+  have hC' : (1/2:ℝ) ≤ |(inner ℝ z u:ℝ)| := by
     rw [real_inner_comm u z]
-    have hh := sq_abs (inner u z:ℝ)
-    change 1-2*eps ≤ (inner u z:ℝ)^2 at hCos
-    nlinarith [abs_nonneg (inner u z:ℝ)]
-  have hNz : (inner z u:ℝ)≠0 := by
+    have hh := sq_abs (inner ℝ u z:ℝ)
+    change 1-2*eps ≤ (inner ℝ u z:ℝ)^2 at hCos
+    nlinarith [abs_nonneg (inner ℝ u z:ℝ)]
+  have hNz : (inner ℝ z u:ℝ)≠0 := by
     intro he0
     rw [he0,abs_zero] at hC'
     norm_num at hC'
@@ -38,7 +38,7 @@ theorem physical_link_true_mode_flat (g : Graph) (os : Finset Offer)
   have hb : 0 ≤ b := inv_nonneg.mpr (Real.sqrt_nonneg _)
   have hpw : (1/2:ℝ) ≤ ell^(k+1) :=
     hL.trans (pow_le_pow_left₀ (by linarith) hEll _)
-  have hden : (1/4:ℝ) ≤ ell^(k+1)*|(inner z u:ℝ)| := by
+  have hden : (1/4:ℝ) ≤ ell^(k+1)*|(inner ℝ z u:ℝ)| := by
     nlinarith only [mul_le_mul hpw hC' (by norm_num : (0:ℝ)≤1/2) (by positivity)]
   refine ⟨z,ell,hz,hEig,hEll,hHi,hE,?_⟩
   intro i
@@ -50,7 +50,7 @@ theorem physical_link_true_mode_flat (g : Graph) (os : Finset Offer)
     change eps^(k+1) ≤ b at hSmall
     linarith only [h,hSmall]
   have hB := mul_le_mul_of_nonneg_left hden (show 0≤12*b by positivity)
-  change H^(k+1)*b+eps^(k+1) ≤ (12*b)*(ell^(k+1)*|(inner z u:ℝ)|)
+  change H^(k+1)*b+eps^(k+1) ≤ (12*b)*(ell^(k+1)*|(inner ℝ z u:ℝ)|)
   linarith only [hN,hB]
 
 end JSP960.BookPrivateCavity
@@ -81,7 +81,7 @@ theorem eventually_link_mode_flat_budget (k : ℕ) {gamma : ℝ} (hgamma : 0 < g
   change (1+N^(-gamma))^(k+1) ≤ 2 at hU
   change 1/2 ≤ (1-N^(-gamma))^(k+1) at hL
   have hd := he.trans hQ
-  refine ⟨hd,(pow_le_pow_left₀ hH (hHH.trans (add_le_add_left he _)) _).trans hU,
+  refine ⟨hd,(pow_le_pow_left₀ hH (hHH.trans (add_le_add_right he _)) _).trans hU,
     hL.trans (pow_le_pow_left₀ (by linarith) (sub_le_sub_left he 1) _),?_⟩
   refine (pow_le_pow_left₀ h0 he _).trans ?_
   rw [← Real.rpow_natCast (N^(-gamma)),← Real.rpow_mul hn.le]

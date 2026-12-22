@@ -3,6 +3,7 @@ module
 public import TrueFourCycleEffectiveMixedEnvelopeClosure
 public import TrueFourCycleEffectiveMixedSignedScalar
 public import TrueFourCycleEffectiveMixedScalarRecovered
+import Mathlib.MeasureTheory.Integral.Prod
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

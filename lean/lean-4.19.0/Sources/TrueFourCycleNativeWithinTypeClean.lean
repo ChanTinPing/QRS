@@ -30,7 +30,7 @@ theorem marked_type_hybrid_at_owner
     · rintro ⟨i,hi,hc⟩
       exact keys.injective hi ▸ hc
     · exact fun hj=>⟨j,rfl,hj⟩
-  simp [h]
+  simp
 
 theorem marked_type_hybrid_off_block
     (keys : Fin d↪O) (left right : O→V) (cut : ℕ) (kind : O→T) (type : T)
@@ -38,7 +38,7 @@ theorem marked_type_hybrid_off_block
     markedTypeHybrid keys left right cut o=left o := by
   classical
   unfold markedTypeHybrid
-  refine if_neg ?_
+  refine ite_eq_right ?_
   rintro ⟨i,hi,_⟩
   exact ho (hi ▸ hKeys i)
 
@@ -53,19 +53,19 @@ theorem clean_type_single_owner_intermediate_runs
       if j.val<k then P.run right else P.run left := by
   classical
   by_cases hJ : j.val<k
-  · rw [if_pos hJ]
+  · rw [ite_eq_left hJ]
     symm
     apply run_congr_of_reads
     intro q hq
     by_cases hT : kind q=type
-    · rw [hOwn q (List.mem_append_right _ hq) hT,marked_type_hybrid_at_owner,if_pos hJ]
+    · rw [hOwn q (List.mem_append_right _ hq) hT,marked_type_hybrid_at_owner,ite_eq_left hJ]
     · rw [marked_type_hybrid_off_block keys left right k kind type hKeys q hT,hAgree q hT]
-  · rw [if_neg hJ]
+  · rw [ite_eq_right hJ]
     symm
     apply run_congr_of_reads
     intro q hq
     by_cases hT : kind q=type
-    · rw [hOwn q (List.mem_append_left _ hq) hT,marked_type_hybrid_at_owner,if_neg hJ]
+    · rw [hOwn q (List.mem_append_left _ hq) hT,marked_type_hybrid_at_owner,ite_eq_right hJ]
     · rw [marked_type_hybrid_off_block keys left right k kind type hKeys q hT]
 
 def withinTypeSignedFlip (P : Program O V A) (score : A→ℝ)
@@ -133,17 +133,17 @@ theorem clean_type_intermediate_trace_collapses_to_endpoint
       if j.val<k then P.run right else P.run left := by
   classical
   by_cases hJ : j.val<k
-  · rw [if_pos hJ]
+  · rw [ite_eq_left hJ]
     apply run_congr_of_reads
     intro q hq
     by_cases hT : kind q=type
-    · rw [hOwn q hq hT,marked_type_hybrid_at_owner,if_pos hJ]
+    · rw [hOwn q hq hT,marked_type_hybrid_at_owner,ite_eq_left hJ]
     · rw [marked_type_hybrid_off_block keys left right k kind type hKeys q hT,hAgree q hT]
-  · rw [if_neg hJ]
+  · rw [ite_eq_right hJ]
     apply run_congr_of_reads
     intro q hq
     by_cases hT : kind q=type
-    · rw [hOwn q hq hT,marked_type_hybrid_at_owner,if_neg hJ]
+    · rw [hOwn q hq hT,marked_type_hybrid_at_owner,ite_eq_right hJ]
     · rw [marked_type_hybrid_off_block keys left right k kind type hKeys q hT]
 
 end

@@ -40,7 +40,7 @@ theorem off_fresh_reduced_top_support_read
       x∈((↑((0::1::(L++R)).toFinset) : Set ℕ)\{c}) := by
   intro x
   rw [hL,hR]
-  simp only [Finset.mem_coe,List.mem_toFinset,Set.mem_diff,Set.mem_singleton_iff,
+  simp only [Finset.mem_coe,List.mem_toFinset,Set.mem_sdiff,Set.mem_singleton_iff,
     List.mem_cons,List.mem_append,List.not_mem_nil,or_false]
   constructor
   · intro h

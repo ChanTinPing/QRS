@@ -23,7 +23,7 @@ theorem native_effective_port_life_no_atom_below_two
   let O := Address Unit g (trimOffers os ban) B
   let μ : Measure (O→ℝ) := Measure.pi (fun _ : O=>clockMeasure)
   let die := effectivePortLifeOnBlock (os:=os) (B:=B) ban e d
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hM : Measurable die := measurable_effective_port_life_on_block ban e d
   have hne : ∀ᵐ f ∂μ,∀ a : O,f a≠t := by
     rw [Filter.eventually_all]

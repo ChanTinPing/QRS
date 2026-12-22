@@ -60,7 +60,7 @@ theorem off_native_ancestor_at_prefix {V P W : DegreeGateWord} (hVW : V=P++W)
   subst V
   unfold degreeGateAncestorAt
   apply Prod.ext
-  · simp [List.take_append,Nat.sub_eq_zero_of_le hi.le,hi.le]
+  · simp [List.take_append,Nat.sub_eq_zero_of_le hi.le]
   · simp [List.getElem_append_left,hi]
 
 /-- An actual endpoint carried by both final focuses belongs to
@@ -96,7 +96,6 @@ theorem off_native_shared_anchor_actual_prefix_top
   obtain ⟨i,hi⟩ := (degree_gate_ancestor_at_all _ _).mp hCone
   have hiJ : i.val=j := by
     have hI := congrArg (fun z : DegreeGateWordOffer=>z.1.length) hi
-    dsimp only at hI
     rwa [degree_gate_ancestor_at_length, hIndex] at hI
   have hiS : i.val<(degreeGateResourceAddress C hs s hs₀).length := by omega
   have hiT : i.val<(degreeGateResourceAddress C hs t ht₀).length := by omega

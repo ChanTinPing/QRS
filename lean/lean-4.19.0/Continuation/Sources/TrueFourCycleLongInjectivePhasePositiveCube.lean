@@ -19,7 +19,7 @@ theorem longInjective_phase_atom_abs (S : ℝ) (hS : 0≤S) (k a b : ℕ) :
     |longInjectiveSignedPhaseAtom S k a b|=2^k*((a+b).choose a:ℝ)*
       longInjectivePhaseTerm (k+(a+b)+1) S := by
   simp [longInjectiveSignedPhaseAtom,abs_mul,abs_pow,longInjectivePhaseTerm,
-    abs_div,abs_of_nonneg hS,abs_of_nonneg (show 0≤(2:ℝ) by norm_num),
+    abs_div,abs_of_nonneg hS,
     abs_of_nonneg (by positivity : (0:ℝ)≤Nat.choose (a+b) a),
     abs_of_nonneg (by positivity : (0:ℝ)≤Nat.factorial (k+(a+b)+1))]
 
@@ -55,17 +55,17 @@ theorem longInjective_positive_cube_budget (S : ℝ) (hS : 0≤S) (K J : ℕ) :
       (∑ k∈range (K+1),∑ a∈range (J+1),∑ b∈range (J+1),|longInjectiveSignedPhaseAtom S k a b|) =
       ∫ u in (0:ℝ)..S,∑ k∈range (K+1),∑ a∈range (J+1),∑ b∈range (J+1),F k a b u := by
     simp_rw [longInjective_phase_atom_positive_integral S hS]
-    rw [intervalIntegral.integral_finset_sum]
+    rw [intervalIntegral.integral_finsetSum]
     · apply sum_congr rfl
       intro k _
-      rw [intervalIntegral.integral_finset_sum]
-      · exact sum_congr rfl (fun a _=> (intervalIntegral.integral_finset_sum
+      rw [intervalIntegral.integral_finsetSum]
+      · exact sum_congr rfl (fun a _=> (intervalIntegral.integral_finsetSum
           (fun b _=> (hContinuous k a b).intervalIntegrable _ _)).symm)
       · intro a _
-        exact (continuous_finset_sum _ (fun b _=>hContinuous k a b)).intervalIntegrable _ _
+        exact (continuous_finsetSum _ (fun b _=>hContinuous k a b)).intervalIntegrable _ _
     · intro k _
-      exact (continuous_finset_sum _ (fun a _=>
-        continuous_finset_sum _ (fun b _=>hContinuous k a b))).intervalIntegrable _ _
+      exact (continuous_finsetSum _ (fun a _=>
+        continuous_finsetSum _ (fun b _=>hContinuous k a b))).intervalIntegrable _ _
   rw [hSum]
   have hBound (u : ℝ) (hu : u∈Set.uIoc 0 S) :
       ‖∑ k∈range (K+1),∑ a∈range (J+1),∑ b∈range (J+1),F k a b u‖≤Real.exp (2*S) := by

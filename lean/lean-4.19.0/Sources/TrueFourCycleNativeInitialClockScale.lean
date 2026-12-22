@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleNativeInitialSeamCertificate
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 /-! The actual fixed-chart bound uses 3 colors and 16 times

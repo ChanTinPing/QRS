@@ -47,7 +47,7 @@ theorem native_reference_ball_event_pin_factor
     unfold C
     refine congrArg B (native_reference_ball_ignores_root_bits R S Z hZ _ _ ?_ d)
     intro e he
-    simp only [ext,dif_pos he]
+    simp only [ext,dite_eq_left he]
   have h₁ := eventProb_bit_split Z q hq h1 A C
   have h₂ := eventProb_bit_split Z q hq h1 (fun _=>True) C
   dsimp only at h₁ h₂

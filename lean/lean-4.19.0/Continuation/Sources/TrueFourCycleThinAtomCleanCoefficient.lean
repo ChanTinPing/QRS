@@ -38,7 +38,7 @@ theorem off_thin_atom_clean_coefficient_at_common_depth
       |degreeGateNativeMarkedCoefficient N d G 1 dial z-(-1:ℝ)^(l+(r-k))*W| ≤ η*W := by
   intro T hw K C ζ ρ η hBand dial hdial l r k hkl hkr hTotal z hz hClean W
   let a := ENNReal.ofReal dial
-  letI : Fact (a ≤ 1) := ⟨ENNReal.ofReal_le_one.mpr hdial.2⟩
+  let : Fact (a ≤ 1) := ⟨ENNReal.ofReal_le_one.mpr hdial.2⟩
   have hTo : a.toReal=dial := ENNReal.toReal_ofReal hdial.1
   obtain ⟨hζ0,hζ1,hρ,_,hη1,hErr⟩ :=
     longInjective_actual_clock_cell_rate (J+1) k (l-k) (r-k)
@@ -109,7 +109,7 @@ theorem off_thin_atom_clean_actual_coefficient_schedule (r : ℕ) :
     unfold offThinAtomCleanCoeffReady
     apply off_thin_atom_clean_coefficient_at_common_depth N d q J G h X δ hh hX hδ hd hCal
     intro τ j hj a hFa
-    letI : Fact (a≤1) := hFa
+    let : Fact (a≤1) := hFa
     obtain ⟨hr,hc⟩ := hq j hj τ a
     exact ⟨fun e Z hZ s hs=>(hr e Z hZ s hs).trans
       (mul_le_mul_of_nonneg_right hReg (by unfold degreeGateModelQ; positivity)),
@@ -123,7 +123,7 @@ theorem off_thin_atom_clean_actual_coefficient_schedule (r : ℕ) :
       ∀ d≥D i,offThinAtomCleanCoeffReady N i G d then Classical.choose h else fun _=>0
   refine ⟨D,?_⟩
   filter_upwards [hGlobal] with N h
-  simpa only [D,dif_pos h] using Classical.choose_spec h
+  simpa only [D,dite_eq_left h] using Classical.choose_spec h
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

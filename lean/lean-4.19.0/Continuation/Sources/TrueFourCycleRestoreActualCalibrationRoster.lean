@@ -61,7 +61,7 @@ theorem restore_actual_calibration_joint_annealed
         unfold E
         rw [restore_homogeneous_trim_roster_exact n hD w,restorePackedAxisTotal,
           ←Finset.sum_sub_distrib]
-        exact sum_congr rfl (fun _ _=>Finset.sum_sub_distrib.symm))
+        exact sum_congr rfl (fun _ _=>(Finset.sum_sub_distrib _ _).symm))
       (fun v M => by
         simpa only [B, ε, γ, N, D, p, Q, neg_div] using hCell v M (ref n v M) (hRef v M))
   refine hBound.trans ?_

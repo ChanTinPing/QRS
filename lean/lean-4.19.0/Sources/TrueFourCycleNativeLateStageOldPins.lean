@@ -64,7 +64,7 @@ theorem scoped_answer_history_observed_as_fleet
 
 theorem mem_take_append_head {A : Type*} (a : A) (pre post : List A) (l : ℕ) (h : pre.length<l) :
     a∈(pre++a::post).take l := by
-  rw [List.take_append_eq_append_take,List.take_cons (Nat.sub_pos_of_lt h)]
+  rw [List.take_append,List.take_cons (Nat.sub_pos_of_lt h)]
   exact List.mem_append_right _ List.mem_cons_self
 
 set_option maxHeartbeats 400000 in

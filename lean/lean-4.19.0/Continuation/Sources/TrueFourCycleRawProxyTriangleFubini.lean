@@ -19,7 +19,7 @@ theorem raw_proxy_triangle_fubini (F : ℝ×ℝ→ℝ)
     (∫ z in nativeSourceTimeTriangle,F z ∂clockMeasure.prod clockMeasure) =
       ∫ t in (0:ℝ)..1,rawProxyMovingIntegral F t := by
   let μ : Measure (ℝ×ℝ) := clockMeasure.prod clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let K := (Icc (0:ℝ) 1) ×ˢ (Icc (0:ℝ) 1)
   let F₀ (z : ℝ×ℝ) : ℝ := F (rawProxyUnitClip z.1,rawProxyUnitClip z.2)
   let G := nativeSourceTimeTriangle.indicator F₀
@@ -41,7 +41,7 @@ theorem raw_proxy_triangle_fubini (F : ℝ×ℝ→ℝ)
       by_cases hz : z∈nativeSourceTimeTriangle
       · simpa only [G,Set.indicator_of_mem hz] using hF₀b z
       · change ‖(nativeSourceTimeTriangle.indicator F₀) z‖ ≤ max 0 B
-        rw [Set.indicator_of_not_mem hz,norm_zero]
+        rw [Set.indicator_of_notMem hz,norm_zero]
         exact le_max_left _ _)
   have hEq : (∫ z in nativeSourceTimeTriangle,F z ∂μ)=∫ z,G z ∂μ := by
     rw [←MeasureTheory.integral_indicator native_source_time_triangle_measurable]
@@ -50,7 +50,7 @@ theorem raw_proxy_triangle_fubini (F : ℝ×ℝ→ℝ)
     by_cases hZ : z∈nativeSourceTimeTriangle
     · simp only [G,Set.indicator_of_mem hZ,hClip z
         ⟨⟨hz.1.1.le,hz.1.2⟩,⟨hz.2.1.le,hz.2.2⟩⟩]
-    · simp only [G,Set.indicator_of_not_mem hZ]
+    · simp only [G,Set.indicator_of_notMem hZ]
   have hInner (t : ℝ) (ht : t∈Ioc (0:ℝ) 1) :
       (∫ s,G (t,s) ∂clockMeasure)=rawProxyMovingIntegral F t := by
     have ht' : t∈Icc (0:ℝ) 1 := ⟨ht.1.le,ht.2⟩
@@ -59,8 +59,8 @@ theorem raw_proxy_triangle_fubini (F : ℝ×ℝ→ℝ)
       by_cases hs : s≤t
       · simp only [G,Set.indicator_of_mem (show (t,s)∈nativeSourceTimeTriangle from hs),
           Set.indicator_of_mem (show s∈Iic t from hs)]
-      · simp only [G,Set.indicator_of_not_mem (show (t,s)∉nativeSourceTimeTriangle from hs),
-          Set.indicator_of_not_mem (show s∉Iic t from hs)]
+      · simp only [G,Set.indicator_of_notMem (show (t,s)∉nativeSourceTimeTriangle from hs),
+          Set.indicator_of_notMem (show s∉Iic t from hs)]
     rw [hFn,MeasureTheory.integral_indicator measurableSet_Iic,raw_proxy_moving_integral_eq F ht',
       intervalIntegral.integral_of_le ht'.1]
     change (∫ s,F₀ (t,s) ∂(volume.restrict (Ioc 0 1)).restrict (Iic t)) =

@@ -48,7 +48,7 @@ theorem endpoint_centered_row_square_sum_le {V : Type*} [Fintype V]
         mul_nonneg (sub_nonneg.mpr hc₁) (add_nonneg hq hc₀)]
     _ = b*(∑ y, P x y)+(Fintype.card V : ℝ)*q^2 := by
       simp [Finset.sum_add_distrib, Finset.mul_sum]
-    _ ≤ _ := add_le_add_right (mul_le_mul_of_nonneg_left (hd x) hb) _
+    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left (hd x) hb) _
 
 theorem endpoint_gram_lower_from_row_and_pairing
     {JM JQ linear row sq b l G : ℝ}

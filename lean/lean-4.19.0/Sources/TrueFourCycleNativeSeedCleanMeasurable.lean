@@ -25,7 +25,7 @@ private theorem measurableSet_list_strict {X I : Type*} [MeasurableSpace X] [Cou
   induction l with
   | nil => simp
   | cons a l ih =>
-    simp only [List.pairwise_cons,Set.setOf_and,Set.setOf_forall]
+    simp only [List.pairwise_cons,Set.ofPred_and,Set.ofPred_forall]
     refine .inter ?_ ih
     apply MeasurableSet.iInter
     intro b
@@ -36,10 +36,10 @@ private theorem measurableSet_list_strict {X I : Type*} [MeasurableSpace X] [Cou
 theorem rawReplicaPriority_measurable (os : List Offer) (pick : Offer→Fin 2) (T : Offer) :
     Measurable (fun x : OfferType os×Fin 2→ℝ => rawReplicaPriority os x pick T) := by
   by_cases h : T∈os.toFinset
-  · simpa only [rawReplicaPriority,dif_pos h] using
+  · simpa only [rawReplicaPriority,dite_eq_left h] using
       (measurable_pi_apply ((⟨T,h⟩ : OfferType os),pick T) :
         Measurable (fun x : OfferType os×Fin 2→ℝ => x (⟨T,h⟩,pick T)))
-  · simp only [rawReplicaPriority,dif_neg h]
+  · simp only [rawReplicaPriority,dite_eq_right h]
     exact measurable_const
 
 theorem measurableSet_seedSixRaw (os : List Offer) (k : ℕ) :
@@ -48,7 +48,7 @@ theorem measurableSet_seedSixRaw (os : List Offer) (k : ℕ) :
   let Y := OfferType os×Fin 2→ℝ
   have hRaw (pick : Offer→Fin 2) :
       MeasurableSet {x : Y | rawOfferWalkWithin os.toFinset (rawReplicaPriority os x pick) k} := by
-    simp only [rawOfferWalkWithin,Set.setOf_exists,Set.setOf_and]
+    simp only [rawOfferWalkWithin,Set.ofPred_exists,Set.ofPred_and]
     apply MeasurableSet.iUnion
     intro l
     refine .inter (MeasurableSet.const _) (.inter (MeasurableSet.const _) (.inter (MeasurableSet.const _) ?_))
@@ -62,14 +62,14 @@ theorem measurableSet_seedSixRaw (os : List Offer) (k : ℕ) :
     have hEq : rawReplicaPriority os x pick = rawReplicaPriority os x (lift fun u => pick u.val) := by
       funext U
       by_cases hu : U∈os.toFinset
-      · simp only [rawReplicaPriority,lift,dif_pos hu]
-      · simp only [rawReplicaPriority,dif_neg hu]
+      · simp only [rawReplicaPriority,lift,dite_eq_left hu]
+      · simp only [rawReplicaPriority,dite_eq_right hu]
     rw [hEq]
     exact H (fun u => pick u.val)
-  simp only [seedSixRaw,hE,Set.setOf_and,Set.setOf_forall]
+  simp only [seedSixRaw,hE,Set.ofPred_and,Set.ofPred_forall]
   refine .inter ?_ (MeasurableSet.iInter (fun f => (hRaw (lift f)).compl))
   unfold Function.Injective
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   apply MeasurableSet.iInter
   intro u
   apply MeasurableSet.iInter

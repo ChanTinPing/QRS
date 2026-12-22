@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveDuplicateOccupiedLongArms
-public import Mathlib.Analysis.SpecialFunctions.Integrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 
 namespace JSP960.TrueFourCycle

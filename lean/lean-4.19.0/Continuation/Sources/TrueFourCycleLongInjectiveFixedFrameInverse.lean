@@ -80,7 +80,7 @@ theorem longInjective_fixed_frame_native_to_path {N k : ℕ} {G : Graph} {e : Cu
       rw [←H] at hCard
       have H' := Finset.card_insert_le l ({u}:Finset ℕ)
       simp only [Finset.card_singleton] at H'
-      have hSet : ({u,l,u}:Finset ℕ)={l,u} := by ext v; simp [or_comm,or_left_comm]
+      have hSet : ({u,l,u}:Finset ℕ)={l,u} := by ext v; simp [or_comm]
       rw [hSet] at hCard
       omega
     · intro H

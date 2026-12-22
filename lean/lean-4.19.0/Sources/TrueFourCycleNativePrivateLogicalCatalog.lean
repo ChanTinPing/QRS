@@ -44,7 +44,7 @@ theorem actual_catalog_caller_history_head
   · exact ⟨hStart,by simp⟩
   · intro c o _ _
     change ((o.2::o.1.history.back).take B).head?=some o.2
-    rw [List.head?_take,if_neg hB.ne',List.head?_cons]
+    rw [List.head?_take,ite_eq_right hB.ne',List.head?_cons]
 
 theorem logicalPrivateReroot_parent_test
     (ban : Finset Offer) (e : HostEdge g)
@@ -62,7 +62,7 @@ theorem logicalPrivateReroot_parent_test
     by_cases hA : a.val∈ban
     · have hn : a≠u := fun he=>hu (he ▸ hA)
       simp [ordinaryPrivateTail,hA,hC.symm,hn]
-    · simp only [ordinaryPrivateTail,dif_neg hA,List.head?_cons,hC.symm,Option.some.injEq]
+    · simp only [ordinaryPrivateTail,dite_eq_right hA,List.head?_cons,hC.symm,Option.some.injEq]
       constructor
       · intro he
         exact Subtype.ext (congrArg (fun z : OfferType (trimOffers os ban)=>z.val) he)

@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveEligibility
-public import Mathlib.Analysis.SpecialFunctions.Integrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 
 /-! Scalar budgets for shared outside spokes in a finite effective

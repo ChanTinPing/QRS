@@ -112,10 +112,9 @@ theorem eventually_native_anchored_open_wedge_cell_cost_annealed (W : ℝ) :
           rw [Finset.sum_mul]
           apply Finset.sum_congr rfl
           intro h _
-          cases he : event h <;> simp [bit,he]
+          cases he : event h <;> simp [bit]
         _≤_ := mul_le_mul_of_nonneg_right hSeed hC
     refine (Finset.sum_le_sum (fun y _=>hOne y)).trans ?_
-    dsimp only
     rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_pow,pow_mul p 2,←mul_assoc]
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (by exact_mod_cast hCard) (by positivity)) hC

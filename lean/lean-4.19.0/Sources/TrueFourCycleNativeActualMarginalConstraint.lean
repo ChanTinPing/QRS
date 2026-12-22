@@ -43,7 +43,7 @@ theorem scoped_old_pin_density_of_actual_physical_sections
   let q : Tape O K ℝ→(J→ℝ) := fun x j=>x (.inr (kind (pin j)))
   let ζ : Measure (J→ℝ) := PriorityClockLaw.clockMeasure μ
   let ν : Measure (freeIndices key→ℝ) := PriorityClockLaw.clockMeasure μ
-  letI : IsProbabilityMeasure ν := by
+  let : IsProbabilityMeasure ν := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance
   have hEq := first_read_cell_pin_marginals_exact μ kind P hTrace hFree score pin L R hL hR
@@ -56,7 +56,7 @@ theorem scoped_old_pin_density_of_actual_physical_sections
     let g : Tape O K ℝ→((J→ℝ)×(freeIndices key→ℝ)) := fun x=>splitClocks key (fun k=>x (.inr k))
     have hG : MeasurePreserving g ρ (ζ.prod ν) := (split_independent_core_clocks μ key).comp
       (clock_marginal_embedding μ ⟨Sum.inr,Sum.inr_injective⟩)
-    have hQ : Measurable q := measurable_pi_lambda _ (fun _=>measurable_pi_apply _)
+    have hQ : Measurable q := Measurable.of_eval (fun _=>measurable_pi_apply _)
     have hM : MeasurableSet (Prod.fst⁻¹' S∩E) := (measurable_fst hS).inter hE
     rw [Measure.map_apply hQ hS,Measure.restrict_apply (hQ hS),Measure.map_apply measurable_fst hS,
       Measure.restrict_apply (measurable_fst hS),←hG.measure_preimage hM.nullMeasurableSet]

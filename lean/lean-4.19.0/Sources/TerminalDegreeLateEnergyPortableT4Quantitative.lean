@@ -102,7 +102,7 @@ theorem t4_portable_original_positive_quantitative {a η : ℝ} (ha0 : 0<a)
       exact hTail
     have hh := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hTail' hS0) (pow_nonneg hp k)
-    exact mul_le_mul_of_nonneg_left (add_le_add_right hh _) (by positivity)
+    exact mul_le_mul_of_nonneg_left (add_le_add_left hh _) (by positivity)
   have hLocal' (Z : Graph) (hZ : good H Z) (hFZ : F⊆Z.toFinset) :=
     hLocal Z (hGood n H Z hZ).2.1 (hGood n H Z hZ).2.2 (hGoodW n Z hZ) F hFZ hF2 v labels hKnow hFree d (t4Depth_pos q hq (by omega))
   have hM := t4_prefix_probability_sandwich T good H G F U labels d n B D ε hLocal'

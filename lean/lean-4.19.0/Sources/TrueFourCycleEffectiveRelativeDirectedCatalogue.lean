@@ -58,9 +58,9 @@ theorem effective_omitted_slot_quotient (C : Catalog (E:=E) (T:=T))
     C.omit J e t s=C.survive J e s/(1-effectiveRowPresentHit C J e t s) := by
   apply (eq_div_iff (sub_pos.mpr h).ne').mpr
   by_cases hT : t∈C.offers e
-  · rw [effectiveRowPresentHit,if_pos hT,mul_comm]
+  · rw [effectiveRowPresentHit,ite_eq_left hT,mul_comm]
     exact (survive_eq_mul_omit C J hT s).symm
-  · simp [effectiveRowPresentHit,hT,Catalog.omit,Catalog.survive,Finset.erase_eq_of_not_mem]
+  · simp [effectiveRowPresentHit,hT,Catalog.omit,Catalog.survive,Finset.erase_eq_of_notMem]
 
 #print axioms effective_core_calls_stay_retained
 #print axioms effective_omitted_slot_quotient

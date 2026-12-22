@@ -104,7 +104,7 @@ theorem longInjective_actual_wide_accepted_lower_tail
       (depth N) (grad N) w < -((ε/2)*(N:ℝ)^(3/2:ℝ)))
     have hDP : DP N (q N) (D N) := by
       unfold q D
-      rw [dif_pos hD,dif_pos hD]
+      rw [dite_eq_left hD,dite_eq_left hD]
       exact hD.choose_spec.choose_spec
     have hx : (1:ℝ)≤N := by exact_mod_cast (show 1≤N by omega)
     have hN3 : (N:ℝ)^(-3:ℝ)≤1 := by simpa only [Real.rpow_zero] using

@@ -19,7 +19,7 @@ theorem nonincident_old_positions_card
         (fun j => isOldDigit (finiteDigitAt (a::ds) rfl j).2 = true)).trans ?_
       obtain ⟨i,b⟩ := a
       cases b <;>
-        simpa [nonincidentOldPositions,finiteDigitAt,isOldDigit,asOldDigit] using ih
+        simpa [nonincidentOldPositions,finiteDigitAt,List.filterMap_cons,isOldDigit,asOldDigit] using! ih
 
 /-- Every one-arm physical word with labels below n and four initial
 roots now has a literal packed code, with b its exact old positions. -/

@@ -19,7 +19,7 @@ abbrev NonincidentPaidCode (n ℓ b d : ℕ) :=
 
 theorem nonincident_word_code_card (n ℓ b : ℕ) :
     Fintype.card (NonincidentWordCode n ℓ b) = 3^ℓ*ℓ^b*(ℓ+4)^b*n^(ℓ-b) := by
-  simp [NonincidentWordCode,Fintype.card_fun,mul_assoc]
+  simp [NonincidentWordCode,mul_assoc]
 
 theorem nonincident_word_code_count (n ℓ b : ℕ) :
     Fintype.card (NonincidentWordCode n ℓ b) ≤ 3^ℓ*(ℓ+4)^(2*b)*n^(ℓ-b) := by

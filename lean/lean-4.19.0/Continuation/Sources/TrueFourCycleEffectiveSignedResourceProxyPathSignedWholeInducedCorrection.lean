@@ -60,7 +60,7 @@ theorem effective_proxy_signed_whole_induced_correction
       exact (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun L _=>hR L)
     have H := abs_add_le (A x y) (W x y-A x y)
     rw [show A x y+(W x y-A x y)=W x y by ring] at H
-    exact (H.trans (add_le_add_left hSum _)).trans_eq (by ring)
+    exact (H.trans (add_le_add_right hSum _)).trans_eq (by ring)
   have hM (x y : I) : 0≤M x y :=
     mul_nonneg hD.le (effective_physical_link_nonneg g u hD.le x y)
   have hSym (x y : I) : M x y=M y x := by unfold M;rw [effective_physical_link_symmetric g u D x y]

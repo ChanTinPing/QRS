@@ -52,7 +52,7 @@ theorem effective_proxy_row_square_square_remainder {V : Type*} [Fintype V]
   change Z^2-A^2-4*A*B≤6*R*C
   calc
     _ = (2*B+C)^2+2*A*C := by rw [hZ]; ring
-    _ ≤ _ := (add_le_add_right hRem _).trans hAZ
+    _ ≤ _ := (add_le_add_left hRem _).trans hAZ
 
 theorem effective_proxy_repeated_diagonal_upper {V : Type*} [Fintype V]
     (x E : V→V→ℝ) {R : ℝ}

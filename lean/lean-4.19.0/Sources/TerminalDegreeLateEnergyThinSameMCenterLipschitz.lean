@@ -59,15 +59,15 @@ theorem c4_center_lipschitz (A : V→V→Bool) (p q D : ℝ)
     by_cases he : a=b
     · simp [he,hE b b]
     · change |(if a=b then 0 else (if A a b then 1 else 0)-x)|≤E a b
-      rw [if_neg he]
+      rw [ite_eq_right he]
       exact (abs_sub _ _).trans (by
         rw [abs_of_nonneg hx₀,abs_of_nonneg (by split <;> norm_num : 0≤(if A a b then (1:ℝ) else 0))]
-        exact add_le_add_left hx _)
+        exact add_le_add_right hx _)
   have hx (a b : V) :
       |centeredAdjacency A p a b-centeredAdjacency A q a b|≤|p-q| := by
     by_cases h : a=b
     · simp [h,abs_nonneg]
-    · rw [centeredAdjacency,if_neg h,centeredAdjacency,if_neg h,
+    · rw [centeredAdjacency,ite_eq_right h,centeredAdjacency,ite_eq_right h,
         show (((if A a b then (1:ℝ) else 0)-p)-((if A a b then 1 else 0)-q))=-(p-q) by ring,abs_neg]
   let P (a b c d : V) := E a b*E b c*E c d
   have hCore (a b c d : V) :
@@ -75,7 +75,7 @@ theorem c4_center_lipschitz (A : V→V→Bool) (p q D : ℝ)
        (if distinctCycle a b c d then cycleWeight (centeredAdjacency A q) a b c d else 0)|≤
       |p-q| *(P a b c d+P b c d a+P c d a b+P d a b c) := by
     by_cases hD : distinctCycle a b c d
-    · simp only [hD,if_true,cycleWeight]
+    · simp only [hD,ite_true,cycleWeight]
       let x := centeredAdjacency A p
       let y := centeredAdjacency A q
       let T1 := (x a b-y a b)*x b c*x c d*x d a
@@ -108,12 +108,12 @@ theorem c4_center_lipschitz (A : V→V→Bool) (p q D : ℝ)
         have H := mul_le_mul (mul_le_mul (mul_le_mul (hq' a b) (hq' b c) (abs_nonneg _) (hE a b))
           (hq' c d) (abs_nonneg _) (by positivity)) (hx d a) (abs_nonneg _) (by positivity)
         exact H.trans_eq (by ring)
-      have hL := (abs_add_le (T1+T2+T3) T4).trans (add_le_add_right
-        ((abs_add_le (T1+T2) T3).trans (add_le_add_right (abs_add_le T1 T2) _)) _)
+      have hL := (abs_add_le (T1+T2+T3) T4).trans (add_le_add_left
+        ((abs_add_le (T1+T2) T3).trans (add_le_add_left (abs_add_le T1 T2) _)) _)
       apply hL.trans
       have H := add_le_add (add_le_add (add_le_add H1 H2) H3) H4
       exact H.trans_eq (by ring)
-    · simp only [hD,if_false,sub_self,abs_zero]
+    · simp only [hD,ite_false,sub_self,abs_zero]
       exact mul_nonneg (abs_nonneg _) (add_nonneg (add_nonneg (add_nonneg
         (by dsimp [P]; positivity) (by dsimp [P]; positivity)) (by dsimp [P]; positivity)) (by dsimp [P]; positivity))
   unfold signedC4

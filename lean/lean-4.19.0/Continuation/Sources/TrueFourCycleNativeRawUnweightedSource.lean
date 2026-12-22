@@ -31,7 +31,7 @@ theorem eventually_native_raw_sources_unweighted (W : ℝ) :
         (∫ z in nativeSourceTimeTriangle,|nativeSourceMixedError n T (ρ T) z.1 z.2 h|
           ∂clockMeasure.prod clockMeasure))≤nativeConnectedTransferBudget W n := by
   classical
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let μ : Measure (ℝ×ℝ) := clockMeasure.prod clockMeasure
   let ν := μ.restrict nativeSourceTimeTriangle
   have h₁ : clockMeasure.real univ≤1 := by simp
@@ -53,12 +53,12 @@ theorem eventually_native_raw_sources_unweighted (W : ℝ) :
   let roots (T : Offer) := nativeGateRootOrder T (ρ T)
   have hRoot (T : Offer) : Function.Injective (roots T) := native_gate_root_order_injective T (ρ T)
   constructor
-  · apply hE roots hRoot (fun _ t _=>t) (fun _=>measurable_pi_lambda _ (fun _=>measurable_id))
+  · apply hE roots hRoot (fun _ t _=>t) (fun _=>Measurable.of_eval (fun _=>measurable_id))
     filter_upwards [hU₀] with t ht
     exact fun _ _=>ht.2
   · apply hM roots hRoot (fun _ z=>nativeGateCutoffs z.1 z.2)
     · intro T
-      exact measurable_pi_lambda _ (fun j=>by
+      exact Measurable.of_eval (fun j=>by
         fin_cases j
         · exact measurable_fst
         · exact measurable_snd

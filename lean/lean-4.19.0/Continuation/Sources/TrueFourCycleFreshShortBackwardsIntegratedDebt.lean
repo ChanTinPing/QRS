@@ -43,7 +43,6 @@ theorem off_fresh_short_backward_debt_integral
   refine (intervalIntegral.integral_mono_on hS hI
     (continuous_const.intervalIntegrable _ _) hL).trans_eq ?_
   rw [intervalIntegral.integral_const,sub_zero,smul_eq_mul]
-  change S*C=_
   unfold C
   ring
 

@@ -24,8 +24,8 @@ theorem effective_meeting_two_arms_fubini {I X Y : Type*}
   simp only [Matrix.mul_apply,Matrix.transpose_apply,Finset.sum_mul]
   have hI (u v : I) : Integrable (fun z : X×Y=>(A z.1 i v*C v u)*B z.2 j u) (μ.prod ν) := by
     simpa only [smul_eq_mul] using ((hA i v).mul_const (C v u)).smul_prod (hB j u)
-  rw [integral_finset_sum _ (fun u _=>integrable_finset_sum _ (fun v _=>hI u v))]
-  simp_rw [integral_finset_sum _ (fun v _=>hI _ v)]
+  rw [integral_finsetSum _ (fun u _=>integrable_finsetSum _ (fun v _=>hI u v))]
+  simp_rw [integral_finsetSum _ (fun v _=>hI _ v)]
   apply Finset.sum_congr rfl
   intro u _
   apply Finset.sum_congr rfl

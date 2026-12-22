@@ -27,9 +27,9 @@ theorem raw_proxy_right_derivative_endpoint_nonincrease (f : ℝ→ℝ) (hf : Co
     choose v hv hd using fun t : Ico a (1:ℝ)=>h t.val (hDomain t.val t.property)
     let V (t : ℝ) := if ht : t∈Ico a (1:ℝ) then v ⟨t,ht⟩ else 0
     have hV (t : ℝ) (ht : t∈Ico a (1:ℝ)) :
-        HasDerivWithinAt f (V t) (Ici t) t := by simpa only [V,dif_pos ht] using hd ⟨t,ht⟩
+        HasDerivWithinAt f (V t) (Ici t) t := by simpa only [V,dite_eq_left ht] using hd ⟨t,ht⟩
     have hV₀ (t : ℝ) (ht : t∈Ico a (1:ℝ)) : V t≤0 := by
-      simpa only [V,dif_pos ht] using hv ⟨t,ht⟩
+      simpa only [V,dite_eq_left ht] using hv ⟨t,ht⟩
     exact image_le_of_deriv_right_le_deriv_boundary (B:=fun _ : ℝ=>f a) (B':=fun _ : ℝ=>0)
       hf.continuousOn hV
       (le_rfl : f a≤f a) continuous_const.continuousOn

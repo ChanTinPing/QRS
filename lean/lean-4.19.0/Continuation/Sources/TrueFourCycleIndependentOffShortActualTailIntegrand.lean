@@ -29,7 +29,7 @@ theorem off_short_actual_kernel_tail_integrand
     let S := degreeGateNormHorizon h
     let P := physicalTransition G T hw h
     let F (f : CutEdge G) := ∑ m∈range (2*L+1),(-u)^m*offShortActualLocalField N d L G h m f
-    let D (e f : CutEdge G) := (exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e -
+    let D (e f : CutEdge G) := (exp ((-(S-u)) • P)) (Pi.single f 1) e -
       ∑ k∈range J, ((-(S-u))^k/(k.factorial:ℝ))*(P^k) (Pi.single f 1) e
     (∑ e : CutEdge G, |∑ f : CutEdge G,D e f*F f|) ≤
       ((2:ℝ)⁻¹^J*(9*Real.exp 4)*h^2)*

@@ -46,9 +46,11 @@ theorem direct_change_subroster_mass_eq (g : Graph) (on off full : List Offer)
       apply measure_congr
       filter_upwards [opened_order_roster_projection_ae hOn on (fun _ h=>h) hN s,
         opened_order_roster_projection_ae hOn off hOff hNo s] with x h1 h2
-      dsimp only [A,pr,directChangeOnClock,Set.preimage,Set.Mem,setOf]
+      change (physicalEdgeBit g (openedOrder on (forwardNamedPrio x) s) e ≠
+          physicalEdgeBit g (openedOrder off (forwardNamedPrio x) s) e) ↔
+        (physicalEdgeBit g (openedOrder on (forwardNamedPrio (pr x)) s) e ≠
+          physicalEdgeBit g (openedOrder off (forwardNamedPrio (pr x)) s) e)
       rw [h1,h2]
-      rfl
     _ = _ := hM.measure_preimage hA.nullMeasurableSet
 
 theorem native_direct_nuisance_eq_typed_change (n : ℕ) (V : Finset ℕ) (A : Offer)
@@ -101,16 +103,16 @@ theorem native_direct_mixed_background_budget
   intro g full os
   let p := fun x : OfferType os→ℝ=>forwardNamedPrio x
   let μ : Measure (OfferType os→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsFiniteMeasure μ := by dsimp [μ, PriorityClockLaw.clockMeasure]; infer_instance
+  let : IsFiniteMeasure μ := by dsimp [μ, PriorityClockLaw.clockMeasure]; infer_instance
   have ho : os.Nodup := (Finset.nodup_toList _).filter _
   rw [direct_gate_mixed_mean_on_list os ho Z g e f d s hs hE]
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hInj : ∀ᵐ x ∂μ,Set.InjOn (p x) {T | T∈os} := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os) clockMeasure] with x hx
     intro T hT U hU he
     have ht := List.mem_toFinset.mpr hT
     have hu := List.mem_toFinset.mpr hU
-    simp only [p,forwardNamedPrio,dif_pos ht,dif_pos hu] at he
+    simp only [p,forwardNamedPrio,dite_eq_left ht,dite_eq_left hu] at he
     exact congrArg Subtype.val (hx he)
   have H := direct_mixed_physical_measure_budget μ g os p s hs hg ho A B hne opp e f d
     hOA hOB hAf hBd hInj
@@ -144,13 +146,11 @@ theorem native_direct_mixed_background_budget
   have hMaskB : ∀ T∈off,T∈onB := by rw [←hb]; exact fun _=>List.mem_of_mem_filter
   have hQ (i : Edge) (t : ℝ) :
       (μ (directChangeOnClock g onA off p t i)).toReal=nativeDirectNuisanceDiff n V A i t h := by
-    change _=_
     rw [direct_change_subroster_mass_eq g onA off os hOnA hMaskA (by rw [Han]; exact ho.filter _)
       hOffNo t i,native_direct_nuisance_eq_typed_change n V A i t h]
     rw [ha]
   have hW (i : Edge) (t : ℝ) :
       (μ (directChangeOnClock g onB off p t i)).toReal=nativeDirectNuisanceDiff n V B i t h := by
-    change _=_
     rw [direct_change_subroster_mass_eq g onB off os hOnB hMaskB (by rw [Hbn]; exact ho.filter _)
       hOffNo t i,native_direct_nuisance_eq_typed_change n V B i t h]
     rw [hb]

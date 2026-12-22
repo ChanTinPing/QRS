@@ -37,11 +37,11 @@ theorem off_native_shared_unequal_forced_plans_card (k a b : ℕ) :
     · by_cases h₁ : j.val=k
       · change inspect d.val k = inspect e.val k at hl
         have hj := (congrArg (inspect d.val) h₁).trans (hl.trans (congrArg (inspect e.val) h₁).symm)
-        simpa only [inspect,dif_pos j.isLt] using hj
+        simpa only [inspect,dite_eq_left j.isLt] using hj
       · by_cases h₂ : j.val=k+a
         · change inspect d.val (k+a) = inspect e.val (k+a) at hr
           have hj := (congrArg (inspect d.val) h₂).trans (hr.trans (congrArg (inspect e.val) h₂).symm)
-          simpa only [inspect,dif_pos j.isLt] using hj
+          simpa only [inspect,dite_eq_left j.isLt] using hj
         · have hd := (Finset.mem_filter.mp d.property).2 j (by omega) h₁ h₂
           have he := (Finset.mem_filter.mp e.property).2 j (by omega) h₁ h₂
           exact hd.trans he.symm

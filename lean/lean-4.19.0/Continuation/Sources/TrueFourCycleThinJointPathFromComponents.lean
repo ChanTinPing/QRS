@@ -37,7 +37,7 @@ theorem native_thin_signed_path_small_of_component_tails
     hBills r i η hη
   have hLim : Tendsto (fun n=>∑ i,prob (P n) (B n i)) atTop (𝓝 0) := by
     simpa only [sum_const_zero] using
-      (tendsto_finset_sum (s:=(Finset.univ : Finset I)) (fun i _=>hBills' i))
+      (tendsto_finsetSum (s:=(Finset.univ : Finset I)) (fun i _=>hBills' i))
   refine squeeze_zero' (Eventually.of_forall (fun n=>?_)) ?_ hLim
   · unfold prob
     exact sum_nonneg (fun w hw=>mul_nonneg ((P n).weight_nonneg w hw)
@@ -61,7 +61,6 @@ theorem native_thin_signed_path_small_of_component_tails
           (mul_nonneg hη.le hX0)).trans_eq
       unfold η
       field_simp [show (Fintype.card I:ℝ)+1≠0 by linarith]
-      ring
     have hS : |S|≤(δ/2)*X := by
       apply (abs_sum_le_sum_abs _ _).trans
       refine (sum_le_sum (fun i _=>hSmall i)).trans ?_

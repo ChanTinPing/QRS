@@ -89,7 +89,7 @@ theorem off_native_atom_clean_cell_relative
     unfold degreeGateNativeMarkedCoefficient
     dsimp only
     change (if h : (m.1,m.2)∈degreeGateDirectRoster T d e none then _ else _)=_
-    rw [dif_pos (show (m.1,m.2)∈degreeGateDirectRoster T d e none from hm),hN',dif_pos hn]
+    rw [dite_eq_left (show (m.1,m.2)∈degreeGateDirectRoster T d e none from hm),hN',dite_eq_left hn]
   rw [hCoeff]
   rw [hη',hl',hr'] at hPaid
   have hK' : (l-k)+(r-k)+k=l+(r-k) := by

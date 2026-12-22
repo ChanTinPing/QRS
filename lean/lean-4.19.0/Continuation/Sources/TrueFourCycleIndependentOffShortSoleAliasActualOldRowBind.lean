@@ -64,7 +64,7 @@ theorem off_short_old_actual_all_dial_sector_envelope (L : ℕ) :
     have hOne : H≤Real.exp δ := by unfold H; linarith [Real.add_one_le_exp δ]
     calc
       _ ≤ (Real.exp δ)^(1+2*J) := pow_le_pow_left₀ (by linarith) hOne _
-      _ = Real.exp (((1+2*J:ℕ):ℝ)*δ) := by rw [←Real.exp_nat_mul]
+      _ = Real.exp (((1+2*J:ℕ):ℝ)*δ) := by rw [←Real.exp_natCast_mul]
       _ ≤ Real.exp (2*((1+2*J:ℕ):ℝ)*δ) := by
         apply Real.exp_le_exp.mpr
         nlinarith only [hPos]
@@ -75,7 +75,7 @@ theorem off_short_old_actual_all_dial_sector_envelope (L : ℕ) :
   refine ⟨D,?_⟩
   intro d hd G hg dial hdial a b k hk z hz
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hdial.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hdial.2⟩
   have hCal : DegreeGatePhysicalRowCal N D G w h H := by
     intro τ hτ j hj e Z hZ t ht
     let K := degreeGateEdgeCatalog (liveProposals (physicalCompleteOffers N) G)
@@ -87,7 +87,7 @@ theorem off_short_old_actual_all_dial_sector_envelope (L : ℕ) :
     calc
       _ ≤ ∏ q∈(K.offers e.val)\Z,
           (1-(K.gatedRegularHit (degreeGateFixedTypeClock τ w) j e.val q t).toReal) := by
-        apply Finset.prod_le_prod (fun _ _ => ENNReal.toReal_nonneg)
+        apply Finset.prod_le_prod₀ (fun _ _ => ENNReal.toReal_nonneg)
         intro q _
         rw [degree_gate_gated_branch_regular_factor K τ w]
         rw [ENNReal.toReal_mul]

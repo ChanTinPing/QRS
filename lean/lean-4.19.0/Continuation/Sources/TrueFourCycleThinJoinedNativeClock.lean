@@ -35,8 +35,8 @@ next rim coordinates imply different live offered types. -/
 theorem off_thin_link_trace_distinct_heads (G : Graph) (x s : ℕ)
     (L R : List ℕ) (W V : DegreeGateWord)
     (hL : OffShortAliasRimTrace x s L W) (hR : OffShortAliasRimTrace x s R V)
-    (hLL : (s::L).Chain' (OffThinPhysicalLink G x))
-    (hRR : (s::R).Chain' (OffThinPhysicalLink G x))
+    (hLL : (s::L).IsChain (OffThinPhysicalLink G x))
+    (hRR : (s::R).IsChain (OffThinPhysicalLink G x))
     (hHead : L.head?≠R.head?) :
     W.head?.map Prod.fst≠V.head?.map Prod.fst := by
   cases L with
@@ -61,7 +61,7 @@ theorem off_thin_link_trace_distinct_heads (G : Graph) (x s : ℕ)
           intro h
           have he : w.1=v.1 := by simpa using h
           have hSet : ({x,s,l}:Finset ℕ)={x,s,r} := hL.1.symm.trans ((congrArg faceVerts he).trans hR.1)
-          have hl := (List.chain'_cons.mp hLL).1
+          have hl := (List.isChain_cons_cons.mp hLL).1
           have hMem : l∈({x,s,r}:Finset ℕ) := hSet ▸ (by simp)
           have hlr : l=r := by
             simpa [hl.2.1.symm,hl.2.2.1.symm] using hMem
@@ -108,12 +108,12 @@ theorem off_thin_joined_distinct_heads {I : Type*} (U L R : List I) (s t : I)
 
 theorem off_thin_link_chain_has_physical_edges (G : Graph) (x s : ℕ)
     (p : Option ℕ) (L : List ℕ) (h : OffThinLinkChain G x s p L) :
-    (s::L).Chain' (OffThinPhysicalLink G x) := by
+    (s::L).IsChain (OffThinPhysicalLink G x) := by
   induction L generalizing s p with
-  | nil => exact List.chain'_singleton _
+  | nil => exact List.isChain_singleton _
   | cons y L ih =>
     obtain ⟨hxs,hxy,hsy,_,hs,hy,hLink,hTail⟩ := h
-    exact List.chain'_cons.mpr
+    exact List.isChain_cons_cons.mpr
       ⟨⟨hxs,hxy,hsy,hs,hy,hLink⟩,ih y (some s) hTail⟩
 
 theorem off_thin_arm_prefixes_of_join {I : Type*} (U L R : List I) (s t y : I)
@@ -153,7 +153,7 @@ theorem off_thin_joined_graft_original_words
     (hJoin : U=(s::L).dropLast++(t::R).reverse)
     (hLong : 3≤L.length+R.length) (hJ : P.length+L.length+R.length≤J)
     (hLen : U.length=L.length+R.length+1)
-    (hEdges : U.Chain' (OffThinPhysicalLink G x))
+    (hEdges : U.IsChain (OffThinPhysicalLink G x))
     (hRep : ∀ (i j : ℕ) (hi : i<U.length) (hj : j<U.length), i<j →
       ¬(i=0 ∧ j+1=U.length) → U[i]≠U[j])
     (hB : (offNativePairFootprint e P Q).card=2+P.length)

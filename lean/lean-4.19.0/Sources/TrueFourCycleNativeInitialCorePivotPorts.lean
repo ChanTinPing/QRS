@@ -19,7 +19,7 @@ variable {Root : Type*} {g : Graph} {os : List Offer} {B L : ℕ}
 theorem directional_frontier_within_required_core (dir : Bool)
     (v : ℕ) (vs : Fin (L+1)↪ℕ) (p : Fin (L+1)) :
     directionalFrontier dir v vs p⊆conePathCore v vs := by
-  cases dir <;> simp only [directionalFrontier,Bool.false_eq_true,if_false,if_true,
+  cases dir <;> simp only [directionalFrontier,Bool.false_eq_true,ite_false,ite_true,
     coneForwardReach,coneBackwardReach]
   all_goals
     intro e he

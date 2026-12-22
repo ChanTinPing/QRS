@@ -27,7 +27,7 @@ theorem effective_core_native_port_life_tail_exact {g : Graph} {os : List Offer}
   let μ : Measure (O→ℝ) := Measure.pi (fun _ : O=>clockMeasure)
   let die := effectivePortLifeOnBlock (os:=os) (B:=L) ban e d
   have hM : Measurable die := measurable_effective_port_life_on_block ban e d
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hne : ∀ᵐ f ∂μ, ∀ a : O,f a≠t := by
     rw [Filter.eventually_all]
     intro a
@@ -40,7 +40,6 @@ theorem effective_core_native_port_life_tail_exact {g : Graph} {os : List Offer}
   congr 1
   apply measure_congr
   filter_upwards [hne] with f hf
-  apply propext
   change t<die f ↔ ((callScan c (d+1) t).run f).2=true
   let get : EffectiveScopedBase g os L ban→ℝ := fun
     | .inl _ => 0

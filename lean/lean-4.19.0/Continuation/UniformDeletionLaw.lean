@@ -40,7 +40,7 @@ theorem actualPhysicalStaticLaw_eq_uniformDeletion
   have he : query (physicalStaticRankCarrier V r).val =
       test (actualRankTerminal (physicalCompleteOffers n) (physicalCompleteGraph n) r) := rfl
   dsimp only
-  rw [he]
+  simp only [he]
   cases test (actualRankTerminal (physicalCompleteOffers n) (physicalCompleteGraph n) r) <;>
     simp [bit, n]
 

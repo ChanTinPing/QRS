@@ -60,8 +60,8 @@ theorem first_read_cell_pin_marginals_exact
   apply map_restrict_eq_of_cell_and_coordinates_conjugate hF L R hL hR
   · intro x
     rw [hLeft,hRight,(hMatch x).1]
-  · exact measurable_pi_lambda _ (fun _=>measurable_pi_apply _)
-  · exact measurable_pi_lambda _ (fun _=>measurable_pi_apply _)
+  · exact Measurable.of_eval (fun _=>measurable_pi_apply _)
+  · exact Measurable.of_eval (fun _=>measurable_pi_apply _)
   · intro x hx
     funext j
     exact (hMatch x).2 (p j) (hRead x hx j)

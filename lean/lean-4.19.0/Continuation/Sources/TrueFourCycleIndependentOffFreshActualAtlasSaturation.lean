@@ -77,7 +77,7 @@ theorem off_fresh_native_atlas_of_actual_reduced_physical_read
     rw [hSet,hEq']
     exact hSimple
   rw [List.map_append] at hEntry
-  obtain ⟨hNP,hNAB,hDis⟩ := List.nodup_append.mp hEntry
+  obtain ⟨hNP,hNAB,hDis⟩ := List.nodup_append'.mp hEntry
   have hFace := off_fresh_face_exact_from_real_tip (S.physical t) (S.φ a) v z hRim hTip
   refine off_fresh_actual_joined_atlas_chart S hs t u ht hu P A B a b c z
     hPLeft hPRight hbc hab hac (hbv.trans hcv.symm) hNP hNAB hDis ?_ hLeft hRight ?_

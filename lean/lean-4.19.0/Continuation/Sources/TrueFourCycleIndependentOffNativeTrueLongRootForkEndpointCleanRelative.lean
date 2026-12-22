@@ -75,7 +75,7 @@ theorem off_long_root_endpoint_clean_relative
   have hD : |(P^(j+1)) s s - d⁻¹|≤e/d := by
     apply (le_div_iff₀ hd).2
     have hE : ((P^(j+1)) s s-d⁻¹)*d=d*(P^(j+1)) s s-1 := by
-      field_simp [hd.ne']; ring
+      field_simp [hd.ne']
     calc
       _ = |((P^(j+1)) s s-d⁻¹)*d| := by rw [abs_mul,abs_of_pos hd]
       _ ≤ _ := by rwa [hE]
@@ -90,7 +90,7 @@ theorem off_long_root_endpoint_clean_relative
   rw [abs_mul,abs_of_pos hh,abs_of_nonneg (mul_nonneg hh.le hB0)]
   have hp := add_le_add (mul_le_mul_of_nonneg_left hD hh.le) (mul_le_mul_of_nonneg_left hB hh.le)
   refine hp.trans_eq ?_
-  field_simp [hh.ne',hd.ne']; ring
+  field_simp [hh.ne',hd.ne']
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

@@ -50,7 +50,7 @@ theorem effective_tetra_native_conditional_winner_zero
       (1-effectiveProxyTetraRival1 P R x-effectiveProxyTetraRival1 P W x+
         effectiveProxyTetraRival2 P R W x) := by
   intro M Ω E ΩJ P R W
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let ν := effectiveTetraSealedLaw μ J τ
   have hA : ∀ e,μ e (effectiveTetraSeedBox J τ e) ≠ 0 := by
     rintro (e|e)
@@ -58,9 +58,9 @@ theorem effective_tetra_native_conditional_winner_zero
       · simpa [effectiveTetraSeedBox,he] using hp e he
       · simp [effectiveTetraSeedBox,he]
     · simp [effectiveTetraSeedBox]
-  haveI hν (e : TetraPortKey) : IsProbabilityMeasure (ν e) := by
+  have hν (e : TetraPortKey) : IsProbabilityMeasure (ν e) := by
     constructor
-    simp only [ν,effectiveTetraSealedLaw,Measure.smul_apply,smul_eq_mul,Measure.restrict_apply_univ]
+    simp only [ν,effectiveTetraSealedLaw,smul_apply,smul_eq_mul,Measure.restrict_apply_univ]
     exact ENNReal.inv_mul_cancel (hA e) (measure_ne_top _ _)
   have hΛ : ΩJ=M.prod (Measure.pi ν) :=
     effective_life_box_leaves_marks_independent M μ (effectiveTetraSeedBox J τ) hA

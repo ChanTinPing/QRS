@@ -82,7 +82,7 @@ theorem actual_private_paid_portfolio_on_fixed_bank
   obtain ⟨b,hB⟩ := hD.2.2.2.2.2.2
   refine ⟨b,?_⟩
   rw [hTerm]
-  cases b <;> simpa [X,Y] using hB
+  cases b <;> simpa [X,Y] using! hB
 
 end
 end JSP960.TrueFourCycle

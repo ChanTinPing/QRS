@@ -31,9 +31,9 @@ theorem effective_proxy_uniform_positive_word_amplitude
   let q₀ := 1/R
   let b := paidWindowMass D 1
   let V := (4*b)^L/(L.factorial:ℝ)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
-  letI : ∀ i,IsProbabilityMeasure (p i) := fun _=>by unfold p;infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ i,IsProbabilityMeasure (μ i) := fun _=>by unfold μ;infer_instance
+  let : ∀ i,IsProbabilityMeasure (p i) := fun _=>by unfold p;infer_instance
   have hM : ∀ᵐ m ∂Measure.pi μ,∀ j,m j∈Icc (0:ℝ) 1 :=
     (iid_clock_coordinates_unit (I:=Fin L)).mono (fun _ hm j=>⟨(hm j).1.le,(hm j).2⟩)
   have hR : 0<R := Real.sqrt_pos.mpr (by positivity)
@@ -91,7 +91,7 @@ theorem effective_proxy_uniform_positive_word_amplitude
       simp only [mul_one]
       field_simp [hD.ne']
       ring
-    rw [hEq,show (128:ℝ)=(128:ℕ) by norm_num,Real.exp_nat_mul,Real.exp_log (by positivity)]
+    rw [hEq,show (128:ℝ)=(128:ℕ) by norm_num,Real.exp_natCast_mul,Real.exp_log (by positivity)]
   have hR₂ : R+1≤2*(1+2*D) := by
     have hQ : 1≤1+2*D := by linarith
     have hS : R≤1+2*D := by
@@ -121,7 +121,6 @@ theorem effective_proxy_uniform_positive_word_amplitude
         rw [←mul_pow]
         congr 1
         field_simp [hD.ne']
-        ring
       calc
         _ = 4*(R+1)*((256*b)^L/(L.factorial:ℝ)) := by
           rw [show (256:ℝ)=16*4*4 by norm_num]

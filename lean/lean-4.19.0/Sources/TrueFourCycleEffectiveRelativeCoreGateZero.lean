@@ -16,7 +16,7 @@ set_option maxHeartbeats 1300000 in
 theorem effective_gate_zero_hit_plain_depth (C : Catalog (E:=E) (T:=T)) (τ : T)
     (n : ℕ) (e : E) (a : T) (t : ClockWindow) :
     C.degGateDepth τ 0 n e a t=C.depthHit (n+1) e a t := by
-  letI : Fact ((0:ℝ≥0∞)≤1) := ⟨by simp⟩
+  let : Fact ((0:ℝ≥0∞)≤1) := ⟨by simp⟩
   rw [Catalog.degGateDepth,degree_gate_regular_hit_toReal_integral C _ n e a _
     (fun f=>degree_gate_regular_mass_continuous C τ 0 n f (some a))]
   rw [clipTime_of_mem t.2]
@@ -35,13 +35,13 @@ theorem effective_gate_zero_hit_plain_depth (C : Catalog (E:=E) (T:=T)) (τ : T)
     tape_survival_omit C n _ a x hX,ENNReal.toReal_ofReal (hO _)]
 
 theorem effective_gate_zero_depthmap_shift (C : Catalog (E:=E) (T:=T)) (τ : T)
-    (n : ℕ) [Fact ((0:ℝ≥0∞)≤1)] :
+    (n : ℕ) :
     C.degreeGateDepthMap τ 0 n = C.depthMap (n+1) := by
   ext t j
   exact effective_gate_zero_hit_plain_depth C τ n j.1 j.2 t
 
 theorem effective_gate_zero_depthmap_converges_to_plain (C : Catalog (E:=E) (T:=T))
-    (τ : T) [Fact ((0:ℝ≥0∞)≤1)] (M : C(ClockWindow, (E×T)→ℝ))
+    (τ : T) (M : C(ClockWindow, (E×T)→ℝ))
     (hM : Tendsto C.depthMap atTop (𝓝 M)) :
     Tendsto (C.degreeGateDepthMap τ 0) atTop (𝓝 M) := by
   have h := hM.comp (tendsto_add_atTop_nat 1)

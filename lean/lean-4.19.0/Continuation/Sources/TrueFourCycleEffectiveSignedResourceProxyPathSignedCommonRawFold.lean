@@ -90,7 +90,7 @@ theorem effective_proxy_signed_common_raw_fold
         apply sum_congr rfl
         intro L _
         unfold effectiveProxySignedChosenCommon
-        simp only [if_true,one_mul,z])
+        simp only [ite_true,one_mul,z])
 
 #print axioms effective_proxy_signed_common_raw_fold
 end

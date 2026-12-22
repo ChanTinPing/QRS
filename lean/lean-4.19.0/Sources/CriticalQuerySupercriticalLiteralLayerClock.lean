@@ -23,7 +23,7 @@ theorem native_seeded_processed_mono
     exact fun _ hv=>mem_insert_of_mem hv
   · rw [seededReferenceState_next]
     change s.processed≤((seededReferenceFIFO R).run x (seededReferenceAdvance R g s) s).processed
-    have h0 : seededReferenceAdvance R g s=0 := if_neg h
+    have h0 : seededReferenceAdvance R g s=0 := ite_eq_right h
     rw [h0]
     exact le_rfl
 

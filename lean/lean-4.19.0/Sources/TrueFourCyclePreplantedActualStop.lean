@@ -55,7 +55,7 @@ theorem projected_mixed_capped_numeric_geometry
   have hOldMem : L.extra ⊆ K := hEx ▸ hBefore
   have hUnion : L.extra ∪ new = K := Finset.union_sdiff_of_subset hOldMem
   have hk : L.extra.card+new.card=q := by
-    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff hOldMem, hK]
+    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff_of_subset hOldMem, hK]
     have hh := Finset.card_le_card hOldMem
     omega
   have hJ : L.extra.card < q := hEx ▸ hPrev
@@ -130,7 +130,9 @@ theorem projected_mixed_capped_numeric_geometry
   refine ⟨(L.retainedBirths M).card,L.extra.card,new.card,code,G,M,E,hJ,hk,hMC,?_,?_,hBounds.1⟩
   · rw [hUnion] at hCode
     exact hCode
-  · simpa only [hK] using hBounds.2
+  · calc
+      E.card = seed.card + K.card + 2 * ((L.retainedBirths M).card + 1) := hBounds.2
+      _ = _ := by rw [hK]
 
 
 private theorem within_edge_endpoints {U : Finset ℕ} {E : Finset Edge} {x y : ℕ}
@@ -147,7 +149,7 @@ theorem preplanted_cone_sparse {L : ℕ} (v : ℕ) (xs : Fin (L+1) ↪ ℕ) (U :
   by_cases hU : U = ∅
   · simp [hU,within]
   · have hCardU : 1 ≤ U.card := by
-      exact Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hU)
+      exact Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hU)
     let J := (Finset.univ : Finset (Fin L)).filter (fun i => xs i.castSucc ∈ U)
     let R := J.image (fun i => edge (xs i.castSucc) (xs i.succ))
     have hR : R.card ≤ U.card := Finset.card_image_le.trans (Finset.card_le_card_of_injOn
@@ -218,7 +220,7 @@ theorem preplanted_path_first_geometric_diagnostic
       exact Finset.mem_sdiff.mpr ⟨by simpa [advance] using hh.1,
         fun hM => hh.2 (Finset.mem_union_left _ hM)⟩
     obtain ⟨hfH,hfN⟩ := Finset.mem_sdiff.mp hF
-    exact Or.inl ⟨f,hfH,hfN,by rw [Finset.card_insert_of_not_mem hfN]; omega⟩
+    exact Or.inl ⟨f,hfH,hfN,by rw [Finset.card_insert_of_notMem hfN]; omega⟩
 
 end
 end JSP960.TrueFourCycle

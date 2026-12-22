@@ -22,12 +22,12 @@ theorem integral_by_finite_priority_chambers (d : ℕ) (f : (Fin d≃Fin d)→�
     (hF : ∀ e,∀ x∈chamber e,F x=f e) :
     (∫ x,F x ∂(PriorityClockLaw.clockMeasure JSP960.BookPrivateCavity.clockMeasure)) = ∑ e,(d.factorial:ℝ)⁻¹*f e := by
   classical
-  letI : IsProbabilityMeasure JSP960.BookPrivateCavity.clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms JSP960.BookPrivateCavity.clockMeasure := by
+  let : IsProbabilityMeasure JSP960.BookPrivateCavity.clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass JSP960.BookPrivateCavity.clockMeasure := by
     unfold JSP960.BookPrivateCavity.clockMeasure
     infer_instance
   let μ : Measure (Fin d→ℝ) := PriorityClockLaw.clockMeasure JSP960.BookPrivateCavity.clockMeasure
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let W (r : Fin d≃Fin d) := (chamber r).indicator (fun _ => f r)
   have hAE : F =ᵐ[μ] fun x => ∑ r,W r x := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=Fin d) JSP960.BookPrivateCavity.clockMeasure] with x hx
@@ -40,13 +40,13 @@ theorem integral_by_finite_priority_chambers (d : ℕ) (f : (Fin d≃Fin d)→�
     rw [Finset.sum_eq_single r]
     · exact Set.indicator_of_mem hr _
     · intro e _ he
-      exact Set.indicator_of_not_mem (fun he' => he (PriorityClockLaw.chamber_unique he' hr)) _
+      exact Set.indicator_of_notMem (fun he' => he (PriorityClockLaw.chamber_unique he' hr)) _
     · intro h
       exact (h (Finset.mem_univ _)).elim
   have hI (r : Fin d≃Fin d) : Integrable (W r) μ :=
     (integrable_const _).indicator (PriorityClockLaw.measurable_chamber r)
   change (∫ x,F x ∂μ)=_
-  rw [integral_congr_ae hAE,integral_finset_sum _ (fun r _ => hI r)]
+  rw [integral_congr_ae hAE,integral_finsetSum _ (fun r _ => hI r)]
   apply Finset.sum_congr rfl
   intro e _
   unfold W
@@ -62,7 +62,7 @@ theorem phase_order_on_priority_chamber {d : ℕ} (label : Fin d→Offer)
     c4PhaseOrder label x=List.ofFn (fun i => label (e i)) := by
   have hInj : Function.Injective x := PriorityClockLaw.injective_of_chamber hx
   let R (u v : Fin d) : Prop := x u≤x v
-  letI : IsAntisymm (Fin d) R := ⟨fun u v h h' => hInj (le_antisymm h h')⟩
+  let : Std.Antisymm R := ⟨fun u v h h' => hInj (le_antisymm h h')⟩
   let f := (List.finRange d).mergeSort (fun i j => decide (x i≤x j))
   let l := List.ofFn (fun i => e i)
   have hPerm : f.Perm l := by
@@ -71,12 +71,12 @@ theorem phase_order_on_priority_chamber {d : ℕ} (label : Fin d→Offer)
     intro i
     exact ⟨fun _ => List.mem_ofFn.mpr ⟨e.symm i,e.apply_symm_apply i⟩,fun _ => List.mem_finRange _⟩
   have hA : f.Pairwise R := by
-    simpa [f,R] using (List.sorted_mergeSort (le:=fun i j => decide (x i≤x j))
+    simpa [f,R] using (List.pairwise_mergeSort (le:=fun i j => decide (x i≤x j))
       (fun a b c h1 h2 => decide_eq_true (le_trans (of_decide_eq_true h1) (of_decide_eq_true h2)))
       (fun a b => by simp [le_total]) (List.finRange d))
   have hB : l.Pairwise R :=
     List.pairwise_ofFn.mpr (fun _ _ h => (hx h).le)
-  have he := List.eq_of_perm_of_sorted hPerm hA hB
+  have he := hPerm.eq_of_pairwise' hA hB
   change f.map label=_
   rw [he,List.map_ofFn]
   rfl
@@ -117,8 +117,6 @@ theorem exact_suffix_c4_functional (n : ℕ) (T : Finset Offer) (g : Graph) (p :
   intro lab d
   apply integral_priority_with_label lab
   intro e x hx
-  change F (c4PhaseScore n d g (fun i => (lab i).val) p x) =
-      F (nativeTerminalC4Score n (suffixTerminal T g (e.trans lab)) p)
   unfold c4PhaseScore c4PhaseOutput nativeTerminalC4Score suffixTerminal terminalGraph
   rw [phase_order_on_priority_chamber (fun i => (lab i).val) x e hx]
   rfl

@@ -36,11 +36,11 @@ theorem ordinary_thick_raw_trace_telescopes (n A : ℕ) (T : Finset Offer) (acti
       have hh : (active i G ∧ (liveProposals T G).Nonempty) ∧
           traceGood (fun l S=>active l S ∧ (liveProposals T S).Nonempty)
             (i+1) (removeOffer G t) w := by simpa [traceGood,JSP960.BookSingleSurvival.PrefixMixture.advance] using hw
-      simp only [ordinaryStoppedScalar,if_pos hh.1,host,JSP960.BookSingleSurvival.PrefixMixture.advance]
+      simp only [ordinaryStoppedScalar,ite_eq_left hh.1,host,JSP960.BookSingleSurvival.PrefixMixture.advance]
       rw [ih (i+1) (removeOffer G t) w (z+ordinaryThickRawJump n A i G t) (by omega) hh.2,
         show i+1+k=i+(k+1) by omega]
       unfold ordinaryThickRawJump
-      rw [if_pos (show i<A by omega)]
+      rw [ite_eq_left (show i<A by omega)]
       ring
 
 theorem ordinary_thick_initial_complete_zero (n : ℕ) (hn : 12≤n) :
@@ -117,7 +117,7 @@ theorem ordinary_true_rank_quarter_raw_lower_tail (n : ℕ) (hn : 12≤n)
       -C i S≤ordinaryLiveMean T f i S := by
     by_cases hi : i<A
     · have H := (abs_le.mp (hD i hi S h)).1
-      simpa only [C,f,ordinaryLiveMean,ordinaryThickRawJump,if_pos hi] using H
+      simpa only [C,f,ordinaryLiveMean,ordinaryThickRawJump,ite_eq_left hi] using H
     · simp [C,f,ordinaryLiveMean,ordinaryThickRawJump,hi]
   have hStep (i : ℕ) (S : Graph) (h : active i S) (t : Offer) (ht : t∈liveProposals T S) :
       (f i S t)^2≤B i := by
@@ -125,7 +125,7 @@ theorem ordinary_true_rank_quarter_raw_lower_tail (n : ℕ) (hn : 12≤n)
     · have hpi := hIndexPos i hi
       have H := pow_le_pow_left₀ (abs_nonneg _) (hJ i hi S h t ht) 2
       rw [sq_abs,mul_pow,inv_pow,←Real.rpow_two (p i),←Real.rpow_neg hpi.le] at H
-      simpa only [B,f,ordinaryThickRawJump,b,if_pos hi] using H
+      simpa only [B,f,ordinaryThickRawJump,b,ite_eq_left hi] using H
     · simp [B,f,ordinaryThickRawJump,hi]
   let e := (Fintype.equivFin (OfferType T.toList)).symm
   have hL := ordinary_actual_stopped_raw_rank_lower_tail T active f C A G
@@ -153,7 +153,7 @@ theorem ordinary_true_rank_quarter_raw_lower_tail (n : ℕ) (hn : 12≤n)
   have huB : (∑ i∈range A,B i)≤(262144^2:ℝ)*(n:ℝ)^(9/4:ℝ) := by
     have HB : (∑ i∈range A,B i)=(262144^2:ℝ)*(∑ i∈range A,(p i)^(-(2:ℝ))) := by
       rw [mul_sum]
-      exact sum_congr rfl (fun i hi=>by simp only [B,b,if_pos (mem_range.mp hi)])
+      exact sum_congr rfl (fun i hi=>by simp only [B,b,ite_eq_left (mem_range.mp hi)])
     rw [HB]
     exact mul_le_mul_of_nonneg_left h2 (sq_nonneg _)
   have huC : (∑ i∈range A,guardedHostMean T good (C i) i 0 G)≤
@@ -161,7 +161,7 @@ theorem ordinary_true_rank_quarter_raw_lower_tail (n : ℕ) (hn : 12≤n)
     calc
       _ ≤ ∑ i∈range A,c i := sum_le_sum (fun i hi=>by
         have H := degree_gate_guarded_mean_const_le T good (c i) (hc i (mem_range.mp hi)) i 0 G
-        simpa only [C,if_pos (mem_range.mp hi)] using H)
+        simpa only [C,ite_eq_left (mem_range.mp hi)] using H)
       _ ≤ _ := by
         unfold c
         simp only [←mul_sum,sum_add_distrib]

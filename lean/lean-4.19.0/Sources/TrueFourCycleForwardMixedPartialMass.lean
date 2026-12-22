@@ -84,7 +84,7 @@ theorem true_two_raw_retained_paid_forward
       refine ⟨hF.1,?_,?_⟩
       · intro i
         apply List.Nodup.of_map (f:=fun p : OfferType os×Bool => p.1.val)
-        simpa only [List.map_map,Function.comp_def] using hF.2.1 i
+        simpa only [List.map_map,Function.comp_def,run,children,roots,c,kind,ban,thinType] using hF.2.1 i
       · intro i j hne
         apply List.disjoint_left.mpr
         intro T hTi hTj
@@ -97,7 +97,9 @@ theorem true_two_raw_retained_paid_forward
     exact forward_certifiedFiber_change_clock_key run _ _ kind lift (fun _ => rfl) () y
       (fun _ => rfl) hFR
   · intro i hi t ht
-    simpa only [roots,if_neg hi,children,shapeReplay_probability_eq_callMass] using hPriv i t ht
+    simp only [roots,ite_eq_right hi,children]
+    change callMass (c i) k t ≤ β*weightENN D t
+    exact hPriv i t ht
 
 end
 end JSP960.TrueFourCycle

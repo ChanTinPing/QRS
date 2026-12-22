@@ -19,9 +19,9 @@ theorem effective_negated_word_abs {I : Type*} [Fintype I] [DecidableEq I]
     | nil => simp
     | cons t ts ih =>
       rw [List.map_cons,List.prod_cons,ih]
-      simp only [List.map_cons, List.prod_cons, List.length_cons, ih,
+      simp only [List.map_cons, List.prod_cons, List.length_cons,
         effective_operator_matrix_negate, Matrix.mul_smul, neg_mul, pow_succ]
-      rw [MulAction.mul_smul, neg_one_smul, smul_neg]
+      rw [mul_smul, neg_one_smul, smul_neg]
   rw [h, Matrix.smul_apply, smul_eq_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
 
 theorem effective_mixed_log_span_correction {η : ℝ} (hη : 0<η) :
@@ -44,6 +44,7 @@ theorem effective_mixed_log_span_correction {η : ℝ} (hη : 0<η) :
     simpa only [Real.log_exp] using hh
   have hL' : U+V≤(Real.log N)^2 := by nlinarith [mul_nonneg (by linarith : 0≤Real.log N) (sub_nonneg.mpr hL)]
   have hη0 := Real.rpow_nonneg hN0.le (-η)
+  change (Real.log N)^2 * (N:ℝ)^(-η) ≤ Real.log 2 at hB
   simp only [add_sub_cancel_left]
   exact (mul_le_mul_of_nonneg_left hL' hη0).trans (by simpa only [mul_comm] using hB)
 

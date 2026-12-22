@@ -57,7 +57,7 @@ theorem actual_all_off_clean_singleton_upper
     (PriorityClockLaw.clockMeasure clockMeasure A).toReal≤(1+eta)*benchmark d 1 := by
   classical
   intro P c A
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let O := Address Root g os B
   let K := OfferType os
   let ι : K↪(O⊕K) := ⟨Sum.inr,Sum.inr_injective⟩

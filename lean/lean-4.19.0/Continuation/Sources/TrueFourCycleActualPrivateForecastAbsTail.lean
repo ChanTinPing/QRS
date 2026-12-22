@@ -86,7 +86,7 @@ theorem actual_private_forecast_signedC4_abs_tail {a : ℝ}
       unfold δ at hM hR
       linarith only [hM,hR,hF,hTri,hScale]
     · exact (finite_prob_or_bound _ _ _).trans
-        (add_le_add_left (finite_prob_or_bound _ _ _) _)
+        (add_le_add_right (finite_prob_or_bound _ _ _) _)
 
 theorem actual_private_forecast_signedC4_abs_tail_of_thin_sharp
     {a v : ℝ} (ha : 0<a) (haγ : a<canonicalBFLGamma)

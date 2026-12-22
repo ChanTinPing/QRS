@@ -52,7 +52,7 @@ theorem effective_proxy_physical_neutral_from_row_mass
       sum_le_sum fun e _=>sum_le_sum fun q _=>hA e q
     _ = ((Real.exp (2*u)/D)*4)*(∑ e,∑ q∈Γ.offers e,|C t e q|) := by simp_rw [mul_sum]
     _ ≤ ((Real.exp (2*u)/D)*4)*(B*D) := mul_le_mul_of_nonneg_left hMass (by positivity)
-    _ = _ := by field_simp [hD.ne'];ring
+    _ = _ := by field_simp [hD.ne']
 
 #print axioms effective_proxy_physical_neutral_from_row_mass
 end

@@ -66,7 +66,7 @@ theorem effective_proxy_total_product_l1 (S : T→Finset I) (hs : ∀ t,(S t).ca
       rwa [sub_add_cancel] at H
     refine (sum_le_sum (fun t _=>h₁ t)).trans ?_
     rw [sum_add_distrib]
-    apply add_le_add_left
+    apply add_le_add_right
     have hSwap : (∑ t,∑ e∈S t,|z e|) = ∑ e,∑ t∈(univ : Finset T).filter (fun t=>e∈S t),|z e| := by
       simp only [sum_filter]
       have h₁ (t : T) : ∑ e∈S t,|z e| = ∑ e,if e∈S t then |z e| else 0 := by

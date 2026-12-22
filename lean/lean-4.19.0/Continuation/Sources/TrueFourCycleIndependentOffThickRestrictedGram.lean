@@ -112,7 +112,7 @@ theorem off_thick_restricted_cubic_column
         apply sum_congr rfl
         intro i _
         by_cases hi : i∈R
-        · rw [if_pos hi]
+        · rw [ite_eq_left hi]
           apply sum_congr rfl
           intro j _
           by_cases hj : j∈R <;> simp [hj,x,pow_two]
@@ -128,7 +128,7 @@ theorem off_thick_restricted_cubic_column
     rw [hInner] at hCS
     have hT := hCS.trans (mul_le_mul_of_nonneg_right hGram (show 0≤∑ i,(y i)^2 by positivity))
     change D≤c*(∑ i,(y i)^2)
-    apply (mul_le_mul_right hDp).mp
+    apply (mul_le_mul_iff_left₀ hDp).mp
     calc
        D*D=D^2 := by ring
        _ ≤ (c*D)*(∑ i,(y i)^2) := hT

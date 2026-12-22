@@ -67,7 +67,7 @@ theorem preplanted_open_cone_alias_gives_support_code
   by_cases hOld : 0<(extraSnapshot P seed seen []).card
   · have hM := extraSnapshot_monotone_append P hHost (xs:=[]) (ys:=mixedTrace P D jobs) hC hCanon hSeed
     have hh := Finset.card_le_card hM
-    simpa only [List.nil_append] using hOld.trans_le hh
+    exact Nat.succ_le_iff.mpr (hOld.trans_le hh)
   · have hh : extraSnapshot P seed seen [] = ∅ := Finset.card_eq_zero.mp (by omega)
     have hAll : within seen g.toFinset=seed := by
       have heq : extraSnapshot P seed seen []=within seen g.toFinset\seed := by

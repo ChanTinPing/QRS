@@ -33,8 +33,8 @@ theorem longInjective_actual_middle_score_continuous
     (n d q J : ℕ) (G : Graph) (Select : DegreeGateHostMarkedObject→Prop) (grad : Edge→ℝ) :
     Continuous (longInjectiveActualMiddleScore n d q J G Select grad) := by
   unfold longInjectiveActualMiddleScore
-  refine (continuous_const.mul (continuous_finset_sum _ fun e _=>?_)).div_const _
-  exact continuous_const.mul (continuous_finset_sum _ fun z _=>
+  refine (continuous_const.mul (continuous_finsetSum _ fun e _=>?_)).div_const _
+  exact continuous_const.mul (continuous_finsetSum _ fun z _=>
     longInjective_native_mark_dial_continuous n d G 1 z)
 
 end

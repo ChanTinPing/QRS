@@ -33,7 +33,7 @@ theorem off_short_actual_clean_port_count_over_pivots (N d a b : ℕ) (G : Graph
       rw [Finset.sum_eq_single f]
       · simp [hf]
       · intro g _ hg
-        refine if_neg (fun he=>hg (Subtype.ext (he.symm.trans hf.symm)))
+        refine ite_eq_right (fun he=>hg (Subtype.ext (he.symm.trans hf.symm)))
       · intro h
         exact (h (Finset.mem_univ _)).elim
     _ = _ := by simp

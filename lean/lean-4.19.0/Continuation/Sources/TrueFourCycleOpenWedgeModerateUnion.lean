@@ -65,7 +65,7 @@ theorem eventually_native_open_wedge_seed_moderate_mass :
   let A (p : ↑all) (j : Fin 40) (h : PrefixTrace steps) : Set (OfferType (os h)×Fin 2→ℝ) :=
     {x | 2≤j.val ∧ traceGood good 0 g h ∧
       x ∈ nativeOpenWedgeSeedSixModerate n all (host g h) T p.val fake roots horizons j.val}
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hν (h : PrefixTrace steps) : IsFiniteMeasure (ν h) := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance

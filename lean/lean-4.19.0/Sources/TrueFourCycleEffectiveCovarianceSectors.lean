@@ -27,11 +27,11 @@ theorem effective_probe_covariance_sectors {L : ℕ}
   dsimp only
   rw [←pow_add]
   by_cases hEq : k.val+l.val=L
-  · rw [if_pos hEq,if_neg (by omega : k.val+l.val≠L+1),
-      if_neg (by omega : ¬L+1≤k.val+l.val),hEq]
+  · rw [ite_eq_left hEq,ite_eq_right (by omega : k.val+l.val≠L+1),
+      ite_eq_right (by omega : ¬L+1≤k.val+l.val),hEq]
     ring
   by_cases hOne : k.val+l.val=L+1
-  · rw [if_neg hEq,if_pos hOne,if_pos (by omega : L+1≤k.val+l.val),hOne]
+  · rw [ite_eq_right hEq,ite_eq_left hOne,ite_eq_left (by omega : L+1≤k.val+l.val),hOne]
     ring
   by_cases hLt : k.val+l.val<L
   · rw [effective_effective_probe_disjoint_probabilities_factor hLt t s μ ν]
@@ -39,7 +39,7 @@ theorem effective_probe_covariance_sectors {L : ℕ}
   · have h := effective_probe_many_shared_marks_probability_zero
       (show k.val≤L by omega) (show l.val≤L by omega)
       (show L+2≤k.val+l.val by omega) t s μ ν
-    simp only [h,if_neg hEq,if_neg hOne,if_pos (show L+1≤k.val+l.val by omega)]
+    simp only [h,ite_eq_right hEq,ite_eq_right hOne,ite_eq_left (show L+1≤k.val+l.val by omega)]
     ring
 
 theorem effective_path_covariance_sector_sum {L : ℕ} (t s : ℝ)

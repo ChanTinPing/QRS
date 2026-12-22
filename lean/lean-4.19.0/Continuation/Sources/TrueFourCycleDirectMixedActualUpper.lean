@@ -30,7 +30,7 @@ theorem weighted_mixed_event_three_cover
     (A B C E : Set X) (h : ∀ᵐ x ∂μ, x ∈ A → x ∈ (B∪C)∪E) :
     (μ A).toReal≤(μ B).toReal+(μ C).toReal+(μ E).toReal := by
   have h1 := (measure_mono_ae h).trans (measure_union_le (B∪C) E)
-  have h2 := h1.trans (add_le_add_right (measure_union_le B C) _)
+  have h2 := h1.trans (add_le_add_left (measure_union_le B C) _)
   have hbc : μ B+μ C≠⊤ := ENNReal.add_ne_top.mpr ⟨measure_ne_top _ _,measure_ne_top _ _⟩
   have he : μ E≠⊤ := measure_ne_top _ _
   have hR := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hbc,he⟩) h2
@@ -55,7 +55,7 @@ theorem actual_direct_mixed_off_event_upper
       (μ {x | ¬directRawGood k x}).toReal := by
   classical
   intro μ
-  letI : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let P := actualPresentation (Fin 3) g os L hinit
   let ext (x : OfferType os→ℝ) := extraSnapshot P seed seen (mixedTrace P k
     (threePhysicalGateJobs (L:=L) x (A 0) (A 1) (A 2) s))
@@ -81,10 +81,10 @@ theorem actual_direct_mixed_off_event_upper
         exact (direct_raw_root_eq_actual_cutoff (L:=L) hinit hG hO x hGood.1 hGood.2.1 k
           j (A j) _ hClock hGood.2.2).mpr (hx j)
       · right
-        exact ⟨hGood,(Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hZ))⟩
+        exact ⟨hGood,(Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hZ))⟩
     · exact Or.inr hGood
   exact (weighted_mixed_event_three_cover μ _ cl dirty bad hC).trans
-    (add_le_add_right (add_le_add_right hCl _) _)
+    (add_le_add_left (add_le_add_left hCl _) _)
 
 
 /-- Intrinsic all-off singleton dirty is paid by the same stopped mixed
@@ -107,7 +107,7 @@ theorem actual_direct_single_off_event_upper
       (μ {x | ¬directRawGood k x}).toReal := by
   classical
   intro μ
-  letI : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let P := actualPresentation (Fin 3) g os L hinit
   let c := rootCall (os:=os) (L:=L) (0:Fin 3) {e}
   let trace (x : OfferType os→ℝ) := timed (x ∘ Prod.snd) catalog nextCall k c 1
@@ -141,13 +141,13 @@ theorem actual_direct_single_off_event_upper
         rw [←show (trace x).2=((callScan c k 1).run (x ∘ Prod.snd)).2 from hT'] at h
         exact h
       · right
-        have hPos := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hZ)
+        have hPos := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hZ)
         have hMono := clipping_singleton_extra_into_three_jobs (B:=L) hinit k x e seen seed
           hSeen hCanon hSeed
         exact ⟨hGood,hPos.trans_le hMono⟩
     · exact Or.inr hGood
   exact (weighted_mixed_event_three_cover μ _ cl dirty bad hC).trans
-    (add_le_add_right (add_le_add_right hCl' _) _)
+    (add_le_add_left (add_le_add_left hCl' _) _)
 
 #print axioms actual_direct_mixed_off_event_upper
 #print axioms actual_direct_single_off_event_upper

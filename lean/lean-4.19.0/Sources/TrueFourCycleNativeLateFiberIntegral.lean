@@ -94,7 +94,7 @@ theorem actual_clean_raw_brace_integral_eq_grouped_fiber_with_same_stop
   | inl bits =>
     have hL := marker_guard_completed_exact guard y [] U bits h
     have hEmpty0 : extraSnapshot P seed seen []=∅ := by
-      simp [P,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+      simp [P,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
     have hClean : extraSnapshot P seed seen (G.run y).1=∅ :=
       U.markerGuard_all_available_prefixes_good (fun xs=>extraSnapshot P seed seen xs=∅)
         y [] hEmpty0 List.prefix_rfl

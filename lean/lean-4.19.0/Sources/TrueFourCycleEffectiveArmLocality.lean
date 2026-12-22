@@ -65,13 +65,13 @@ theorem effective_complete_mark_prefix_measurable {L k : ℕ} (i : Fin L) :
 theorem effective_shared_mark_read_left_agrees {L : ℕ} (j : Fin L) (marks : Fin L→ℝ)
     (i : Fin L) (hi : i.val<j.val) :
     effectiveCompleteMarkPrefix (effectiveSharedMarkData j marks).1 i=marks i := by
-  rw [effectiveCompleteMarkPrefix,dif_pos hi,effective_shared_mark_data_left]
+  rw [effectiveCompleteMarkPrefix,dite_eq_left hi,effective_shared_mark_data_left]
   congr 1
 
 theorem effective_shared_mark_read_right_agrees {L : ℕ} (j : Fin L) (marks : Fin L→ℝ)
     (i : Fin L) (hi : i.val<j.rev.val) :
     effectiveCompleteMarkPrefix (effectiveSharedMarkData j marks).2.2 i=marks i.rev := by
-  rw [effectiveCompleteMarkPrefix,dif_pos hi,effective_shared_mark_data_right]
+  rw [effectiveCompleteMarkPrefix,dite_eq_left hi,effective_shared_mark_data_right]
   congr 1
 
 #print axioms effective_shared_mark_read_left_agrees

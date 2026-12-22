@@ -14,7 +14,7 @@ theorem effective_list_scalar_matrix_product (ρ : X→ℝ) (M : X→Matrix I I 
   induction xs with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.map_cons,List.prod_cons,ih,Matrix.smul_mul,Matrix.mul_smul,MulAction.mul_smul]
+    simp only [List.map_cons,List.prod_cons,ih,Matrix.smul_mul,Matrix.mul_smul,mul_smul]
     exact smul_comm _ _ _
 
 theorem effective_repeat_pair_weight_scale (ρ : X→ℝ) (M : X→Matrix I I ℝ)

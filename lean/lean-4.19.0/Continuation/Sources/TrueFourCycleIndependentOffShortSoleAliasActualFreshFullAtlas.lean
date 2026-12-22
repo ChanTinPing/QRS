@@ -75,7 +75,7 @@ theorem off_short_actual_fresh_selected_full_atlas
     intro h
     have ha : J.t.a∈offExposeEndpoints (degreeGateBirthParent J.u) := h ▸ (by simp [offExposeEndpoints,degreeGateBirthParent])
     have hb : J.t.b∈offExposeEndpoints (degreeGateBirthParent J.u) := h ▸ (by simp [offExposeEndpoints,degreeGateBirthParent])
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,Finset.mem_insert,
+    simp only [offExposeEndpoints,degreeGateBirthParent,Finset.mem_insert,
       Finset.mem_singleton] at ha hb
     rcases ha with ha|ha <;> rcases hb with hb|hb
     · exact J.t.ab.ne (ha.trans hb.symm)
@@ -120,7 +120,7 @@ theorem off_short_actual_fresh_selected_full_atlas
   have hxE' : x∈offExposeEndpoints (degreeGateBirthParent J.u) := by rw [hB]; simp
   have hCanonical (q : Offer) (hxq : x∈offExposeEndpoints (degreeGateBirthParent q)) :
       degreeGateBirthParent q=canonicalEdge x (offShortFormalOther x (degreeGateBirthParent q)) := by
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,Finset.mem_insert,
+    simp only [offExposeEndpoints,degreeGateBirthParent,Finset.mem_insert,
       Finset.mem_singleton] at hxq
     rcases hxq with rfl|rfl
     · simp [degreeGateBirthParent,offShortFormalOther,canonicalEdge,min_eq_left q.ab.le,max_eq_right q.ab.le]
@@ -128,13 +128,13 @@ theorem off_short_actual_fresh_selected_full_atlas
         min_eq_right q.ab.le,max_eq_left q.ab.le]
   have hMarkedFace := off_short_old_painted_sigma_edges C J.t J.ht
   have hxV : C.φ x∈faceVerts (C.physical J.t) := by
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,Finset.mem_insert,
+    simp only [offExposeEndpoints,degreeGateBirthParent,Finset.mem_insert,
       Finset.mem_singleton] at hxE
     rcases hxE with rfl|rfl
     · exact (edge_mem_faceEdges_iff.mp (show edge (C.φ J.t.a) (C.φ J.t.b)∈faceEdges (C.physical J.t) from by rw [hMarkedFace]; simp)).1
     · exact (edge_mem_faceEdges_iff.mp (show edge (C.φ J.t.a) (C.φ J.t.b)∈faceEdges (C.physical J.t) from by rw [hMarkedFace]; simp)).2.1
   have hbV : C.φ b₀∈faceVerts (C.physical J.t) := by
-    simp only [offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,Finset.mem_insert,
+    simp only [offExposeEndpoints,degreeGateBirthParent,Finset.mem_insert,
       Finset.mem_singleton] at hxE
     rcases hxE with rfl|rfl
     · simpa [b₀,offShortFormalOther,degreeGateBirthParent] using

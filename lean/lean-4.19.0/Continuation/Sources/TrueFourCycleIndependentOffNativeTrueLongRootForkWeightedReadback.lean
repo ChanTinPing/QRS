@@ -49,7 +49,7 @@ theorem off_long_root_raw_has_wheel
     (hLong : L<a∨L<b) (hMin : 2≤a+b) :
     ∃ q∈offLongRootWheelRoster N a b G, offLongRootWheelMatches N a b G r q := by
   have hShort : r∈offShortTrueRootForkRoster N d (max a b) a b G base := by
-    simpa only [offNativeTrueLongRootForkRoster, if_pos hLong, offNativeTrueRootForkAnyLength] using hr
+    simpa only [offNativeTrueLongRootForkRoster, ite_eq_left hLong, offNativeTrueRootForkAnyLength] using hr
   obtain ⟨x,s,y,z,A,B,q,he,hA,hB,ha,hb,hy,hz,hND,hm,hq,hList,_⟩ :=
     off_native_root_fork_readback_nodup N d (max a b) a b G base hG r hShort
   obtain ⟨hRoot,hType,_,_,_,hV,hW,_⟩ :=
@@ -74,7 +74,7 @@ theorem off_long_root_raw_has_wheel
           rw [he]
           exact List.getLast_mem _
       obtain ⟨hs,hRest⟩ := List.nodup_cons.mp (List.nodup_cons.mp hND).2
-      obtain ⟨_,_,hDis⟩ := List.nodup_append.mp hRest
+      obtain ⟨_,_,hDis⟩ := List.nodup_append'.mp hRest
       rcases hLast A hy with ⟨hA0,rfl⟩|hA1 <;> rcases hLast B hz with ⟨hB0,hBS⟩|hB1
       · simp [hA0,hB0] at ha hb
         omega
@@ -95,7 +95,7 @@ theorem off_long_root_raw_has_wheel
     (he ▸ hRoot) hA hB hVA hVB hxA hxB hy hz hM
   have hSpokeLists : (offShortRootForkRim s A B).toFinset=(s::A++B).toFinset := by
     ext v
-    simp [offShortRootForkRim,List.mem_append, List.mem_cons,or_assoc]
+    simp [offShortRootForkRim]
   rw [hSpokeLists] at hEdges
   have hGeom : offLongRootLiveLayout N a b G q x s y z A B :=
     ⟨hList,ha,hb,hND,hy,hz,hEdges⟩
@@ -121,7 +121,7 @@ theorem off_long_root_wheel_match_left_unique
   funext i
   apply Fin.ext
   have h := congrArg (fun L : List ℕ => L[i.val]?) hL
-  simp only [List.getElem?_ofFn,dif_pos i.isLt,Option.some.injEq] at h
+  simp only [List.getElem?_ofFn,dite_eq_left i.isLt,Option.some.injEq] at h
   exact h
 
 theorem off_long_root_wheel_has_unique_raw

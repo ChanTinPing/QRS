@@ -65,7 +65,7 @@ theorem effective_core_physical_relative_flow {a v : ℝ}
     change -((physicalTransition g T hw h) z e)=_
     rw [effective_core_physical_transition_row]
   have hOp (s : ℝ) (hs : s∈Set.Icc 0 R) :
-    ‖NormedSpace.exp ℝ (s • A)‖≤X := by
+    ‖NormedSpace.exp (s • A)‖≤X := by
     unfold A
     rw [smul_neg,←neg_smul]
     exact hSem s hs
@@ -92,10 +92,10 @@ theorem effective_core_physical_relative_flow {a v : ℝ}
   have hNew (s : ℝ) (hs : s∈Set.Icc 0 S) (e : CutEdge g) (q : CutFace T) :
       effectiveRowPresentHit D J' e q (effectiveLinkPhysicalTime h s)<1 := by
     by_cases hq : q∈D.offers e
-    · rw [effectiveRowPresentHit,if_pos hq]
+    · rw [effectiveRowPresentHit,ite_eq_left hq]
       have H := hTC s hs
       exact (limitHit_bounds D K' hK' ⟨_,⟨H.1,H.2.le⟩⟩ e q).2.trans_lt H.2
-    · rw [effectiveRowPresentHit,if_neg hq]
+    · rw [effectiveRowPresentHit,ite_eq_right hq]
       norm_num
   have hW (s : ℝ) (hs : s∈Set.Icc 0 S) (e : CutEdge g) (q : CutFace T) (hq : q∈C.offers e) :
       let w := effectiveCoreVectorWeight C J h S s e q

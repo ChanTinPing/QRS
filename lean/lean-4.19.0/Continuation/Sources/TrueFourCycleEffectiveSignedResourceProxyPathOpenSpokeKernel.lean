@@ -31,7 +31,7 @@ theorem effective_proxy_open_spoke_kernel_exact {L p q : ℕ} (h : p+1+(q+1)=L)
     (∫ w,effectiveVertexMeetingMarkKernel h ν t s w ∂
       Measure.pi (fun _ : Fin L=>clockMeasure)) =
       ∫ a in (0:ℝ)..t,∫ b in (0:ℝ)..s,effectiveProxyOpenSpokeKernel h ν t s a b := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   rw [effective_interior_spoke_conditional_arm_integral h (fun _=>clockMeasure) ν t s]
   dsimp only
   rw [←effective_proxy_strict_clock_rectangle (effectiveProxyOpenSpokeKernel h ν t s) ht hs]
@@ -43,8 +43,8 @@ theorem effective_proxy_open_spoke_kernel_exact {L p q : ℕ} (h : p+1+(q+1)=L)
     (p:=p) (q:=q) (by omega) (by omega) ν t s a b
   rw [hL,hR]
   by_cases H : a<t ∧ b<s
-  · simp only [effectiveSpokeCenter,effectiveProxyOpenSpokeKernel,if_pos H]
-  · simp only [effectiveSpokeCenter,if_neg H,zero_mul]
+  · simp only [effectiveSpokeCenter,effectiveProxyOpenSpokeKernel,ite_eq_left H]
+  · simp only [effectiveSpokeCenter,ite_eq_right H,zero_mul]
 
 #print axioms effective_proxy_open_spoke_kernel_exact
 end

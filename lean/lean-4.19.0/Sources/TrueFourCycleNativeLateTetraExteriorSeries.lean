@@ -66,7 +66,7 @@ theorem late_tetra_exterior_extra_two_labels_series
         rw [mul_pow (3*V),mul_pow (3:ℝ)]
         ring
   have hS := late_actual_mixed_bounded_missing_payments hN hp hD (show 0≤C by positivity)
-    hR hLive 1 B S E L (fun a b s=>a+b+s-L) (by intro a b s; change a+b+s-L≤a+b+s ∧ a+b+s-(a+b+s-L)≤L; omega)
+    hR hLive 1 B S E L (fun a b s=>a+b+s-L) (by intro a b s; omega)
   simp only [Finset.range_one,Finset.sum_singleton,zero_add,Nat.cast_zero,add_zero] at hS
   have hf : (∑ b∈Finset.range B,∑ s∈Finset.range S,f b s)≤
     p^5*(2*D)^L*(R^(E+L)*((E+L).factorial:ℝ)*Real.exp 1)^3*

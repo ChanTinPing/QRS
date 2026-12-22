@@ -31,6 +31,7 @@ theorem effective_native_cut_chord_polypower (B : ℕ) :
       congr 1
       push_cast
       ring
+    change actualCodegreeTarget sharedCutEta N ≤ _
     simpa only [he] using hDU
   calc
     _ ≤ (4*(N:ℝ)^(2*sharedCutEta))^B*(2*(N:ℝ)^(sharedCutEta-1/2)) :=

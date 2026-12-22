@@ -95,7 +95,7 @@ theorem eventually_ordinary_thin_absolute_compensator_le_guard {a : ℝ}
     have hiH : i≤lowerCommonSteps n := (Finset.mem_Ico.mp hi).2.le
     have H := ordinary_guarded_annealed_sharp_comparison n r i a (S n) (f i) (2432*(n:ℝ)^2)
       (fun G=>abs_nonneg _) (hCrude r i hiH base)
-    refine H.trans (add_le_add_left ?_ (B i))
+    refine H.trans (add_le_add_right ?_ (B i))
     exact (mul_le_mul_of_nonneg_left (hLost i hiH) (by positivity)).trans_eq hCorrection
   have hCard : (J.card:ℝ)≤(n:ℝ)^2 := by
     apply le_trans _ (ordinary_finite_band_card_upper n hn)
@@ -110,7 +110,7 @@ theorem eventually_ordinary_thin_absolute_compensator_le_guard {a : ℝ}
     (∑ i∈J,B i)+(2432*K)*(n:ℝ)^(-6:ℝ)
   refine (Finset.sum_le_sum fun i hi=>hCap i hi).trans ?_
   simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul]
-  exact add_le_add_left hE _
+  exact add_le_add_right hE _
 
 theorem ordinary_actual_nominal_private_absolute_guarded_tail_of_thin_guard
     {a v : ℝ} (ha : 0<a) (ha' : a/4≤2*sharedCutEta)
@@ -139,7 +139,7 @@ theorem ordinary_actual_nominal_private_absolute_guarded_tail_of_thin_guard
       Real.one_le_rpow (by exact_mod_cast hN) (by norm_num)
     refine (div_le_div_of_nonneg_right hn (zero_le_one.trans hD)).trans ?_
     rw [add_div]
-    exact add_le_add_left (div_le_self (by positivity) hD) _
+    exact add_le_add_right (div_le_self (by positivity) hD) _
 
 theorem ordinary_actual_nominal_private_absolute_guarded_tail_of_thin_sharp
     {a v : ℝ} (ha : 0<a) (ha' : a/4≤2*sharedCutEta)

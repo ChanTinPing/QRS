@@ -53,14 +53,13 @@ theorem off_thin_empty_short_stopped_moment (L a b : ℕ) (old : Bool) :
   have hq : 0≤q := by unfold q degreeGateModelQ; positivity
   have hA : 0≤A := by unfold A; positivity
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
   have hw : w.toReal=dial := ENNReal.toReal_ofReal hDial.1
   refine (off_fresh_short_guarded_host_mono_at_terminal (physicalCompleteOffers N)
     (offShortReleaseGood N) _ (fun G=>A*((offThinEmptyCell N d a b G base old).card:ℝ))
     0 i (physicalCompleteGraph N) ?_).trans ?_
   · intro G hg
     have hg' : offShortReleaseGood N i G := by simpa using hg
-    dsimp only
     rw [mul_comm A,←nsmul_eq_mul,←Finset.sum_const]
     apply Finset.sum_le_sum
     intro z hz

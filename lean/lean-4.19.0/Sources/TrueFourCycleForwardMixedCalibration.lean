@@ -80,8 +80,7 @@ theorem eventually_mixed_forward_named_pairs_calibrate {a : ℝ} (ha : 0<a)
     rwa [←Real.rpow_mul (by norm_num : (0:ℝ)≤3),
       show 4/a*(a/4)=1 by field_simp,Real.rpow_one] at hh
   filter_upwards [eventually_sharedIntegerCut_banned_pair ha haε,hLarge] with N hBase hN
-  intro g os hinit m B k Root pivot key caller x H m₀ D
-  intro hPool hSort hRange hRow hWheel hRows hK hB hCat hOne i t ht
+  intro g os hinit m B k Root pivot key caller x H m₀ D hPool hSort hRange hRow hWheel hRows hK hB hCat hOne i t ht
   let ban := forwardMixedBan pivot key
   let sub := trimOffers os ban
   have hw0 : ∀ T∈os.toFinset,Eligible g T := fun T he => hinit T (List.mem_toFinset.mp he)

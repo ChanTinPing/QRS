@@ -48,17 +48,17 @@ theorem off_fresh_tape_last_of_reached {I : Type*} (m : ℕ) :
 theorem off_fresh_tape_closed_endpoints {I : Type*} (A : I→I→Prop) (m : ℕ) :
     ∀ (x y : I) (w : OffFreshWalkCode I m),
       offFreshWalkClosedOK A m x w y →
-      (x::offFreshTapeReached m w).Chain' A ∧ offFreshWalkTapeLast m x w=y := by
+      (x::offFreshTapeReached m w).IsChain A ∧ offFreshWalkTapeLast m x w=y := by
   induction m with
   | zero =>
     intro x y w h
-    change [x].Chain' A ∧ x=y
+    change [x].IsChain A ∧ x=y
     exact ⟨by simp,h⟩
   | succ m ih =>
     intro x y w h
     obtain ⟨hxy,hTail⟩ := h
     obtain ⟨hChain,hEnd⟩ := ih w.1 y w.2 hTail
-    exact ⟨List.chain'_cons.mpr ⟨hxy,hChain⟩,hEnd⟩
+    exact ⟨List.isChain_cons_cons.mpr ⟨hxy,hChain⟩,hEnd⟩
 
 #print axioms off_fresh_tape_reached_injective
 #print axioms off_fresh_tape_closed_endpoints

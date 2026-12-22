@@ -90,8 +90,8 @@ theorem off_long_root_positive_repeat_tape_factor
     rw [←ht] at h0 h1
     have hb : a<j := by dsimp [j]; omega
     have hc : a+b+1<j := by dsimp [j]; omega
-    have h0' : t ⟨a,hb⟩=u.1 := by simpa only [List.getElem?_ofFn,dif_pos hb,Option.some.injEq] using h0
-    have h1' : t ⟨a+b+1,hc⟩=u.1 := by simpa only [List.getElem?_ofFn,dif_pos hc,Option.some.injEq] using h1
+    have h0' : t ⟨a,hb⟩=u.1 := by simpa only [List.getElem?_ofFn,dite_eq_left hb,Option.some.injEq] using h0
+    have h1' : t ⟨a+b+1,hc⟩=u.1 := by simpa only [List.getElem?_ofFn,dite_eq_left hc,Option.some.injEq] using h1
     exact ⟨t,mem_filter.mpr ⟨mem_univ _,h0'.trans h1'.symm⟩,ht⟩
   let f (t) (ht : t∈R) := Classical.choose (hRaw t ht)
   let g (u : OffLongRepeatBlocks I a b c) (_ : u∈S) := Classical.choose (hSeg u)

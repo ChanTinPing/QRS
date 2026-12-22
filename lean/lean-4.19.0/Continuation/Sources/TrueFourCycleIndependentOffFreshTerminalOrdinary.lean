@@ -27,8 +27,8 @@ theorem off_fresh_terminal_ordinary_hit_exact
     (n : ℕ) (e : E) (a : T) (t : ℝ) :
     offFreshOrdinaryMarkLaw C μ n e a (C.gatedHit n e a t) =
       C.gatedRegularHit μ n e a t := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   let B := pairedEvent (C.gatedChild n (C.left e a) a)
     (C.gatedChild n (C.right e a) a) t
   have hB : MeasurableSet B :=
@@ -61,8 +61,8 @@ theorem off_fresh_terminal_ordinary_failure_relative
     let ν := offFreshOrdinaryMarkLaw C μ n e a
     |(ν ((C.gatedHit n e a t)ᶜ)).toReal-1|≤η := by
   intro ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν offFreshOrdinaryMarkLaw; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν offFreshOrdinaryMarkLaw; infer_instance
   rw [measure_compl (measurable_gated_hit C n e a t) (measure_ne_top _ _),measure_univ]
   rw [show ν (C.gatedHit n e a t)=C.gatedRegularHit μ n e a t from
     off_fresh_terminal_ordinary_hit_exact C μ n e a t]

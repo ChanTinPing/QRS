@@ -39,6 +39,16 @@ private def keyStep (x : EffectivePathKey → ℝ)
     (R : EffectivePathKey × EffectivePathKey × EffectivePathKey) : EffectivePathStep :=
     ⟨x R.1,x R.2.1,x R.2.2⟩
 
+private theorem measurable_pathBoolWeight_decide {Ω : Type*} [MeasurableSpace Ω]
+    (p : Ω → Prop) [DecidablePred p] (hp : MeasurableSet {ω | p ω}) :
+    Measurable (fun ω => pathBoolWeight (decide (p ω))) := by
+  have hEq : (fun ω => pathBoolWeight (decide (p ω))) =
+      fun ω => if p ω then (1:ℝ) else 0 := by
+    funext ω
+    by_cases h : p ω <;> simp [h,pathBoolWeight]
+  rw [hEq]
+  exact Measurable.ite hp measurable_const measurable_const
+
 private theorem path_probe_measurable_keys {Ω : Type*} [MeasurableSpace Ω]
     (x : Ω → EffectivePathKey → ℝ) (hx : ∀ i, Measurable (fun ω => x ω i))
     (k : ℕ) (rs : List (EffectivePathKey × EffectivePathKey × EffectivePathKey))
@@ -57,9 +67,7 @@ private theorem path_probe_measurable_keys {Ω : Type*} [MeasurableSpace Ω]
           x ω R.1 < x ω R.2.2} :=
         (measurableSet_lt (hx R.1) ht).inter
           ((measurableSet_lt (hx R.1) (hx R.2.1)).inter (measurableSet_lt (hx R.1) (hx R.2.2)))
-      simpa [keyStep,EffectivePathStep.eligible,pathBoolWeight] using
-        (Measurable.ite hm (measurable_const : Measurable (fun _ : Ω => (1:ℝ)))
-          (measurable_const : Measurable (fun _ : Ω => (0:ℝ))))
+      exact measurable_pathBoolWeight_decide _ hm
 
 theorem measurable_effectiveLeftTerm {Ω : Type*} [MeasurableSpace Ω]
     (x : Ω → EffectivePathKey → ℝ) (hx : ∀ i, Measurable (fun ω => x ω i))
@@ -68,16 +76,14 @@ theorem measurable_effectiveLeftTerm {Ω : Type*} [MeasurableSpace Ω]
     List.ofFn (fun j : Fin L => ((1,j.val),(0,j.succ.val),(2,j.val)))
   have hS (ω : Ω) : (SeparatedEffectivePath.ofTape L (x ω)).leftSteps =
       rs.map (keyStep (x ω)) := by
-    simp only [rs,List.map_ofFn,Function.comp_apply,SeparatedEffectivePath.leftSteps,keyStep,SeparatedEffectivePath.ofTape]
+    simp only [rs,List.map_ofFn,SeparatedEffectivePath.leftSteps,SeparatedEffectivePath.ofTape]
     rfl
   unfold effectiveLeftTerm
   dsimp only
   simp_rw [hS]
   apply Measurable.mul _ (path_probe_measurable_keys x hx k rs (fun _ => s) measurable_const)
-  simpa [SeparatedEffectivePath.ofTape,pathBoolWeight] using
-    (Measurable.ite (measurableSet_lt (measurable_const : Measurable (fun _ : Ω => s)) (hx (0,0)))
-      (measurable_const : Measurable (fun _ : Ω => (1:ℝ)))
-      (measurable_const : Measurable (fun _ : Ω => (0:ℝ))))
+  exact measurable_pathBoolWeight_decide _
+    (measurableSet_lt (measurable_const : Measurable (fun _ : Ω => s)) (hx (0,0)))
 
 theorem measurable_effectiveRightTerm {Ω : Type*} [MeasurableSpace Ω]
     (x : Ω → EffectivePathKey → ℝ) (hx : ∀ i, Measurable (fun ω => x ω i))
@@ -86,23 +92,21 @@ theorem measurable_effectiveRightTerm {Ω : Type*} [MeasurableSpace Ω]
     List.ofFn (fun j : Fin L => ((1,j.rev.val),(0,j.rev.castSucc.val),(2,j.rev.val)))
   have hS (ω : Ω) : (SeparatedEffectivePath.ofTape L (x ω)).rightSteps =
       rs.map (keyStep (x ω)) := by
-    simp only [rs,List.map_ofFn,Function.comp_apply,SeparatedEffectivePath.rightSteps,keyStep,SeparatedEffectivePath.ofTape]
+    simp only [rs,List.map_ofFn,SeparatedEffectivePath.rightSteps,SeparatedEffectivePath.ofTape]
     rfl
   unfold effectiveRightTerm
   dsimp only
   simp_rw [hS]
   apply Measurable.mul _ (path_probe_measurable_keys x hx k rs (fun _ => s) measurable_const)
-  simpa [SeparatedEffectivePath.ofTape,pathBoolWeight] using
-    (Measurable.ite (measurableSet_lt (measurable_const : Measurable (fun _ : Ω => s)) (hx (0,L)))
-      (measurable_const : Measurable (fun _ : Ω => (1:ℝ)))
-      (measurable_const : Measurable (fun _ : Ω => (0:ℝ))))
+  exact measurable_pathBoolWeight_decide _
+    (measurableSet_lt (measurable_const : Measurable (fun _ : Ω => s)) (hx (0,L)))
 
 theorem measurable_extendEffectiveKeyRead (Z : Finset EffectivePathKey)
     (i : EffectivePathKey) : Measurable (fun x : Z → ℝ => extendEffectiveKeyRead Z x i) := by
   by_cases h : i ∈ Z
-  · simpa only [extendEffectiveKeyRead,dif_pos h] using measurable_pi_apply
+  · simpa only [extendEffectiveKeyRead,dite_eq_left h] using measurable_pi_apply
       (X := fun _ : Z => ℝ) (⟨i,h⟩ : Z)
-  · simpa only [extendEffectiveKeyRead,dif_neg h] using
+  · simpa only [extendEffectiveKeyRead,dite_eq_right h] using
       (measurable_const : Measurable (fun _ : Z → ℝ => (0:ℝ)))
 
 theorem integrable_effective_path_bit {Ω : Type*} [MeasurableSpace Ω]

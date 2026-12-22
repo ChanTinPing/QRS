@@ -42,7 +42,7 @@ theorem preplanted_invocation_below_unmarked_birth_local_job
     exact go early.length early rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro early hk late c o hx hLimit he hUn T hOwn
     have heOrd : e ∈ L.ordinary := by
       obtain ⟨i,b,rfl,_⟩ := hOwn
@@ -80,7 +80,7 @@ theorem preplanted_invocation_below_unmarked_birth_local_job
     rcases heFace with hPivot | hS | hS
     · have hzFace : L.label i ∈ faceVerts (P.kind p) := by
         rw [hi]
-        simp [BirthLog.birthVertices]
+        simp
       obtain ⟨u,v,a,b,ha,hLabel,hPivot',_⟩ :=
         h.full_birth_before_at P hHost hx hCanon hSeed i (hV.2 hzFace)
       have hU : u.length < k := by
@@ -292,7 +292,8 @@ theorem preplanted_stopped_mixed_repair_birth_pair_order
   have hIntro := (H.invoked_legal P hHost).first_legal
   have hRank (u : Fin (firstIntroductions seen (timelineVisits P xs)).length) (v : Bool) :
       L.resourceRank (bornResource L u v) = u.val+1 := by
-    rw [bornResource,L.resourceRank_edge,max_eq_left (L.older u v).le]
+    change L.resourceRank (edge (L.label u) (L.parent u v)) = u.val+1
+    rw [L.resourceRank_edge, max_eq_left (L.older u v).le]
     exact hIntro.rank_of_get u
   have hF := (L.asResourceForest.chainForest marks).depth_strict _ hS.2.1 _ hS.2.2
   change L.resourceRank (bornResource L i b) < L.resourceRank (bornResource L j c) at hF

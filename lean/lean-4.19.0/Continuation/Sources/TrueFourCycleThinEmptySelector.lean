@@ -93,7 +93,7 @@ theorem off_thin_empty_native_selector_arm_readout
     intro h
     have ha : J.t.a∈offExposeEndpoints f := h ▸ (by simp [e,offExposeEndpoints,degreeGateBirthParent])
     have hb : J.t.b∈offExposeEndpoints f := h ▸ (by simp [e,offExposeEndpoints,degreeGateBirthParent])
-    simp only [f,offExposeEndpoints,degreeGateBirthParent,Prod.fst,Prod.snd,
+    simp only [f,offExposeEndpoints,degreeGateBirthParent,
       Finset.mem_insert,Finset.mem_singleton] at ha hb
     rcases ha with ha|ha <;> rcases hb with hb|hb
     · exact J.t.ab.ne (ha.trans hb.symm)
@@ -151,7 +151,7 @@ theorem off_thin_empty_native_selector_read_tape
       (s::L).getLast?=some y ∧ (s::R).getLast?=some y ∧
       (s::L).dropLast++(s::R).reverse=(s::I)++[s] ∧ I.length+1=l+r ∧
       let A := (s::I)++[s]
-      A.Chain' (OffThinPhysicalLink G x) ∧
+      A.IsChain (OffThinPhysicalLink G x) ∧
       (∀ (i j : ℕ) (hi : i<A.length) (hj : j<A.length), i<j →
         ¬(i=0 ∧ j=I.length+1) → A[i]≠A[j]) ∧
       (∀ (j : ℕ) (hj : j<A.length), 0<j → j<I.length+1 → A[j]∉({x,s}:Finset ℕ)) := by

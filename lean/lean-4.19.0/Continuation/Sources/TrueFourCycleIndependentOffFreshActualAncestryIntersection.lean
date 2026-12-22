@@ -61,7 +61,7 @@ theorem off_fresh_actual_ancestry_intersection_eq
       ((degree_gate_ancestral_code_atlas S hs f hf (code o)).mpr hw')
     have hpEq : p=o := by
       apply degree_gate_offer_address_injective S hs p o (hR hp) (hL hl)
-      simpa only [code,degreeGateCandidateCode,dif_pos (hR hp),dif_pos (hL hl)] using hSame
+      simpa only [code,degreeGateCandidateCode,dite_eq_left (hR hp),dite_eq_left (hL hl)] using hSame
     exact ⟨hl,hpEq ▸ hp⟩
 
 #print axioms off_fresh_actual_ancestry_intersection_eq

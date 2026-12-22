@@ -46,21 +46,20 @@ theorem effective_proxy_native_word_complete_rebase_relative
       x*(((1+δ)*K+δ)*effectiveProxyPositiveMainBill μ R t s+
         ((1+δ)*(ε*(2+ε))+δ)*effectiveProxyIndepOverlapBill μ R t s) := by
   intro μ A R e x C K ε
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ j,IsProbabilityMeasure (μ j) := fun _=>by unfold μ;infer_instance
-  letI : ∀ j,IsProbabilityMeasure (A j) := fun j=>by
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ j,IsProbabilityMeasure (μ j) := fun _=>by unfold μ;infer_instance
+  let : ∀ j,IsProbabilityMeasure (A j) := fun j=>by
     unfold A nativeEffectivePortLifeLaw PriorityClockLaw.clockMeasure
-    exact isProbabilityMeasure_map
-      (measurable_effective_port_life_on_block ban (nativePathPort y.spoke y.rim j) d).aemeasurable
+    infer_instance
   have hR : (fun j=>P (nativePathPort y.spoke y.rim j))=R :=
     effective_proxy_native_cfg_law_eq y u hu p hp P
-  letI : ∀ j,IsProbabilityMeasure (R j) := fun j=>by
+  let : ∀ j,IsProbabilityMeasure (R j) := fun j=>by
     rw [←hR]
     exact inferInstanceAs (IsProbabilityMeasure (P (nativePathPort y.spoke y.rim j)))
   let ρ := nativeEffectivePortLifeLaw (os:=os) (B:=B) ban d y.e₂
-  letI : IsProbabilityMeasure ρ := by
+  let : IsProbabilityMeasure ρ := by
     unfold ρ nativeEffectivePortLifeLaw PriorityClockLaw.clockMeasure
-    exact isProbabilityMeasure_map (measurable_effective_port_life_on_block ban y.e₂ d).aemeasurable
+    infer_instance
   have hTail : (∫ z,pathBoolWeight (decide (w<z)) ∂ρ)=offLifetimeTail ρ w := by
     have hZ : (fun z : ℝ=>pathBoolWeight (decide (w<z)))=
         (Ioi w).indicator (fun _=>(1:ℝ)) := by

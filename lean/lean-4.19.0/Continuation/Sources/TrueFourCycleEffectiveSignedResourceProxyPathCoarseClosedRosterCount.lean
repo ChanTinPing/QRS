@@ -58,7 +58,7 @@ theorem effective_proxy_closed_roster_weighted_count
       rw [hP]
       have hNext (j : Fin L) : rimNext j.castSucc=j.succ := by
         unfold rimNext
-        rw [dif_pos (show j.castSucc.val + 1 < k + 3 from Nat.succ_lt_succ j.isLt)]
+        rw [dite_eq_left (show j.castSucc.val + 1 < k + 3 from Nat.succ_lt_succ j.isLt)]
         rfl
       have hW (j : Fin L) : B (p.val j.castSucc) (p.val j.succ)=D⁻¹ := by
         have h := p.property j.castSucc
@@ -70,7 +70,7 @@ theorem effective_proxy_closed_roster_weighted_count
           exfalso
           apply h
           unfold effectivePhysicalLink
-          exact if_neg hz
+          exact ite_eq_right hz
       simp only [hW,prod_const,card_univ,Fintype.card_fin]
     calc
       _ = ∑ p : P u,F (ι p) := by simp only [hF,sum_const,card_univ,nsmul_eq_mul]

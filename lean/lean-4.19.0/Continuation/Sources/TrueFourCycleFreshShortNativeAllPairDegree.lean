@@ -48,7 +48,7 @@ theorem off_fresh_short_native_degrees_moving
     0<h → 0≤ζ → ζ+1/h≤1/4 →
     ∀ x : Fin N,|d x-bar|≤(3*ζ+2/h)*bar := by
   intro h ζ d bar hh hz hS x
-  letI : Nonempty (Fin N) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin N) := ⟨⟨0,by omega⟩⟩
   have hA (u v : Fin N) : 0≤prefixAdjacency G u v ∧ prefixAdjacency G u v≤1 := by
     unfold prefixAdjacency
     split <;> norm_num

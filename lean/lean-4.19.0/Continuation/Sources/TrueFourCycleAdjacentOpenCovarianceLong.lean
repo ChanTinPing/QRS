@@ -26,7 +26,7 @@ private theorem adjacent_meeting_covariance_nonneg {L k l : ℕ} (h : k+l=L)
     let P := (Measure.pi (fun _ : Fin L=>clockMeasure)).prod (Measure.pi ν)
     0≤(P (EffectiveJointProbeEvent k l t s)).toReal-
       (P (EffectiveLeftProbeEvent k t)).toReal*(P (EffectiveRightProbeEvent l s)).toReal := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   dsimp only
   have hEq := effective_probe_one_spoke_covariance h t s (fun _=>clockMeasure) ν
   dsimp only at hEq
@@ -54,7 +54,7 @@ theorem adjacent_open_packed_covariance_positive_all_lengths {L : ℕ}
       |offLifetimeTail (μ i) a-offLifetimeTail (ν i) a|≤ε*offLifetimeTail (ν i) a) :
     |adjacentOpenPathCovariance μ t s|≤
       ((1+ε)^Fintype.card (EffectivePathLifeKey L))^2*adjacentOpenPositiveProbeMass ν t s := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let clocks : Fin L→Measure ℝ := fun _=>clockMeasure
   let x := (1+ε)^Fintype.card (EffectivePathLifeKey L)
   have hx : 1≤x := one_le_pow₀ (by linarith only [hε])
@@ -85,12 +85,12 @@ theorem adjacent_open_packed_covariance_positive_all_lengths {L : ℕ}
     · have h1 : k.val+l.val≠L+1 := by omega
       have h2 : ¬L+1≤k.val+l.val := by omega
       have hμ : 0≤J μ k l-R μ k l := adjacent_meeting_covariance_nonneg h0 μ t s
-      simp only [F,G,H,M,if_pos h0,if_neg h1,if_neg h2,if_pos (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inl h0),add_zero,sub_zero,
+      simp only [F,G,H,M,ite_eq_left h0,ite_eq_right h1,ite_eq_right h2,ite_eq_left (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inl h0),add_zero,sub_zero,
         abs_mul,hNeg,one_mul,abs_of_nonneg hμ]
       exact (sub_le_self _ (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)).trans (hJB k l)
     · by_cases h1 : k.val+l.val=L+1
       · have h2 : L+1≤k.val+l.val := by omega
-        simp only [F,G,H,M,if_neg h0,if_pos h1,if_pos h2,if_pos (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inr h1),zero_add]
+        simp only [F,G,H,M,ite_eq_right h0,ite_eq_left h1,ite_eq_left h2,ite_eq_left (show k.val+l.val=L ∨ k.val+l.val=L+1 from Or.inr h1),zero_add]
         refine (abs_sub _ _).trans ?_
         rw [abs_mul,abs_mul,hNeg,hNeg,one_mul,one_mul,
           abs_of_nonneg (show 0≤J μ k l from ENNReal.toReal_nonneg),
@@ -98,11 +98,11 @@ theorem adjacent_open_packed_covariance_positive_all_lengths {L : ℕ}
           mul_add]
         exact add_le_add (hJB k l) (hRB k l)
       · by_cases h2 : L+1≤k.val+l.val
-        · simp only [F,G,H,M,if_neg h0,if_neg h1,if_neg (not_or.mpr ⟨h0,h1⟩),if_pos h2,
+        · simp only [F,G,H,M,ite_eq_right h0,ite_eq_right h1,ite_eq_right (not_or.mpr ⟨h0,h1⟩),ite_eq_left h2,
             zero_add,zero_sub,abs_neg,abs_mul,hNeg,one_mul,
             abs_of_nonneg (show 0≤R μ k l from mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)]
           exact hRB k l
-        · simp [F,G,H,M,h0,h1,h2]
+        · simp [F,G,H,M,h0,h1,show ¬L<k.val+l.val from h2]
   have hCov : adjacentOpenPathCovariance μ t s=(∑ k,∑ l,F k l)+(∑ k,∑ l,G k l)-(∑ k,∑ l,H k l) :=
     effective_path_covariance_sector_sum t s clocks μ
   rw [hCov,←Finset.sum_add_distrib,←Finset.sum_sub_distrib]

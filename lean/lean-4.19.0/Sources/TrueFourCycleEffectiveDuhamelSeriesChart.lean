@@ -33,13 +33,13 @@ theorem effective_dyson_flat_exact (right : Bool) (P : A) (hP : P*P=P)
   cases right
   · have hh := effective_flat_left_integrating_factor P R (effectiveFlatBackward P b) E a b hR
       (effective_flat_backward_deriv P hP b)
-      (fun t=>by simpa only [Bool.false_eq_true,if_false,F] using hDiff t)
+      (fun t=>by simpa only [Bool.false_eq_true,ite_false,F] using hDiff t)
     simpa only [hb,one_mul,hAt₀,mul_one,sub_eq_add_neg,effectiveDuhamelKernel,
-      Bool.false_eq_true,if_false] using hh
+      Bool.false_eq_true,ite_false] using hh
   · have hh := effective_flat_right_integrating_factor P R (effectiveFlatBackward P b) E a b hR
       (effective_flat_backward_deriv_right P hP b)
-      (fun t=>by simpa only [if_true,F] using hDiff t)
-    simpa only [hb,mul_one,hAt₀,one_mul,sub_eq_add_neg,effectiveDuhamelKernel,if_true] using hh
+      (fun t=>by simpa only [ite_true,F] using hDiff t)
+    simpa only [hb,mul_one,hAt₀,one_mul,sub_eq_add_neg,effectiveDuhamelKernel,ite_true] using hh
 
 #print axioms effective_dyson_flat_exact
 end

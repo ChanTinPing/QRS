@@ -55,7 +55,7 @@ theorem restore_single_gate_passive_gram {V : Type*} [Fintype V] [DecidableEq V]
       linarith only [hE]
     calc
       _ ≤ |-R-S+2*A u v|+|(N-2)*(h+p)| := abs_add_le _ _
-      _ ≤ (|-R-S|+|2*A u v|)+|(N-2)*(h+p)| := add_le_add_right (abs_add_le _ _) _
+      _ ≤ (|-R-S|+|2*A u v|)+|(N-2)*(h+p)| := add_le_add_left (abs_add_le _ _) _
       _ ≤ _ := by
         rw [show -R-S=-(R+S) by ring,abs_neg,abs_of_nonneg (add_nonneg hR0 hS0),
           abs_of_nonneg hLast]
@@ -69,7 +69,7 @@ theorem restore_single_gate_passive_gram {V : Type*} [Fintype V] [DecidableEq V]
     calc
       _ = |(signedSquare (signedCenter A h) u v-signedSquare (signedCenter A p) u v)+
         signedSquare (signedCenter A p) u v| := by ring_nf
-      _ ≤ _ := (abs_add _ _).trans ((add_le_add hDebt hBase).trans_eq (by ring))
+      _ ≤ _ := (abs_add_le _ _).trans ((add_le_add hDebt hBase).trans_eq (by ring))
   have hScale : signedSquare (fun i j=>Q*signedCenter A h i j) u v =
       Q^2*signedSquare (signedCenter A h) u v := by
     unfold signedSquare

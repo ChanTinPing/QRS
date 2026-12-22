@@ -79,7 +79,7 @@ theorem canonical_native_long_named_cfg_reuses_ordinary
   unfold canonicalNativeLongNamedCfg
   rw [hY]
   dsimp only
-  rw [dif_pos hN]
+  rw [dite_eq_left hN]
   exact ⟨Classical.choice hN,rfl⟩
 
 end

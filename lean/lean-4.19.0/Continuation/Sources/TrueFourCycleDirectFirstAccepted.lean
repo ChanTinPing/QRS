@@ -57,7 +57,7 @@ theorem native_incident_added_survival_le
       intro f hf
       exact hf.symm ▸ he)
     cases hG : gate T
-    · simp [hG]
+    · simp
     · exact (hA T hT e (hInc T hG) rfl).elim)
   simpa only [H] using he
 
@@ -85,7 +85,7 @@ theorem accepted_earlier_in_final (g : Graph) (ls rest : List Offer) :
   | cons A ls ih =>
     by_cases hA : Eligible g A
     · intro T hT
-      simp only [scan,hA,if_true,List.cons_append,List.mem_cons] at hT ⊢
+      simp only [scan,hA,ite_true,List.cons_append,List.mem_cons] at hT ⊢
       exact hT.imp id (ih _ _)
     · simpa [scan,hA,List.cons_append] using ih g
 

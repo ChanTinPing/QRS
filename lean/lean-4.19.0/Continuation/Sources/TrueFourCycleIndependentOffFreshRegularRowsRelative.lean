@@ -35,7 +35,7 @@ theorem off_fresh_regular_rows_relative
   let l W := if hW : W∈V then Classical.choose (ex W hW) else 0
   have hl (W) (hW : W∈V) :
       R W=Q (degreeGateIncoming C s W)*Real.exp (l W) ∧ |l W|≤2*δ W := by
-    simpa only [l,dif_pos hW] using (Classical.choose_spec (ex W hW))
+    simpa only [l,dite_eq_left hW] using (Classical.choose_spec (ex W hW))
   have hCap : ∑ W∈V,|l W|≤2*∑ W∈V,δ W := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum (fun W hW=>(hl W hW).2)

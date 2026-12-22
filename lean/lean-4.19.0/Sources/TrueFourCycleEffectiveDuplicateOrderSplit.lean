@@ -72,7 +72,7 @@ theorem effective_append_nonnegative_weight_domination {p q : ℕ}
   by_cases h : EffectiveOrderedMarkWindow (Fin.append x y) (p+q) a b
   · obtain ⟨h1,h2,_⟩ := (effective_ordered_append_window_iff x y a b).mp h
     simp [h,h1,h2]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact mul_nonneg (by split <;> positivity) (by split <;> positivity)
 
 #print axioms effective_ordered_append_window_iff

@@ -28,7 +28,7 @@ theorem ordinaryPrivateTail_length_le (ban : Finset Offer) (xs : List (OfferType
   | cons a xs ih =>
     by_cases h : a.val∈ban
     · simp [ordinaryPrivateTail,h]
-    · simpa only [ordinaryPrivateTail,dif_neg h,List.length_cons,Nat.succ_le_succ_iff] using ih
+    · simpa only [ordinaryPrivateTail,dite_eq_right h,List.length_cons,Nat.succ_le_succ_iff] using ih
 
 def logicalPrivateReroot (ban : Finset Offer) (e : HostEdge g)
     (c : Call Root g os B) : Call Unit g (trimOffers os ban) B := by
@@ -58,7 +58,7 @@ theorem logicalPrivateReroot_at_start
     logicalPrivateReroot ban e c=rootCall () {e} := by
   classical
   unfold logicalPrivateReroot rootCall History.empty
-  simp only [h,if_true,List.head?_nil]
+  simp only [h,ite_true,List.head?_nil]
 
 theorem logicalPrivateReroot_nextCall
     (ban : Finset Offer) (e : HostEdge g) (o : Address Root g os B) (ho : o.2.val∉ban)
@@ -72,13 +72,18 @@ theorem logicalPrivateReroot_nextCall
   have hOld : (nextCall o).history.back=o.2::o.1.history.back :=
     History.push_back_of_lt _ _ hB
   have hTail : ordinaryPrivateTail ban (nextCall o).history.back=a::trail := by
-    rw [hOld,ordinaryPrivateTail,dif_neg ho]
+    rw [hOld,ordinaryPrivateTail,dite_eq_right ho]
   have hNew : (nextCall (logicalPrivateAddress ban e o ho)).history.back=a::trail := by
     change ((logicalPrivateReroot ban e o.1).history.push a).back=_
     exact History.push_back_of_lt _ _ ((ordinaryPrivateTail_length_le ban o.1.history.back).trans_lt hB)
   have hF : (nextCall o).focus=(nextCall (logicalPrivateAddress ban e o ho)).focus := by
     ext x
-    simp only [nextCall,Finset.mem_filter,Finset.mem_univ,true_and,logicalPrivateAddress]
+    change x ∈ (Finset.univ : Finset (HostEdge g)).filter
+      (fun f => f.val ∈ o.2.val.edges ∧ f.val ∉ physicalFocus o.1.focus) ↔
+        x ∈ (Finset.univ : Finset (HostEdge g)).filter
+          (fun f => f.val ∈ o.2.val.edges ∧
+            f.val ∉ physicalFocus (logicalPrivateReroot ban e o.1).focus)
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and]
     constructor
     · intro h
       exact ⟨h.1,fun hN=>h.2 ((hFront _ h.1).mpr hN)⟩

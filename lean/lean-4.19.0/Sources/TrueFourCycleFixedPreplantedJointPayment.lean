@@ -52,18 +52,18 @@ theorem stopped_physical_old_section_paid {m : ℕ} (old : Finset (Fin m))
   classical
   by_cases hU : ∀ j,x j∈Icc (0:ℝ) 1
   · unfold stoppedPhysicalOldSection
-    rw [if_pos hU]
+    rw [ite_eq_left hU]
     refine (preplanted_shape_old_section_paid F B k seed key dummy pins hKey q
       (fun j=>x j.val) pick _ (fun _ hz=>hz)).trans ?_
-    refine (Finset.prod_le_prod' (fun j _=>hQ j (x j.val) (hU j.val))).trans_eq ?_
+    refine (Finset.prod_le_prod (fun j _=>hQ j (x j.val) (hU j.val))).trans_eq ?_
     rw [Finset.prod_mul_distrib]
     have hC : (Finset.univ : Finset (EffectiveOldSlot old)).card=old.card :=
       Finset.card_univ.trans (Fintype.card_of_subtype old fun _=>Iff.rfl)
     change (∏ _ : EffectiveOldSlot old,β) * (∏ j : EffectiveOldSlot old,weightENN D (x j.val)) = _
     rw [Finset.prod_const,hC,Finset.prod_subtype old (fun _=>Iff.rfl)]
   · unfold stoppedPhysicalOldSection
-    rw [if_neg hU,measure_empty]
-    exact zero_le _
+    rw [ite_eq_right hU,measure_empty]
+    exact zero_le
 
 theorem fixed_preplanted_old_and_occurrence_suffix_paid {m : ℕ} (old : Finset (Fin m))
     (F : LabelledPlane PhysicalShapeNode) (B k : ℕ) (seed : Finset Edge)
@@ -93,8 +93,8 @@ theorem fixed_preplanted_old_and_occurrence_suffix_paid {m : ℕ} (old : Finset 
       (β₀^old.card * β₁^((Finset.univ\old).card)) *
       ((ENNReal.ofReal (paidWindowMass D 1))^m * (m.factorial : ℝ≥0∞)⁻¹) := by
   intro ν ρ
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   exact true_cut_paid_chain_with_two_occurrence_lanes ν D hD m old F B k q₁ hE
     (fun x=>stoppedPhysicalOldSection (g:=g) old F B k seed key (pins x) q₀ pick x)
     (β₀^old.card) β₁ hOrder hCover

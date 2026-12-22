@@ -41,7 +41,7 @@ theorem off_short_alias_actual_wheel_corridor
     have hEq : edgeHitChoices (liveProposals (physicalCompleteOffers N) G) e =
         trackingWedges (physicalCompleteOffers N) G e := by
       ext τ
-      simp [edgeHitChoices,liveProposals,trackingWedges,mem_offerEdges,and_assoc]
+      simp [edgeHitChoices,liveProposals,trackingWedges,and_assoc]
     rw [hEq] at hRow
     have hNorm : wheelCutDensity N (lowerCommonM₀ N) j=
       ((N:ℝ)/(lowerCommonM₀ N)^2)*(lowerCommonM₀ N-3*(j:ℝ))^2 := by

@@ -57,7 +57,7 @@ theorem degree_gate_linear_gain_grid (n : ℕ) (hn : 12≤n)
     rw [sum_Ico_eq_sum_range]
     apply hTail.trans
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hm' (by positivity)) (by positivity)) (by norm_num)
+      (mul_le_mul_of_nonneg_left hm' (by positivity)) (pow_nonneg hPJ0.le 3)) (by norm_num)
   have hJ3lo : N^(3*β)≤(p J)^3 := by
     have H₀ := pow_le_pow_left₀ (Real.rpow_nonneg hN.le _) hPJ.1 3
     rwa [←Real.rpow_mul_natCast hN.le,show β*(3:ℕ)=3*β by norm_num; ring] at H₀

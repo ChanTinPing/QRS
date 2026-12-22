@@ -98,7 +98,7 @@ theorem effective_real_product_path_covariance_exact_sectors
       · exact Or.inl ⟨h0,by omega⟩
       · exact Or.inr ⟨h0,by omega⟩
     · intro z hz
-      simp only [Z,effective_right_read_membership] at hz
+      simp only [effective_right_read_membership] at hz
       simp only [Z,effective_left_read_membership]
       rcases hz with ⟨h0,_,hi⟩|⟨h0,_,hi⟩
       · exact Or.inl ⟨h0,hi⟩
@@ -115,11 +115,11 @@ theorem effective_real_product_path_covariance_exact_sectors
   rw [effective_path_covariance_only_meeting ν F G hFi hGi hFGi hsep]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   by_cases h : i.val+j.val < L
-  · rw [if_neg (Nat.not_le_of_gt h),if_pos h,mul_zero]
-  · rw [if_pos (Nat.le_of_not_gt h),if_neg h]
+  · rw [ite_eq_right (Nat.not_le_of_gt h),ite_eq_left h,mul_zero]
+  · rw [ite_eq_left (Nat.le_of_not_gt h),ite_eq_right h]
     by_cases h' : L+2 ≤ i.val+j.val
-    · rw [if_pos h',hOverlap i j h']
-    · rw [if_neg h']
+    · rw [ite_eq_left h',hOverlap i j h']
+    · rw [ite_eq_right h']
 
 end
 end JSP960.TrueFourCycle

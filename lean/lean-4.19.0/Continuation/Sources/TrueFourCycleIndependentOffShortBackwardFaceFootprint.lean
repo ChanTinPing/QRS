@@ -17,10 +17,10 @@ theorem off_faceVerts_eq_endpoints_third (τ : Offer) (e : Edge) (h : e∈τ.edg
   simp only [Offer.edges,List.mem_cons,List.not_mem_nil,or_false] at h
   rcases h with rfl|rfl|rfl
   all_goals
-    simp [faceVerts,degreeGateThird,endpointOf,ha,hb,hc,Ne.symm ha,Ne.symm hb,Ne.symm hc]
+    simp [faceVerts,degreeGateThird,ha,Ne.symm ha,Ne.symm hb]
   all_goals
     ext v
-    simp [or_comm,or_left_comm,or_assoc]
+    simp [or_comm,or_left_comm]
 
 def offBackwardFacesUnion {G : Graph} {T : Finset Offer} :
     List (OffFreshBackwardMove G T) → Finset ℕ

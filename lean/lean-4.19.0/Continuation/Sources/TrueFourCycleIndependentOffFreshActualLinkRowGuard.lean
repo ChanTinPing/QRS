@@ -25,7 +25,7 @@ theorem off_fresh_physical_link_row_sum {G : Graph} (u : GraphVertex G)
     degree_gate_physical_offers_card_exact,div_eq_mul_inv]
   have hEq : T.filter (fun τ => e.1.1∈τ.edges)=edgeHitChoices T e.1.1 := by
     ext τ
-    simp [edgeHitChoices,mem_offerEdges]
+    simp [edgeHitChoices]
   rw [hEq]
 
 theorem off_fresh_physical_link_is_symmetric (G : Graph) (u : GraphVertex G) (h : ℝ)

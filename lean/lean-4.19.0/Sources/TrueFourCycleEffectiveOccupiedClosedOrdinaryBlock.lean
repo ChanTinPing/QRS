@@ -33,7 +33,7 @@ theorem effective_consecutive_ordinary_block {X : Type*} (ord : X→Bool)
     have hys : ys.length=K := by simp [ys,List.length_take,min_eq_left hKL]
     by_cases hGood : ∀ x∈ys,ord x=true
     · exact ⟨[],ys,xs.drop K,by simp [ys],hys,hGood⟩
-    · push_neg at hGood
+    · push Not at hGood
       obtain ⟨x,hx,hb⟩ := hGood
       obtain ⟨a,b,hab⟩ := List.append_of_mem hx
       have hA : a.length+1≤K := by
@@ -47,7 +47,7 @@ theorem effective_consecutive_ordinary_block {X : Type*} (ord : X→Bool)
       have hBad' : (t.filter (fun x=>!ord x)).length≤r := by
         rw [hdecomp,List.filter_append,List.length_append] at hBad
         have hn : (!ord x)=true := by simp [hb]
-        simp only [List.filter_cons,hn,if_true,List.length_cons] at hBad
+        simp only [List.filter_cons,hn,ite_true,List.length_cons] at hBad
         omega
       have hL' : (r+1)*K≤t.length := by
         rw [hdecomp,List.length_append,List.length_cons,Nat.add_mul,one_mul] at hLen

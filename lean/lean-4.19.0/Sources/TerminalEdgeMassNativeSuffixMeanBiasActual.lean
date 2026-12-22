@@ -17,7 +17,7 @@ theorem phase_host_is_degree_graph_edges (n : ℕ) (G : Graph) (hCanon : Canonic
     c4PhaseHost n G=(degreePhysicalGraph n G).edgeFinset := by
   ext e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [SimpleGraph.mem_edgeFinset]
     simp only [c4PhaseHost,Finset.mem_filter,Finset.mem_univ,true_and]
     change decide (adjacent G x.val y.val)=true ↔ (degreePhysicalGraph n G).Adj x y

@@ -85,7 +85,7 @@ theorem native_seeded_observed_processed_rows
       have hj' : (j,b)∈A.readTrace x n s := List.mem_toFinset.mp hj
       have hm := (A.trace_fiber_iff x x n s).mp rfl j b hj'
       have hb' : b=true := hm.symm.trans (he.symm ▸ hb)
-      exact Or.inl (by simpa only [he,hb'] using hj')
+      exact Or.inl (by simpa only [he,hb'] using! hj')
   · rintro ⟨hvR,huR,hne,hb⟩
     exact ⟨hvR,huR,hne,native_seeded_observed_bits_le R roots g i x Z {v,u} hb⟩
 

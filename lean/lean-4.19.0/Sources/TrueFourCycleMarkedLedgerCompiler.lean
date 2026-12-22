@@ -72,7 +72,7 @@ theorem ownedLedgerBatch_markedBrace_project {d : ℕ} (get : OwnedAddress d R �
     List.append_nil,ledgerBraceBits]
   change _ = _
   simp only [ownedActivePassiveBits,run_relabelProgram,compiledActivePassiveBits,run_bind,
-    logicalBoolPlane,Function.comp_apply,Program.run,List.append_nil,List.map_append,
+    logicalBoolPlane,Program.run,List.append_nil,List.map_append,
     List.map_map,Function.comp_def]
   simp only [show ∀ J, (ownedLedgerJob kind owner core catalog next fuel J).run get=action J from fun _ => rfl,
     hFirst,hSecond,run,key,Function.comp_def]

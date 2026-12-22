@@ -99,7 +99,7 @@ theorem long_exterior_catalogued_uniform_mass
         exact hFixed.trans (long_chamber_price_after_bounded_missing_marks dim L b s α hα hα₁ hPaid)
       next _ => simpa only [measure_empty,ENNReal.toReal_zero] using hNon
     next _ => simpa only [measure_empty,ENNReal.toReal_zero] using hNon
-  all_goals simpa only [measure_empty,ENNReal.toReal_zero] using hNon
+  next => simpa only [measure_empty,ENNReal.toReal_zero] using hNon
 
 end
 end JSP960.TrueFourCycle

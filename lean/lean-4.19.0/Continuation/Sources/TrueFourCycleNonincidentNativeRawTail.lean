@@ -19,7 +19,7 @@ theorem ae_fill_off_one_injective_unit {I : Type*} [Fintype I] (off : I) :
       Function.Injective (fillOffClock off 1 x) ∧
       ∀ a,fillOffClock off 1 x a∈Icc (0:ℝ) 1 := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   filter_upwards [PriorityClockLaw.ae_injective (I:=ClockWithout off) clockMeasure,
     iid_clocks_below_one (I:=ClockWithout off),iid_clock_coordinates_unit (I:=ClockWithout off)]
     with x hI hLt hUnit
@@ -67,7 +67,7 @@ theorem native_off_clock_gate_failure_rank_cost {os : List Offer}
       ≤ᵐ[PriorityClockLaw.clockMeasure clockMeasure] (fillOffClock off 1) ⁻¹' Bad := by
     filter_upwards [hI] with x hx
     intro h
-    simpa only [not_not] using not_forall.mp (fun all=>h ⟨hx.1,hx.2,all⟩)
+    simpa only [not_not] using! not_forall.mp (fun all=>h ⟨hx.1,hx.2,all⟩)
   have hRank : ∀ (l : ℕ) (q : Fin l≃(OfferType os×Bool)) x y,
       x∈PriorityClockLaw.chamber q → y∈PriorityClockLaw.chamber q →
       (∀ a,x a≤1) → (∀ a,y a≤1) → x∈Bad → y∈Bad := by

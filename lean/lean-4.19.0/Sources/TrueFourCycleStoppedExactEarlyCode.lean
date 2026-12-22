@@ -63,7 +63,7 @@ theorem chronological_capped_geometry_with_exact_early
   have hOldMem : L.extra ⊆ K := hEx ▸ hBefore
   have hUnion : L.extra ∪ new = K := Finset.union_sdiff_of_subset hOldMem
   have hk : L.extra.card+new.card=q := by
-    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff hOldMem, hK]
+    rw [show new.card = K.card-L.extra.card from Finset.card_sdiff_of_subset hOldMem, hK]
     have hh := Finset.card_le_card hOldMem
     omega
   have hJ : L.extra.card < q := hEx ▸ hPrev
@@ -139,7 +139,8 @@ theorem chronological_capped_geometry_with_exact_early
   refine ⟨early,late,c,o,hEq,hz,H₀,new,hJ,hk,F,code,E,hF,hMC,?_,?_,hBounds.1⟩
   · rw [hUnion] at hCode
     exact hCode
-  · simpa only [hK] using hBounds.2
+  · change E.card = seed.card + q + 2 * ((L.retainedBirths M).card + 1)
+    simpa only [hK] using! hBounds.2
 
 end
 end JSP960.TrueFourCycle

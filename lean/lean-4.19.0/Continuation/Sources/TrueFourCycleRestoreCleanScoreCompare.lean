@@ -39,9 +39,9 @@ theorem restore_packed_score_keeps_missing (q : ℝ) (L : Finset (Fin 4))
   have hyB (i : Fin 4) : y i∈Icc (0:ℝ) 1 := by
     change (if (if i.val<2 then ℓ else r) = true then 0 else x i) ∈ Icc (0:ℝ) 1
     by_cases h : (if i.val<2 then ℓ else r) = true
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact ⟨le_rfl,zero_le_one⟩
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact hxB i
   have h := restore_centered_delta_missing_slot L q y x hq hy hx hyB hxB
   have hEq : restorePackedRimScore q (fun i=>decide (i∈L)) life chord t s onL onR =
@@ -55,10 +55,10 @@ theorem restore_packed_score_keeps_missing (q : ℝ) (L : Finset (Fin 4))
     have h3 : ¬(3 : Fin 4).val < 2 := by decide
     have hy3 : y 3 = if r then 0 else x 3 := by
       change (if (if (3 : Fin 4).val<2 then ℓ else r) = true then 0 else x 3) = _
-      rw [if_neg h3]
+      rw [ite_eq_right h3]
     rw [hy3]
     cases hL : ℓ <;> cases hR : r <;>
-      simp [y,hL,hR,h0,h1,h2,restoreRimTwoScore,restoreRimPair] <;> ring
+      simp [y,hL,hR,restoreRimTwoScore,restoreRimPair] <;> ring
   rwa [hEq]
 
 /-- Compare the coupled scalar reads while retaining all absent-rim
@@ -77,7 +77,7 @@ theorem restore_integral_error_supported_on_bad {X : Type*} [MeasurableSpace X]
     filter_upwards [hC,hAgree] with x hx hEq
     by_cases hb : x∈B
     · rwa [Set.indicator_of_mem hb]
-    · simp only [Set.indicator_of_not_mem hb,hEq hb,sub_self,abs_zero,le_refl]
+    · simp only [Set.indicator_of_notMem hb,hEq hb,sub_self,abs_zero,le_refl]
   refine (integral_mono_ae hInt hCard hDom).trans_eq ?_
   rw [MeasureTheory.integral_indicator hB,setIntegral_const,smul_eq_mul,mul_comm,Measure.real]
 

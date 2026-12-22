@@ -29,7 +29,7 @@ theorem effective_proxy_short_physical_fibre_wheel_injection
       have hI : i.castSucc=j := Fin.ext rfl
       have hNext : rimNext i.castSucc=i.succ := by
         unfold rimNext
-        rw [dif_pos (by simp only [Fin.coe_castSucc]; omega)]
+        rw [dite_eq_left (by simp only [Fin.val_castSucc]; omega)]
         rfl
       rw [←hI,hNext]
       exact p.property.2.2.1 i
@@ -39,7 +39,7 @@ theorem effective_proxy_short_physical_fibre_wheel_injection
         omega)
       have hNext : rimNext (Fin.last (k+2))=(0:Fin (k+3)) := by
         unfold rimNext
-        rw [dif_neg (by simp)]
+        rw [dite_eq_right (by simp)]
         rfl
       rw [hI,hNext]
       exact p.property.2.2.2.1

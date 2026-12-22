@@ -13,7 +13,7 @@ noncomputable section
 theorem off_thin_positive_old_zero_total_empty
     (N d k : ℕ) (G : Graph) (base : Offer) :
     offThinPositiveOldCell N d G base (k,0,0)=∅ := by
-  apply Finset.eq_empty_iff_forall_not_mem.mpr
+  apply Finset.eq_empty_iff_forall_notMem.mpr
   intro z hz
   obtain ⟨hZ,hOld⟩ := (off_thin_positive_old_cell_mem N d G base (k,0,0) z).mp hz
   have hOld' := off_short_old_original_selector_fields N d (k+1) (k+1) (k+1) 0 G base ⟨z,hZ⟩ hOld

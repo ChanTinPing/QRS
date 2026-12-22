@@ -42,11 +42,11 @@ theorem effective_proxy_signed_actual_selected_repeat {a c : ℝ} (ha : 0<a) (hc
   filter_upwards [effective_proxy_signed_actual_repeat_length ha hc] with n hBase
   intro g all T hTI Γ K J s D hD hHost hPr hOp L hL hCut d₀ d₁ d₂ h₀ h₁ h₂
     U hU κ hκ hPower law hLawI hLaw t F H
-  letI : ∀ e, IsProbabilityMeasure (law e) := hLawI
+  let : ∀ e, IsProbabilityMeasure (law e) := hLawI
   by_cases h : 2*s≤L+1
   · let A := (univ : Finset (Fin (L+1))).filter (fun j=>¬effectiveProxySpokeIndexHead L d₀ d₂ j)
     let B := (univ : Finset (Fin L)).filter (fun j=>¬effectiveProxyFaceIndexHead L d₁ j)
-    simpa only [F,effectiveProxySignedWordCut,Bool.false_eq_true,if_false,A,B] using
+    simpa only [F,effectiveProxySignedWordCut,Bool.false_eq_true,ite_false,A,B] using
       hBase g all T Γ K J s hD hHost hPr hOp L hL h hCut U hU κ hκ hPower law hLaw A B
   · have hz (u : GraphVertex g) (w : Fin (L+1)→effectivePhysicalSpoke g u) : F u w=0 :=
       (effective_proxy_signed_word_cut_zero hL d₀ d₁ d₂ s h₀ h₁ h₂ _

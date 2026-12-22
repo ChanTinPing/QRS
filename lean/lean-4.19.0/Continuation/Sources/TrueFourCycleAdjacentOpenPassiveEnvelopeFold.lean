@@ -62,7 +62,7 @@ theorem adjacent_open_passive_two_row_to_l1 {n : ℕ}
       split_ifs <;> rfl
   have hRight (c d : Fin n) : (∑ w : AdjacentWedgeKey n,if w.c=c ∧
       d∈openWedgeFourthLabels w.v w.a w.c ∧ nativeAdjacentOpenMask G w d then |K w| * E d w.a else 0)≤U := by
-    simpa only [Bool.false_eq_true,if_false,adjacentOpenKeepFourth] using hRow false c d
+    simpa only [Bool.false_eq_true,ite_false,adjacentOpenKeepFourth] using hRow false c d
   have hLeft (a d : Fin n) : (∑ w : AdjacentWedgeKey n,if w.a=a ∧
       d∈openWedgeFourthLabels w.v w.a w.c ∧ nativeAdjacentOpenMask G w d then |K w| * E w.c d else 0)≤U := by
     let F (w : AdjacentWedgeKey n) := if adjacentOpenKeepFourth G d w then |K w| * E w.c d else 0

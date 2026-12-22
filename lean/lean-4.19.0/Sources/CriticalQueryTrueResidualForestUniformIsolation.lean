@@ -62,7 +62,7 @@ theorem forest_isolation_uniform_log_ratio
   have he := mul_le_mul_of_nonneg_left
     (add_le_add (mul_le_mul_of_nonneg_left he₁ (show (0:ℝ)≤2 by norm_num)) he₂)
     (Nat.cast_nonneg j)
-  have h' := add_le_add_right (add_le_add_right (add_le_add_right he
+  have h' := add_le_add_left (add_le_add_left (add_le_add_left he
       ((j:ℝ)/(n:ℝ)*((T.card:ℝ)*σ+(T.card:ℝ)^2*(B:ℝ)+T.card)))
       ((j:ℝ)*T.card*d*T.card/((H.card:ℝ)*(n:ℝ))))
       (2*(j:ℝ)*T.card*(d/(H.card:ℝ))^2)

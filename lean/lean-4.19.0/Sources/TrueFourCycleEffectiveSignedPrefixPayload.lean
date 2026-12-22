@@ -43,8 +43,8 @@ theorem effective_phase_payload_integrable {k : ℕ} (f : (Fin k→ℝ)→ℝ) (
       {x | EffectiveOrderedMarkWindow x k a b}.indicator f := by
     funext x
     by_cases h : EffectiveOrderedMarkWindow x k a b
-    · exact (if_pos h).trans (Set.indicator_of_mem (show x ∈ {x | EffectiveOrderedMarkWindow x k a b} from h) _).symm
-    · exact (if_neg h).trans (Set.indicator_of_not_mem (show x ∉ {x | EffectiveOrderedMarkWindow x k a b} from h) _).symm
+    · exact (ite_eq_left h).trans (Set.indicator_of_mem (show x ∈ {x | EffectiveOrderedMarkWindow x k a b} from h) _).symm
+    · exact (ite_eq_right h).trans (Set.indicator_of_notMem (show x ∉ {x | EffectiveOrderedMarkWindow x k a b} from h) _).symm
   rw [he]
   exact hInt.indicator (effective_ordered_arm_window_measurable a b)
 
@@ -57,7 +57,7 @@ theorem effective_phase_payload_matrix_mul {k : ℕ}
         (fun z=>F z l j) := by
   unfold effectiveOrderedPayload
   simp_rw [←MeasureTheory.integral_const_mul]
-  rw [←MeasureTheory.integral_finset_sum univ]
+  rw [←MeasureTheory.integral_finsetSum univ]
   · apply MeasureTheory.integral_congr_ae
     filter_upwards [] with z
     by_cases hz : EffectiveOrderedMarkWindow z k a b
@@ -83,7 +83,7 @@ theorem effective_dyson_left_prefix_payload
   induction k generalizing b i j with
   | zero =>
     simp [orderedLinkDyson,effectiveOrderedPayload,effectivePhaseWordLeaf,
-      EffectiveOrderedMarkWindow,EffectiveOrderedMarkPrefix,Measure.real,Measure.pi_univ]
+      EffectiveOrderedMarkWindow,EffectiveOrderedMarkPrefix,Measure.real]
   | succ k ih =>
     rw [effective_ordered_dyson_matrix_recurrence false a F f hF hf k b i j]
     have hCont := (effective_phase_word_leaf_continuous W E hW hE (k+1)).comp
@@ -95,7 +95,7 @@ theorem effective_dyson_left_prefix_payload
     apply intervalIntegral.integral_congr
     intro z hz
     rw [uIcc_of_le hab] at hz
-    simp only [Bool.false_eq_true,if_false]
+    simp only [Bool.false_eq_true,ite_false]
     have hChart : (fun xs=>effectivePhaseWordLeaf W E (k+1) (Fin.cons z xs) b i j) =
       (fun xs=>(W z*effectivePhaseWordLeaf W E k xs z) i j) := by
       funext xs

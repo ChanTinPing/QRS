@@ -66,7 +66,7 @@ theorem off_thin_fresh_archive_short_original_membership
       offThinOriginalPositiveShortFresh N d (offShortReleaseCutoff L N) L G base z := by
   unfold offThinOriginalPositiveShortFresh offThinOriginalMarkTag
   dsimp only
-  rw [dif_pos hNative]
+  rw [dite_eq_left hNative]
   constructor
   · intro hz
     obtain ⟨⟨⟨a,b⟩,shared⟩,_,hCell⟩ := Finset.mem_biUnion.mp hz
@@ -76,7 +76,7 @@ theorem off_thin_fresh_archive_short_original_membership
     have hA : z.2.1.1.length-longInjectiveCommonCount z=a.val := by rw [hL,hCut]; omega
     have hB : z.2.1.2.length-longInjectiveCommonCount z=b.val := by rw [hR,hCut]; omega
     have hJ : offThinRectangleCutoff L z=a.val+b.val+1 := by
-      simp only [offThinRectangleCutoff,hA,hB,if_pos (show a.val≤L ∧ b.val≤L from ⟨ha,hb⟩)]
+      simp only [offThinRectangleCutoff,hA,hB,ite_eq_left (show a.val≤L ∧ b.val≤L from ⟨ha,hb⟩)]
     refine ⟨?_,by omega,by omega,?_⟩
     · rw [hJ,←off_thin_native_selected_sector_at_coordinates N d _ _ _ _ G base z hZ hNative]
       exact (off_thin_fresh_short_cutoff_congr N d _ _ _ (2*L+1) _ G base z hZ (by omega) (by omega)).mp hTag
@@ -98,7 +98,7 @@ theorem off_thin_fresh_archive_short_original_membership
     have hC' : j+1+a+b≤offShortReleaseCutoff L N := by change z.2.1.1.length+b≤_ at hC; omega
     have hJ : offThinRectangleCutoff L z=a+b+1 := by
       unfold offThinRectangleCutoff
-      exact if_pos ⟨hA,hB⟩
+      exact ite_eq_left ⟨hA,hB⟩
     have hZ : z∈degreeGateNativeMarkedSector N d (j+1+a) (j+1+b) (j+1) G := by simpa only [hL,hR,hCut] using hNative
     have hS : offNativeSelectedMarkedSector N d (j+1+a) (j+1+b) (j+1) (a+b+1) G base ⟨z,hZ⟩=.returnShort := by
       rw [off_thin_native_selected_sector_at_coordinates N d _ _ _ _ G base z hZ hNative,←hJ]
@@ -197,7 +197,7 @@ theorem off_thin_fresh_archive_short_score_sum (N d L : ℕ) (G : Graph) (base :
     exact continuous_const.mul (off_native_retained_signed_dial_continuous N d G (A p) (offShortReleaseActualGradient N base G) 1)
   simp only [offThinFreshArchiveCellScore]
   change _=(1/2:ℝ)*∑ p : OffThinFreshArchiveShortLayout L,∫ b in (0:ℝ)..1,(1-b)*S p b
-  rw [←intervalIntegral.integral_finset_sum (fun p _=>(hCont p).intervalIntegrable _ _),
+  rw [←intervalIntegral.integral_finsetSum (fun p _=>(hCont p).intervalIntegrable _ _),
     ←intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro b _
@@ -265,7 +265,7 @@ theorem off_thin_original_positive_short_fresh_archive_abs_annealed (r L : ℕ) 
       offThinFreshArchiveCellScore N d L p.1.1.val p.1.2.val G base p.2
     have hr : ready N i (D N i) := by
       have h := hReady i ((mem_Ico.mp hi).2)
-      simpa only [D,dif_pos h] using h.choose_spec
+      simpa only [D,dite_eq_left h] using h.choose_spec
     change guardedHostMean T H (fun G=>|offThinOriginalPositiveShortFreshScore N d
       (offShortReleaseCutoff L N) L G base|) i 0 (physicalCompleteGraph N)≤_
     refine (degree_gate_guarded_mean_mono_terminal T H _ (fun G=>(1/2:ℝ)*∑ p : OffThinFreshArchiveShortLayout L,|F p G|)
@@ -279,7 +279,7 @@ theorem off_thin_original_positive_short_fresh_archive_abs_annealed (r L : ℕ) 
         (N:ℝ)^(3/2:ℝ)) atTop (𝓝 0) := by
       have hCell (p : OffThinFreshArchiveShortLayout L) := off_short_fresh_actual_harmonic L 0 p.1.1.val p.1.2.val
         (by have := p.1.1.isLt; omega) (by have := p.1.2.isLt; omega)
-      have h := (tendsto_finset_sum (Finset.univ : Finset (OffThinFreshArchiveShortLayout L))
+      have h := (tendsto_finsetSum (Finset.univ : Finset (OffThinFreshArchiveShortLayout L))
         (fun p _=>hCell p)).const_mul (1/2:ℝ)
       simp only [Finset.sum_const_zero,mul_zero] at h
       refine h.congr ?_

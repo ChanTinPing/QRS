@@ -37,13 +37,13 @@ theorem measurable_old_assay_exist_check {Q O C Ans : Type*} [DecidableEq Q] [Fi
     MeasurableSet {x : Q→ℝ | oldAssayExistCheck cat next fuel key mark legal trace
       (L.map (fun p=>(p,x p))) a=true} := by
   classical
-  letI : Countable (J→C) := inferInstance
+  let : Countable (J→C) := inferInstance
   have hE : {x : Q→ℝ | oldAssayExistCheck cat next fuel key mark legal trace
       (L.map (fun p=>(p,x p))) a=true} =
     ⋃ c : {c : J→C // legal a c}, {x : Q→ℝ |
       pairedOldChecks cat next fuel c.val key mark (trace a) (L.map (fun p=>(p,x p)))=true} := by
     ext x
-    simp only [oldAssayExistCheck,decide_eq_true_eq,mem_setOf_eq,mem_iUnion,Subtype.exists,exists_prop]
+    simp only [oldAssayExistCheck,decide_eq_true_eq,mem_ofPred_eq,mem_iUnion,Subtype.exists,exists_prop]
   rw [hE]
   exact MeasurableSet.iUnion fun c=>pairedOldChecks_measurable_on_fixed_word cat next fuel c.val key mark (trace a) L
 

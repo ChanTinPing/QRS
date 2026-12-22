@@ -37,8 +37,8 @@ theorem actual_pre_stable_passive_cone_covariance_le_factorial [Fintype Root]
     |(∫ x,f x*(g x*h x) ∂ν)-(∫ x,f x ∂ν)*(∫ x,g x*h x ∂ν)|≤4/(d.factorial:ℝ) := by
   classical
   intro I ν f g h
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   let ys := reverseConeLabels xs
   let σ (j : Fin L) := τ j.rev
   let A := nativeLeftConePrefixKeys ban l τ d
@@ -66,7 +66,7 @@ theorem actual_pre_stable_passive_cone_covariance_le_factorial [Fintype Root]
   have hσ (j : Fin L) : faceVerts (σ j).val={v,ys j.castSucc,ys j.succ} := by
     rw [show σ j=τ j.rev from rfl,hτ]
     ext z
-    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm,or_left_comm]
+    simp [ys,Fin.rev_castSucc,Fin.rev_succ,or_comm]
   have hBan' (U : Offer) (hU : U∈os) : U∈ban↔∃ j,(σ j).val=U := by
     rw [hBan U hU]
     exact ⟨fun ⟨j,hj⟩=>⟨j.rev,by simpa [σ] using hj⟩,fun ⟨j,hj⟩=>⟨j.rev,hj⟩⟩

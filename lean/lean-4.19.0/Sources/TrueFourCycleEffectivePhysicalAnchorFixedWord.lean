@@ -45,7 +45,7 @@ theorem effective_physical_ratio_fixed_word
       (effectivePhysicalArrivalRatio g u θ t) (effectivePhysicalRimRatio g u θ t)
     |(ts.map W).prod i j| ≤ (1+(ts.length:ℝ)*10^ts.length)*(Fintype.card (effectivePhysicalSpoke g u):ℝ)⁻¹ := by
   intro W
-  letI := effective_physical_spoke_nonempty g u
+  let := effective_physical_spoke_nonempty g u
   have hCard : (Fintype.card (effectivePhysicalSpoke g u):ℝ)≤N := by
     exact_mod_cast effective_physical_spoke_card_le N g u hSort hBounds
   have hN' : (1:ℝ)≤N := by exact_mod_cast hN

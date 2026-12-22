@@ -30,7 +30,7 @@ theorem off_thin_masked_list_native_fresh_fibre
     B.card=2+P.length →
     ({x,s}:Finset ℕ)⊆B → ({x,t}:Finset ℕ)⊆B →
     (∀ z∈p,z∈B) → (∀ z∈q,z∈B) →
-    U.Chain' (OffThinPhysicalLink G x) →
+    U.IsChain (OffThinPhysicalLink G x) →
     (∀ (i j : ℕ) (hi : i<U.length) (hj : j<U.length), i<j →
       ¬(i=0 ∧ j=I.length+1) → U[i]≠U[j]) →
     (∀ (j : ℕ) (hj : j<U.length), 0<j → j<I.length+1 → U[j]∉B) →

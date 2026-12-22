@@ -37,7 +37,7 @@ theorem restore_gate_benchmark_cut_product (K l J : Finset (Fin 4)) (D c t : ℝ
         restoreSupportedBenchmarkCut,hJ,hK,hl,v,w,max_eq_left ht]
   have hCh : restoreSupportedBenchmarkCut l D (.inr ()) (r (.inr ()))=benchmark D t := rfl
   rw [Fintype.prod_sum_type]
-  simp only [Fintype.prod_unique,show (default : Unit)=() by rfl,show r (.inr ())=some t from rfl,restoreSupportedBenchmarkCut]
+  simp only [Fintype.prod_unique,show (default : Unit)=() by rfl,restoreSupportedBenchmarkCut]
   change (-c)^Jᶜ.card*( (∏ i : Fin 4,restoreSupportedBenchmarkCut l D (.inl i) (r (.inl i)))*benchmark D t)=_
   simp_rw [hR]
   have hπ : (∏ i,if i∈J then v i else w i)=(∏ i∈J,v i)*(∏ i∈Jᶜ,w i) := by
@@ -45,9 +45,9 @@ theorem restore_gate_benchmark_cut_product (K l J : Finset (Fin 4)) (D c t : ℝ
     have hN : (Finset.univ\J)=Jᶜ := rfl
     rw [hN]
     simp only [show (∏ i∈Jᶜ,if i∈J then v i else w i)=(∏ i∈Jᶜ,w i) from
-      prod_congr rfl (fun i hi=>if_neg (Finset.mem_compl.mp hi)),
+      prod_congr rfl (fun i hi=>ite_eq_right (Finset.mem_compl.mp hi)),
       show (∏ i∈J,if i∈J then v i else w i)=(∏ i∈J,v i) from
-      prod_congr rfl (fun i hi=>if_pos hi)]
+      prod_congr rfl (fun i hi=>ite_eq_left hi)]
     ring
   rw [hπ,Finset.prod_mul_distrib,Finset.prod_const]
   ring
@@ -67,7 +67,7 @@ theorem restore_one_gate_homogeneous_exact
   congr 1
   refine Finset.sum_congr rfl fun J _=>?_
   by_cases h : (J∩K).Nonempty
-  · rw [if_pos h,if_pos h,restore_gate_benchmark_cut_product K l J D c t ht]
+  · rw [ite_eq_left h,ite_eq_left h,restore_gate_benchmark_cut_product K l J D c t ht]
     ring
   · simp [h]
 
@@ -83,7 +83,7 @@ theorem restore_one_gate_left_scalar (l : Finset (Fin 4))
   simp only [Fin.prod_univ_four,restoreKillMask,Finset.mem_insert,Finset.mem_singleton,show (0:Fin 4)≠1 by decide,
     show (1:Fin 4)≠0 by decide,show (2:Fin 4)≠0 by decide,show (2:Fin 4)≠1 by decide,
     show (3:Fin 4)≠0 by decide,show (3:Fin 4)≠1 by decide,true_or,false_or,
-    if_true,if_false,h₀,h₁,mul_one,zero_add]
+    ite_true,ite_false,h₀,h₁,mul_one,zero_add]
   unfold v Q
   ring
 
@@ -99,7 +99,7 @@ theorem restore_one_gate_right_scalar (l : Finset (Fin 4))
   simp only [Fin.prod_univ_four,restoreKillMask,Finset.mem_insert,Finset.mem_singleton,
     show (0:Fin 4)≠2 by decide,show (0:Fin 4)≠3 by decide,show (1:Fin 4)≠2 by decide,
     show (1:Fin 4)≠3 by decide,show (3:Fin 4)≠2 by decide,
-    true_or,false_or,if_true,if_false,h₂,h₃,mul_one,zero_add]
+    true_or,false_or,ite_true,ite_false,h₂,h₃,mul_one,zero_add]
   unfold v Q
   ring
 

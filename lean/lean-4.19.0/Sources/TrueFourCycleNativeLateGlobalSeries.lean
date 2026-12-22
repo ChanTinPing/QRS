@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 public import TrueFourCycleNativeInitialPaidOnlyCorrection
 public import TrueFourCycleNativeDoubleFactorial
 public import TrueFourCycleNativeFreshRowEnvelope

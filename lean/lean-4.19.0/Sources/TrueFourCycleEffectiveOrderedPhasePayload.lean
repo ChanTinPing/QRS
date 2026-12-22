@@ -46,13 +46,13 @@ theorem effective_ordered_payload_cons {k : ℕ}
   change (∫ xs,M (e.symm (z,xs)) ∂μ')=_
   simp_rw [hh]
   by_cases h1 : a<z ∧ z<b
-  · simp only [h1,if_true,M,effective_ordered_arm_window_cons,true_and,effectiveOrderedPayload]
+  · simp only [h1,ite_true,M,effective_ordered_arm_window_cons,true_and,effectiveOrderedPayload]
     rfl
   · have hh' (xs : Fin k→ℝ) :
         ¬EffectiveOrderedMarkWindow (Fin.cons z xs) (k+1) a b :=
       fun h=>h1 ⟨(effective_ordered_arm_window_cons z xs a b).mp h |>.1,
         (effective_ordered_arm_window_cons z xs a b).mp h |>.2.1⟩
-    simp only [M,hh',if_false,if_neg h1,MeasureTheory.integral_zero]
+    simp only [M,hh',ite_false,ite_eq_right h1,MeasureTheory.integral_zero]
 
 theorem effective_ordered_phase_payload_cons {k : ℕ} {S a b : ℝ}
     (ha : 0≤a) (hab : a≤b) (hb : b≤S) (f : (Fin (k+1)→ℝ)→ℝ)
@@ -68,8 +68,8 @@ theorem effective_ordered_phase_payload_cons {k : ℕ} {S a b : ℝ}
   have hFn : (fun z=>if a<z ∧ z<b then w z else 0) = (Ioo a b).indicator w := by
     funext z
     by_cases hz : z∈Ioo a b
-    · rw [Set.indicator_of_mem hz,if_pos (show a<z ∧ z<b from hz)]
-    · rw [Set.indicator_of_not_mem hz,if_neg (show ¬(a<z ∧ z<b) from hz)]
+    · rw [Set.indicator_of_mem hz,ite_eq_left (show a<z ∧ z<b from hz)]
+    · rw [Set.indicator_of_notMem hz,ite_eq_right (show ¬(a<z ∧ z<b) from hz)]
   change (∫ z,if a<z ∧ z<b then w z else 0 ∂volume.restrict (Icc (0:ℝ) S))=_
   have hSub : Ioo a b ⊆ Icc 0 S := fun _ hz=>⟨ha.trans hz.1.le,hz.2.le.trans hb⟩
   rw [hFn,MeasureTheory.integral_indicator measurableSet_Ioo,

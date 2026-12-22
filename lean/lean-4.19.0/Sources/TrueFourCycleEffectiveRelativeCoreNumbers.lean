@@ -73,7 +73,6 @@ theorem effective_core_polynomial_absorption {X h R j δ : ℝ}
   have hτTerm : X^2*τ=1/10000 := by
     unfold τ
     field_simp
-    ring
   have hAbs : X*R*20*(j/h+δ+2*τ)≤1/2 := by
     calc
       _ ≤ X^2*20*(j/h+δ+2*τ) := by gcongr

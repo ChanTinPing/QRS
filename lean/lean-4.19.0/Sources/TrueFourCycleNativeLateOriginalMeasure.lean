@@ -39,7 +39,7 @@ theorem measurable_paid_chamber_of_bank
   intro L N pin S pinAt t
   have hP (p : P) : Measurable (fun z=>pin z p) := (measurable_pi_apply _).comp measurable_snd
   have hT : Measurable t :=
-    S.symm.measurable.comp ((hOld.comp measurable_fst).prodMk (measurable_pi_lambda _ fun j=>hP (pinAt j)))
+    S.symm.measurable.comp ((hOld.comp measurable_fst).prodMk (Measurable.of_eval fun j=>hP (pinAt j)))
   have hL (j : Fin m) : Measurable (fun z=>t z j) := (measurable_pi_apply _).comp hT
   change MeasurableSet (({z : L×N | StrictMono (t z)}∩
     {z : L×N | ∀ j,t z j∈Icc (0:ℝ) 1}) ∩
@@ -48,7 +48,7 @@ theorem measurable_paid_chamber_of_bank
   apply MeasurableSet.inter
   · apply MeasurableSet.inter
     · unfold StrictMono
-      simp only [setOf_forall]
+      simp only [ofPred_forall]
       apply MeasurableSet.iInter
       intro a
       apply MeasurableSet.iInter
@@ -56,13 +56,13 @@ theorem measurable_paid_chamber_of_bank
       apply MeasurableSet.iInter
       intro _
       exact measurableSet_lt (hL a) (hL b)
-    · simp only [setOf_forall]
+    · simp only [ofPred_forall]
       exact MeasurableSet.iInter (fun j=>measurableSet_Icc.preimage (hL j))
-  · simp only [setOf_forall]
+  · simp only [ofPred_forall]
     apply MeasurableSet.iInter
     intro i
     exact (measurable_fresh_candidate_cone_mass (addr i) (fuel i) (fun z=>pin z (slot i))
-      (hP (slot i))).preimage (measurable_id.prodMk (measurable_pi_lambda _ fun j=>
+      (hP (slot i))).preimage (measurable_id.prodMk (Measurable.of_eval fun j=>
         (measurable_pi_apply (key (.inr ⟨i,j⟩))).comp measurable_snd))
 
 theorem event_le_restricted_split_measure {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]

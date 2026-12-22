@@ -23,7 +23,8 @@ theorem forward_named_prio_restrict_roster {os full : List Offer}
     (inc : os.toFinset⊆full.toFinset) (x : OfferType full→ℝ) (T : Offer) (h : T∈os) :
     forwardNamedPrio (x ∘ offerRosterEmbedding inc) T=forwardNamedPrio x T := by
   have h' := inc (List.mem_toFinset.mpr h)
-  simp [forwardNamedPrio,List.mem_toFinset.mpr h,h',offerRosterEmbedding]
+  simp [forwardNamedPrio,List.mem_toFinset.mpr h,h']
+  rfl
 
 theorem opened_order_roster_projection_ae {os full : List Offer}
     (inc : os.toFinset⊆full.toFinset) (roster : List Offer)
@@ -32,13 +33,13 @@ theorem opened_order_roster_projection_ae {os full : List Offer}
       openedOrder roster (forwardNamedPrio x) s =
       openedOrder roster (forwardNamedPrio (x ∘ offerRosterEmbedding inc)) s := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType full) clockMeasure] with x hx
   apply opened_order_equal_of_clocks_equal_on_roster _ _ _ _ hN
   · intro A hA B hB he
     have hA' : A∈full.toFinset := inc (List.mem_toFinset.mpr (hR A hA))
     have hB' : B∈full.toFinset := inc (List.mem_toFinset.mpr (hR B hB))
-    simp only [forwardNamedPrio,hA',hB',dif_pos] at he
+    simp only [forwardNamedPrio,hA',hB',dite_eq_left] at he
     exact congrArg Subtype.val (hx he)
   · intro T hT
     exact (forward_named_prio_restrict_roster inc x T (hR T hT)).symm
@@ -70,7 +71,7 @@ theorem physical_diff_subroster_mass_eq
         opened_order_roster_projection_ae inc K.os (fun _ h=>h) K.rosterUnique s]
         with x hx hY
       change differsOn K.e.val (scan g (openedOrder R (forwardNamedPrio x) s)).1
-        (scan g (openedOrder K.os (forwardNamedPrio x) s)).1 = K.directPhysicalDiff s (pr x)
+        (scan g (openedOrder K.os (forwardNamedPrio x) s)).1 ↔ K.directPhysicalDiff s (pr x)
       rw [hx,hY]
       rfl
     _ = _ := hM.measure_preimage (native_direct_physical_diff_measurable K s).nullMeasurableSet
@@ -102,7 +103,7 @@ theorem two_physical_nonincident_canonical_prices
         {x : ClockWithout o₂→ℝ | nativeCutoffDiscrepant K₂.label K₂.pivot (K₂.localTape x) s K₂.e}).toReal := by
   classical
   intro μ off A B
-  letI : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let get : (OfferType full→ℝ)→Offer→ℝ := fun x=>forwardNamedPrio x
   have hGet T : Measurable fun x=>get x T := by
     by_cases hh : T∈full.toFinset
@@ -122,25 +123,23 @@ theorem two_physical_nonincident_canonical_prices
     unfold off
     rw [h₁,List.filter_filter]
     congr 1
-    funext U
-    simp [Bool.and_comm]
   have hOff₂ : K₂.os.filter (fun T=>decide (T≠z₂))=off := by
     unfold off
     rw [h₂,List.filter_filter]
     congr 1
     funext U
     simp [Bool.and_comm]
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hCover : ∀ᵐ x ∂μ, x∈(A\B)∪(B\A) → x∈U∪V := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType full) clockMeasure] with x hx
     have hx' : Set.InjOn (forwardNamedPrio x) {T | T∈full} := by
       intro a ha b hb he
-      simp only [forwardNamedPrio,List.mem_toFinset.mpr ha,List.mem_toFinset.mpr hb,dif_pos] at he
+      simp only [forwardNamedPrio,List.mem_toFinset.mpr ha,List.mem_toFinset.mpr hb,dite_eq_left] at he
       exact congrArg Subtype.val (hx he)
     intro h
     have h' := nonincident_opened_double_mask_diff_in_union g full hG hN
       (forwardNamedPrio x) s hx' z₁ z₂ hZ e opp hOpp₁ hOpp₂ h
-    simp only [mem_union,mem_setOf_eq,U,V,hOff₁,hOff₂]
+    simp only [mem_union,mem_ofPred_eq,U,V,hOff₁,hOff₂]
     rw [h₁, h₂]
     exact h'.imp Or.symm Or.symm
   have hMass : (μ ((A\B)∪(B\A))).toReal≤(μ U).toReal+(μ V).toReal := by
@@ -162,12 +161,12 @@ theorem two_physical_nonincident_canonical_prices
   have hPrice₁ : μ U = (PriorityClockLaw.clockMeasure clockMeasure)
       {x | nativeCutoffDiscrepant K₁.label K₁.pivot (K₁.localTape x) s K₁.e} := by
     refine Eq.trans (b := (PriorityClockLaw.clockMeasure clockMeasure) {x | K₁.physicalDiff s x}) ?_
-      (measure_congr (hAE₁.mono fun _ hx => propext hx.symm))
+      (measure_congr (hAE₁.mono fun _ hx => hx.symm))
     simpa only [μ,U,he₁] using hCl₁
   have hPrice₂ : μ V = (PriorityClockLaw.clockMeasure clockMeasure)
       {x | nativeCutoffDiscrepant K₂.label K₂.pivot (K₂.localTape x) s K₂.e} := by
     refine Eq.trans (b := (PriorityClockLaw.clockMeasure clockMeasure) {x | K₂.physicalDiff s x}) ?_
-      (measure_congr (hAE₂.mono fun _ hx => propext hx.symm))
+      (measure_congr (hAE₂.mono fun _ hx => hx.symm))
     simpa only [μ,V,he₂] using hCl₂
   rw [hPrice₁,hPrice₂] at hMass
   exact (actual_coupled_survival_marginal_change μ A B hA hB).trans hMass

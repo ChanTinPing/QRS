@@ -31,7 +31,7 @@ theorem adjacent_open_trim_inflated_rate {b ε : ℝ}
     have hLog : 4*Real.log (1+ε)≤Real.log 2 := by linarith only [H,hSmall]
     have hExp := Real.exp_le_exp.mpr hLog
     rw [show (4*Real.log (1+ε)) = (4:ℕ)*Real.log (1+ε) by norm_num,
-      Real.exp_nat_mul,Real.exp_log Hp,Real.exp_log (by norm_num : (0:ℝ)<2)] at hExp
+      Real.exp_natCast_mul,Real.exp_log Hp,Real.exp_log (by norm_num : (0:ℝ)<2)] at hExp
     exact hExp
   have hDiff : q-1≤8*ε := by
     exact (adjacent_port_power_sub_one 4 hε).trans

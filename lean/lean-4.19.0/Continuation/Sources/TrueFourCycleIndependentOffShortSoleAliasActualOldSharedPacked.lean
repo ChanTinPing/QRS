@@ -38,7 +38,7 @@ theorem off_short_old_actual_shared_positive_right_nodup
     exact Finset.disjoint_left.mp hDis (List.mem_toFinset.mpr hn)
       (List.mem_toFinset.mpr (by rw [hR]; simp))
   have hRight := (off_short_actual_atlas_arm_tops C s f V hv).1
-  rw [hR,List.nodup_append] at hRight
+  rw [hR,List.nodup_append'] at hRight
   have hcR : c∉R := fun hn=>hRight.2.2 hn (by simp)
   have hLR : ∀ i∈L,∀ j∈R,i≠j := by
     intro i hi j hj he
@@ -70,7 +70,7 @@ theorem off_short_old_actual_shared_empty_right_nodup
   rw [hR] at hpL
   have hpc : p≠c := fun h=>hpL (by simp [h])
   have hN := (off_short_actual_atlas_arm_tops C s e W hW).1
-  rw [hR,List.nodup_append] at hN
+  rw [hR,List.nodup_append'] at hN
   have hcR : c∉R := fun hn=>hN.2.2 hn (by simp)
   rw [hR,←List.cons_append]
   exact off_short_actual_old_joined_rim_right_empty_nodup U C.φ p c R hp hc hpc hMeet

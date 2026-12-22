@@ -10,8 +10,8 @@ variable {V : Type*} [DecidableEq V]
 
 def residualIsolatedHost (G : SimpleGraph V) (U : Finset V) : SimpleGraph V where
   Adj x y := x∈U ∧ y∈U ∧ G.Adj x y
-  symm := fun _ _ h=>⟨h.2.1,h.1,h.2.2.symm⟩
-  loopless := fun x h=>G.loopless x h.2.2
+  symm := ⟨fun _ _ h=>⟨h.2.1,h.1,h.2.2.symm⟩⟩
+  loopless := ⟨fun x h=>G.loopless.irrefl x h.2.2⟩
 
 instance residualIsolatedHost_decidable (G : SimpleGraph V) [DecidableRel G.Adj] (U : Finset V) :
     DecidableRel (residualIsolatedHost G U).Adj :=

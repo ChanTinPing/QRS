@@ -40,7 +40,7 @@ theorem prefix_C4_ratio_exact_restore_baseline (n : ℕ) (g : Graph) (hg : Canon
   by_cases hc : C=0
   · simp [hc]
   · field_simp
-    linear_combination C*H
+    linear_combination H
 
 theorem actual_accepted_prefix_host_canonical {k : ℕ} (g : Graph) (w : PrefixTrace k)
     (hg : Canonical g) : Canonical (host g w) := by

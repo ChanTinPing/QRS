@@ -72,7 +72,7 @@ theorem literal_tetra_frame_preplants_known_clean_same_actions
     rw [←hSort]
     rcases hs₁ with h₁|h₁|h₁|h₁ <;> rcases hs₂ with h₂|h₂|h₂|h₂ <;>
       rw [h₁,h₂] at hlt ⊢
-    all_goals first | omega | exact hxyH | exact host _ hxz | exact host _ hxw |
+    all_goals first | omega | exact host _ hxz | exact host _ hxw |
       exact host _ hyz | exact host _ hyw | exact host _ hzw' |
       exact (edge_comm x y) ▸ hxyH | exact host _ hXZ | exact host _ hXW |
       exact (edge_comm y z) ▸ host _ hyz | exact (edge_comm y w) ▸ host _ hyw |
@@ -80,7 +80,7 @@ theorem literal_tetra_frame_preplants_known_clean_same_actions
   have hCore : within S g.toFinset=core := tetraNamedSeed_induced hCanon hAll
   have hS : S=(faceVerts T)∪({x}:Finset ℕ) := by
     ext u
-    simp [S,or_comm]
+    simp [S]
   have hC : faceEdges T⊆core := by
     rw [←hCore]
     intro e he
@@ -96,7 +96,7 @@ theorem literal_tetra_frame_preplants_known_clean_same_actions
   refine ⟨?_,hCore,hC,hKnown,hS.symm ▸ actual_chronology_enlarge_initial_seen P h {x},?_⟩
   · have hN : x∉faceVerts T := hXI
     change (insert x (faceVerts T)).card=4
-    rw [Finset.card_insert_of_not_mem hN,faceVerts_card]
+    rw [Finset.card_insert_of_notMem hN,faceVerts_card]
   · rw [hS]
     apply actual_replay_clean_when_all_extra_edges_are_absorbed P (faceVerts T) {x} full (faceEdges T) core hC hxKnown
     · intro v hv hx b
@@ -106,7 +106,7 @@ theorem literal_tetra_frame_preplants_known_clean_same_actions
       change edge (L.label q) (L.parent q b)∈core
       have hEq : L.label q=x := Finset.mem_singleton.mp hx
       have hSlot : L.parent q b∈L.backSlots (L.label q) := by
-        rw [L.backSlots_at_birth]
+        erw [L.backSlots_at_birth q]
         cases b <;> simp
       rw [hEq,hP,Finset.mem_insert,Finset.mem_singleton] at hSlot
       rw [hEq,←hCore]

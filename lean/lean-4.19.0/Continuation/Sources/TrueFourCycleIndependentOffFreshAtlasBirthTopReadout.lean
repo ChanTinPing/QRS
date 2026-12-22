@@ -42,8 +42,8 @@ private theorem off_fresh_offer_third_of_known_vertex (t : Offer) (e : Edge) (z 
     simp only [Offer.edges,List.mem_cons,List.not_mem_nil,or_false] at he
     rcases he with rfl|rfl|rfl
     all_goals first | exact (h₁ rfl).elim | exact (h₂ rfl).elim |
-      simp [degreeGateThird,ne_of_lt t.ab,ne_of_lt t.bc,ne_of_lt (t.ab.trans t.bc),
-        ne_of_gt t.ab,ne_of_gt t.bc,ne_of_gt (t.ab.trans t.bc)]
+      simp [degreeGateThird,ne_of_lt t.ab,
+        ne_of_gt t.ab,ne_of_gt t.bc]
 
 /-- The formal new top paints to the literal third label of the
 physical face at its actual parent; no atlas-wide injectivity used. -/

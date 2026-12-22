@@ -50,8 +50,8 @@ theorem native_effective_cone_pack_bits_off_raw_depth_failure
   classical
   let I := EffectiveScopedBase g os B ban
   let ν : Measure (I→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hTie : ∀ᵐ x ∂ν,∀ (j : I) (i : Fin 3),x j≠t i :=
     Filter.eventually_all.mpr (fun j=>Filter.eventually_all.mpr (fun i=>
       Measure.ae_eval_ne (fun _ : I=>clockMeasure) j (t i)))
@@ -67,7 +67,8 @@ theorem native_effective_cone_pack_bits_off_raw_depth_failure
       (a : Address Unit g (trimOffers os ban) B) : effectivePortClock ban x e a≠s := by
     rcases hs with ⟨i,rfl⟩|⟨j,rfl⟩
     · exact hFixed (.inr (e,a)) i
-    · exact fun h=>Sum.noConfusion (hInj h)
+    · intro h
+      cases hInj h
   have hA (e : HostEdge g) (he : (∃ i : Fin (L+1),e=sp i)∨(∃ i : Fin L,e=ri i)) :
       ¬RawReach (effectivePortClock ban x e) catalog nextCall (d+1) (outsideSingleCall ban B e) 2 :=
     hRaw e (he.elim Or.inl (fun h=>.inr (.inl h)))

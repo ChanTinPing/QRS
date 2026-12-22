@@ -122,8 +122,7 @@ theorem actual_rejected_long_cone_ordinary_pivot_has_paid_deck_entry
   obtain ⟨legs,sf,sp,hFA,_,hPA,_,hD,hLeg⟩ :=
     actual_open_link_nonzero_brace_refines_to_the_two_endpoint_legs hinit ban v vs hv hL τ hτ hBanNamed x
       num (num u) q e₀ e₁ e₂ hE₀ hE₁ hE₂ (r 0) (r 1) (r 2) (t 0) (t 1) (t 2)
-      (by simpa only [Equiv.symm_apply_apply] using hReal 0)
-      (by simpa only [Equiv.symm_apply_apply] using hReal 1) hNon
+      (hReal 0) (hReal 1) hNon
   have hRoot (A) (hA : A∈Js) : (physicalCall A.root).focus⊆seed ∧ A.root.history.back=[]∧A.root.parent=none := by
     obtain ⟨j,rfl⟩ := List.mem_ofFn.mp hA
     exact ⟨hFocus _,rfl,rfl⟩

@@ -56,8 +56,10 @@ theorem effective_signed_left_tail_occupied_difference
     continuous_iff_continuousAt.mpr (fun t=>(effective_ordered_evolution_deriv false a W₀ hW₀ hC hCap₀ t).continuousAt)
   have hU : Continuous U := (effective_operator_matrix_continuous.comp hUW).comp (continuous_apply _)
   have hU₀ : Continuous U₀ := (effective_operator_matrix_continuous.comp hUW₀).comp (continuous_apply _)
+  have hEntry (i j : I) : Continuous (fun M : Matrix I I ℝ => M i j) :=
+    (continuous_apply j).comp (continuous_apply i)
   have hInt (i j : I) : Integrable (fun x=>(A x*U x) i j) μ := by
-    have hf := ((continuous_apply j).comp ((continuous_apply i).comp (hA.mul hU))).measurable
+    have hf : Measurable (fun x => (A x * U x) i j) := ((hEntry i j).comp (hA.mul hU)).measurable
     apply (integrable_const ((d+κ*d)*p)).mono' hf.aestronglyMeasurable
     filter_upwards [hB] with z hz
     have h₁ (i j : I) : |A z i j|≤d+κ*d := by
@@ -66,7 +68,7 @@ theorem effective_signed_left_tail_occupied_difference
     simpa only [Real.norm_eq_abs] using effective_product_flat_entry_col (A z) (U z)
       (by positivity) h₁ hz.2.2.1 i j
   have hInt₀ (i j : I) : Integrable (fun x=>(A₀ x*U₀ x) i j) μ := by
-    have hf := ((continuous_apply j).comp ((continuous_apply i).comp (hA₀.mul hU₀))).measurable
+    have hf : Measurable (fun x => (A₀ x * U₀ x) i j) := ((hEntry i j).comp (hA₀.mul hU₀)).measurable
     apply (integrable_const (d*(p+q))).mono' hf.aestronglyMeasurable
     filter_upwards [hB] with z hz
     have h₁ (j : I) : columnAbs (U₀ z) j≤p+q := by

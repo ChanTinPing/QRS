@@ -35,6 +35,7 @@ theorem fill_off_clock_commutes_with_physical_restriction
     simp [fillOffClock]
   · have he : e j≠e off := fun hh=>h (e.injective hh)
     simp [fillOffClock,h,he,restrictOffEmbedding]
+    rfl
 
 /-- Only the ≤ direction is needed for annealed witness covers.
 A measurable hull gives it for ANY canonical certificate fiber; thus

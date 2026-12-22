@@ -70,7 +70,7 @@ theorem actual_six_moderate_against_accepted_prefix
     have hit : ∃ i' : I, target i' = target i := ⟨i,rfl⟩
     have hh : Classical.choose hit = i := target.injective (Classical.choose_spec hit)
     unfold replica
-    rw [dif_pos hit,hh]
+    rw [dite_eq_left hit,hh]
   apply guarded_padded_prefix_marked_clock_series T g good steps cap hn hm hδ he hTracker hCanon
     hSmall seed seen B D n j c 6 2 (2*C*(6*D)+1) hCap os target 0 replica A hα hβ
   intro i h _ x hx

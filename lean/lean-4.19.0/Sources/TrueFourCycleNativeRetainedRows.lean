@@ -68,7 +68,7 @@ theorem actual_retained_side_rows_pinned_clock_integral
       {get | PinnedGateClocks pin get∈F ∧
         ∀ i : I,get (a i)<get (pin (slot i.1)) → rawFailed (a i) (fuel i.1) get} := by
     ext get
-    simp only [mem_setOf_eq,private_row_pass_iff]
+    simp only [mem_ofPred_eq,private_row_pass_iff]
     exact and_congr_right fun _=>⟨fun h i=>h i.1 _ i.2.property,fun h j z hz=>h ⟨j,⟨z,hz⟩⟩⟩
   rw [hEq]
   refine (fixed_retained_private_competitor_product_integral a hDis

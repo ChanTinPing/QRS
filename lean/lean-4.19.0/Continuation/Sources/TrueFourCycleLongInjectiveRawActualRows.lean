@@ -39,7 +39,7 @@ theorem longInjective_actual_raw_row_cap (n : ℕ) (hn : 12≤n) (z : TrackingSt
     have hRow : ((edgeHitChoices T e).card:ℝ)≤2*h := by linarith only [H',hMul]
     exact_mod_cast hRow.trans hD₀
   · have hE : edgeHitChoices T e=∅ := by
-      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      apply Finset.eq_empty_iff_forall_notMem.mpr
       intro τ hτ
       obtain ⟨ht,he'⟩ := Finset.mem_filter.mp hτ
       obtain ⟨h₁,h₂,h₃⟩ := (Finset.mem_filter.mp ht).2

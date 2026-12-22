@@ -53,7 +53,6 @@ theorem off_short_actual_atlas_address_suffix
       rw [degree_gate_resource_address_root] at h
       have hLen := congrArg List.length h
       simp at hLen
-      omega
     let t := degreeGateBirthOf hs q hq hn
     have ht := degree_gate_birth_of_spec hs q hq hn
     let p := degreeGateBirthParent t

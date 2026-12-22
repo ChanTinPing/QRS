@@ -27,7 +27,7 @@ theorem native_physical_variable_root_measurable {X : Type*} [MeasurableSpace X]
     Measurable (fun z : X×(Fin d→ℝ)=>physicalRootFunction label G e (t z.1) z.2) := by
   let k (z : X×(Fin d→ℝ)) (j : S) := z.2 (label.symm j)
   let c (z : X×(Fin d→ℝ)) := rosterClock S (k z)
-  have hk : Measurable k := measurable_pi_lambda k
+  have hk : Measurable k := Measurable.of_eval
     (fun j=>(measurable_pi_apply (label.symm j)).comp measurable_snd)
   have hC (u : Offer) : Measurable (fun z=>c z u) :=
     (measurable_rosterClock S u).comp hk
@@ -55,8 +55,8 @@ theorem native_disabled_connected_measurable_time (n : ℕ) (T : Offer)
   let d := Fintype.card S
   let lab : Fin d≃S := (Fintype.equivFin _).symm
   let P : Measure (Fin d→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure P := by unfold P PriorityClockLaw.clockMeasure; infer_instance
   let F (i : Fin 3) (z : (Fin 3→ℝ)×(Fin d→ℝ)) :=
     physicalRootFunction lab G (roots i).val (z.1 i) z.2
   have hF (i : Fin 3) : Measurable (F i) :=
@@ -85,7 +85,7 @@ theorem eventually_native_effective_connected_measurable_time :
     | cone v L xs => exact hTime T L v xs r h
     | tetra z => exact native_tetra_canonical_time_measurable n T z r hr h
   have hNeutral : Measurable (nativeNeutralHorizons : (Fin 3→ℝ)→Fin 3→ℝ) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     fin_cases j
     · exact measurable_pi_apply 1

@@ -29,7 +29,7 @@ theorem effective_proxy_tetra_global_equal
     _ = (R.card:ℝ)*((2816/D^2)*(Real.exp (-u))^2) := by rw [Finset.sum_const,nsmul_eq_mul]
     _ ≤ (A*D^3)*((2816/D^2)*(Real.exp (-u))^2) :=
       mul_le_mul_of_nonneg_right hR (by positivity)
-    _ = _ := by field_simp [hD.ne']; ring
+    _ = _ := by field_simp [hD.ne']
 
 #print axioms effective_proxy_tetra_global_equal
 end

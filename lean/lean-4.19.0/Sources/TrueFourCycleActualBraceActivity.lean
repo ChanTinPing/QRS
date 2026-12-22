@@ -22,7 +22,7 @@ theorem actual_brace_first_pair_agrees_off_pivot
       queryClock label (hybrid (pointSwap i (braceTape label x)) d) T := by
   have hf : hybrid (braceTape label x) d = fun j => braceTape label x (j,false) := by
     funext j
-    simp only [hybrid,j.isLt,if_true]
+    simp only [hybrid,j.isLt,ite_true]
   rw [hf,brace_hybrid_slot_eq label i x,brace_swapped_full_slot_eq]
   by_cases h : T ∈ os.toFinset
   · have hi : label.symm ⟨T,h⟩ ≠ i := by

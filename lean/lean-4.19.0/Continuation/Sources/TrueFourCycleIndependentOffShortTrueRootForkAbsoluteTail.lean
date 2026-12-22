@@ -13,7 +13,7 @@ open JSP960.TerminalDegreeAdaptive
 open scoped Classical BigOperators Topology Interval
 noncomputable section
 
-private def offShortRootForkDepthReady (L N i a b D : ℕ) : Prop :=
+def offShortRootForkDepthReady (L N i a b D : ℕ) : Prop :=
   ∀ d≥D+(a+b)+1,∀ (base : Offer) (dial : ℝ),dial∈Icc (0:ℝ) 1 →
     guardedHostMean (physicalCompleteOffers N) (offShortReleaseGood N)
       (fun G=>∑ z∈offShortTrueRootForkRoster N d L a b G base,
@@ -62,10 +62,10 @@ theorem off_short_true_root_fork_actual_absolute_tail
     let d := offShortTrueRootForkDepth L N i
     let A := offShortTrueRootForkRoster N d L a.val b.val G base
     change Continuous (fun dial => offNativeRetainedDialScore N d G A (offShortReleaseActualGradient N base G) dial)
-    simpa only [offNativeRetainedDialScore,mul_div_assoc] using
-      ((continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
-        (off_native_retained_signed_dial_continuous N d G A
-          (offShortReleaseActualGradient N base G) 1))
+    simp only [offNativeRetainedDialScore,mul_div_assoc]
+    exact (continuous_const : Continuous (fun _ : ℝ => (2:ℝ))).mul
+      (off_native_retained_signed_dial_continuous N d G A
+        (offShortReleaseActualGradient N base G) 1)
   · filter_upwards [off_short_true_root_fork_actual_stopped_moment L a.val b.val,
       off_short_release_actual_gradient_bound,off_short_release_deep_guard_live_lower,
       off_short_release_actual_harmonic_grid,eventually_ge_atTop (12:ℕ)] with N hMom hGrad hLive hGrid hN
@@ -80,7 +80,7 @@ theorem off_short_true_root_fork_actual_absolute_tail
         if h : ∃ D,offShortRootForkDepthReady L N i ab.1.val ab.2.val D then Classical.choose h else 0)
         (Finset.mem_univ (a,b))
       dsimp only at hs
-      rw [dif_pos hReady] at hs
+      rw [dite_eq_left hReady] at hs
       exact Nat.add_le_add hs hAB
     have hWidth := Classical.choose_spec hReady d hd base dial hDial
     have hc : 0≤C N i := by unfold C offShortReleaseGradientBound bflSignedWeight; positivity

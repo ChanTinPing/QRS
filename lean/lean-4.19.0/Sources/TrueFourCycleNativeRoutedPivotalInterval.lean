@@ -31,7 +31,7 @@ theorem routed_named_gate_progress_eq_rank (dir : Bool) (j : Fin L) :
     routedConeProgress dir (if dir then j.castSucc else j.succ)=routedNamedRank dir j ∧
     routedConeProgress dir (if dir then j.succ else j.castSucc)=routedNamedRank dir j+1 := by
   cases dir <;> simp [routedConeProgress,routedNamedRank]
-  all_goals omega
+  omega
 
 theorem causal_paired_pivot_path_contains_its_mark
     {O A : Type*} (children : O→List O) (kind : O→A) (target : A)

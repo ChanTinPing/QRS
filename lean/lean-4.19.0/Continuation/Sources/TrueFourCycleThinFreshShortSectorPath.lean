@@ -27,13 +27,13 @@ private theorem off_thin_return_short_has_rectangle
     (longInjectiveCommonCount z) G base z h
   unfold offThinOriginalMarkTag at hTag
   dsimp only at hTag
-  rw [dif_pos h] at hTag
+  rw [dite_eq_left h] at hTag
   change J.sector J.third (longInjectiveCommonCount z) (offThinRectangleCutoff L z)=.returnShort at hTag
   rw [off_thin_native_mark_sector_readout J hRoot L,off_first_return_short_iff] at hTag
   by_contra hn
   have hK := hTag.2.2.2.2.2
   simp only [longInjectiveRawRect] at hn
-  rw [if_neg hn] at hK
+  rw [ite_eq_right hn] at hK
   exact Nat.not_lt_zero _ hK
 
 theorem off_thin_actual_fresh_short_host_split (N d L : ℕ) (G : Graph) (base : Offer)

@@ -26,7 +26,7 @@ theorem effective_core_physical_inputs {a v : ℝ}
       let C := physicalCatalog g T hw
       (∀ e,((C.offers e).card:ℝ)≤2*h) ∧
       (∀ s∈Set.Icc 0 (degreeGateNormHorizon h),
-        ‖NormedSpace.exp ℝ ((-s) • physicalTransition g T hw h)‖≤X) ∧
+        ‖NormedSpace.exp ((-s) • physicalTransition g T hw h)‖≤X) ∧
       ∃ K : C(ClockWindow,(CutEdge g×CutFace T)→ℝ),
         Tendsto C.depthMap atTop (𝓝 K) ∧
         ∀ s∈Set.Ico 0 (degreeGateNormHorizon h), ∀ e,
@@ -60,7 +60,7 @@ theorem effective_core_physical_inputs {a v : ℝ}
     have hδ := mul_le_mul_of_nonneg_right hζ hh.le
     linarith only [(abs_le.mp Hr).2,hδ]
   obtain ⟨_,_,⟨e₀,he₀⟩,_⟩ := JSP960.BookPrivateCavity.SameM.t4_actual_good_rows N hN a i g hg.1
-  have hOp : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h),‖NormedSpace.exp ℝ ((-s) • physicalTransition g T hw h)‖≤X := by
+  have hOp : ∀ s∈Set.Icc 0 (degreeGateNormHorizon h),‖NormedSpace.exp ((-s) • physicalTransition g T hw h)‖≤X := by
     simpa only [←hEq] using hSem i hi g hg.1 ⟨e₀,he₀⟩
   obtain ⟨K,hK,hWeight⟩ := hW r i g hg
   obtain ⟨K',hK',hLogs⟩ := hL r i g hg
@@ -78,9 +78,9 @@ theorem effective_core_physical_inputs {a v : ℝ}
       (le_abs_self _).trans (((hHit q hq).2).trans hCap)
     have hSlot : effectiveRowPresentHit C J e q t≤1/4 := by
       by_cases he : q∈C.offers e
-      · rw [effectiveRowPresentHit,if_pos he]
+      · rw [effectiveRowPresentHit,ite_eq_left he]
         exact hFour q he
-      · rw [effectiveRowPresentHit,if_neg he]
+      · rw [effectiveRowPresentHit,ite_eq_right he]
         norm_num
     exact ⟨hSlot,effective_core_old_omitted_cap C K h s e q hFour (hLog.trans hLogHalf)⟩
 

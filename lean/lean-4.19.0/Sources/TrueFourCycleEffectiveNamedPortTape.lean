@@ -26,7 +26,8 @@ theorem effective_physical_ports_curry_preserves {P A : Type*} [Fintype P] [Fint
   have hSrc : (fun x : P×A=>ν (e x))=μ := funext (fun x=>by dsimp [ν]; rw [e.symm_apply_apply])
   rw [hSrc] at h₁
   have H := h₂.comp h₁
-  convert H using 1
+  change MeasurePreserving effectivePhysicalPortCurry _ _ at H
+  exact H
 
 /-- Exact direct interface for the routed effective key type:
 named clocks plus one private exterior tape for each resource.
@@ -44,7 +45,7 @@ theorem effective_named_and_port_lifetimes_preserve {N P A : Type*}
   let ν (p : P) := Measure.pi (fun a : A=>μ (.inr (p,a)))
   let f (x : P→A→ℝ) := fun p=>death p (x p)
   have hF : MeasurePreserving f (Measure.pi ν) (Measure.pi fun p=>Measure.map (death p) (ν p)) :=
-    ⟨measurable_pi_lambda _ (fun p=>(hD p).comp (measurable_pi_apply p)),
+    ⟨Measurable.of_eval (fun p=>(hD p).comp (measurable_pi_apply p)),
       effective_lifetime_map_of_independent_ports ν death hD⟩
   have hO := measurePreserving_sumPiEquivProdPi μ
   have hC := effective_physical_ports_curry_preserves (fun x : P×A=>μ (.inr x))

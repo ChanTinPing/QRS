@@ -100,7 +100,7 @@ theorem open_wedge_exterior_against_actual_accepted_prefix
   let slice (j : J) := openWedgeExteriorPrefixSheetEvent g good v vs hv seed seen fake virtualHost os ban κ cfg j.2.1.val j.2.2.val j.1
   have hF : ∀ h, IsFiniteMeasure (clock h) := fun h=>by
     unfold clock PriorityClockLaw.clockMeasure
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
     infer_instance
   have hCover (h : PrefixTrace steps) (_ : h∈Q.outcomes) (u : I h) :
       event h u⊆⋃ j : J,slice j h u := by
@@ -127,9 +127,9 @@ theorem open_wedge_exterior_against_actual_accepted_prefix
             (by simpa only [decide_eq_true_eq] using hGood)
         change x∈(if decodedOpenWedgeChartPrefixGate (host g) (fun h=>decide (traceGood good 0 g h))
             seed seen fake code h=true then _ else _)
-        rw [if_pos hG,hd]
+        rw [ite_eq_left hG,hd]
         exact hEvent
-    next _ => exact (Set.not_mem_empty _ hx).elim
+    next _ => exact (Set.notMem_empty _ hx).elim
   have hUse := @accepted_prefix_marked_mass_le_finite_deck_sum (PrefixTrace steps) J _
     I X (fun h=>inferInstanceAs (Fintype (EffectiveScopedBase (virtualHost h) (os h) B (ban h))))
     (fun h=>inferInstanceAs (MeasurableSpace (ScopeKeys (virtualHost h) (os h) B (ban h) Bool→ℝ)))
@@ -153,8 +153,8 @@ theorem open_wedge_exterior_against_actual_accepted_prefix
       apply le_of_eq
       congr 2
       ext x
-      simp only [slice,openWedgeExteriorPrefixSheetEvent,Set.mem_setOf_eq,cfg']
-      cases hc : cfg h <;> simp [hc]
+      simp only [slice,openWedgeExteriorPrefixSheetEvent,Set.mem_ofPred_eq,cfg']
+      cases hc : cfg h <;> simp
     refine h'.trans ?_
     have hb : 19+j.1.toNat≤20 := by cases j.1 <;> decide
     have he' : 2*(19+j.1.toNat)+3≤2*20+3 := by omega

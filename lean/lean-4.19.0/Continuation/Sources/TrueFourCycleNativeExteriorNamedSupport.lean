@@ -56,7 +56,7 @@ theorem named_effective_exterior_eq_empty_off_ban
     (q : ℕ) (r : Fin 3→Call Root g os B) (t : Fin 3→ℝ) (hr : supportedFocus (r 0))
     (w : OfferType os) (hw : w.val∉ban) :
     namedEffectiveStoppedBraceLoss hinit seed seen ban phys ord q r t w=∅ := by
-  apply Set.eq_empty_iff_forall_not_mem.mpr
+  apply Set.eq_empty_iff_forall_notMem.mpr
   intro x hx
   exact hw (nonzero_named_effective_brace_is_banned hinit ban x _ w q r t hr hx.2)
 

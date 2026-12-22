@@ -33,12 +33,12 @@ theorem adjacent_occupied_five_power_count {n : ℕ} (v : HigherOffTuple n)
     rcases hOcc with hAC|hBD
     · refine ⟨_,hAC,?_⟩
       intro i
-      fin_cases i <;> simp [e,nativeRimEdges,edge_eq_iff,H₁,H₂,H₃,H₄,H₅,H₆,
-        Ne.symm H₁,Ne.symm H₂,Ne.symm H₃,Ne.symm H₄,Ne.symm H₅,Ne.symm H₆]
+      fin_cases i <;> simp [e,nativeRimEdges,edge_eq_iff,H₁,H₂,H₃,H₆,
+        Ne.symm H₂,Ne.symm H₄]
     · refine ⟨_,hBD,?_⟩
       intro i
-      fin_cases i <;> simp [e,nativeRimEdges,edge_eq_iff,H₁,H₂,H₃,H₄,H₅,H₆,
-        Ne.symm H₁,Ne.symm H₂,Ne.symm H₃,Ne.symm H₄,Ne.symm H₅,Ne.symm H₆]
+      fin_cases i <;> simp [e,nativeRimEdges,edge_eq_iff,H₄,H₅,
+        Ne.symm H₁,Ne.symm H₃,Ne.symm H₅,Ne.symm H₆]
   obtain ⟨z,hz,hNot⟩ := hDiag
   have hzV : z∉V.map e := by
     intro hzV
@@ -51,7 +51,7 @@ theorem adjacent_occupied_five_power_count {n : ℕ} (v : HigherOffTuple n)
     · obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hf
       exact (Finset.mem_filter.mp hi).2
   have hCard : V.card+1≤seed.card := by
-    simpa only [Finset.card_insert_of_not_mem hzV,Finset.card_map] using Finset.card_le_card hSub
+    simpa only [Finset.card_insert_of_notMem hzV,Finset.card_map] using Finset.card_le_card hSub
   have hEq : Sᶜ\V=Vᶜ := by
     ext i
     simp only [Finset.mem_sdiff,Finset.mem_compl]

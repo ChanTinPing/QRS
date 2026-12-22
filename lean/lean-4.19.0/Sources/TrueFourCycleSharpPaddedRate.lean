@@ -37,7 +37,6 @@ theorem stamped_near_padded_rate
     dsimp [N,α,timeBudget,K]
     push_cast
     field_simp [hd0.ne']
-    ring
   have hPositive : 0 ≤ K*((1+eta)^2*Real.log (1+2*d)) := mul_nonneg hK
     (mul_nonneg (sq_nonneg _) (Real.log_nonneg (by linarith)))
   have hX : N*p^2*α ≤ 4*K*Real.log d := by

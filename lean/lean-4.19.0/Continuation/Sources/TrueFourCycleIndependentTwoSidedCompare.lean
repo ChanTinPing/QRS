@@ -27,15 +27,15 @@ theorem two_side_matrix_cube_entry (B : Matrix I I ℝ) {a c q U : ℝ}
     rw [abs_mul]
     by_cases h : k=v
     · subst k
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact (mul_le_mul (hq u v) (ha v) (abs_nonneg _) hq₀).trans
         (le_add_of_nonneg_left (mul_nonneg hc₀ (abs_nonneg _)))
-    · rw [if_neg h,add_zero,mul_comm c]
+    · rw [ite_eq_right h,add_zero,mul_comm c]
       exact mul_le_mul_of_nonneg_left (hc k v h) (abs_nonneg _)
   refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum (fun k _=>hPt k)).trans ?_)
-  simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,←Finset.mul_sum]
+  simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true,←Finset.mul_sum]
   have hr := mul_le_mul_of_nonneg_left (hU u) hc₀
-  simpa only [twoSideRowMass,add_comm] using add_le_add_right hr (q*a)
+  simpa only [twoSideRowMass,add_comm] using add_le_add_left hr (q*a)
 
 theorem two_side_trace_triple_error (B E : Matrix I I ℝ) {a c q U : ℝ}
     (hc₀ : 0≤c) (hq₀ : 0≤q)
@@ -134,9 +134,9 @@ theorem two_side_signedC4_finite_compare (B E : Matrix I I ℝ) (s : I→I→Boo
   rw [abs_mul,abs_of_nonneg (show (0:ℝ)≤8 by norm_num)] at hp'
   rw [hp']
   calc
-    _ ≤ |Tdiff-2*Rdiff|+|Ediff| := abs_add _ _
+    _ ≤ |Tdiff-2*Rdiff|+|Ediff| := abs_add_le _ _
     _ ≤ (|Tdiff|+2*|Rdiff|)+|Ediff| := by
-      apply add_le_add_right
+      apply add_le_add_left
       simpa only [abs_mul,abs_of_nonneg (show (0:ℝ)≤2 by norm_num)] using abs_sub Tdiff (2*Rdiff)
     _ ≤ _ := by
       have H := add_le_add (add_le_add hTrace

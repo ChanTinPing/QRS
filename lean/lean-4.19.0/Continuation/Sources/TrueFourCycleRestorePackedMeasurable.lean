@@ -13,9 +13,9 @@ noncomputable section
 theorem restore_named_mark_measurable {off : Offer→Bool} {os : List Offer} (T : Offer) :
     Measurable (fun z : RestoreNamed off os→ℝ=>restoreNamedMark z T) := by
   by_cases h : T∈os.toFinset ∧ off T=true
-  · simpa only [restoreNamedMark,dif_pos h] using measurable_pi_apply
+  · simpa only [restoreNamedMark,dite_eq_left h] using measurable_pi_apply
       (⟨⟨T,h.1⟩,h.2⟩ : RestoreNamed off os)
-  · simp only [restoreNamedMark,dif_neg h]
+  · simp only [restoreNamedMark,dite_eq_right h]
     exact measurable_const
 
 theorem restore_physical_private_life_measurable {g : Graph} {J : ℕ}

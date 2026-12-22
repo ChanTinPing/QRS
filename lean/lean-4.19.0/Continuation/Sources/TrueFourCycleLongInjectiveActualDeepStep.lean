@@ -43,8 +43,8 @@ theorem longInjective_actual_deep_continuous
     (n d q : ℕ) (G : Graph) (Select : DegreeGateHostMarkedObject→Prop) (grad : Edge→ℝ) :
     Continuous (longInjectiveActualDeepScore n d q G Select grad) := by
   unfold longInjectiveActualDeepScore
-  refine (continuous_finset_sum _ fun e _=>continuous_const.mul
-    (continuous_finset_sum _ fun τ _=>longInjective_selected_deep_continuous n d q G e τ Select)).div_const _
+  refine (continuous_finsetSum _ fun e _=>continuous_const.mul
+    (continuous_finsetSum _ fun τ _=>longInjective_selected_deep_continuous n d q G e τ Select)).div_const _
 
 /-- The true live triangle count cancels the number of actual terminal
 types when each selected per-type deep atom sum is paid by ε. -/

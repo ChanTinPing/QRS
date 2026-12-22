@@ -45,9 +45,9 @@ theorem actual_effective_brace_common_raw_guard_loss [Fintype Root]
   let bad : Set (ScopeKeys g os B ban Bool→ℝ) :=
     {x | ∃ i : Fin 2,∃ sx : EffectiveScopedBase g os B ban→Bool,
       RawReach (fun z=>x (key z,sx (key z))) cat next q (r i) (t i)}
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hRoots (i : Fin 2) : routedSupportedCall ban (r i) := by
     unfold r
     split
@@ -63,7 +63,7 @@ theorem actual_effective_brace_common_raw_guard_loss [Fintype Root]
   have hF (i : Fin d) : Measurable (f i) :=
     (measurable_activePassiveBrace i _ _ _ (measurable_routedBraceScore ..)
       (measurable_routedBraceScore ..) (measurable_routedBraceScore ..)).comp
-        (measurable_pi_lambda _ (fun _=>measurable_pi_apply _))
+        (Measurable.of_eval (fun _=>measurable_pi_apply _))
   have hBit (e : Call Root g os B) (u : ℝ) (y : Fin d→ℝ) :
       routedBraceScore ban num q e u y=0 ∨ routedBraceScore ban num q e u y=1 := by
     unfold routedBraceScore
@@ -81,10 +81,10 @@ theorem actual_effective_brace_common_raw_guard_loss [Fintype Root]
     · have hRB : ¬∀ s : EffectiveScopedBase g os B ban→Bool,
           ¬RawReach (fun z=>x (key z,s (key z))) cat next q (.inl b) t₁ :=
         fun hh=>hOutside ⟨hx,hU,hRA,hh⟩
-      push_neg at hRB
+      push Not at hRB
       obtain ⟨s,hs⟩ := hRB
       exact ⟨1,s,hs⟩
-    · push_neg at hRA
+    · push Not at hRA
       obtain ⟨s,hs⟩ := hRA
       exact ⟨0,s,hs⟩
   have hZ (i : Fin d) (hi : i∉I) : f i=0 := by

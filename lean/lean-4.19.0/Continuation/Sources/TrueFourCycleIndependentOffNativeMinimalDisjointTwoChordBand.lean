@@ -24,7 +24,7 @@ theorem off_native_two_chord_lower_band_saving (N p h : ℝ)
       _ = (N^(1:ℝ))*N^(-7/10:ℝ) := by rw [hSq,Real.rpow_one]
       _ = _ := by rw [←Real.rpow_add hN]; congr 1; norm_num
   have hp2 : p^2≤(2*N^(-7/20:ℝ))^2 := by
-    apply (mul_le_mul_left hN).mp
+    apply (mul_le_mul_iff_right₀ hN).mp
     rw [←hh,mul_pow]
     calc
       _ ≤ 2*N^(3/10:ℝ) := hBand

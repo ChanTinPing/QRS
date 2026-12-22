@@ -94,7 +94,7 @@ theorem actual_stopped_geometry_keeps_late_complete_scopes
   have hChron := (ht ▸ mixedTrace_chronology P D J seen hSeen).prefix P
   have hCa := (ht ▸ mixedTrace_causal P D J (roots,∅) (fun j hj=>⟨j,hj,rfl⟩)).prefix
   have hClean0 : good [] := by
-    simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hClean : good xs := by
     simpa only [List.nil_append] using U.markerGuard_all_available_prefixes_good good x [] hClean0
       (show xs<+:(G.run x).1 from ⟨[],by simp [xs]⟩)

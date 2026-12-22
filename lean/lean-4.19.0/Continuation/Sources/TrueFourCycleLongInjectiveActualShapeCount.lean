@@ -36,14 +36,14 @@ theorem longInjective_actual_shape_count_relative
   intro S M
   let T := liveProposals (physicalCompleteOffers N) G
   let C := LongInjectivePhysicalCountedTrunk N k G e
-  letI : Fintype C :=
+  let : Fintype C :=
     Fintype.ofEquiv _ (longInjective_counted_trunk_equiv (fun _ ht=>(mem_filter.mp ht).2)
       e (hSort _ e.property) k).symm
   let roles (t : C) := longInjectiveActualForkRoles t.pivot.val t.birth.val
   let cnt (t : C) (v : Edge×Edge×ℕ) : ℝ :=
     if H : v∈roles t then (@Fintype.card _ (fini t ⟨v,H⟩):ℝ) else 0
   have hT : |((Finset.univ : Finset C).card:ℝ)-h*(2*h)^k|≤ε*(h*(2*h)^k) := by
-    rw [card_univ,Fintype.card_congr (longInjective_counted_trunk_equiv
+    rw [card_univ,Fintype.card_congr (α := C) (longInjective_counted_trunk_equiv (T := T)
       (fun _ ht=>(mem_filter.mp ht).2) e (hSort _ e.property) k),Fintype.card_coe]
     exact hTrunk
   have hR (t : C) (_ : t∈Finset.univ) : (roles t).card=6 :=
@@ -51,20 +51,17 @@ theorem longInjective_actual_shape_count_relative
       (mem_faceEdges.mp ((mem_physicalFace G T (fun _ ht=>(mem_filter.mp ht).2) t.birth t.pivot).mp t.inFace))
   have hF (t : C) (_ : t∈Finset.univ) (v : Edge×Edge×ℕ) (hv : v∈roles t) :
       |cnt t v-h^(a+b+1)/Deg|≤δ*(h^(a+b+1)/Deg) := by
-    simp only [cnt,dif_pos hv]
+    simp only [cnt,dite_eq_left hv]
     exact hFrame t ⟨v,hv⟩
   have H := longInjective_shape_count_fold (Finset.univ : Finset C) roles cnt
     (h*(2*h)^k) (h^(a+b+1)/Deg) ε δ (by positivity) (by positivity) hε hδ hT hR hF
-  letI (t : C) (q : ↥(roles t)) : Fintype {P : List ℕ×List ℕ // (t.frame hComp hSort q).Paths a b P} :=
+  let (t : C) (q : ↥(roles t)) : Fintype {P : List ℕ×List ℕ // (t.frame hComp hSort q).Paths a b P} :=
     fini t q
-  let X := LongInjectiveShapeKey N k a b G e hComp hSort
-  letI : Fintype X := inferInstanceAs (Fintype (Σ t : C, Σ q : ↥(roles t),
-    {P : List ℕ×List ℕ // (t.frame hComp hSort q).Paths a b P}))
+  let keyEquiv : (Σ t : C, Σ q : ↥(roles t),
+      {P : List ℕ×List ℕ // (t.frame hComp hSort q).Paths a b P}) ≃ ↥S :=
+    longInjective_actual_shape_key_equiv N d k B L J a b G base e hComp hSort hB hJ hD hOut hLong
   have hN : (S.card:ℝ)=∑ t : C,∑ v∈roles t,cnt t v := by
-    rw [←Fintype.card_coe,←Fintype.card_congr
-      (longInjective_actual_shape_key_equiv N d k B L J a b G base e hComp hSort hB hJ hD hOut hLong)]
-    change (Fintype.card (Σ t : C,Σ q : ↥(roles t),
-      {P : List ℕ×List ℕ // (t.frame hComp hSort q).Paths a b P}):ℝ)=_
+    rw [←Fintype.card_coe,←Fintype.card_congr keyEquiv]
     simp only [Fintype.card_sigma,Nat.cast_sum]
     apply sum_congr rfl
     intro t _

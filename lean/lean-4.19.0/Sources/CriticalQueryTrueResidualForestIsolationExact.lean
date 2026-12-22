@@ -34,7 +34,7 @@ theorem forest_fixed_sample_isolation_factor
   dsimp only
   let Q := residualClosedHole G H T
   let U := H\T
-  have hu : U.card=H.card-T.card := card_sdiff hT
+  have hu : U.card=H.card-T.card := card_sdiff_of_subset hT
   have hQ : Q⊆U := by
     intro x hx
     unfold Q residualClosedHole at hx
@@ -46,11 +46,11 @@ theorem forest_fixed_sample_isolation_factor
       (fun S : Finset V=>if S∩T=T then (if S\T⊆Q then 1 else 0) else 0) := by
     funext S
     by_cases heS : S∩T=T
-    · rw [if_pos heS]
+    · rw [ite_eq_left heS]
       by_cases hSQ : S\T⊆Q
-      · rw [if_pos ⟨(he S).mp heS,hSQ⟩,if_pos hSQ]
-      · rw [if_neg (fun h=>hSQ h.2),if_neg hSQ]
-    · rw [if_neg heS,if_neg (fun h=>heS ((he S).mpr h.1))]
+      · rw [ite_eq_left ⟨(he S).mp heS,hSQ⟩,ite_eq_left hSQ]
+      · rw [ite_eq_right (fun h=>hSQ h.2),ite_eq_right hSQ]
+    · rw [ite_eq_right heS,ite_eq_right (fun h=>heS ((he S).mpr h.1))]
   have hNormal (f : Finset V→ℝ) := sliceMean_batch H T T k hT Subset.rfl hTk hk hKU f
   have hCard :
       ((U.powersetCard (k-T.card)).card:ℝ)/(H.powersetCard k).card=
@@ -61,8 +61,8 @@ theorem forest_fixed_sample_isolation_factor
     congr 1
     funext S
     by_cases heS : S∩T=T
-    · rw [if_pos heS,if_pos ((he S).mp heS)]
-    · rw [if_neg heS,if_neg (fun h=>heS ((he S).mpr h))]
+    · rw [ite_eq_left heS,ite_eq_left ((he S).mp heS)]
+    · rw [ite_eq_right heS,ite_eq_right (fun h=>heS ((he S).mpr h))]
   rw [hFun,hNormal (fun S=>if S⊆Q then 1 else 0),hCard,
     forest_slice_avoid_outside_roster U Q _ hQ,hu,mul_div_assoc]
 

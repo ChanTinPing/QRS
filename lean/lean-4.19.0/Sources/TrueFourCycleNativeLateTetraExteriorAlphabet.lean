@@ -58,7 +58,7 @@ theorem optional_tetra_mark_surjective_on_roster
     refine ⟨⟨k.val+1,by omega⟩,?_⟩
     unfold optionalTetraMark
     have hP : 0<k.val+1 ∧ k.val+1-1<M.card := by omega
-    rw [dif_pos hP]
+    rw [dite_eq_left hP]
     have hV : (⟨k.val+1-1,by simpa only [Nat.add_sub_cancel,Fintype.card_coe] using hk⟩ :
         Fin (Fintype.card ↑M))=k := Fin.ext (by simp)
     rw [hV,Equiv.symm_apply_apply]

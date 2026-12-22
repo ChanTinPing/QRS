@@ -16,13 +16,13 @@ theorem off_fresh_long_internal_reverse_right
     (Core L R : List ℕ) (v : ℕ) :
     (Core ++ (L++[v]) ++ R).Nodup ↔
       (Core ++ (L++[v]) ++ R.reverse).Nodup := by
-  simp only [List.nodup_append,List.nodup_reverse,List.disjoint_left,List.mem_reverse]
+  simp only [List.nodup_append',List.nodup_reverse,List.disjoint_left,List.mem_reverse]
 
 /-- In the empty left arm the retained copy v is already in Core:
 neither reversal nor the endpoint trim enrolls it a second time. -/
 theorem off_fresh_empty_left_internal_reverse_right (Core R : List ℕ) :
     (Core++R).Nodup ↔ (Core++R.reverse).Nodup := by
-  simp only [List.nodup_append,List.nodup_reverse,List.disjoint_left,List.mem_reverse]
+  simp only [List.nodup_append',List.nodup_reverse,List.disjoint_left,List.mem_reverse]
 
 theorem off_fresh_long_internal_fresh_reverse_right (Core L R : List ℕ) (v z : ℕ) :
     z∉Core++(L++[v])++R ↔ z∉Core++(L++[v])++R.reverse := by

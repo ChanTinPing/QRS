@@ -25,12 +25,12 @@ theorem ordinary_stopped_scalar_add (T : Finset Offer) (active : ℕ→Graph→P
     obtain ⟨t,w⟩ := w
     by_cases h : active i G ∧ (liveProposals T G).Nonempty
     · cases t with
-      | none => simp only [ordinaryStoppedScalar,if_pos h]
+      | none => simp only [ordinaryStoppedScalar,ite_eq_left h]
       | some t =>
-        simp only [ordinaryStoppedScalar,if_pos h]
+        simp only [ordinaryStoppedScalar,ite_eq_left h]
         rw [show x+y+(f i G t+g i G t)=(x+f i G t)+(y+g i G t) by ring]
         exact ih (i+1) (removeOffer G t) (x+f i G t) (y+g i G t) w
-    · simp only [ordinaryStoppedScalar,if_neg h]
+    · simp only [ordinaryStoppedScalar,ite_eq_right h]
 
 theorem ordinary_stopped_scalar_eq_innovation_plus_mean (T : Finset Offer)
     (active : ℕ→Graph→Prop) (f : ℕ→Graph→Offer→ℝ) {k : ℕ} (i : ℕ) (G : Graph)
@@ -59,7 +59,7 @@ theorem ordinary_stopped_host_score_eq_accepted_sum (T : Finset Offer)
       have hh : (active i G ∧ (liveProposals T G).Nonempty) ∧
           traceGood (fun j S=>active j S ∧ (liveProposals T S).Nonempty)
             (i+1) (removeOffer G t) w := by simpa [traceGood,advance] using hw
-      simp only [ordinaryStoppedScalar,if_pos hh.1]
+      simp only [ordinaryStoppedScalar,ite_eq_left hh.1]
       rw [ih (i+1) (removeOffer G t) w (z+f i G) hh.2,Finset.sum_range_succ']
       simp only [Nat.add_zero,ordinaryTraceHostAt,advance]
       have hSum :
@@ -121,7 +121,7 @@ theorem ordinary_actual_stopped_raw_rank_absolute_of_signed_path (T : Finset Off
   change prob (rankOutcomeLaw e) (fun r=>P (acceptedTrace k (scan G (rankList r)).2))≤
     (∑ j∈range k,b j)/u^2+prob (rankOutcomeLaw e) (fun r=>C (acceptedTrace k (scan G (rankList r)).2))
   rw [←ordinary_generic_prefix_rank_prob T k G hG P e,←ordinary_generic_prefix_rank_prob T k G hG C e]
-  exact hUnion.trans (add_le_add_right hM _)
+  exact hUnion.trans (add_le_add_left hM _)
 
 #print axioms ordinary_actual_stopped_raw_rank_absolute_of_signed_path
 end

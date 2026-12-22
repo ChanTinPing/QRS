@@ -92,7 +92,7 @@ theorem eventually_longInjective_actual_retained_row
   obtain ⟨hCal,hHit⟩ := longInjective_actual_clock_band_price h S δ X hh hS0 hδ.1 hX hSX hInv hSmall
   refine ⟨hLJ,q,?_⟩
   intro d hd base e hS dial hda
-  letI : Fact (dial≤1) := hda
+  let : Fact (dial≤1) := hda
   have hComp : G.toFinset⊆(physicalCompleteGraph N).toFinset := by
     intro f hf
     exact List.mem_toFinset.mpr (hSub.subset (List.mem_toFinset.mp hf))

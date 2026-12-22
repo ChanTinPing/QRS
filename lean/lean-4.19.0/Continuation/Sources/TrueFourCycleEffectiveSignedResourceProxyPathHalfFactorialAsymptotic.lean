@@ -1,6 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveSignedResourceProxyPathHalfFactorialTail
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -48,7 +49,7 @@ theorem effective_proxy_half_factorial_tail_eventually (C B : ℝ) (hC : 1≤C) 
   refine H.trans ?_
   calc
     _ = (2*z)*Real.exp (2*z^2-(d:ℝ)*Real.log 2) := by
-      rw [Real.exp_sub,Real.exp_nat_mul,Real.exp_log (by norm_num : 0<(2:ℝ))]
+      rw [Real.exp_sub,Real.exp_natCast_mul,Real.exp_log (by norm_num : 0<(2:ℝ))]
       ring
     _ ≤ (n:ℝ)^2*Real.exp (-(B+2)*x) := mul_le_mul hBig (Real.exp_le_exp.mpr hExp)
       (Real.exp_nonneg _) (by positivity)

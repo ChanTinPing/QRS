@@ -70,7 +70,7 @@ theorem effective_proxy_signed_finite_anchor_transfer (B : ℝ) (k₀ k₁ : ℕ
       (F v) (C₀ v) (hFc v) (hCc₀ v) hU.1 hU.1 (show (0:ℝ)≤8 by norm_num)
       (show 0≤32*(n:ℝ)^3 by positivity) (hFn v) (hC₀ v) K k₀ hK₀'
     rw [show (2:ℝ)*8=16 by norm_num] at H
-    exact H.trans (add_le_add_left
+    exact H.trans (add_le_add_right
       (hTail₀ (I v) (hI v) (M v) (fun x y=>(hM v x y).2) U U (32*(n:ℝ)^3) (U*U)
         hU hU (by positivity) le_rfl (mul_nonneg hU.1 hU.1) hU₂) _)
   have hP₁ (v : V) :
@@ -82,7 +82,7 @@ theorem effective_proxy_signed_finite_anchor_transfer (B : ℝ) (k₀ k₁ : ℕ
       (by simpa only [min_self] using hC₁ v) K k₁ hK₁'
     simp only [min_self] at H
     rw [show (2:ℝ)*8=16 by norm_num] at H
-    exact H.trans (add_le_add_left
+    exact H.trans (add_le_add_right
       (hTail₁ (I v) (hI v) (M v) (fun x y=>(hM v x y).2) U U (32*(n:ℝ)^3) U
         hU hU (by positivity) le_rfl hU.1 hU₁) _)
   have hSum := sum_le_sum (s:= (univ : Finset V)) (fun v _=>add_le_add (hP₀ v) (hP₁ v))

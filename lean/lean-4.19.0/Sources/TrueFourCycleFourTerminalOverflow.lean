@@ -46,6 +46,7 @@ theorem actual_four_terminal_inputs {Root : Type*} {g : Graph} {os : List Offer}
   have hGets (j : Fin Js.length) : (Js.get j).get=
       fun o => rawReplicaPriority os x (fourTerminalReplica pivot (Fin.cast len j)) o.2.val := by
     erw [List.get_ofFn]
+    rfl
   have hR (j : Fin Js.length) := canonicalJobPriority_of_raw _ x _ (hGets j)
   have hM (J : MixedJob (Address Root g os B) (Call Root g os B) ℝ) (hJ : J∈Js) :
       ∃ j : Fin Js.length,Js.get j=J := by
@@ -55,7 +56,7 @@ theorem actual_four_terminal_inputs {Root : Type*} {g : Graph} {os : List Offer}
   · intro J hJ
     obtain ⟨j,rfl⟩ := hM J hJ
     change ((List.ofFn _).get j).root=a ∨ ((List.ofFn _).get j).root=b
-    rw [List.get_ofFn]
+    erw [List.get_ofFn]
     dsimp only
     split <;> simp
   · intro J hJ
@@ -71,6 +72,7 @@ theorem actual_four_terminal_inputs {Root : Type*} {g : Graph} {os : List Offer}
     rw [hR]
     exact hCap _
 
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1800000 in
 theorem actual_four_terminal_high_excess_decoded
     {Root : Type*} {g : Graph} {os : List Offer} {B n : ℕ}
@@ -135,7 +137,7 @@ theorem actual_four_terminal_high_excess_decoded
       (by omega) 40 hd hEta hLocal
       ((extraSnapshot_nil_card_le_label_square P seen seed).trans_lt
         ((Nat.pow_le_pow_left hSeen 2).trans_lt (by decide))) hFull
-  simpa only [Js,C,α,actualFourTerminalJobs,List.length_ofFn,Fin.cast_eq_self] using hFound
+  exact hFound
 
 end
 end JSP960.TrueFourCycle

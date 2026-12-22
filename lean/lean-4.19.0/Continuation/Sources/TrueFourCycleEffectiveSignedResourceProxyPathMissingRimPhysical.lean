@@ -41,7 +41,7 @@ theorem effective_proxy_missing_rim_physical_sum
     have hAB : ¬(A≠B ∧ edge A B∈g.toFinset) := by
       intro hab
       have hz : effectivePhysicalLink g u D (p.val j.castSucc) (p.val j.succ)=D⁻¹ :=
-        if_pos hab
+        ite_eq_left hab
       exact inv_ne_zero hD (hz.symm.trans hm)
     unfold f
     apply effective_proxy_missing_rim_covariance_zero μ _ j
@@ -50,7 +50,7 @@ theorem effective_proxy_missing_rim_physical_sum
         (p.val j.castSucc) (p.val j.succ)) z=0
       change offLifetimeTail (if h : A≠B ∧ edge A B∈g.toFinset
         then law ⟨edge A B,h.2⟩ else effectiveProxyAbsentRimLaw) z=0
-      rw [dif_neg hAB]
+      rw [dite_eq_right hAB]
       exact effective_proxy_absent_rim_law_zero hz
     · filter_upwards [hμ] with m hm
       exact hm j

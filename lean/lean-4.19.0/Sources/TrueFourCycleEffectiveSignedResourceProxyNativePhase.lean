@@ -59,9 +59,11 @@ theorem effective_proxy_native_phase_rows (C : Catalog (E:=E) (T:=T)) (hit : E�
     have hJ := effective_proxy_private_history_deriv C hit hh hp e q ht
     have hT := effective_link_physical_time_deriv D u hD
     have H₁ := ((hI e q).sub hJ).comp u hT
+    change HasDerivAt (fun v => (x (effectiveLinkPhysicalTime D v)).2 e q -
+      effectiveProxyPrivateHistory C hit (effectiveLinkPhysicalTime D v) e q) _ u at H₁
     convert H₁ using 1
     by_cases hq : q∈C.offers e
-    · simp only [if_pos hq,L,M,Z]
+    · simp only [ite_eq_left hq,L,M,Z]
       have hl : M (C.left e q) q≠0 := hM _ _
       have hr : M (C.right e q) q≠0 := hM _ _
       change Real.exp (2*u)/D*(M (C.left e q) q*M (C.right e q) q)*

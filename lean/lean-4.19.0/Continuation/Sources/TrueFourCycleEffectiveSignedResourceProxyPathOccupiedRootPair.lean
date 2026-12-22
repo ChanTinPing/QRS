@@ -37,35 +37,23 @@ theorem effective_proxy_oriented_face_pair_is_occupied
     rcases he' with he'|he'|he' <;> rcases hf' with hf'|hf'|hf'
     all_goals try exact False.elim (hNe (he'.trans hf'.symm))
     all_goals rw [he',hf']
-    · exact ⟨T.b,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,h_ab.symm,h_bc.symm,h_ac.symm,
-          min_eq_left hab.le,max_eq_right hab.le,min_eq_left hbc.le,max_eq_right hbc.le,
-          min_eq_left hac.le,max_eq_right hac.le,min_eq_right hab.le,max_eq_left hab.le,
-          min_eq_right hbc.le,max_eq_left hbc.le,min_eq_right hac.le,max_eq_left hac.le,
+    · exact ⟨T.b,by simp [endpointOf,offEndpoint,edge,h_ab,h_ac,h_bc.symm,
+          min_eq_left hac.le,max_eq_right hac.le,
           faceEdges,Offer.edges]⟩
-    · exact ⟨T.a,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,h_ab.symm,h_bc.symm,h_ac.symm,
-          min_eq_left hab.le,max_eq_right hab.le,min_eq_left hbc.le,max_eq_right hbc.le,
-          min_eq_left hac.le,max_eq_right hac.le,min_eq_right hab.le,max_eq_left hab.le,
-          min_eq_right hbc.le,max_eq_left hbc.le,min_eq_right hac.le,max_eq_left hac.le,
+    · exact ⟨T.a,by simp [endpointOf,offEndpoint,edge,h_bc,h_ab.symm,h_bc.symm,h_ac.symm,
+          min_eq_left hbc.le,max_eq_right hbc.le,
           faceEdges,Offer.edges]⟩
-    · exact ⟨T.b,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,h_ab.symm,h_bc.symm,h_ac.symm,
-          min_eq_left hab.le,max_eq_right hab.le,min_eq_left hbc.le,max_eq_right hbc.le,
-          min_eq_left hac.le,max_eq_right hac.le,min_eq_right hab.le,max_eq_left hab.le,
-          min_eq_right hbc.le,max_eq_left hbc.le,min_eq_right hac.le,max_eq_left hac.le,
+    · exact ⟨T.b,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc.symm,h_ac.symm,
+          min_eq_right hac.le,max_eq_left hac.le,
           faceEdges,Offer.edges]⟩
-    · exact ⟨T.c,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,h_ab.symm,h_bc.symm,h_ac.symm,
-          min_eq_left hab.le,max_eq_right hab.le,min_eq_left hbc.le,max_eq_right hbc.le,
-          min_eq_left hac.le,max_eq_right hac.le,min_eq_right hab.le,max_eq_left hab.le,
-          min_eq_right hbc.le,max_eq_left hbc.le,min_eq_right hac.le,max_eq_left hac.le,
+    · exact ⟨T.c,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,h_ab.symm,
+          min_eq_right hab.le,max_eq_left hab.le,
           faceEdges,Offer.edges]⟩
-    · exact ⟨T.a,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,h_ab.symm,h_bc.symm,h_ac.symm,
-          min_eq_left hab.le,max_eq_right hab.le,min_eq_left hbc.le,max_eq_right hbc.le,
-          min_eq_left hac.le,max_eq_right hac.le,min_eq_right hab.le,max_eq_left hab.le,
-          min_eq_right hbc.le,max_eq_left hbc.le,min_eq_right hac.le,max_eq_left hac.le,
+    · exact ⟨T.a,by simp [endpointOf,offEndpoint,edge,h_ab.symm,h_bc.symm,h_ac.symm,
+          min_eq_right hbc.le,max_eq_left hbc.le,
           faceEdges,Offer.edges]⟩
-    · exact ⟨T.c,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,h_ab.symm,h_bc.symm,h_ac.symm,
-          min_eq_left hab.le,max_eq_right hab.le,min_eq_left hbc.le,max_eq_right hbc.le,
-          min_eq_left hac.le,max_eq_right hac.le,min_eq_right hab.le,max_eq_left hab.le,
-          min_eq_right hbc.le,max_eq_left hbc.le,min_eq_right hac.le,max_eq_left hac.le,
+    · exact ⟨T.c,by simp [endpointOf,offEndpoint,edge,h_ab,h_bc,h_ac,
+          min_eq_left hab.le,max_eq_right hab.le,
           faceEdges,Offer.edges]⟩
   obtain ⟨z,hz₁,hz₂,hxy,hC⟩:=H
   have hG : z∈graphEndpoints g := by
@@ -82,7 +70,7 @@ theorem effective_proxy_oriented_face_pair_is_occupied
     List.mem_toFinset.mpr ((eligible_iff_edges.mp hT) _ (mem_faceEdges.mp hC))
   unfold effectivePhysicalLink
   change (if _ then _ else _) = _
-  rw [if_pos ⟨hxy,hC'⟩]
+  rw [ite_eq_left ⟨hxy,hC'⟩]
 
 #print axioms effective_proxy_oriented_face_pair_is_occupied
 end

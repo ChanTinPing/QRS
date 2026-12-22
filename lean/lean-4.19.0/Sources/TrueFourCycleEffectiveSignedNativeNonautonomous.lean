@@ -4,7 +4,7 @@ public import TrueFourCycleEffectiveSignedNativeFixedSemigroup
 public import TrueFourCycleEffectiveSignedPolylogPower
 public import TrueFourCycleEffectiveSignedPropagatorDifference
 public import TrueFourCycleEffectiveSignedPerturbMatrix
-public import Mathlib.Data.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -35,7 +35,7 @@ theorem effective_native_signed_nonauto {a v : ℝ}
               (effectivePhysicalRimRatio g u θ t))
           let E := effectiveOrderedEvolution right α W β
           effectiveTwoMarginals E (2*X) ∧
-            effectiveTwoMarginals (E-NormedSpace.exp ℝ ((-(β-α)) • B))
+            effectiveTwoMarginals (E-NormedSpace.exp ((-(β-α)) • B))
               (12000*X^5*ζ*(β-α)) := by
   obtain ⟨J,hFixed⟩ := effective_native_anchor_fixed_semigroup ha haε hv hvε
   have hΓ : 0<canonicalBFLGamma := by norm_num [canonicalBFLGamma,canonicalBFLM]
@@ -117,6 +117,7 @@ theorem effective_native_signed_nonauto {a v : ℝ}
     rw [H]
     have HB := effective_singleton_weight_both_error A (x t) (y t) hε hε₁ hBpos hRows₂.1 hRows₂.2 (hXr t) (hYr t)
     have Hδ : 3*ε*2=δ := by unfold δ; ring
+    unfold effectiveWeightedLink
     simpa only [Hδ] using HB
   have hWcap (t : ℝ) : ‖W t‖≤8 := by
     have H := effective_physical_weighted_bounds g T hw hPool hSort hBounds hΔ h hh u
@@ -131,7 +132,7 @@ theorem effective_native_signed_nonauto {a v : ℝ}
     · rw [show W t=effectiveMatrixCLM (effectiveWeightedLink A (x t) (y t)) by rfl]
       simp only [effective_euclidean_matrix_entry]
       exact fun j=>(H.2.1 j).trans H'
-  have hfix (t : ℝ) (ht : t∈Set.Icc 0 (β-α)) : effectiveTwoMarginals (NormedSpace.exp ℝ ((-t) • B)) X := by
+  have hfix (t : ℝ) (ht : t∈Set.Icc 0 (β-α)) : effectiveTwoMarginals (NormedSpace.exp ((-t) • B)) X := by
     have H := hS r i g hg u t ht.1 (ht.2.trans ((sub_le_self β hα).trans hβ))
     exact ⟨fun j=>(H.1 j).trans hPoly,fun j=>(H.2 j).trans hPoly⟩
   have hSmall' : (X*δ)*(β-α)≤Real.log 2 := by

@@ -56,7 +56,7 @@ theorem actual_stopped_mixed_decoded_lex_clock_order
   have hf : L.ownsType (bornResource L j c) (ty j) := ⟨j,c,rfl,hTy j⟩
   have hh := actual_stopped_mixed_repair_birth_pair_order P k seen Js roots hRootSet hSeen hRoot prio
     hPrio hHost hCanon seed hSeed hEnabled hRoots offers hOffer xs hPrefix M i j b c (ty i) (ty j) hMarks hStep he hf
-  rw [L.resourceType_born,L.resourceType_born,mixedLexClock_lt_iff,hTag,hTag,hT,hT]
+  erw [L.resourceType_born,L.resourceType_born,mixedLexClock_lt_iff,hTag,hTag,hT,hT]
   rcases lt_or_eq_of_le hh.1 with hlt | hEq
   · exact Or.inl hlt
   · exact Or.inr ⟨hEq,hh.2 hEq⟩

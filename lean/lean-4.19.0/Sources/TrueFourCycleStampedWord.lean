@@ -41,7 +41,7 @@ theorem allPhysicalBirths_have_job_word {m J : ℕ}
   refine ⟨job,fun i => ?_⟩
   have h : ∃ j, ty j = ty i := ⟨i,rfl⟩
   unfold job
-  rw [dif_pos h, hTy (Classical.choose_spec h)]
+  rw [dite_eq_left h, hTy (Classical.choose_spec h)]
 
 theorem stamped_mixed_shape_card (n r b j c J : ℕ) :
     Fintype.card (StampedMixedShape n r b j c J) ≤

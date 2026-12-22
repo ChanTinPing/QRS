@@ -47,7 +47,7 @@ theorem effective_closed_repeat_contraction_bound
     (∑ e∈J,|effectiveRepeatedVertexKernel A Loop B e.1 e.2|)≤(p*q*f)*d := by
   apply effective_closing_support_cancels_flat J
     (fun e=>effectiveRepeatedVertexKernel A Loop B e.1 e.2) hN
-    (by positivity) hJ
+    (mul_nonneg (mul_nonneg hp hq) hf) hJ
   intro e _
   rcases h with ⟨hL,hArm⟩|⟨hL,hArm⟩
   · have hD := effective_diagonal_row_col_bound Loop hL
@@ -55,13 +55,13 @@ theorem effective_closed_repeat_contraction_bound
       (div_nonneg hf hN.le) hq (show _ ∨ _ from hArm.imp
         (fun h=>⟨h.1,hD.2,h.2⟩) (fun h=>⟨h.1,hD.1,h.2⟩)) e.1 e.2
     unfold effectiveRepeatedVertexKernel
-    convert H using 1 <;> ring
+    convert H using 1; ring
   · have hD := effective_diagonal_row_col_bound Loop hL
     have H := effective_resolved_meeting_entry_recovered A (diagonal fun x=>Loop x x) B
       hq (div_nonneg hf hN.le) (show _ ∨ _ from hArm.imp
         (fun h=>⟨h.1,hD.2,h.2⟩) (fun h=>⟨h.1,hD.1,h.2⟩)) e.1 e.2
     unfold effectiveRepeatedVertexKernel
-    convert H using 1 <;> ring
+    convert H using 1; ring
 
 #print axioms effective_closed_repeat_contraction_bound
 end

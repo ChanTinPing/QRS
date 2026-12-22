@@ -19,21 +19,21 @@ set_option maxHeartbeats 1500000 in
 theorem nonautonomous_dissipative_link_norm
     (v : ℝ → F) (P : F →L[ℝ] F) (R : ℝ → F →L[ℝ] F)
     {a b δ : ℝ} (hab : a ≤ b)
-    (hP : ∀ y : F, (0:ℝ) ≤ inner y (P y))
+    (hP : ∀ y : F, (0:ℝ) ≤ inner ℝ y (P y))
     (hR : ∀ t ∈ Set.Icc a b, ‖R t‖ ≤ δ)
     (hDeriv : ∀ t ∈ Set.Icc a b, HasDerivAt v (-(P (v t) + R t (v t))) t) :
     ‖v b‖ ≤ Real.exp (δ*(b-a))*‖v a‖ := by
   let w := fun t => ‖v t‖^2
   let weight := fun t => Real.exp (-2*δ*(t-a))
   let J : F →L[ℝ] F →L[ℝ] ℝ := innerSL ℝ
-  let forcing (t : ℝ) : ℝ := -2*inner (v t) (P (v t)) - 2*inner (v t) (R t (v t))
+  let forcing (t : ℝ) : ℝ := -2*inner ℝ (v t) (P (v t)) - 2*inner ℝ (v t) (R t (v t))
   have hw (t : ℝ) (ht : t ∈ Set.Icc a b) : HasDerivAt w (forcing t) t := by
     have hh := ((J.hasFDerivAt.comp_hasDerivAt t (hDeriv t ht)).clm_apply (hDeriv t ht))
     convert hh using 1
     · funext r
       exact (real_inner_self_eq_norm_sq _).symm
-    · change forcing t = inner (-(P (v t) + R t (v t))) (v t) +
-        inner (v t) (-(P (v t) + R t (v t)))
+    · change forcing t = inner ℝ (-(P (v t) + R t (v t))) (v t) +
+        inner ℝ (v t) (-(P (v t) + R t (v t)))
       rw [inner_neg_left,inner_neg_right,real_inner_comm (v t) (P (v t) + R t (v t)),inner_add_right]
       unfold forcing
       ring
@@ -41,7 +41,7 @@ theorem nonautonomous_dissipative_link_norm
     have hC := abs_real_inner_le_norm (v t) (R t (v t))
     have hCLM : ‖R t (v t)‖ ≤ δ*‖v t‖ :=
       ((R t).le_opNorm (v t)).trans (mul_le_mul_of_nonneg_right (hR t ht) (norm_nonneg _))
-    have hI : -(inner (v t) (R t (v t))) ≤ ‖v t‖*(δ*‖v t‖) :=
+    have hI : -(inner ℝ (v t) (R t (v t))) ≤ ‖v t‖*(δ*‖v t‖) :=
       (neg_le_abs _).trans (hC.trans (mul_le_mul_of_nonneg_left hCLM (norm_nonneg _)))
     dsimp only [forcing,w]
     nlinarith only [hI,hP (v t)]
@@ -73,7 +73,7 @@ theorem nonautonomous_dissipative_link_norm
   have hh := mul_le_mul_of_nonneg_left hEnergy (Real.exp_nonneg (2*δ*(b-a)))
   rw [← mul_assoc,mul_inv_cancel₀ (Real.exp_ne_zero _),one_mul] at hh
   have hSq : (Real.exp (δ*(b-a))*‖v a‖)^2 = Real.exp (2*δ*(b-a))*w a := by
-    rw [mul_pow,← Real.exp_nat_mul]
+    rw [mul_pow,← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

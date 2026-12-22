@@ -25,7 +25,7 @@ theorem effective_proxy_short_wheel_actual_rank_tail
   have hLim : Tendsto (fun n : ℕ=>2*(s.card:ℝ)*(n:ℝ)^(-v)) atTop (𝓝 0) := by
     have H := ((tendsto_rpow_neg_atTop hv).comp
       (tendsto_natCast_atTop_atTop (R:=ℝ))).const_mul (2*(s.card:ℝ))
-    simpa only [mul_zero] using H
+    simpa only [mul_zero,Function.comp_apply] using H
   apply squeeze_zero' _ _ hLim
   · exact Filter.Eventually.of_forall fun n=>by
       unfold prob

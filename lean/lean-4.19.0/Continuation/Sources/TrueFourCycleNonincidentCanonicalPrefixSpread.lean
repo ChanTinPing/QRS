@@ -35,7 +35,7 @@ theorem actual_nonincident_canonical_prefix_spread
     ((Nat.add_le_add_left (Nat.mul_le_mul_left 3 hℓ) _).trans hcap)
   have hn' : 0<(n:ℝ) := by exact_mod_cast hn
   have h := prefix_induced_spread_padded T g good cap steps hn' hm hδ he tracker hcanon hsmall F hF
-  simpa only [bareSeed] using h
+  simpa only [bareSeed] using! h
 
 end
 end JSP960.TrueFourCycle

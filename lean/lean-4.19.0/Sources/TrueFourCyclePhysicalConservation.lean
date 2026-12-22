@@ -20,8 +20,8 @@ theorem scan_history_sublist (g : Graph) (L : List Offer) :
   | nil => simp [scan]
   | cons T rest ih =>
     by_cases h : Eligible g T
-    · simpa only [scan,if_pos h] using (ih (removeOffer g T)).cons_cons T
-    · simpa only [scan,if_neg h] using (ih g).cons T
+    · simpa only [scan,ite_eq_left h] using (ih (removeOffer g T)).cons_cons T
+    · simpa only [scan,ite_eq_right h] using (ih g).cons T
 
 theorem gate_acceptance_insert (g : Graph) (past rest : List Offer) (T : Offer)
     (ha : T ∉ past) (hb : T ∉ rest) :
@@ -49,13 +49,13 @@ theorem raw_gate_acceptance (roster : List Offer) (clock : Offer → ℝ)
   have hOff : T ∉ openedOrder roster clock t := fun h =>
     hT ((mem_openedOrder roster clock t T).mp h).1
   by_cases hst : s ≤ t
-  · simp only [if_pos hst,hst,true_and]
+  · simp only [hst,true_and]
     apply gate_acceptance_insert g
     · intro h
       exact hOff (List.mem_of_mem_filter h)
     · intro h
       exact hOff (List.mem_of_mem_filter h)
-  · simp only [if_neg hst,hst,false_and,iff_false]
+  · simp only [hst,false_and,iff_false]
     exact fun h => hOff ((scan_history_sublist g _).subset h)
 
 private theorem one_step_resource_loss (g : Graph) (hg : g.Nodup)
@@ -86,11 +86,11 @@ theorem scan_resource_conservation (g : Graph) (hg : g.Nodup)
     exact sub_self _
   | cons T rest ih =>
     by_cases h : Eligible g T
-    · simp only [scan,h,if_true,List.map_cons,List.sum_cons]
+    · simp only [scan,h,ite_true,List.map_cons,List.sum_cons]
       have h1 := one_step_resource_loss g hg T h e
       have h2 := ih (removeOffer g T) (remove_nodup hg T)
       linarith
-    · simpa only [scan,h,if_false] using ih g hg
+    · simpa only [scan,h,ite_false] using ih g hg
 
 private theorem listSum_eq_toFinset {ι : Type*} [DecidableEq ι] (L : List ι)
     (h : L.Nodup) (f : ι → ℝ) :

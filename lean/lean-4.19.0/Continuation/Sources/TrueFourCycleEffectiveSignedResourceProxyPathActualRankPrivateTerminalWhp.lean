@@ -54,6 +54,7 @@ theorem effective_proxy_actual_rank_private_terminal_l1_whp {v : ℝ}
   have hH : nativeRawProxyErrorAmount n h≤(n:ℝ)^(7/8:ℝ) :=
     le_of_not_gt fun h=>hSafe (Or.inr (Or.inr (Or.inr (Or.inr h))))
   have hEnd : degreeGateStrongPrefix n r nativeC4CutA (lowerCommonSteps n) (t4ActualPrefixHost n ξ) := by
+    change degreeGateStrongPrefix n r nativeC4CutA (lowerCommonSteps n) (host g h)
     simpa only [zero_add] using native_c4_trace_endpoint (degreeGateStrongPrefix n r nativeC4CutA) h h₁
   exact hLocal ξ h₀ h₂ hEnd hR hH
 

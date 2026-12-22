@@ -61,7 +61,7 @@ theorem opposite_actual_routed_pivotal_paths_cover_all_named_gates
   have hB (j : Fin L) (h : q₁.val≤j.val) :
       ∃ a : Address Root g os B,Sum.inl a∈path₀++path₁ ∧ a.2=τ j := by
     have hRank : routedNamedRank false j < routedConeProgress false q₁ := by
-      simp only [routedNamedRank,routedConeProgress,Bool.false_eq_true,if_false]
+      simp only [routedNamedRank,routedConeProgress,Bool.false_eq_true,ite_false]
       omega
     obtain ⟨a,hm,hK⟩ := hVisit₁ j (by simp [routedConeProgress,routedNamedRank]) hRank
     exact ⟨a,List.mem_append_right _ hm,hK⟩

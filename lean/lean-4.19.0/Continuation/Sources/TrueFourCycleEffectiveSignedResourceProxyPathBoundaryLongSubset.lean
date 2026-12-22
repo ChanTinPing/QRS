@@ -32,9 +32,10 @@ theorem effective_proxy_boundary_long_subset_pointwise
       (effective_proxy_unsigned_dyson_entry_nonneg W hW hW0 p ha u j) (hC j v)
   refine ⟨sum_nonneg fun p _=>hf p,?_⟩
   have hLimit := effective_signed_arm_matrix_partial_sums false a U F hF hc hFcap
-  have h' := ((continuous_apply v).continuousAt.tendsto.comp
-    ((continuous_apply u).continuousAt.tendsto.comp
-      (hLimit.mul (show Tendsto (fun _ : ℕ=>C) atTop (𝓝 C) from tendsto_const_nhds))))
+  have hEntry : Continuous (fun A : Matrix I I ℝ => A u v) :=
+    (continuous_apply v).comp (continuous_apply u)
+  have h' := hEntry.continuousAt.tendsto.comp
+    (hLimit.mul (show Tendsto (fun _ : ℕ=>C) atTop (𝓝 C) from tendsto_const_nhds))
   have hlim :
       Tendsto (fun n : ℕ=>∑ p∈range n,f p) atTop (𝓝 ((effectiveArmTotal F false a U*C) u v)) := by
     simpa [f,effectiveArmTotal,Function.comp_def,Matrix.sum_apply,Finset.sum_mul] using h'

@@ -123,7 +123,7 @@ theorem actual_scoped_geometry_and_effective_stop_are_identical
     have ho' : Action.invoke c o∈xs := by simpa only [scopedCatalogueHistory_native] using ho
     have hPref : xs<+:(U.run x).1 := U.markerGuard_run_is_prefix guard x []
     have hClean0 : good [] := by
-      simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+      simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
     have hClean : good xs := by
       simpa only [List.nil_append] using
         U.markerGuard_all_available_prefixes_good good x [] hClean0

@@ -25,10 +25,10 @@ theorem native_seeded_pgw_known_one_step_mean (s W : ℕ) (μ : ℝ) (hμ : 0≤
     pathMean (forestPlantedVisibleKernel s W μ hμ h) (fun a=>(seededReferenceKnown s W (a::h):ℝ))≤
       (seededReferenceKnown s W h:ℝ)+μ := by
   by_cases hh : forestPlantedVisibleWidth s W h=0
-  · rw [forestPlantedVisibleKernel,if_pos hh]
+  · rw [forestPlantedVisibleKernel,ite_eq_left hh]
     unfold pathMean dummy
     simp [seededReferenceKnown,hμ]
-  · rw [forestPlantedVisibleKernel,if_neg hh,pathMean_mapLaw]
+  · rw [forestPlantedVisibleKernel,ite_eq_right hh,pathMean_mapLaw]
     have he : (fun a : IntegerAction W=>(seededReferenceKnown s W (a::h):ℝ)) ∘ some =
         (fun x : Fin (W+3)=>(x.val:ℝ)+(seededReferenceKnown s W h:ℝ)) := by
       funext v
@@ -44,10 +44,10 @@ theorem native_seeded_pgw_known_horizon_mean (s W H : ℕ) (μ : ℝ) (hμ : 0�
   let K := forestPlantedVisibleKernel s W μ hμ
   induction H generalizing h with
   | zero =>
-    simp only [finalHistory,pathLaw,native_gate_mean_constant,Nat.cast_zero,zero_mul,add_zero]
-    exact le_rfl
+    rw [Nat.cast_zero,zero_mul,add_zero]
+    exact (native_gate_mean_constant (pathLaw K h 0) (seededReferenceKnown s W h:ℝ)).le
   | succ H ih =>
-    rw [pathLaw,pathMean_join_exact]
+    erw [pathLaw,pathMean_join_exact]
     have hFirst := native_seeded_pgw_known_one_step_mean s W μ hμ h
     refine (sum_le_sum (fun x _=>mul_le_mul_of_nonneg_left (ih (x::h)) ((K h).nonneg x))).trans ?_
     change pathMean (K h) (fun x=>(seededReferenceKnown s W (x::h):ℝ)+(H:ℝ)*μ)≤_
@@ -73,9 +73,9 @@ theorem native_seeded_gated_pgw_fixed_horizon_tv (s T W H : ℕ) (hT : 0<T) (μ 
     apply sum_le_sum
     intro tr _
     by_cases ht : good tr
-    · simp only [ht,not_true_eq_false,if_false,zero_mul]
+    · simp only [ht,not_true_eq_false,ite_false,zero_mul]
       exact mul_nonneg (P.nonneg _) (Nat.cast_nonneg _)
-    · simp only [ht,not_false_eq_true,if_true]
+    · simp only [ht,not_false_eq_true,ite_true]
       have hTR : (T:ℝ)≤seededReferenceKnown s W (finalHistory H [] tr) := by
         have h : T≤seededReferenceKnown s W (finalHistory H [] tr) := Nat.le_of_lt (Nat.lt_of_not_ge ht)
         exact_mod_cast h

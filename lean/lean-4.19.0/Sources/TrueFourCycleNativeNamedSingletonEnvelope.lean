@@ -69,7 +69,7 @@ theorem actual_singleton_retained_row_uniform_envelope
         omega
     exact actual_paired_mass_from_omitted_bounds hw (nextCall a) e' f' a.2 hne' hF' hP' he' hf'
       k hRoom hD0.le hβ ht (fun e p hp=>hAll e p hp t ht)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hM : M≠⊤ := by
     unfold M firstRowPassMass JSP960.PriorityClockLaw.clockMeasure
     exact measure_ne_top _ _

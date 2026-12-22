@@ -42,7 +42,6 @@ theorem off_long_root_grid_price_scale
       (M/Real.sqrt (N:ℝ))*(C*(N:ℝ)^(-γ))/m := by
     unfold p
     field_simp [hSqrt.ne',hM.ne',hm.ne']
-    ring
   rw [hExp]
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hKey (by positivity)) hm.le
 

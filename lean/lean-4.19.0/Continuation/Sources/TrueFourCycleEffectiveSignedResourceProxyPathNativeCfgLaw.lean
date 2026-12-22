@@ -44,7 +44,7 @@ theorem effective_proxy_native_cfg_law_eq
       change j.val = j.val + 1 at H
       omega
     have hMem : edge (xs j.castSucc) (xs j.succ)∈g.toFinset := (y.rim j).property
-    simp only [effectiveProxyFullRimLaw,hp,dif_pos (And.intro hNe hMem)]
+    simp only [effectiveProxyFullRimLaw,hp,dite_eq_left (And.intro hNe hMem)]
     rfl
 
 #print axioms effective_proxy_native_cfg_law_eq

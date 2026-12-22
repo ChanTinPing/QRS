@@ -74,22 +74,35 @@ theorem restore_homogeneous_extension_missing_bound (n : ℕ) (v : HigherOffTupl
   have hY0 (i : Fin 4) (hi : i∉R) : Y i=-δ := by simp [Y,(not_congr (hP i)).mp hi]
   have hY1 (i : Fin 4) : |Y i|≤1 := by
     by_cases h : S i∈g
-    · simp only [Y,if_pos h]
+    · simp only [Y,ite_eq_left h]
       exact abs_le.mpr ⟨by linarith [hQ.1,hb.2],by linarith [hQ.2,hb.1]⟩
-    · simpa only [Y,δ,if_neg h,zero_sub,abs_neg,abs_of_nonneg hb.1] using hb.2
+    · simpa only [Y,δ,ite_eq_right h,zero_sub,abs_neg,abs_of_nonneg hb.1] using hb.2
   have hA (u w : Fin n) (h : u≠w) :
       A u w=if edge u.val w.val∈g then 1 else 0 := by
     simp [A,prefixAdjacency,h,canonicalEdge,edge]
+    exact if_congr Iff.rfl rfl rfl
   have hX (u w : Fin n) (h : u≠w) :
       X u w=(if edge u.val w.val∈g then Q else 0)-δ := by
     unfold X signedCenter
-    rw [if_neg h,hA u w h,sub_zero,mul_sub,←mul_div_assoc,mul_div_cancel_left₀ _ (show Q ≠ 0 from hQ.1.ne')]
+    rw [ite_eq_right h,hA u w h,sub_zero,mul_sub,←mul_div_assoc,mul_div_cancel_left₀ _ (show Q ≠ 0 from hQ.1.ne')]
     split <;> ring
   obtain ⟨hab,hac,had,hbc,hbd,hcd⟩ := hd
-  have hX₁ : X a d=Y 3 := by rw [hX a d had]; simp [Y,S,nativeRimEdges,edge_comm]
-  have hX₂ : X d c=Y 2 := by rw [hX d c hcd.symm]; simp [Y,S,nativeRimEdges,edge_comm]
-  have hX₃ : X c b=Y 1 := by rw [hX c b hbc.symm]; simp [Y,S,nativeRimEdges,edge_comm]
-  have hX₄ : X b a=Y 0 := by rw [hX b a hab.symm]; simp [Y,S,nativeRimEdges,edge_comm]
+  have hX₁ : X a d=Y 3 := by
+    rw [hX a d had]
+    simp [Y,S,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
+  have hX₂ : X d c=Y 2 := by
+    rw [hX d c hcd.symm]
+    simp [Y,S,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
+  have hX₃ : X c b=Y 1 := by
+    rw [hX c b hbc.symm]
+    simp [Y,S,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
+  have hX₄ : X b a=Y 0 := by
+    rw [hX b a hab.symm]
+    simp [Y,S,nativeRimEdges,edge_comm]
+    exact if_congr Iff.rfl rfl rfl
   have hBound := restore_single_gate_scalar_bound D δ hD0 hb.1 hbQ
   have hO : (2*D)^(-1/2:ℝ)≤1 := Real.rpow_le_one_of_one_le_of_nonpos
     (by change 1≤D at hD; linarith) (by norm_num)
@@ -101,7 +114,7 @@ theorem restore_homogeneous_extension_missing_bound (n : ℕ) (v : HigherOffTupl
     unfold restoreTWeight
     rw [hA a b hab,hA b c hbc,hA a c hac,hX₁,hX₂]
     by_cases h₀ : edge a.val b.val∈g <;> by_cases h₁ : edge b.val c.val∈g <;>
-      by_cases h₂ : edge a.val c.val∈g <;> simp only [h₀,h₁,h₂,if_true,if_false,zero_mul,mul_zero,mul_one,one_mul,abs_zero]
+      by_cases h₂ : edge a.val c.val∈g <;> simp only [h₀,h₁,h₂,ite_true,ite_false,zero_mul,mul_zero,mul_one,abs_zero]
     · rw [abs_mul,mul_comm (Y 3) (Y 2)]
       exact mul_le_mul hC (restore_one_axis_passive_pair_missing R δ hb Y hY1 hY0
         ((hP 0).mpr h₀) ((hP 1).mpr h₁)) (abs_nonneg _) (by norm_num)
@@ -111,7 +124,7 @@ theorem restore_homogeneous_extension_missing_bound (n : ℕ) (v : HigherOffTupl
     unfold restoreTWeight
     rw [hA c d hcd,hA d a had.symm,hA c a hac.symm,hX₃,hX₄]
     by_cases h₂ : edge c.val d.val∈g <;> by_cases h₃ : edge d.val a.val∈g <;>
-      by_cases h₁ : edge c.val a.val∈g <;> simp only [h₁,h₂,h₃,if_true,if_false,zero_mul,mul_zero,mul_one,one_mul,abs_zero]
+      by_cases h₁ : edge c.val a.val∈g <;> simp only [h₁,h₂,h₃,ite_true,ite_false,zero_mul,mul_zero,mul_one,abs_zero]
     · rw [abs_mul,mul_comm (Y 1) (Y 0)]
       exact mul_le_mul hC (restore_other_axis_passive_pair_missing R δ hb Y hY1 hY0
         ((hP 2).mpr h₂) ((hP 3).mpr h₃)) (abs_nonneg _) (by norm_num)
@@ -127,7 +140,7 @@ theorem restore_homogeneous_extension_missing_bound (n : ℕ) (v : HigherOffTupl
     · simp; positivity
   change |(restoreSingleGateActualAxis n g a b c d+restoreSingleGateActualAxis n g c d a b)+
     restoreHomogeneousDiamondAmplitude D*restoreChordAxisCount g a b c d|≤_
-  exact (abs_add _ _).trans ((add_le_add ((abs_add _ _).trans (add_le_add hLeft hRight)) hJoint).trans_eq (by ring))
+  exact (abs_add_le _ _).trans ((add_le_add ((abs_add_le _ _).trans (add_le_add hLeft hRight)) hJoint).trans_eq (by ring))
 
 end
 end JSP960.TrueFourCycle

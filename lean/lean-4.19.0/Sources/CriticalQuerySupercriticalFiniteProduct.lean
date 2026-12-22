@@ -18,9 +18,9 @@ theorem native_product_event_factor (P : I→FiniteLaw X) (B : I→X→Prop) :
   have h (x : I→X) :
       (@ite ℝ (∀ i,B i (x i)) (Classical.propDecidable _) ((piLaw P).mass x) 0)=∏ i,w i (x i) := by
     by_cases hx : ∀ i,B i (x i)
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       exact prod_congr rfl (fun i _=>by simp [w,hx i])
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       obtain ⟨i,hi⟩ : ∃ i,¬B i (x i) := not_forall.mp hx
       exact (prod_eq_zero (mem_univ i) (by simp [w,hi])).symm
   calc
@@ -38,11 +38,11 @@ theorem native_product_exact_cylinder (P : I→FiniteLaw X) (S : Finset I) (v : 
   apply prod_congr rfl
   intro i _
   by_cases hi : i∈S
-  · simp only [hi,if_true,B,true_implies]
+  · simp only [hi,ite_true,B,true_implies]
     rw [seeded_eventProb_filter]
     have he : (univ : Finset X).filter (fun w=>w=v i)={v i} := by ext x; simp
     rw [he,sum_singleton]
-  · simp only [hi,if_false,B,false_implies,eventProb_true]
+  · simp only [hi,ite_false,B,false_implies,eventProb_true]
 
 theorem native_product_fresh_exact (P : I→FiniteLaw X) (S : Finset I) (v : I→X)
     (j : I) (hj : j∉S) (w : X) :

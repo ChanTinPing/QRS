@@ -35,7 +35,7 @@ theorem effective_vertex_meeting_conditional_covariance {L k l : ℕ} (h : k+l=L
   refine effective_deadline_single_shared_covariance ν _ _ i hx hy ?_
   intro j hj
   by_contra hh
-  push_neg at hh
+  push Not at hh
   exact hj ((effective_vertex_meeting_exact_overlap h marks t s j).mp hh)
 
 #print axioms effective_vertex_meeting_conditional_covariance

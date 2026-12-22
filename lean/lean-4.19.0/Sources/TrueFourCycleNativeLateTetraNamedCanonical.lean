@@ -91,9 +91,9 @@ theorem eventually_canonical_tetra_named_rejection :
   unfold nativeTetraDeclaredLoss
   by_cases hh : nativeTetraDeclared n (V i) p.val w
   · have hh' : traceGood (nativeC4Strong n) 0 (physicalCompleteGraph n) w := hh.1
-    simp only [dif_pos hh,if_pos hh',cfg]
+    simp only [dite_eq_left hh,ite_eq_left hh',cfg]
     exact le_rfl
-  · simp only [dif_neg hh,cfg]
+  · simp only [dite_eq_right hh,cfg]
     split <;> exact le_rfl
 
 end

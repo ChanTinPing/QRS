@@ -33,7 +33,7 @@ theorem effective_flat_projection_coord (x : EuclideanSpace ℝ I) (i : I) :
 
 omit [Nonempty I] in
 theorem effective_flat_projection_inner_nonnegative (x : EuclideanSpace ℝ I) :
-    (0:ℝ) ≤ inner x (effectiveFlatProjection x) := by
+    (0:ℝ) ≤ inner ℝ x (effectiveFlatProjection x) := by
   rw [EuclideanSpace.inner_eq_star_dotProduct]
   change 0≤∑ j, effectiveFlatProjection x j * star (x j)
   simp only [star_trivial]

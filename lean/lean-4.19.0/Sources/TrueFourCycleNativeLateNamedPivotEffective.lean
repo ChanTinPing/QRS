@@ -42,8 +42,8 @@ theorem tetra_named_effective_stop_le_raw_cap_and_depth
       (ν {x | ¬seedSixRaw os D x}).toReal := by
   classical
   intro μ ν
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   let P := actualPresentation Root g os B S.init
   let phys : OfferType os ≃ Fin (Fintype.card (OfferType os)) := Fintype.equivFin _
   let Js := sixGroupedPhysicalStages phys S.pivot S.r S.t

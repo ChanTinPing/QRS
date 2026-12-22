@@ -27,7 +27,7 @@ theorem off_long_root_common_actual_depth
   have hMem : G∈U := List.mem_toFinset.mpr (List.mem_sublists.mpr (hGood i G hg))
   have hD := (Finset.le_sup (f:=Q i) hMem).trans hd
   unfold Q at hD
-  rw [dif_pos hg] at hD
+  rw [dite_eq_left hg] at hD
   exact Classical.choose_spec (hReady i G hg) d hD
 
 /-- Plug the actual finite all-dial regular/marked fields into the
@@ -59,7 +59,7 @@ theorem off_long_root_actual_coefficient_at_common_depth
   intro T hw K C ζ ρ η hBand dial hdial p hp z hz
   let a := ENNReal.ofReal dial
   have ha : a≤1 := by unfold a; exact ENNReal.ofReal_le_one.mpr hdial.2
-  letI : Fact (a≤1) := ⟨ha⟩
+  let : Fact (a≤1) := ⟨ha⟩
   have hTo : a.toReal=dial := ENNReal.toReal_ofReal hdial.1
   have hTotal : p.1+p.2≤J := (mem_filter.mp (mem_filter.mp hp).1).2
   obtain ⟨hζ0,hζ1,hρ,_hη0,hη1,hErr⟩ :=

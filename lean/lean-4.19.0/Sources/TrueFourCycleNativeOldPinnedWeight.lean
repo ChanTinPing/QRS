@@ -57,7 +57,7 @@ theorem genuine_invoked_old_core_pinned_weight
   refine (genuine_invoked_old_core_pinned_measure (B' := B') hinit seen seed roots
     hCanon hAll hRoots ban hBan hBanInternal key dummy pins hPin pick pin r c o hPinMap k cut hDepth
     hFocus hDisj E hActual).trans ?_
-  exact (Finset.prod_le_prod' (fun j _=>hW j)).trans (by rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ])
+  exact (Finset.prod_le_prod (fun j _=>hW j)).trans (by rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ])
 
 end
 end JSP960.TrueFourCycle

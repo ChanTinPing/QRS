@@ -64,10 +64,10 @@ theorem effective_proxy_signed_long_pair_reindex
     have hJ := effective_proxy_signed_interior_selector j d₀ d₂
     by_cases h : (j.val,j.rev.val)∉range d₀ ×ˢ range d₀
     · have hSel := fun h' => h (hJ.mp h')
-      simp only [if_pos hSel,F,if_pos h]
+      simp only [ite_eq_left hSel,F,ite_eq_left h]
       exact effective_proxy_signed_spoke_endpoint_pair_reindex m r t s x y j
     · have hSel := not_not_intro (hJ.mpr (not_not.mp h))
-      simp only [if_neg hSel,F,if_neg h,sum_const_zero]
+      simp only [ite_eq_right hSel,F,ite_eq_right h,sum_const_zero]
   · have hOuter : (∑ p∈(effectiveProxyTotalLengthPairs K 1).filter
         (fun p=>p.1+p.2+1∈S),G p.1 p.2) =
         ∑ p∈effectiveProxyTotalLengthPairs K 1\(range d₁ ×ˢ range d₁),
@@ -81,10 +81,10 @@ theorem effective_proxy_signed_long_pair_reindex
     have hJ := effective_proxy_signed_face_selector j d₁
     by_cases h : (j.val,j.rev.val)∉range d₁ ×ˢ range d₁
     · have hSel := fun h' => h (hJ.mp h')
-      simp only [if_pos hSel,G,if_pos h]
+      simp only [ite_eq_left hSel,G,ite_eq_left h]
       exact effective_proxy_signed_face_endpoint_pair_reindex m r t s x y j
     · have hSel := not_not_intro (hJ.mpr (not_not.mp h))
-      simp only [if_neg hSel,G,if_neg h,sum_const_zero]
+      simp only [ite_eq_right hSel,G,ite_eq_right h,sum_const_zero]
 
 #print axioms effective_proxy_signed_long_pair_reindex
 end

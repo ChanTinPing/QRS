@@ -12,7 +12,7 @@ theorem nonincident_recorded_word_of_pointwise_predecessors
     (hPrev : ∀ i : Fin V.length,
       edge ((V.get i).pivot false) ((V.get i).pivot true) ∈
         faceEdges ((base::V.map PivotVisit.face).get
-          ⟨i.val,by simp; omega⟩)) :
+          ⟨i.val,by simp⟩)) :
     NonincidentRecordedWord base V := by
   induction V generalizing base with
   | nil => exact .nil _
@@ -28,6 +28,7 @@ theorem nonincident_old_rail_eq_old_bit_count (digits : List (Sum ℕ ℕ)) :
   induction digits with
   | nil => rfl
   | cons a as ih =>
+      rw [List.filterMap_cons]
       cases a <;> simp [asOldDigit,isOldDigit,ih]
 
 /-- The b in the paid finite alphabet is exactly the literal old count.

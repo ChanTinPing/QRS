@@ -24,18 +24,18 @@ theorem direct_off_triple_profile_measurable (n : ℕ) (seen : Finset ℕ)
   let os := nativeDirectOffRoster n seen h
   let X := OfferType os→ℝ
   let μ : Measure X := PriorityClockLaw.clockMeasure clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   let K : Set (ℝ×X) := {x | ∀ j : Fin 3,E j∈(scan g
     (openedOrder os (forwardNamedPrio x.2) (if j=0 then 1 else x.1))).1}
   have hGet T : Measurable fun x : ℝ×X=>forwardNamedPrio x.2 T := by
     by_cases hT : T∈os.toFinset
-    · simpa [forwardNamedPrio,hT,X] using
+    · simpa [forwardNamedPrio,hT,Function.comp_def] using
         (measurable_pi_apply (⟨T,hT⟩:OfferType os)).comp measurable_snd
     · simp [forwardNamedPrio,hT]
   have hK : MeasurableSet K := by
     unfold K
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro j
     let cutoff (x : ℝ × X) := if j = 0 then 1 else x.1
@@ -56,10 +56,10 @@ theorem direct_off_triple_profile_integrable (n : ℕ) (seen : Finset ℕ)
   apply Filter.Eventually.of_forall
   intro s
   unfold nativeDirectOffMixedMass
-  simp only [Bool.true_eq,if_true,Real.norm_eq_abs,abs_of_nonneg ENNReal.toReal_nonneg]
+  simp only [ite_true,Real.norm_eq_abs,abs_of_nonneg ENNReal.toReal_nonneg]
   let μ := PriorityClockLaw.clockMeasure (I:=OfferType (nativeDirectOffRoster n seen h)) clockMeasure
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   exact (ENNReal.toReal_mono (measure_ne_top μ univ) (measure_mono (subset_univ _))).trans_eq
     (by simp [μ])
 
@@ -75,11 +75,11 @@ theorem direct_annealed_time_budget {X : Type*} (Q : OutcomeLaw X)
     fun h hh=>(hI h hh).const_mul _
   calc
     _ = ∫ s,∑ h∈Q.outcomes,Q.weight h*A h s ∂clockMeasure := by
-      rw [integral_finset_sum Q.outcomes hInt]
+      rw [integral_finsetSum Q.outcomes hInt]
       simp_rw [integral_const_mul]
     _ ≤ q₀*timeBudget D+B := by
       have hM : IntegrableOn (fun s=>∑ h∈Q.outcomes,Q.weight h*A h s) (Ioc (0:ℝ) 1) :=
-        integrable_finset_sum Q.outcomes hInt
+        integrable_finsetSum Q.outcomes hInt
       have hE : IntegrableOn (fun _s : ℝ=>B) (Ioc (0:ℝ) 1) := by
         change Integrable _ clockMeasure
         exact integrable_const _

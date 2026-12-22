@@ -1,18 +1,25 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
 open MeasureTheory Set intervalIntegral
 noncomputable section
-set_option linter.unnecessarySeqFocus false
 
 theorem effective_half_exp_integral {a : ℝ} (_ha : 0≤a) :
     (∫ x in (0:ℝ)..a, Real.exp (-x/2))≤2 := by
   have hD (x : ℝ) : HasDerivAt (fun y=>-2*Real.exp (-y/2)) (Real.exp (-x/2)) x := by
-    have hd := ((((hasDerivAt_id x).neg).div_const 2).exp).const_mul (-2)
-    convert hd using 1 <;> simp <;> ring
+    have hLinear : HasDerivAt (fun y : ℝ => -y / 2) ((-1:ℝ) / 2) x :=
+      ((hasDerivAt_id x).neg).div_const 2
+    convert hLinear.exp.const_mul (-2) using 1
+    ring
   have hI : IntervalIntegrable (fun x=>Real.exp (-x/2)) volume 0 a :=
     (Real.continuous_exp.comp (continuous_neg.div_const 2)).intervalIntegrable _ _
   rw [integral_eq_sub_of_hasDerivAt (fun x _=>hD x) hI]

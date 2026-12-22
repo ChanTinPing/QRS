@@ -72,8 +72,8 @@ theorem active_incidence_count_at_most_live (G : Finset E × Finset E)
         omega
       · simp [he] at h
         exact (by simpa [actualActiveDeleteTrace,hA,he] using hI.trans h)
-    · simp only [hA,false_and,if_false,Nat.zero_add] at h
-      simpa only [actualActiveDeleteTrace,if_neg hA] using hI.trans h
+    · simp only [hA,false_and,ite_false,Nat.zero_add] at h
+      simpa only [actualActiveDeleteTrace,ite_eq_right hA] using hI.trans h
 
 theorem sum_active_incidence_counts (U : Finset E) (L : List (SharedDeleteMark E))
     (h : ∀ T∈L,T.faces⊆U) :
@@ -109,7 +109,7 @@ theorem actual_active_size_controlled_by_ever_discrepant_union
   have hConst (J : List (SharedDeleteMark E)) : (J.map (fun _ => (3:ℕ))).sum=3*J.length := by
     induction J with
     | nil => simp
-    | cons T J ih => simp [ih,Nat.mul_succ,Nat.add_comm]; omega
+    | cons T J ih => simp [Nat.mul_succ,Nat.add_comm]; omega
   rw [hMap,hConst] at hSum
   change 3*A.length≤2*U.card
   rw [←hSum]
@@ -118,7 +118,7 @@ theorem actual_active_size_controlled_by_ever_discrepant_union
     unfold livePairMultiplicity
     split <;> split <;> omega
   exact (Finset.sum_le_sum (fun e (_ : e∈U) => hP e)).trans_eq (by
-    simp [Nat.mul_comm,_root_.nsmul_eq_mul])
+    simp [Nat.mul_comm])
 
 end
 end JSP960.TrueFourCycle

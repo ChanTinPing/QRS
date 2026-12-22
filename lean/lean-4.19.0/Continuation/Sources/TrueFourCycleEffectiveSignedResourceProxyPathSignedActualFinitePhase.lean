@@ -135,7 +135,7 @@ theorem effective_proxy_signed_actual_finite_phase {a v : ℝ} (lower : ℕ)
     (fun u z hz=>(hC u).2.2.1 z ⟨hz.1,hz.2.trans ht.2⟩)
   have hActual := hSigned t ht.1 (hDval ▸ ht.2)
   rw [←hDval,←hθ₀] at hActual
-  exact hFin.trans (add_le_add_right hActual _)
+  exact hFin.trans (add_le_add_left hActual _)
 
 #print axioms effective_proxy_signed_actual_finite_phase
 end

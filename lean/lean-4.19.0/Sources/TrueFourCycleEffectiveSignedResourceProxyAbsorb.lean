@@ -56,11 +56,11 @@ theorem effective_resource_proxy_absorption {S P c d e A B : ℝ} {X Y : ℝ→�
     (f:=fun v=>B*Real.exp v+c*Y v+d*X v) (by positivity)
     (((continuous_const.mul Real.continuous_exp).add (continuous_const.mul hY)).add
       (continuous_const.mul hX))
-    (fun u hu=>(add_le_add (add_le_add_left (mul_le_mul_of_nonneg_left (hL u hu) hc) _)
+    (fun u hu=>(add_le_add (add_le_add_right (mul_le_mul_of_nonneg_left (hL u hu) hc) _)
       (mul_le_mul_of_nonneg_left (hM u hu) hd)).trans_eq (by ring))
   have hLraw : L≤A+e*(M+L) := by
     apply (div_le_iff₀ (Real.exp_pos b)).mpr
-    exact ((hAux b hb).trans (add_le_add_left (mul_le_mul_of_nonneg_left (hI₁ b hb) he) _)).trans_eq
+    exact ((hAux b hb).trans (add_le_add_right (mul_le_mul_of_nonneg_left (hI₁ b hb) he) _)).trans_eq
       (by ring)
   have hL' : L≤2*(A+e*M) := by
     nlinarith only [hLraw,mul_le_mul_of_nonneg_right heSmall hL₀]
@@ -69,7 +69,7 @@ theorem effective_resource_proxy_absorption {S P c d e A B : ℝ} {X Y : ℝ→�
     exact ((hMain a ha).trans (mul_le_mul_of_nonneg_left (hI₂ a ha) hP)).trans_eq (by ring)
   have hM' : M≤P*(B+2*c*A)+(P*d+2*P*c*e)*M :=
     (hMraw.trans (mul_le_mul_of_nonneg_left
-      (add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left hL' hc) B) _) hP)).trans_eq (by ring)
+      (add_le_add_left (add_le_add_right (mul_le_mul_of_nonneg_left hL' hc) B) _) hP)).trans_eq (by ring)
   have hBound : M≤2*P*(B+2*c*A) := by nlinarith only [hM',mul_le_mul_of_nonneg_right hSmall hM₀]
   intro u hu
   exact (hM u hu).trans (mul_le_mul_of_nonneg_right hBound (Real.exp_pos _).le)

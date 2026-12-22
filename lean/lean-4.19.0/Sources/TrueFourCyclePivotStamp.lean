@@ -58,7 +58,7 @@ theorem two_edge_pivot_code (C : Finset Edge) {cap : ℕ}
   rw [dictionary_total_roundtrip C hC hPos (0,0) u (hT hu),
     dictionary_total_roundtrip C hC hPos (0,0) v (hT hv)]
   have he : ∃ U, u ≠ v ∧ u ∈ faceEdges U ∧ v ∈ faceEdges U := ⟨T,hne,hu,hv⟩
-  rw [dif_pos he]
+  rw [dite_eq_left he]
   congr 1
   exact offer_eq_of_two_edges hne (Classical.choose_spec he).2.1
     (Classical.choose_spec he).2.2 hu hv

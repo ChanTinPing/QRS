@@ -38,7 +38,7 @@ theorem dependent_marked_prefix_finite_chart_mass
   let T (h : H) (i : I h) (j : J) := (S j h).filter (fun w=>mark j h w=some i)
   have hOne (h : H) (hh : h∈P.outcomes) (i : I h) :
       (clock h (event h i)).toReal≤∑ j,∑ w∈T h i j,(clock h (covers j h w)).toReal := by
-    letI : IsFiniteMeasure (clock h) := hFinite h
+    let : IsFiniteMeasure (clock h) := hFinite h
     have hC : event h i⊆⋃ j,⋃ w∈T h i j,covers j h w := by
       intro x hx
       obtain ⟨j,w,hw,hm,hx'⟩ := hCover h hh i x hx
@@ -55,21 +55,21 @@ theorem dependent_marked_prefix_finite_chart_mass
       apply Finset.sum_le_sum
       intro w _
       cases hM : mark j h w with
-      | none => simp [hM]
+      | none => simp
       | some i =>
         rw [Finset.sum_eq_single i]
-        · simp [hM]
+        · simp
         · intro i' _ hNe
-          simp [hM,Ne.symm hNe]
+          simp [Ne.symm hNe]
         · simp
     apply hSum.trans
     cases hc : ok j h
     · have hx (w : A h) : covers j h w=∅ := by
-        apply eq_empty_iff_forall_not_mem.mpr
+        apply eq_empty_iff_forall_notMem.mpr
         intro x hx
         simpa [hc] using hSupport j h w x hx
-      simp [hx,bit,hc]
-    · simp only [bit,hc,if_true,one_mul]
+      simp [hx,bit]
+    · simp only [bit,ite_true,one_mul]
       calc
         _ ≤ ∑ _∈S j h,price j := Finset.sum_le_sum (fun _ hw=>hMass j h hh hc _ hw)
         _ = ((S j h).card:ℝ)*price j := by simp

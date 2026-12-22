@@ -20,7 +20,6 @@ theorem off_native_true_root_fork_mass_scaled (h : ℝ) (hh : 0<h) (l r : ℕ) :
     unfold degreeGatePriorityPrimitive S
     simp only [mul_one]
     field_simp [hh.ne']
-    ring
   rw [degreeGateForkMass, degree_gate_chain_mass_closed h hh l 1 (by norm_num),
     degree_gate_chain_mass_closed h hh r 1 (by norm_num)]
   unfold offNativeSignedArm

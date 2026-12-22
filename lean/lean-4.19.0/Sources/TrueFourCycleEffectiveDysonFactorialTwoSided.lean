@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleEffectiveNonautonomousDyson
-public import Mathlib.Analysis.SpecialFunctions.Integrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -23,7 +23,11 @@ theorem effective_ordered_dyson_factorial
     let L := C*(B*C^j/(j.factorial:ℝ))
     have hg : Continuous g := orderedLinkDyson_continuous right a F f hF hf j
     have hV : Continuous V := by
-      cases right <;> simp [V,hF,hg,Continuous.neg,Continuous.mul]
+      cases right
+      · change Continuous (-(F * g))
+        exact (hF.mul hg).neg
+      · change Continuous (-(g * F))
+        exact (hg.mul hF).neg
     have hLv : Continuous (fun s : ℝ => L*|s-a|^j) := by fun_prop
     have hVb (s : ℝ) : ‖V s‖≤L*|s-a|^j := by
       have h1 : ‖V s‖≤C*‖g s‖ := by
@@ -46,7 +50,6 @@ theorem effective_ordered_dyson_factorial
         have hj : (j.factorial:ℝ)≠0 := by exact_mod_cast Nat.factorial_ne_zero j
         have hj' : (j:ℝ)+1≠0 := by positivity
         field_simp [hj,hj']
-        ring
 
 #print axioms effective_ordered_dyson_factorial
 end

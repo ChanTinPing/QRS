@@ -25,7 +25,7 @@ theorem raw_proxy_physical_role_own (G : Graph) (S : Finset Offer)
   unfold rawProxyPhysicalRole
   have h : ∃ k : Fin 3,rawProxyPhysicalIncidence G S hS j k=rawProxyPhysicalIncidence G S hS j i :=
     ⟨i,rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact raw_proxy_physical_incidence_injective G S hS j (Classical.choose_spec h)
 
 theorem raw_proxy_physical_catalog_row (G : Graph) (S : Finset Offer) (hS : ∀ j∈S,Eligible G j)

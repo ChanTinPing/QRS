@@ -91,7 +91,8 @@ private theorem ordinary_partition (roster : List Offer) (clock : Offer → ℝ)
       exact ⟨fun hu =>
         (lt_or_gt_of_ne (hs u ((mem_openedOrder roster clock t u).mp hu).1)).imp
           (fun h => ⟨hu,h⟩) (fun h => ⟨hu,h⟩), fun h => h.elim And.left And.left⟩
-    · intro u hu hv
+    · intro u hu v hv he
+      subst v
       exact (lt_asymm ((ha u).mp hu).2) ((hb u).mp hv).2
   · apply List.pairwise_append.mpr
     exact ⟨hSort.filter _,hSort.filter _,fun u hu v hv =>
@@ -141,12 +142,13 @@ theorem openedOrder_gate (roster : List Offer) (clock : Offer → ℝ) (T : Offe
   have hBothOrd := openedOrder_sorted hBoth C hInj t
   change openedOrder (T :: roster) C t = if s ≤ t then a ++ T :: b else full
   by_cases hst : s ≤ t
-  · rw [if_pos hst]
+  · rw [ite_eq_left hst]
     have hn : (a ++ T :: b).Nodup := by
       apply List.nodup_append.mpr
       refine ⟨H.filter _, List.nodup_cons.mpr ⟨fun H => hT ((hf T).mp ((hb T).mp H).1).1,
         H.filter _⟩, ?_⟩
-      intro u hu hv
+      intro u hu v hv he
+      subst v
       rcases List.mem_cons.mp hv with hUT | hv
       · subst u
         exact hT ((hf T).mp ((ha T).mp hu).1).1
@@ -159,7 +161,7 @@ theorem openedOrder_gate (roster : List Offer) (clock : Offer → ℝ) (T : Offe
       · subst u
         simp [hT,hCT,hst,hf]
       · by_cases hm : u ∈ roster
-        · simp only [h,hm,hC u hm,hf,List.mem_cons,false_or,true_and]
+        · simp only [h,hm,hC u hm,hf,false_or,true_and]
           constructor
           · intro hu
             rcases lt_or_gt_of_ne (hs u hm) with hh | hh
@@ -186,7 +188,7 @@ theorem openedOrder_gate (roster : List Offer) (clock : Offer → ℝ) (T : Offe
           exact ((ha _).mp hu).2
         · rw [hC _ ((hf _).mp ((hb _).mp hv).1).1]
           exact ((ha _).mp hu).2.trans ((hb _).mp hv).2
-  · rw [if_neg hst]
+  · rw [ite_eq_right hst]
     refine time_unique C ?_ hBothOrd ?_
     · apply (List.perm_ext_iff_of_nodup (openedOrder_nodup hBoth C t) H).mpr
       intro u
@@ -219,7 +221,7 @@ theorem raw_gate_survival_delta (roster : List Offer) (clock : Offer → ℝ)
   dsimp only
   rw [openedOrder_gate roster clock T hr hT hi s t hs]
   by_cases hst : s ≤ t
-  · rw [if_pos hst]
+  · rw [ite_eq_left hst]
     simp only [hst,true_and]
     have h := insert_gate_survival_delta g hg
       (beforeClock clock (openedOrder roster clock t) s)

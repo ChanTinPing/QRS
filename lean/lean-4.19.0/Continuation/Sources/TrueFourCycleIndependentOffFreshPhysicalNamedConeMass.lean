@@ -38,18 +38,18 @@ theorem off_fresh_physical_named_cone_mass
       (degreeGateCatalogAddress T (j+1) q r ⟨b,i⟩) := rfl
   have hRoot : c (f none)=(W,t) := by
     rw [hf]
-    simp [degreeGateCatalogAddress,degreeGatePrependCandidate,b]
+    simp [degreeGateCatalogAddress, degreeGatePrependCandidate, b, id]
   apply off_fresh_named_cone_failure_mass K (degreeGateFixedTypeClock τ a) j q t s
     (fun i : A=>degreeGateMarkedClock τ a (W,t) n (c i)) f
   · intro i
     have hι := off_fresh_marked_terminal_cone_laws τ a (W,t) n hOut _ (f i).2
     rw [hι]
     rcases i with (_|i)
-    · rw [if_pos hRoot]
+    · rw [ite_eq_left hRoot]
     · have hNe : c (f (some i))≠(W,t) := by
         intro h
-        exact Option.noConfusion (f.injective (hc (h.trans hRoot.symm)))
-      rw [if_neg hNe]
+        exact Option.some_ne_none i (f.injective (hc (h.trans hRoot.symm)))
+      rw [ite_eq_right hNe]
       change degreeGateFixedTypeClock τ a (c (f (some i))).2 = _
       rw [hf]
       rcases i with i|i

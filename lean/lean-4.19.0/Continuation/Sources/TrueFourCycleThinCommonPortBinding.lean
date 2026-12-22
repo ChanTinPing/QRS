@@ -76,7 +76,7 @@ theorem off_thin_native_common_port_iff
   intro f P Q B
   let U := offThinTrunkFootprint e D
   have hCardRoot : ({e.1,e.2}:Finset ℕ).card=2 := by
-    rw [Finset.card_insert_of_not_mem (by simpa using hE),Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem (by simpa using hE),Finset.card_singleton]
   have hTrunk := off_thin_clean_trunk_roster_spec T D k e {e.1,e.2} none σ
     (Finset.Subset.refl _) (by simp)
   have hB : B=U∪faceVerts σ := off_thin_snoc_prefix_footprint e D σ (edge x s) (edge x t)
@@ -97,7 +97,7 @@ theorem off_thin_native_common_port_iff
       (degree_gate_allowed_word_snoc T D e none σ (edge x t)).mpr
         ⟨hAllowed,hLive,hParent,he,hf',hNf⟩,?_⟩
     change degreeGateThird f σ ∉ U at hNew
-    rw [hB,hEnrol,Finset.card_insert_of_not_mem hNew]
+    rw [hB,hEnrol,Finset.card_insert_of_notMem hNew]
     change U.card=({e.1,e.2}:Finset ℕ).card+k at hCard
     rw [hCard,hCardRoot]
     omega
@@ -118,7 +118,7 @@ theorem off_thin_native_common_port_iff
       omega
     have hCard : U.card=({e.1,e.2}:Finset ℕ).card+k := by
       rw [hCardRoot]
-      rw [Finset.card_insert_of_not_mem hNew] at hCount
+      rw [Finset.card_insert_of_notMem hNew] at hCount
       omega
     exact ⟨hTrunk.mpr ⟨hLen,hAllowed,hCard,Finset.mem_filter.mpr ⟨hLive,he,hNew⟩⟩,
       ((off_thin_actual_positive_port_card σ f he).2 x s t).mpr

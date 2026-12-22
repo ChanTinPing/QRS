@@ -14,7 +14,7 @@ omit [DecidableEq T] in
 theorem effective_core_survive_continuous (C : Catalog (E:=E) (T:=T)) (J : E→T→ℝ→ℝ)
     (hJ : ∀ e a,Continuous (J e a)) (e : E) : Continuous (C.survive J e) := by
   unfold Catalog.survive
-  exact continuous_finset_prod _ (fun a _=>continuous_const.sub (hJ e a))
+  exact continuous_finsetProd _ (fun a _=>continuous_const.sub (hJ e a))
 
 theorem effective_core_clamped_ratios_continuous [Fintype E] [Fintype T]
     (C D : Catalog (E:=E) (T:=T)) (J J' : E→T→ℝ→ℝ)

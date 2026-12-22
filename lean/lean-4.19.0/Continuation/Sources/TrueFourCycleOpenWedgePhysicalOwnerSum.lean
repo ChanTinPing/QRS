@@ -83,14 +83,14 @@ theorem actual_open_wedge_covariance_to_capped_owner_sum
     let event := openWedgeRawSmall hi (faceEdges T) (faceVerts T) phys p q r t
     by_cases h : x∈event
     · exact (Set.indicator_of_mem h _).trans (signedEventCut_true h _).symm
-    · exact (Set.indicator_of_not_mem h _).trans (signedEventCut_false h _).symm
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
+    · exact (Set.indicator_of_notMem h _).trans (signedEventCut_false h _).symm
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure ν := by unfold ν PriorityClockLaw.clockMeasure; infer_instance
   have hIK (p : OfferType os) : Integrable (k p) ν :=
     (integrate_bounded_real ν (literal_native_raw_six_mark_measurable phys p q r t) 1
       (literal_native_raw_six_mark_abs_one phys p q r t)).indicator
       (measurable_open_wedge_raw_small hi (faceEdges T) (faceVerts T) phys p q r t)
-  have hJ := integral_finset_sum (Finset.univ : Finset (OfferType os)) (fun p _=>hIK p)
+  have hJ := integral_finsetSum (Finset.univ : Finset (OfferType os)) (fun p _=>hIK p)
   simp_rw [hPoint] at hJ
   rw [hPart] at hJ
   let μ : Measure (OfferType os×Fin 2→ℝ) := PriorityClockLaw.clockMeasure clockMeasure

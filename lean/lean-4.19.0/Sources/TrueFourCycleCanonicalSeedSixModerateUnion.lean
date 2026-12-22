@@ -31,7 +31,7 @@ theorem mixedClockMass_finite_iUnion_le {H I : Type*} {X : H → Type*}
   have hMs := measure_iUnion_le (μ:=ν h) (fun i => A i h)
   rw [tsum_fintype] at hMs
   have hFin (i : I) (_ : i∈Finset.univ) : ν h (A i h) ≠ ⊤ := by
-    letI := hν h
+    let := hν h
     exact measure_ne_top (ν h) _
   have hTop : (∑ i,ν h (A i h))≠⊤ := ENNReal.sum_ne_top.mpr hFin
   rw [←ENNReal.toReal_sum hFin]
@@ -82,7 +82,7 @@ theorem eventually_native_seed_moderate_mass :
   let A (p : ↑all) (j : Fin 41) (h : PrefixTrace steps) : Set (OfferType (os h)×Fin 2→ℝ) :=
     {x | 2≤j.val ∧ traceGood good 0 g h ∧
       x ∈ nativeSeedSixModerate n all (host g h) T p.val roots horizons j.val}
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hν (h : PrefixTrace steps) : IsFiniteMeasure (ν h) := by
     unfold ν PriorityClockLaw.clockMeasure
     infer_instance

@@ -54,7 +54,7 @@ theorem actual_effective_ordered_gate_run_eq_first_eligible
     cases h : coreEligible enabled bare i
     · change orderedCoreAccepted support enabled bare (i::ls) ∅ =
         ((i::ls).find? (coreEligible enabled bare)).toList
-      simpa [orderedCoreAccepted,h] using ih
+      simpa [orderedCoreAccepted,orderedCoreWinner,h] using ih
     · have hh := no_accept_after_shared_resource support hShare enabled bare i
         (support i) Finset.Subset.rfl ls
       change orderedCoreAccepted support enabled bare (i::ls) ∅ =

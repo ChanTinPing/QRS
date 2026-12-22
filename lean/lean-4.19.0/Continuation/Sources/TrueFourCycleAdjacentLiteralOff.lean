@@ -35,10 +35,10 @@ theorem no_internal_live_triangle_of_missing_diagonals
     have hx' := h hx
     simp only [Finset.mem_insert,Finset.mem_singleton] at hx' ⊢
     rcases hx' with rfl|rfl|rfl|rfl
-    · exact Or.inl (if_pos hx).symm
-    · exact Or.inr (if_pos hx).symm
-    · exact Or.inl (if_neg (fun ha=>hnAC ⟨ha,hx⟩)).symm
-    · exact Or.inr (if_neg (fun hv=>hnVD ⟨hv,hx⟩)).symm
+    · exact Or.inl (ite_eq_left hx).symm
+    · exact Or.inr (ite_eq_left hx).symm
+    · exact Or.inl (ite_eq_right (fun ha=>hnAC ⟨ha,hx⟩)).symm
+    · exact Or.inr (ite_eq_right (fun hv=>hnVD ⟨hv,hx⟩)).symm
   have hCard : (faceVerts U).card=3 := by
     have hab := ne_of_lt U.ab
     have hbc := ne_of_lt U.bc

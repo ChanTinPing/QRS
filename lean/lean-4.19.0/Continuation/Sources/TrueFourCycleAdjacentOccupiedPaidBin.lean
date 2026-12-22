@@ -117,7 +117,7 @@ theorem adjacent_occupied_native_one_paid_bin
       exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn) (by norm_num))
     have hFinal := higher_off_native_bin_passive T (host g w) v seed hSeed S (Q w) _
       ⟨hQ.1,hQ1⟩ (show _≤(μ w (R w)).toReal+(μ w (E w)).toReal from by
-        simpa [μ,R,E,cellKeep,hh,hSeen,hSeed] using hDebt)
+        simpa [μ,R,E,cellKeep,hh,hSeen,hSeed] using! hDebt)
     have hOcc' := hOcc
     rw [hSeedCode] at hOcc'
     have hBin : adjacentOccupiedLiteralBinContribution n (host g w)
@@ -125,7 +125,7 @@ theorem adjacent_occupied_native_one_paid_bin
         suffixPartitionContribution (suffixLaw T (host g w))
           (nativeRimOffReadout T (host g w) v.1 v.2.1 v.2.2.1 v.2.2.2) (Q w) S := by
       unfold adjacentOccupiedLiteralBinContribution
-      rw [if_pos ⟨hDist,hActive,hOcc',hb⟩]
+      rw [ite_eq_left ⟨hDist,hActive,hOcc',hb⟩]
     rw [hBin]
     refine hFinal.trans_eq ?_
     change ((μ w (R w)).toReal+(μ w (E w)).toReal)*Q w^ell = _
@@ -134,7 +134,7 @@ theorem adjacent_occupied_native_one_paid_bin
     have hZero : adjacentOccupiedLiteralBinContribution n (host g w)
         (higherOffNativeCell (host g w)) v bin=0 := by
       unfold adjacentOccupiedLiteralBinContribution
-      rw [if_neg (fun h=>hb h.2.2.2)]
+      rw [ite_eq_right (fun h=>hb h.2.2.2)]
     rw [hZero,abs_zero]
     exact mul_nonneg (pow_nonneg h0 _) (add_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
 

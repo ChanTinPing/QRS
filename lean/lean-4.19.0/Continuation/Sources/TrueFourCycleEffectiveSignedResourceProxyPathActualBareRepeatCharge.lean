@@ -67,13 +67,13 @@ theorem effective_proxy_actual_bare_repeat_term_charge
       apply sum_le_sum
       intro y _
       by_cases H : ¬Function.Injective (Fin.cons (α:=fun _ : Fin (L+1) => I) x y)
-      · simp only [if_pos H]
+      · simp only [ite_eq_left H]
         have hA : 0≤A ((Fin.cons (α:=fun _ : Fin (L+1) => I) x y) (Fin.last L)) x := by
           rcases hB ((Fin.cons (α:=fun _ : Fin (L+1) => I) x y) (Fin.last L)) x with h|h
           · exact le_of_eq h.symm
           · rw [h]; positivity
         exact (mul_le_mul_of_nonneg_left (hf x y) (mul_nonneg hD.le hA)).trans_eq (by ring)
-      · simp only [if_neg H,le_refl]
+      · simp only [ite_eq_right H,le_refl]
     _ ≤ _ := by
       have h (x : I) (y : Fin L→I) :
           (if ¬Function.Injective (Fin.cons (α:=fun _ : Fin (L+1) => I) x y) then

@@ -46,7 +46,7 @@ private theorem off_thin_empty_fresh_tip_relative
       (edge x (U[a]?.getD s)).2) τ∈B)=false)).card:ℝ)-sharedBFLD N i|≤_
   rw [hY]
   simp only [decide_eq_false_iff_not]
-  exact h.trans (add_le_add_left (by exact_mod_cast hSize) _)
+  exact h.trans (add_le_add_right (by exact_mod_cast hSize) _)
 
 private theorem off_thin_empty_two_side_count {U : Bool→Type*} [∀ s,Fintype (U s)]
     (T : (s : Bool)→U s→ℝ) (C h ε β : ℝ)
@@ -113,7 +113,7 @@ theorem off_thin_empty_fresh_native_card_schedule (r : ℕ) :
         simpa only [Finset.card_singleton] using Finset.card_insert_le e.1 ({e.2}:Finset ℕ))
     have hJ' : ((a+b+1:ℕ):ℝ)≤((J+3:ℕ):ℝ) := by exact_mod_cast (show a+b+1≤J+3 by omega)
     have hC : 0≤C := by unfold C; positivity
-    refine H.trans (mul_le_mul_of_nonneg_right (add_le_add_left ?_ _) hC)
+    refine H.trans (mul_le_mul_of_nonneg_right (add_le_add_right ?_ _) hC)
     apply div_le_div_of_nonneg_right _ hh.le
     calc
       _ ≤ 4*((J+3:ℕ):ℝ)*(2*((J+3:ℕ):ℝ)) := by
@@ -126,7 +126,7 @@ theorem off_thin_empty_fresh_native_card_schedule (r : ℕ) :
     refine (off_thin_empty_fresh_tip_relative N i hN G hG hs e he hsort a b (by omega) side R).trans ?_
     unfold β offThinPositiveTipError
     rw [add_mul,div_mul_cancel₀ _ hh.ne']
-    exact add_le_add_left (by exact_mod_cast (show a+b+1≤J+3 by omega)) _
+    exact add_le_add_right (by exact_mod_cast (show a+b+1≤J+3 by omega)) _
   have hLog := Real.log_nonneg (show 1≤(N:ℝ) by exact_mod_cast (show 1≤N by omega))
   have hε : 0≤ε := by unfold ε offThinPositiveRimError longInjectiveLinkWindowError longInjectiveLinkBaseError longInjectiveDegreeRelative longInjectiveDegreeThreshold; positivity
   have hβ : 0≤β := by unfold β offThinPositiveTipError; positivity

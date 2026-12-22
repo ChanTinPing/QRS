@@ -24,7 +24,7 @@ theorem off_long_root_closed_word_split
   rw [hEq]
   change (((s::A)++(B.reverse++[s])).take (s::A).length=s::A) ∧
     ((((s::A)++(B.reverse++[s])).drop (s::A).length).reverse=s::B)
-  simp [List.take_left,List.drop_left]
+  simp
 
 theorem off_long_root_closed_word_injective
     (s : ℕ) (A B A' B' : List ℕ) (hA : A.length=A'.length)
@@ -68,7 +68,7 @@ theorem off_long_root_closed_word_edges
       insert (edge y z) (offShortAliasRimPathEdges (s::A) ∪ offShortAliasRimPathEdges (s::B))
     rw [hRev]
     ext e
-    simp [or_left_comm,or_comm,or_assoc]
+    simp
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

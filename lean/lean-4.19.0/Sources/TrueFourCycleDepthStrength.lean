@@ -20,11 +20,10 @@ theorem raw_factorial_ratio_bound {B : ℝ} (hB : 0 ≤ B) {d : ℕ} (hd : 0 < d
     _ = ((d:ℝ)^d/(d.factorial:ℝ))*(B/(d:ℝ))^d := by
       rw [div_pow]
       field_simp
-      ring
     _ ≤ Real.exp (d:ℝ)*(B/(d:ℝ))^d :=
       mul_le_mul_of_nonneg_right (Real.pow_div_factorial_le_exp _ hdR.le _) (by positivity)
     _ = (Real.exp 1 * (B/(d:ℝ)))^d := by
-      rw [mul_pow,← Real.exp_nat_mul,mul_one]
+      rw [mul_pow,← Real.exp_natCast_mul,mul_one]
     _ ≤ _ := by
       rw [mul_div_assoc]
       exact pow_le_pow_left₀ (by positivity)

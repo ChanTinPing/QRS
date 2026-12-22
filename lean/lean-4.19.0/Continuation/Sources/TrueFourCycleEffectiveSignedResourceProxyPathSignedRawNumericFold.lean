@@ -33,9 +33,9 @@ theorem effective_proxy_signed_raw_numeric_fold
   have hQ : Q∈Set.Icc (0:ℝ) 1 := ⟨Real.exp_nonneg _,Real.exp_le_one_iff.mpr (neg_nonpos.mpr hu.1)⟩
   have hLow := effective_proxy_signed_residual_terminal_floor hD hu
   have hEq₁ : 4*H*D*Q^2+12*W*X*Q^2+5376*Y*D*Q^2=
-      (4*H+12*W*X/D+5376*Y)*D*Q^2 := by field_simp [hD₀.ne']; ring
+      (4*H+12*W*X/D+5376*Y)*D*Q^2 := by field_simp [hD₀.ne']
   have hEq₂ : H*D*Q+3*W*X*Q+1536*Y*D*Q=
-      (H+3*W*X/D+1536*Y)*D*Q := by field_simp [hD₀.ne']; ring
+      (H+3*W*X/D+1536*Y)*D*Q := by field_simp [hD₀.ne']
   have hAbsorb := effective_proxy_signed_raw_error_absorb hQ hD₀ hLow hEq₁.le hEq₂.le hM
   constructor
   · refine (effective_proxy_signed_raw_ledger Ψ Aₚ A₀ A₄ hA₀ hAₚ hA₄ hΨ).trans ?_

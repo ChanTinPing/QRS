@@ -52,7 +52,7 @@ theorem effective_proxy_occupied_roster_anchor_collapse
       exact hEnd _ _
     exact hv (effective_proxy_common_endpoint_unique
       (hSort _ x.val.property) (hSort _ y.val.property) hNe hX x.property hY y.property)
-  rw [if_neg hn]
+  rw [ite_eq_right hn]
 
 #print axioms effective_proxy_occupied_roster_anchor_collapse
 end

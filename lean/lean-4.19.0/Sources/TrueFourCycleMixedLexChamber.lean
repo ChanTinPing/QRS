@@ -66,10 +66,13 @@ theorem actual_mixed_decoded_lex_clock_order
   have hf : L.ownsType (bornResource L j c) (ty j) := ⟨j,c,rfl,hTy j⟩
   have hh := actual_mixed_repair_birth_pair_order P k seen Js roots hRootSet hSeen hRoot prio
     hPrio hHost hCanon seed hSeed hEnabled hRoots offers hOffer i j b c (ty i) (ty j) hStep he hf
-  rw [L.resourceType_born,L.resourceType_born,mixedLexClock_lt_iff,hTag,hTag,hT,hT]
-  rcases lt_or_eq_of_le hh.1 with hlt | hEq
-  · exact Or.inl hlt
-  · exact Or.inr ⟨hEq,hh.2 hEq⟩
+  have hClock : mixedLexClock tag t (ty j) < mixedLexClock tag t (ty i) := by
+    refine (mixedLexClock_lt_iff tag t (ty i) (ty j)).mpr ?_
+    rcases lt_or_eq_of_le hh.1 with hlt | hEq
+    · exact Or.inl ((hTag i).symm ▸ (hTag j).symm ▸ hlt)
+    · exact Or.inr ⟨(hTag i).symm ▸ (hTag j).symm ▸ hEq,
+        (hT i).symm ▸ (hT j).symm ▸ hh.2 hEq⟩
+  exact (L.resourceType_born ty i b).symm ▸ (L.resourceType_born ty j c).symm ▸ hClock
 
 set_option maxHeartbeats 950000 in
 theorem decoded_mixed_job_piece_clock_order

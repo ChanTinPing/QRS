@@ -56,7 +56,7 @@ theorem eventually_actual_six_moderate_common
     eventually_actual_six_moderate_scalar (moderateSixShapeConstant a j) hConst a j ha hj,
     native_terminal_integer_bounds,eventually_ge_atTop (12:ℕ)] with n hδn hCorr hRate hInt hn
   intro I Root _ T g good B D cap hCapUp seed seen hSize hInitial hSparse hCap hTracker hCanon
-  intro steps d os target eta hEta hEtaU cfg
+    steps d os target eta hEta hEtaU cfg
   let p := paddedPrefixDensity cap steps n (lowerCommonM₀ n) (δ n) (lowerCommonEll n)
   have hN : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
   have hEtaCut := sharedCutEta_lower_admissible.1.le
@@ -77,7 +77,6 @@ theorem eventually_actual_six_moderate_common
   refine hAnneal.trans ?_
   refine le_trans ?_ hRate'
   apply le_of_eq
-  dsimp only
   rw [hSize]
   unfold moderateSixShapeConstant moderateSixAnalytic p
   simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]

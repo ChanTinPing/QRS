@@ -42,7 +42,7 @@ theorem ordinary_native_private_symm (n : ℕ) (base : Offer) (G : Graph) (i j :
     rfl
   · have he : canonicalEdge i.val j.val=canonicalEdge j.val i.val := by
       simp [canonicalEdge,min_comm,max_comm]
-    simp only [nativePrefixGradientField,if_neg h,if_neg (Ne.symm h),he]
+    simp only [nativePrefixGradientField,ite_eq_right h,ite_eq_right (Ne.symm h),he]
 
 theorem ordinary_native_private_vanish (n : ℕ) (base : Offer) (G : Graph) (i j : Fin n)
     (h : canonicalEdge i.val j.val∉G) :
@@ -83,7 +83,7 @@ theorem ordinary_private_complete_initial_nonneg (n : ℕ) (hn : 3≤n)
     omega
   have hSame (i j : Fin n) (h : i≠j) : nativePrefixGradientField n G base i j=ζ := by
     unfold nativePrefixGradientField ζ
-    simp only [if_neg h,if_neg h01]
+    simp only [ite_eq_right h]
     exact degree_gate_actual_complete_predictor_constant clockMeasure n hn base
       (canonicalEdge i.val j.val) (hMem i j h) (canonicalEdge i₀.val j₀.val) (hMem i₀ j₀ h01)
   change 0 ≤ signedC4 (signedCenter (nativePrefixGradientField n G base) q₀)
@@ -93,13 +93,13 @@ theorem ordinary_private_complete_initial_nonneg (n : ℕ) (hn : 3≤n)
   by_cases H : distinctCycle a b c d
   · rcases H with ⟨hab,hac,had,hbc,hbd,hcd⟩
     have hKeep : distinctCycle a b c d := ⟨hab,hac,had,hbc,hbd,hcd⟩
-    rw [if_pos hKeep]
+    rw [ite_eq_left hKeep]
     unfold cycleWeight signedCenter
-    simp only [if_neg hab,if_neg hbc,if_neg hcd,if_neg had.symm,sub_zero,
+    simp only [ite_eq_right hab,ite_eq_right hbc,ite_eq_right hcd,ite_eq_right had.symm,sub_zero,
       hSame a b hab,hSame b c hbc,hSame c d hcd,hSame d a had.symm]
     rw [show (ζ-q₀)*(ζ-q₀)*(ζ-q₀)*(ζ-q₀)=(ζ-q₀)^4 by ring]
     positivity
-  · rw [if_neg H]
+  · rw [ite_eq_right H]
 
 theorem ordinary_private_fixed_center_Taylor (n : ℕ) (base : Offer) (q₀ : ℝ)
     (G : Graph) (u : Offer) (S : Fin n → Fin n → ℝ)
@@ -150,8 +150,8 @@ theorem ordinary_private_linear_drift_exact (n : ℕ) (base : Offer) (q₀ : ℝ
           mem_filter.mpr ⟨List.mem_toFinset.mpr (hSub _ hE),hE⟩
         have hCurv := degree_gate_exact_physical_drift n G base (canonicalEdge i.val j.val) hMem hG
         dsimp only at hCurv
-        simpa only [ordinaryPrivateFieldJump,nativePrefixGradientField,if_neg hI,H,
-          if_pos (show i ≠ j ∧ canonicalEdge i.val j.val ∈ G from ⟨hI,hE⟩),T] using hCurv
+        simpa only [ordinaryPrivateFieldJump,nativePrefixGradientField,ite_eq_right hI,H,
+          ite_eq_left (show i ≠ j ∧ canonicalEdge i.val j.val ∈ G from ⟨hI,hE⟩),T] using hCurv
       · have hAfter (u : Offer) : canonicalEdge i.val j.val∉removeOffer G u :=
           fun h=>hE (mem_of_mem_remove h)
         have hZero (u : Offer) : ordinaryPrivateFieldJump n base G u i j=0 := by

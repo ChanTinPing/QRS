@@ -31,7 +31,7 @@ theorem direct_clean_chord_paid_rate
   have hβ₂ : β^2=(1+2*D)⁻¹ := by
     dsimp [β]
     rw [benchmark_sq hD₀.le (by norm_num : (0:ℝ)≤1)]
-    simp [weight]
+    simp
   let a := N^(-(1:ℝ)/2)
   have ha : 0<a := Real.rpow_pos_of_pos hn _
   have ha₂ : a^2=N⁻¹ := by

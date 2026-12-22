@@ -78,7 +78,7 @@ theorem alternatingPathSum_eq_finSum (ws : List ℝ) :
     rw [alternatingPathSum,ih]
     change _ = ∑ k : Fin (ws.length+1), (-1:ℝ)^k.val*(a::ws).get k
     rw [Fin.sum_univ_succ]
-    simp only [List.get_cons_zero,List.get_cons_succ,Fin.val_zero,pow_zero,one_mul,
+    simp only [List.get_cons_zero,Fin.val_zero,pow_zero,one_mul,
       Fin.val_succ,pow_succ,mul_neg_one,neg_mul,Finset.sum_neg_distrib,sub_eq_add_neg]
     rfl
 

@@ -36,7 +36,7 @@ theorem old_pin_density_combines_with_fresh_payment_at_old_pins
     _ = ∫⁻ x,fromLate x*f x ∂(Measure.map pin θ) := (lintegral_map hk hPin).symm
     _ ≤ ∫⁻ x,fromLate x*f x ∂(μO.withDensity u) := lintegral_mono' hOld le_rfl
     _ = ∫⁻ x,u x*(fromLate x*f x) ∂μO := lintegral_withDensity_eq_lintegral_mul μO hu hk
-    _ ≤ ∫⁻ x,w x*f x ∂μO := lintegral_mono (fun x=>by rw [←mul_assoc]; exact mul_le_mul_right' (hCombined x) _)
+    _ ≤ ∫⁻ x,w x*f x ∂μO := lintegral_mono (fun x=>by rw [←mul_assoc]; exact mul_le_mul_left (hCombined x) _)
     _ = ∫⁻ x,f x ∂(μO.withDensity w) := (lintegral_withDensity_eq_lintegral_mul μO hw hm).symm
     _ = _ := (Measure.prod_apply hAllowed).symm
 

@@ -35,7 +35,7 @@ theorem off_short_fresh_actual_root_kernel_tail
   let q := degreeGateModelQ h 1
   let v f := offShortFreshFixedForcing N d L a b G base shared h (a+b) f
   let D (u : ℝ) (e f : CutEdge G) :=
-    (exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e -
+    (exp ((-(S-u)) • P)) (Pi.single f 1) e -
       ∑ k∈range J, ((-(S-u))^k/(k.factorial:ℝ))*(P^k) (Pi.single f 1) e
   let V (e : CutEdge G) (u : ℝ) := ∑ f : CutEdge G, D u e f*((-u)^(a+b)*v f)
   let R := (2:ℝ)⁻¹^J*(9*Real.exp 4)*h^2
@@ -44,10 +44,11 @@ theorem off_short_fresh_actual_root_kernel_tail
   have hq : 0≤q := by unfold q degreeGateModelQ; positivity
   have hR : 0≤R := by unfold R; positivity
   have hClock : 2*S=Real.log (1+2*h) := by unfold S degreeGateNormHorizon; ring
+  let : NormedAlgebra ℚ (ResourceOp (CutEdge G)) := NormedAlgebra.restrictScalars ℚ ℝ _
   have hExp (e f : CutEdge G) :
-      Continuous (fun u : ℝ => (exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e) := by
-    have hc : Continuous (fun u : ℝ => exp ℝ ((-(S-u)) • P)) :=
-      (NormedSpace.exp_continuous (𝕂:=ℝ)).comp
+      Continuous (fun u : ℝ => (exp ((-(S-u)) • P)) (Pi.single f 1) e) := by
+    have hc : Continuous (fun u : ℝ => exp ((-(S-u)) • P)) :=
+      NormedSpace.exp_continuous.comp
         ((continuous_const.sub continuous_id).neg.smul continuous_const)
     exact (continuous_apply e).comp (hc.clm_apply (continuous_const (y:=Pi.single f 1)))
   have hRead (e : CutEdge G) :
@@ -55,13 +56,13 @@ theorem off_short_fresh_actual_root_kernel_tail
         offShortFreshFixedInfiniteRoot N d L a b G base shared h e =
         q*(∫ u in (0:ℝ)..S,V e u) := by
     let X (u : ℝ) := ∑ f : CutEdge G,
-      (exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e*((-u)^(a+b)*v f)
+      (exp ((-(S-u)) • P)) (Pi.single f 1) e*((-u)^(a+b)*v f)
     let Y (u : ℝ) := ∑ f : CutEdge G,
       (∑ k∈range J, (-(S-u))^k/(k.factorial:ℝ)*(P^k) (Pi.single f 1) e)*
         ((-u)^(a+b)*v f)
     have hX : Continuous X := by
       unfold X
-      exact continuous_finset_sum _ (fun f _ => (hExp e f).mul (by fun_prop))
+      exact continuous_finsetSum _ (fun f _ => (hExp e f).mul (by fun_prop))
     have hY : Continuous Y := by unfold Y; fun_prop
     have hV : V e = fun u=>X u-Y u := by
       funext u
@@ -77,7 +78,7 @@ theorem off_short_fresh_actual_root_kernel_tail
       unfold X v
       apply Finset.sum_congr rfl
       intro f _
-      apply congrArg (fun x : ℝ => (exp ℝ ((-(S-u)) • P)) (Pi.single f 1) e * x)
+      apply congrArg (fun x : ℝ => (exp ((-(S-u)) • P)) (Pi.single f 1) e * x)
       rw [Finset.sum_eq_single (a+b)]
       · intro m _ hm
         simp [offShortFreshFixedForcing,hm]
@@ -99,22 +100,22 @@ theorem off_short_fresh_actual_root_kernel_tail
       apply Finset.sum_congr rfl
       intro k _
       unfold Jf offFreshDividedPower v offShortFreshFixedForcing K
-      rw [if_pos rfl,show (-(S-u))^k=(-1:ℝ)^k*(S-u)^k by rw [←mul_pow,neg_one_mul],
+      rw [ite_eq_left rfl,show (-(S-u))^k=(-1:ℝ)^k*(S-u)^k by rw [←mul_pow,neg_one_mul],
         show (-u)^(a+b)=(-1:ℝ)^(a+b)*u^(a+b) by rw [←mul_pow,neg_one_mul] ]
       ring
     have hFin : offShortFreshActualRelaxedRoot N d L a b J G base shared h e =
         -(q*(∫ u in (0:ℝ)..S,Y u)) := by
       rw [off_short_actual_fresh_relaxed_root_kernel N d L a b J G base shared h hp e]
       have hEq : Y = fun u=>∑ f : CutEdge G,K f*∑ k∈range J,Jf f k u := funext hRowY
-      rw [hEq,intervalIntegral.integral_finset_sum]
+      rw [hEq,intervalIntegral.integral_finsetSum]
       · apply congrArg (fun x : ℝ => -(q*x))
         apply Finset.sum_congr rfl
         intro f _
-        rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_finset_sum (fun k _=>hInt f k)]
+        rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_finsetSum (fun k _=>hInt f k)]
       · intro f _
         apply Continuous.intervalIntegrable
         apply continuous_const.mul
-        apply continuous_finset_sum
+        apply continuous_finsetSum
         intro k _
         unfold Jf offFreshDividedPower
         fun_prop
@@ -122,7 +123,7 @@ theorem off_short_fresh_actual_root_kernel_tail
     ring
   have hCont (e : CutEdge G) : Continuous (V e) := by
     unfold V D
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro f _
     apply Continuous.mul
     · exact (hExp e f).sub (by fun_prop)
@@ -151,10 +152,10 @@ theorem off_short_fresh_actual_root_kernel_tail
         simpa only [Real.norm_eq_abs] using
           (intervalIntegral.norm_integral_le_integral_norm (f:=V e) hS)) hq
     _ = q*(∫ u in (0:ℝ)..S,∑ e : CutEdge G,|V e u|) := by
-      rw [intervalIntegral.integral_finset_sum (fun e _=>(hCont e).abs.intervalIntegrable _ _)]
+      rw [intervalIntegral.integral_finsetSum (fun e _=>(hCont e).abs.intervalIntegrable _ _)]
     _ ≤ q*(∫ _ in (0:ℝ)..S,R*(∑ f : CutEdge G,S^(a+b)*|v f|)) := by
       exact mul_le_mul_of_nonneg_left (intervalIntegral.integral_mono_on hS
-        ((continuous_finset_sum _ fun e _ => (hCont e).abs).intervalIntegrable _ _)
+        ((continuous_finsetSum _ fun e _ => (hCont e).abs).intervalIntegrable _ _)
         (continuous_const.intervalIntegrable _ _) hAt) hq
     _ = _ := by
       rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]

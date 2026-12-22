@@ -33,7 +33,7 @@ theorem off_fresh_physical_pairing_rate
     _ ≤ (√N*ζg)*(A*(N*d)*Q*p*(1+h*ζc))/(c*(N*d*h)) :=
       div_le_div_of_nonneg_left (by positivity) (by positivity) hT
     _ = (A/c)*(√N*Q*p)*(ζg/h+ζg*ζc) := by
-      field_simp [hc.ne',hN.ne',hd.ne',hh.ne']; ring
+      field_simp [hc.ne',hN.ne',hd.ne',hh.ne']
     _ ≤ (A/c)*(1:ℝ)*(ζg/h+ζg*ζc) := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left hRoot hA₀) hB
     _ ≤ (A/c)*((K/√h)/h+(K/√h)*(K/√h)) := by
@@ -43,7 +43,7 @@ theorem off_fresh_physical_pairing_rate
     _ = _ := by
       congr 1
       rw [show (K/√h)*(K/√h)=K^2/h by rw [←mul_div_mul_comm,←pow_two,←pow_two,hS']]
-      field_simp [hh.ne',hS.ne']; ring
+      field_simp [hh.ne',hS.ne']
 
 #print axioms off_fresh_physical_pairing_rate
 end

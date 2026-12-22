@@ -29,7 +29,7 @@ theorem effective_proxy_occupied_pair_is_actual_seed
     by_contra H
     apply hMask
     unfold effectivePhysicalLink
-    exact if_neg H
+    exact ite_eq_right H
   obtain ⟨T,hT⟩:=offer_exists_on_three u.val X Y hx.2.symm hy.2 hClose.1.symm
   have H : faceEdges T={x.val.val,y.val.val,edge X Y} := by
     rw [face_edges_three T u.val X Y hx.2.symm hy.2 hClose.1.symm hT]

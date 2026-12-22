@@ -43,7 +43,7 @@ theorem eventually_native_adjacent_genuine_transfer_paid :
   have hPoint (h : PrefixTrace H) :
       (if higherOffNativeKeep n h then nativeAdjacentGenuineTransferDebt n h else 0)≤R*D h := by
     by_cases hK : higherOffNativeKeep n h=true
-    · rw [if_pos hK]
+    · rw [ite_eq_left hK]
       obtain ⟨hTrace,hF⟩ := Bool.and_eq_true_iff.mp hK
       have hStep : nativeC4Strong n H (host G₀ h) := by
         have hh : traceGood (nativeC4Strong n) 0 G₀ h := of_decide_eq_true hTrace
@@ -56,7 +56,7 @@ theorem eventually_native_adjacent_genuine_transfer_paid :
         (fun w=>nativeAdjacentEffectiveByKey w h) (nativeAdjacentTruePassive (n:=n) (host G₀ h)) R
         (fun w=>native_adjacent_true_passive_row_bound hn _ hG hGeom ⟨hh.1,hh.2.1⟩
           w.a w.c w.property.2.2)
-    · rw [if_neg hK]
+    · rw [ite_eq_right hK]
       exact mul_nonneg hR (Finset.sum_nonneg (fun w _=>abs_nonneg _))
   change mean Q (fun h=>if higherOffNativeKeep n h then nativeAdjacentGenuineTransferDebt n h else 0)≤_
   calc

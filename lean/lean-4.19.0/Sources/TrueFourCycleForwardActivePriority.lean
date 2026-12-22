@@ -27,9 +27,9 @@ theorem activeTaggedDeleteTrace_split
     have hCase : (acceptLeft G.1 (mark z)≠acceptRight G.2 (mark z) ∧ q=z) ∨
         q∈activeTaggedDeleteTrace mark (commonDeleteStep G (mark z)) L := by
       by_cases h : acceptLeft G.1 (mark z)≠acceptRight G.2 (mark z)
-      · rw [activeTaggedDeleteTrace,if_pos h,List.mem_cons] at hq
+      · rw [activeTaggedDeleteTrace,ite_eq_left h,List.mem_cons] at hq
         exact hq.elim (fun hq => Or.inl ⟨h,hq⟩) Or.inr
-      · exact Or.inr (by simpa only [activeTaggedDeleteTrace,if_neg h] using hq)
+      · exact Or.inr (by simpa only [activeTaggedDeleteTrace,ite_eq_right h] using hq)
     rcases hCase with ⟨h,rfl⟩|hTail
     · exact ⟨[],L,rfl,h⟩
     · obtain ⟨P,Q,hSplit,hh⟩ := ih _ hTail
@@ -40,7 +40,7 @@ theorem true_twoClockOrder_strict {d : ℕ} (i : Fin d) (x : RawTwoTape d)
     (twoClockOrder i x).Pairwise (fun p q => x p<x q) := by
   have hle : (twoClockOrder i x).Pairwise (fun p q => x p≤x q) := by
     simpa only [twoClockOrder,decide_eq_true_eq] using
-      (List.sorted_mergeSort (le := fun p q => decide (x p ≤ x q))
+      (List.pairwise_mergeSort (le := fun p q => decide (x p ≤ x q))
         (fun a b c hab hbc => decide_eq_true (le_trans (of_decide_eq_true hab) (of_decide_eq_true hbc)))
         (fun a b => by simp [le_total]) (twoClockRoster i))
   have hn := (List.mergeSort_perm (twoClockRoster i) (fun u v => decide (x u≤x v))).symm.nodup

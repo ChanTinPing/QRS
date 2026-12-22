@@ -145,7 +145,7 @@ theorem longInjective_trunk_true_support_join {G : Graph} {T : Finset Offer}
     rw [off_faceVerts_eq_endpoints_third t.val f.val (mem_faceEdges.mp
       ((mem_physicalFace G T hw t f).mp ht))]
     ext v
-    simp [longInjectiveEdgeEnds,x,or_assoc]
+    simp [longInjectiveEdgeEnds,x]
   rw [longInjective_trunk_births_backward hw R f e hRev,hB.1]
   change E∪(longInjectiveTrunkBirths D++[x]).toFinset=F∪S
   rw [List.toFinset_append,←Finset.union_assoc,hA.1]

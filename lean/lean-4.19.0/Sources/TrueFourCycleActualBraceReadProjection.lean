@@ -17,11 +17,11 @@ private theorem full_pivot_raw_exact {O : Type*} {d : ℕ} (kind : O → Fin d)
     (i : Fin d) (x : RawTwoTape d) (o : O) :
     x (kind o,pivotSlot kind i o) = hybrid (pointSwap i x) d (kind o) := by
   unfold hybrid
-  rw [if_pos (kind o).isLt,pointSwap_apply]
+  rw [ite_eq_left (kind o).isLt,pointSwap_apply]
   unfold pivotSlot
   by_cases h : kind o = i
-  · simp only [h,if_true,pointSwapIndex,Equiv.swap_apply_left]
-  · rw [if_neg h,pointSwapIndex,Equiv.swap_apply_of_ne_of_ne]
+  · simp only [h,ite_true,pointSwapIndex,Equiv.swap_apply_left]
+  · rw [ite_eq_right h,pointSwapIndex,Equiv.swap_apply_of_ne_of_ne]
     · intro he; exact h (congrArg Prod.fst he)
     · intro he; exact h (congrArg Prod.fst he)
 
@@ -38,7 +38,7 @@ theorem compiled_active_passive_physical_read_projection {O : Type*} {d : ℕ}
   unfold compiledActivePassiveBits
   simp only [run_bind,logicalBoolPlane,run_relabelProgram,List.map_append,List.map_map,rawKey,
     Function.comp_def,Program.run,List.append_nil,h0,full_pivot_raw_exact,hybridSlot,hybrid,
-    List.map_id_fun,List.append_assoc]
+    List.append_assoc]
   simp
 
 private theorem queryClock_kind_eq {O C : Type*} {g : Graph} {os : List Offer}

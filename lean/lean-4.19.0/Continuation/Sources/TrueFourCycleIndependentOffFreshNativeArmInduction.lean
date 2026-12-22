@@ -50,7 +50,7 @@ theorem off_fresh_native_arm_signed_sound
     rw [off_fresh_native_single_arm_relay T d e p C s t l r ht hPair hDistinct m]
     simp only [List.length_cons,List.prod_cons,pow_succ]
     by_cases h : 0<C ([],t) ∧ C ([],t)≤s
-    · simp only [if_pos h,ih]
+    · simp only [ite_eq_left h,ih]
       ring
     · simp [h]
 

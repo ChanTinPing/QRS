@@ -46,7 +46,7 @@ theorem preplanted_clean_caller_core_or_outside
       by_cases he : U=∅
       · simp [he,within]
       · exact (Finset.card_filter_le _ _).trans
-          (Nat.le_mul_of_pos_right _ (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr he)))
+          (Nat.le_mul_of_pos_right _ (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp he)))
     have hBound := L.repairMarks_card offers L.seed.card hS
     rwa [hEx,Finset.card_empty,mul_zero,Nat.le_zero] at hBound
   have hCore : core=∅ := by simp [core,ResourceForest.retain,hMark]

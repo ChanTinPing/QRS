@@ -139,7 +139,7 @@ theorem longInjective_path_yields_actual_clean_port
   have hClose' : faceVerts τ={u,longInjectiveArmEnd y bs,longInjectiveArmEnd x as} := by
     rw [hClose]
     ext v
-    simp [or_comm,or_left_comm,or_assoc]
+    simp [or_comm]
   have hSwap : longInjectiveProtectedArms old bs as :=
     ⟨hOld.2.1,hOld.1,hOld.2.2.2.1,hOld.2.2.1,hOld.2.2.2.2.symm⟩
   have hRight := longInjective_local_seam_absent_on_arm u y x bs as B τ old

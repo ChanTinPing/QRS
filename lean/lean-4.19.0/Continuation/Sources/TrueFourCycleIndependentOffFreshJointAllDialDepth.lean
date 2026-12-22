@@ -26,7 +26,7 @@ theorem off_fresh_joint_uniform_all_dials
     let S := degreeGateNormHorizon h
     let η := degreeGateCavityError h S r δ B P
     let ρ := 8*S/h
-    (∀ w∈Icc 0 S,‖exp ℝ ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
+    (∀ w∈Icc 0 S,‖exp ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
     (∀ e,((C.offers e).card:ℝ)/h≤B) →
     (∀ e,|1-((C.offers e).card:ℝ)/h|≤δ) →
     ∃ N,∀ j≥N,∀ (τ : CutFace T) (a : ℝ≥0∞) [Fact (a≤1)],
@@ -47,12 +47,12 @@ theorem off_fresh_joint_uniform_all_dials
     letI : Fact (i.2.1≤1) := ⟨i.2.2⟩
     exact C.degreeGateDepthMap i.1 i.2.1 j
   have hL (i : I) : ∃ M,Tendsto (F i) atTop (𝓝 M) := by
-    letI : Fact (i.2.1≤1) := ⟨i.2.2⟩
+    let : Fact (i.2.1≤1) := ⟨i.2.2⟩
     exact degree_gate_depth_map_limit C i.1 i.2.1 hB₀ hCard
   choose M hM using hL
   let b (j : ℕ) := (2*B₀)^j/(Nat.factorial (j+1):ℝ)
   have hStep (i : I) (j : ℕ) : dist (F i j) (F i (j+1))≤b j := by
-    letI : Fact (i.2.1≤1) := ⟨i.2.2⟩
+    let : Fact (i.2.1≤1) := ⟨i.2.2⟩
     exact degree_gate_depth_map_dist C i.1 i.2.1 hB₀ hCard j
   let θ := ε*Real.exp (-S)/(B₀+1)
   have hθ : 0<θ := div_pos (mul_pos hε (Real.exp_pos _)) (by positivity)
@@ -66,7 +66,7 @@ theorem off_fresh_joint_uniform_all_dials
     (fun j=>by dsimp [b]; positivity) (summable_depthBound hB₀) hStep hM θ hθ
   refine ⟨N,?_⟩
   intro j hj τ a ha
-  letI : Fact (a≤1) := ha
+  let : Fact (a≤1) := ha
   let i : I := ⟨τ,⟨a,ha.out⟩⟩
   have hConv : Tendsto (C.degreeGateDepthMap τ a) atTop (𝓝 (M i)) := hM i
   have hNear : dist (C.degreeGateDepthMap τ a j) (M i)≤θ := hN j hj i

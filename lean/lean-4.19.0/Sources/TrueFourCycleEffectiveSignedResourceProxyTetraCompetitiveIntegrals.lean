@@ -35,9 +35,10 @@ theorem effective_proxy_tetra_competitor_upper {D u : ℝ} (hD : 0<D) (hu : 0≤
         have hX : Icc (0:ℝ) x⊆Icc 0 t := fun _ hy=>⟨hy.1,hy.2.trans hx.2⟩
         have hn : 0≤∫ y in (0:ℝ)..x,R y*Qc y :=
           intervalIntegral.integral_nonneg hx.1 (fun y hy=>mul_nonneg (hR y (hX hy)).1 (hQ y (hX hy)).1)
-        have H := intervalIntegral.integral_mono_on (μ:=volume) hx.1 ((hRc.mul hQc).intervalIntegrable 0 x)
-          ((continuous_const.mul hQe).intervalIntegrable 0 x)
-          (fun y (hy : y∈Icc 0 x)=>(mul_le_of_le_one_left (hQ y (hX hy)).1 (hR y (hX hy)).2).trans (hQ y (hX hy)).2)
+        have H : (∫ y in (0:ℝ)..x, R y * Qc y) ≤ ∫ y in (0:ℝ)..x, 2 * Q y :=
+          intervalIntegral.integral_mono_on hx.1 ((hRc.mul hQc).intervalIntegrable 0 x)
+            ((continuous_const.mul hQe).intervalIntegrable 0 x)
+            (fun y hy => (mul_le_of_le_one_left (hQ y (hX hy)).1 (hR y (hX hy)).2).trans (hQ y (hX hy)).2)
         rw [intervalIntegral.integral_const_mul] at H
         exact (mul_le_mul (hM x hx).2 H hn (by positivity)).trans_eq (by ring)
     _ = _ := by

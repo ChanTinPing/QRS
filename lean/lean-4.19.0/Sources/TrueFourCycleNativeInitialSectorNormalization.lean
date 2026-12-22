@@ -31,7 +31,7 @@ theorem paid_route_chart_loss_card {J K : Type*} [Fintype J] [Fintype K]
     · intro hz
       obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hz
       have h : ¬(match order i with | .inl j=>j∈S | .inr k=>k∈T) := by
-        simpa [A,paidRouteChartTimes] using hi
+        simpa [A,paidRouteChartTimes] using! hi
       cases hi' : order i with
       | inl j => simpa [B,hi'] using h
       | inr k => simpa [B,hi'] using h

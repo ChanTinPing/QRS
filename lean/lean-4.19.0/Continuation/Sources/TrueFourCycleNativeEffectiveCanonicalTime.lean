@@ -49,15 +49,15 @@ theorem measurable_scoreAt
     Measurable (fun x=>y.effectiveScoreAt (t x)) := by
   unfold effectiveScoreAt
   by_cases hL : q<4*L
-  · simp only [if_pos hL,measurable_const]
-  · simp only [if_neg hL]
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  · simp only [ite_eq_left hL,measurable_const]
+  · simp only [ite_eq_right hL]
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
     let ν (i : EffectivePathLifeKey L) := nativeEffectivePortLifeLaw (os:=os) (B:=B)
       ban (q/2-1) (nativePathPort y.spoke y.rim i)
     let ρ := nativeEffectivePortLifeLaw (os:=os) (B:=B) ban (q/2-1) y.e₂
-    letI : ∀ i,IsProbabilityMeasure (ν i) :=
+    let : ∀ i,IsProbabilityMeasure (ν i) :=
       fun i=>native_effective_port_life_probability _ _ _
-    letI : IsProbabilityMeasure ρ := native_effective_port_life_probability _ _ _
+    let : IsProbabilityMeasure ρ := native_effective_port_life_probability _ _ _
     exact effective_passive_cone_measurable_horizons (fun _=>clockMeasure) ν ρ
       (fun x=>t x 0) (fun x=>t x 1) (fun x=>t x 2) (ht 0) (ht 1) (ht 2)
 
@@ -89,7 +89,7 @@ theorem eventually_native_canonical_effective_cone_time_measurable :
       obtain ⟨y,hy,ht⟩ := hO T L v xs (nativeConeCanonicalHorizons roots t v xs) h hL hv hHost hT hI
       unfold nativeConeCanonicalEffectiveCell
       dsimp only
-      rw [if_pos hGood,hy]
+      rw [ite_eq_left hGood,hy]
       change NativeConeCfg.effectiveScoreAt y y.t=NativeConeCfg.effectiveScoreAt y₀ _
       rw [ht]
       exact NativeConeCfg.scoreAt_eq_of_same_ports y y₀ _
@@ -99,7 +99,7 @@ theorem eventually_native_canonical_effective_cone_time_measurable :
   · have hZero (t : Fin 3→ℝ) : nativeConeCanonicalEffectiveCell n T v xs roots t h=0 := by
       unfold nativeConeCanonicalEffectiveCell
       dsimp only
-      rw [if_neg hGood]
+      rw [ite_eq_right hGood]
     simp_rw [hZero]
     exact measurable_const
 

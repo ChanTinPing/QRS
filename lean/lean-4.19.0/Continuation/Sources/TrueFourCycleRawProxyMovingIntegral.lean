@@ -1,7 +1,9 @@
 module
 
 -- Unverified source: exact changing-limit integrals as a continuous fixed-domain field.
-public import Mathlib
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.FunProp
 @[expose] public section
 
 /-! The two-horizon raw error need not be defined by its ordered formula

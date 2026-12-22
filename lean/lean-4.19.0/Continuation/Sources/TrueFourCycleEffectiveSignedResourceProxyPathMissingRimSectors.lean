@@ -9,7 +9,7 @@ open Finset Set MeasureTheory
 open scoped Classical BigOperators
 noncomputable section
 
-private theorem rim_sector_split {L : ℕ} (k : Fin (L+1)) : k.val + (L-k.val) = L :=
+theorem rim_sector_split {L : ℕ} (k : Fin (L+1)) : k.val + (L-k.val) = L :=
   Nat.add_sub_of_le (Nat.le_of_lt_succ k.isLt)
 
 /-- Missing-link zeros hold sector by sector, before any signed grouping or

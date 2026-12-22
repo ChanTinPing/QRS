@@ -83,7 +83,7 @@ theorem siblingClosedCore_parent {m : ℕ} (L : BirthLog m) (M : Finset Edge)
       (L.resourceParent_birth i c).trans ((L.resourceParent_birth i b).symm.trans hp)
     have hParent := L.asResourceForest.retain_closed M _ hc p hSame
     exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ hParent))
-  · have hn : L.resourceParent e = none := dif_neg hBorn
+  · have hn : L.resourceParent e = none := dite_eq_right hBorn
     rw [hn] at hp
     contradiction
 

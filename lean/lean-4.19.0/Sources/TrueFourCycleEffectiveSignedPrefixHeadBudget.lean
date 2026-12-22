@@ -36,7 +36,7 @@ theorem effective_arm_head_joint_continuous
     Continuous (fun z : ℝ×ℝ=>effectiveArmHead F right k z.1 z.2) := by
   unfold effectiveArmHead
   simp_rw [effective_ordered_evolution_at_start]
-  exact effective_operator_matrix_continuous.comp (continuous_finset_sum _ (fun l _=>
+  exact effective_operator_matrix_continuous.comp (continuous_finsetSum _ (fun l _=>
     effective_ordered_dyson_joint_continuous right F _ hF continuous_const l))
 
 theorem effective_arm_total_joint_continuous

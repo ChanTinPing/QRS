@@ -31,7 +31,7 @@ theorem adjacent_real_spoke_restricted_landing_row {n : ℕ}
   let r : Fin 3↪Fin n := ⟨![v,l u,l x],by
     intro i j h
     fin_cases i <;> fin_cases j <;>
-      simp_all [hNo u,hNo x,hOld,Ne.symm (hNo u),Ne.symm (hNo x),Ne.symm hOld]⟩
+      simp_all [hNo u,hNo x,Ne.symm (hNo u),Ne.symm (hNo x),Ne.symm hOld]⟩
   let F : Finset V := Finset.univ.filter
     (fun y=>edge (l x).val (l y).val∈G ∧ edge (l u).val (l y).val∈G)
   have hSub : F.map l⊆tripleNeighbourFinset G r := by
@@ -78,8 +78,8 @@ theorem adjacent_real_induced_chord_word_charge {n : ℕ}
   refine le_of_eq_of_le ?_ (adjacent_real_spoke_restricted_landing_row G hG v l hS M hP he hSupport J hTriple x u hux)
   refine Finset.sum_congr rfl fun y _=>?_
   by_cases hx : edge (l x).val (l y).val∈G
-  · rw [if_pos hx,if_pos hx]
-  · rw [if_neg hx,if_neg hx]
+  · rw [ite_eq_left hx,ite_eq_left hx]
+  · rw [ite_eq_right hx,ite_eq_right hx]
 
 #print axioms adjacent_real_induced_chord_word_charge
 end

@@ -44,7 +44,7 @@ theorem off_fresh_deep_actual_host_calibration {v : ℝ} (hv : 0<v) :
     (by norm_num [offDeepA,offDeepEta]) offDeepJ (by norm_num [offDeepJ]) (by norm_num [offDeepEta,offDeepJ]),
     eventually_ge_atTop (12:ℕ)] with N hSG hN
   intro i G hg h S δ P T hw X ζ ε hX hSX hPX hδ1 hδζ hhζ hε hSmall τ a ha
-  letI : Fact (a≤1) := ha
+  let : Fact (a≤1) := ha
   have hG := hg.1.2
   have hL := hg.1.1
   have hW := hg.2
@@ -67,7 +67,7 @@ theorem off_fresh_deep_actual_host_calibration {v : ℝ} (hv : 0<v) :
   have hCount (r : CutEdge G) : (((physicalCatalog G T hw).offers r).card:ℝ)/h≤2 := by
     have hR : -δ ≤ 1 - (((physicalCatalog G T hw).offers r).card:ℝ)/h := (abs_le.mp (hRows r)).1
     linarith only [hR,hδ1]
-  have hSem : ∀ t∈Icc 0 S,‖exp ℝ ((-t) • physicalTransition G T hw h)‖≤P := by
+  have hSem : ∀ t∈Icc 0 S,‖exp ((-t) • physicalTransition G T hw h)‖≤P := by
     intro t ht
     obtain ⟨e,he⟩ := (portableBFL_state_live hN hM hη₀ hη₁ hMcut hG).2.2.1
     let w : CutEdge G := ⟨e,he⟩

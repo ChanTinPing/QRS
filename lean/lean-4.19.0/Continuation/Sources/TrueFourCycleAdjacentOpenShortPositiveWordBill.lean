@@ -24,15 +24,15 @@ theorem adjacent_open_positive_probe_bill_exact {L : ℕ}
       (if k.val+l.val=L+1 then J k.val l.val else 0) := by
     by_cases h : k.val+l.val=L
     · have h' : k.val+l.val≠L+1 := by omega
-      rw [if_pos (Or.inl h), if_pos h, if_neg h', add_zero]
-    · simp only [h,false_or,if_false,zero_add]
+      rw [ite_eq_left (Or.inl h), ite_eq_left h, ite_eq_right h', add_zero]
+    · simp only [h,false_or,ite_false,zero_add]
   have hSpoke (k : Fin (L+1)) :
       (∑ l : Fin (L+1),if k.val+l.val=L then J k.val l.val else 0)=J k.val (L-k.val) := by
     let l : Fin (L+1) := ⟨L-k.val,by omega⟩
     rw [sum_eq_single l]
-    · rw [if_pos (by dsimp only [l];have := k.isLt;omega)]
+    · rw [ite_eq_left (by dsimp only [l];have := k.isLt;omega)]
     · intro j _ h
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hj
       apply h
       apply Fin.ext
@@ -49,10 +49,10 @@ theorem adjacent_open_positive_probe_bill_exact {L : ℕ}
       rw [Fin.val_succ,Fin.val_succ,Fin.val_rev]
       omega
     rw [sum_eq_single l]
-    · rw [if_pos hl]
+    · rw [ite_eq_left hl]
       rfl
     · intro j _ h
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hj
       apply h
       apply Fin.ext
@@ -62,7 +62,7 @@ theorem adjacent_open_positive_probe_bill_exact {L : ℕ}
       if k.val+l.val=L+1 then J k.val l.val else 0)=∑ k : Fin L,J (k.val+1) (k.rev.val+1) := by
     rw [Fin.sum_univ_succ]
     have h0 (l : Fin (L+1)) : ¬(0:Fin (L+1)).val+l.val=L+1 := by have := l.isLt; simp only [Fin.val_zero,zero_add];omega
-    simp only [h0,if_false,sum_const_zero,zero_add]
+    simp only [h0,ite_false,sum_const_zero,zero_add]
     exact sum_congr rfl (fun k _=>hFace k)
   let R := effectiveProxyIndepOverlapBill μ ν t s
   have hL : adjacentOpenPositiveProbeMass ν t s =

@@ -98,7 +98,7 @@ theorem open_wedge_named_against_actual_accepted_prefix
   let slice (j : J) := openWedgeNamedPrefixSheetEvent g good v vs hv seed seen fake virtualHost os ban κ cfg j.val
   have hF : ∀ h, IsFiniteMeasure (clock h) := fun h=>by
     unfold clock PriorityClockLaw.clockMeasure
-    letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+    let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
     infer_instance
   have hCover (h : PrefixTrace steps) (_ : h∈Q.outcomes) (u : I h) :
       event h u⊆⋃ j : J,slice j h u := by
@@ -126,9 +126,9 @@ theorem open_wedge_named_against_actual_accepted_prefix
             (by simpa only [decide_eq_true_eq] using hGood)
         change x∈(if decodedOpenWedgeChartPrefixGate (host g) (fun h=>decide (traceGood good 0 g h))
             seed seen fake code h=true then _ else _)
-        rw [if_pos hG,hd]
+        rw [ite_eq_left hG,hd]
         exact hEvent
-    next _ => exact (Set.not_mem_empty _ hx).elim
+    next _ => exact (Set.notMem_empty _ hx).elim
   have hUse := @accepted_prefix_marked_mass_le_finite_deck_sum (PrefixTrace steps) J _
     I X (fun _=>inferInstanceAs (Fintype (Fin L)))
     (fun h=>inferInstanceAs (MeasurableSpace (ScopeKeys (virtualHost h) (os h) B (ban h) Bool→ℝ)))

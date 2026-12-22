@@ -33,7 +33,7 @@ theorem declared_effective_brace_sum_is_native_covariance [Fintype Root]
   let raw := rawMarkerOf (g:=g) (os:=os) (B:=B) ban
   let num := groupedClockOrdinal raw phys localOrd
   let F (j : Fin 3) := routedBraceScore ban num q (r j) (t j)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   have hM (j : Fin 3) : Measurable (F j) := measurable_routedBraceScore ban num q (r j) (t j)
   have hBound (j : Fin 3) (x : Fin d→ℝ) : |F j x|≤1 := by
     unfold F routedBraceScore
@@ -60,14 +60,16 @@ theorem declared_effective_brace_sum_is_native_covariance [Fintype Root]
     exact integral_congr_ae (Filter.Eventually.of_forall (hRead i))
   have hPair : rootMean clockMeasure (fun x=>F 1 x*F 2 x)=∫ x,f 1 x*f 2 x ∂P := by
     unfold rootMean
-    rw [←hOrd₁.map_eq,integral_map hOrd₁.aemeasurable ((hM 1).mul (hM 2)).aestronglyMeasurable]
+    rw [←hOrd₁.map_eq,integral_map hOrd₁.aemeasurable
+      (f := fun x => F 1 x * F 2 x) ((hM 1).mul (hM 2)).aestronglyMeasurable]
     apply integral_congr_ae
     filter_upwards with x
     rw [hRead 1,hRead 2]
   have hTriple : rootMean clockMeasure (fun x=>F 0 x*(F 1 x*F 2 x))=
       ∫ x,f 0 x*(f 1 x*f 2 x) ∂P := by
     unfold rootMean
-    rw [←hOrd₁.map_eq,integral_map hOrd₁.aemeasurable ((hM 0).mul ((hM 1).mul (hM 2))).aestronglyMeasurable]
+    rw [←hOrd₁.map_eq,integral_map hOrd₁.aemeasurable
+      (f := fun x => F 0 x * (F 1 x * F 2 x)) ((hM 0).mul ((hM 1).mul (hM 2))).aestronglyMeasurable]
     apply integral_congr_ae
     filter_upwards with x
     rw [hRead 0,hRead 1,hRead 2]

@@ -35,13 +35,13 @@ theorem off_fresh_face_exact (a x y : ℕ) (hax : a≠x) (hay : a≠y) (hxy : x�
     have hxy' : x≠y := hxy
     have hyx' : y≠x := Ne.symm hxy
     by_cases hAX : a≤x <;> by_cases hAY : a≤y <;> by_cases hXY : x≤y
-    all_goals first | omega | skip
-    all_goals
-      simp [Offer.edges,degreeGateThird,canonicalEdge,hax',hxa',hay',hya',hxy',hyx',
-        min_def,max_def,hAX,hAY,hXY]
-    all_goals
-      ext e
-      simp [or_comm,or_left_comm,or_assoc]
+    all_goals first
+    | omega
+    | simp [Offer.edges, degreeGateThird, canonicalEdge, hax', hxa', hay', hya', hxy', hyx',
+        min_def, max_def, hAX, hAY, hXY]
+  all_goals
+    ext e
+    simp [or_comm, or_left_comm, or_assoc]
 
 theorem off_fresh_face_in_live_roster (G : Graph) (T : Finset Offer)
     (complete : ∀ τ, Eligible G τ → τ∈T) (a x y : ℕ)

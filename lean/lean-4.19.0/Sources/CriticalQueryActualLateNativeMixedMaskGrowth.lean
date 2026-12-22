@@ -20,10 +20,10 @@ theorem native_mixed_mask_exponent_tends_at_growth
     Tendsto (fun n=>nativeMixedMaskExponent (univ : Finset (Fin (r n))) (M n) (q n)) atTop (𝓝 0) := by
   let g (n : ℕ) := 24*C^5*(n:ℝ)^(β+2*α-5/2)+4*C^4*(n:ℝ)^(β+α-2)
   have h5 : Tendsto (fun n : ℕ=>(n:ℝ)^(β+2*α-5/2)) atTop (𝓝 0) := by
-    simpa only [show -(5/2-(β+2*α))=β+2*α-5/2 by ring] using
+    simpa only [show -(5/2-(β+2*α))=β+2*α-5/2 by ring] using!
       ((tendsto_rpow_neg_atTop (sub_pos.mpr h₅)).comp tendsto_natCast_atTop_atTop)
   have h4 : Tendsto (fun n : ℕ=>(n:ℝ)^(β+α-2)) atTop (𝓝 0) := by
-    simpa only [show -(2-(β+α))=β+α-2 by ring] using
+    simpa only [show -(2-(β+α))=β+α-2 by ring] using!
       ((tendsto_rpow_neg_atTop (sub_pos.mpr h₄)).comp tendsto_natCast_atTop_atTop)
   have hg : Tendsto g atTop (𝓝 0) := by
     simpa only [g,mul_zero,add_zero] using (h5.const_mul (24*C^5)).add (h4.const_mul (4*C^4))

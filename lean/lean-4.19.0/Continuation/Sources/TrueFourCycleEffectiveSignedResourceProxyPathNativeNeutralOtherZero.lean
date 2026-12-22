@@ -33,7 +33,7 @@ theorem effective_proxy_native_neutral_other_zero
     | none =>
       unfold nativeConeCanonicalEffectiveCell
       dsimp only
-      rw [if_pos ⟨hGood,hT,hValid⟩]
+      rw [ite_eq_left ⟨hGood,hT,hValid⟩]
       rw [hc]
     | some y =>
       have hy : y.t=t := by
@@ -47,7 +47,7 @@ theorem effective_proxy_native_neutral_other_zero
           · cases hc
         · cases hc
       rw [effective_proxy_native_neutral_cell_exact n T v xs roots s h
-        hGood hT hValid hLang y hc hy,if_neg hSide]
+        hGood hT hValid hLang y hc hy,ite_eq_right hSide]
   · exact effective_proxy_native_cone_effective_depth_zero n T v xs roots ![s,s,0] h (by omega)
 
 #print axioms effective_proxy_native_neutral_other_zero

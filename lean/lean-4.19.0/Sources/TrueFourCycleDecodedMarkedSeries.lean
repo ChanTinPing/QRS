@@ -44,7 +44,7 @@ theorem decodeMixedStamp_of {n b j c J : ℕ} (seed : Finset Edge) (seen : Finse
   rw [hPi]
   change (if h : D.shape.shapeBan.card = b then
     some (⟨D.shape,D.extras,D.marks,D.pivot,h⟩ : DecodedMixedStamp b) else none) = some D
-  rw [dif_pos D.count]
+  rw [dite_eq_left D.count]
 
 def stampedMixedEvent {n b j c J W : ℕ} {g : Graph} {os : List Offer}
     (seed : Finset Edge) (seen : Finset ℕ) (B D : ℕ)
@@ -115,15 +115,15 @@ theorem decoded_absolute_marked_clock_series
       rw [hD]
       change (if hi : ∃ i, target i = S.pivot then some (Classical.choose hi) else none) = some i
       have he : ∃ i, target i = S.pivot := ⟨i,hi.symm⟩
-      rw [dif_pos he]
+      rw [dite_eq_left he]
       rw [target.injective ((Classical.choose_spec he).trans hi)]
     have hG : gate q h = true := by
       unfold gate
       rw [hD]
-      simp only [q,hCard,if_pos,hg,hSub,decide_true,Bool.and_self]
+      simp only [q,hCard,ite_eq_left,hg,hSub,decide_true,Bool.and_self]
     have he : gate q h = true ∧ (clock h (event q h)).toReal ≤ cost q := ⟨hG,hb⟩
     refine ⟨q,hm,?_⟩
-    rw [show packet q h = event q h from if_pos he]
+    rw [show packet q h = event q h from ite_eq_left he]
     exact hxE
   have hSup (q : C) (h : H) (x : X h) (hx : x ∈ packet q h) : gate q h = true := by
     by_cases hh : gate q h = true ∧ (clock h (event q h)).toReal ≤ cost q
@@ -132,9 +132,9 @@ theorem decoded_absolute_marked_clock_series
   have hBound (q : C) (h : H) (_ : h ∈ prefixes.outcomes) (_ : gate q h = true) :
       (clock h (packet q h)).toReal ≤ cost q := by
     by_cases hh : gate q h = true ∧ (clock h (event q h)).toReal ≤ cost q
-    · rw [show packet q h = event q h from if_pos hh]
+    · rw [show packet q h = event q h from ite_eq_left hh]
       exact hh.2
-    · rw [show packet q h = ∅ from if_neg hh,measure_empty,ENNReal.toReal_zero]
+    · rw [show packet q h = ∅ from ite_eq_right hh,measure_empty,ENNReal.toReal_zero]
       dsimp [cost]
       positivity
   have hS (q : C) : prob prefixes (gate q) ≤ π*p^(seed.card+j+2*q.1.val) := by

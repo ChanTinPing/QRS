@@ -78,8 +78,9 @@ theorem canonical_preplanted_stopped_native_pair_evidence
   have hN : (mixedJobTrace P k J).Nodup := by
     have hh := timed_canonical_book_nodup J.get k J.cutoff [J.root] (by simp)
       (by intro c hc; simpa only [List.mem_singleton.mp hc] using hDepth J hJ)
+    change (timed J.get catalog nextCall k J.root J.cutoff).1.Nodup
     cases hbit : (timed J.get catalog nextCall k J.root J.cutoff).2 <;>
-      simpa only [timedBook,hbit,if_true,if_false,List.append_nil,mixedJobTrace,P] using hh
+      simp [timedBook, hbit] at hh <;> exact hh
   obtain ⟨hPass,before,gap,hBefore⟩ := actual_stopped_source_assay_at_split P k J hRaw hN hPos
   let early := mixedTrace P k pre ++ before
   have hEq : xs = early ++ ((timed J.get P.catalog P.next k c (J.get o)).1 ++
@@ -125,15 +126,16 @@ theorem canonical_preplanted_stopped_native_pair_evidence
     rfl
   refine ⟨J,hJ,⟨pre,post,hJs,hTag⟩,c,hP ▸ hParent,hPass,?_,ev,?_,?_,rfl,hB,rfl,?_⟩
   · have hh := repair_assay_does_not_invoke_retained_types P L M ty hTy hFwd.2.2
-    simpa only [← hGet,ho] using hh
+    rw [← hGet, ho] at hh
+    exact hh
   · rw [hB]
     rw [hEq]
     change block <+ early ++ (block ++ (gap ++ Action.invoke c o :: v))
     exact ((List.prefix_append _ _).sublist).trans ((List.suffix_append _ _).sublist)
   · rw [hB]
     rw [hBlock]
-    simpa only [List.append_assoc] using (((List.prefix_append block (gap ++ Action.invoke c o :: old₁)).sublist).trans
-      ((List.suffix_append before (block ++ (gap ++ Action.invoke c o :: old₁))).sublist))
+    exact ((List.prefix_append block (gap ++ Action.invoke c o :: old₁)).sublist).trans
+      ((List.suffix_append before (block ++ (gap ++ Action.invoke c o :: old₁))).sublist)
 
 
   · intro z a hRead

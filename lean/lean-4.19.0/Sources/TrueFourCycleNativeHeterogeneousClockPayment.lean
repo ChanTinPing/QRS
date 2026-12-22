@@ -28,7 +28,7 @@ abbrev PrivateTapeForBan (g : Graph) (os : List Offer) (B : ℕ) (ban : Finset O
 
 local instance privateTapeForBan_probability (ban : Finset Offer) :
     IsProbabilityMeasure (PriorityClockLaw.clockMeasure clockMeasure : Measure (PrivateTapeForBan g os B ban)) := by
-  letI := clockMeasure_isProbability
+  let := clockMeasure_isProbability
   unfold PriorityClockLaw.clockMeasure
   infer_instance
 
@@ -92,14 +92,14 @@ theorem fixed_code_heterogeneous_old_and_fresh_clock_payment
   apply fixed_ordered_prefix_suffix_with_skips ν ρ old fresh hDis D hD hE L
     (freshPairedPrivateSection fresh lateBan k₁ b) (β₀^old.card) (β₁^fresh.card) hOrder hBox hCover
   · intro x hX hU
-    refine (hOldSection x hX hU).trans ((Finset.prod_le_prod' (fun j _=>hOldCal j _ (hU j.val))).trans_eq ?_)
+    refine (hOldSection x hX hU).trans ((Finset.prod_le_prod (fun j _=>hOldCal j _ (hU j.val))).trans_eq ?_)
     rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_coe]
     congr 1
     exact (Finset.prod_subtype old (fun _=>Iff.rfl) (fun j : Fin m=>weightENN D (x j))).symm
   · intro x _ hU
     rw [show ρ (freshPairedPrivateSection fresh lateBan k₁ b x)=_ from
       fresh_paired_private_section_exact fresh lateBan k₁ b x]
-    refine (Finset.prod_le_prod' (fun j _=>hLateCal j _ (hU j.val))).trans_eq ?_
+    refine (Finset.prod_le_prod (fun j _=>hLateCal j _ (hU j.val))).trans_eq ?_
     rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_coe]
     congr 1
     exact (Finset.prod_subtype fresh (fun _=>Iff.rfl) (fun j : Fin m=>weightENN D (x j))).symm

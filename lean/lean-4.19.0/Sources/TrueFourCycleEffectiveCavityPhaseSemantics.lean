@@ -22,7 +22,7 @@ theorem effective_degree_cavity_native_all_phases {E T : Type} [DecidableEq T] [
     Tendsto (fun n=>((C.privateTapeLaw n e none)
       {d | C.tapeSurvives n e none t d}).toReal) atTop
         (𝓝 ((C.degreeGateNativeTapeJet τ M e t).v 0)) := by
-  letI : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by norm_num⟩
+  let : Fact (ENNReal.ofReal (0:ℝ)≤1) := ⟨by norm_num⟩
   obtain ⟨K,hK⟩ := degree_gate_depth_map_limit C τ (ENNReal.ofReal 0) (B:=Fintype.card T)
     (by positivity) (fun _=>by exact_mod_cast Finset.card_le_univ _)
   have h := degree_gate_analytic_mass_limit C τ (ENNReal.ofReal 0) K hK e none (⟨t,ht⟩ : ClockWindow)

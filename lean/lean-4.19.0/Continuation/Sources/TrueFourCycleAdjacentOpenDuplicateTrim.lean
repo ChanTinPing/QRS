@@ -25,7 +25,7 @@ private theorem adjacent_open_one_probe_relative {L : ℕ}
     let A := {z : EffectiveProbeTape L | guard z.1 ∧ ∀ i,z.2 i∈effectiveDeadlineSet (d z.1 i)}
     |((P.prod (Measure.pi μ)) A).toReal-((P.prod (Measure.pi ν)) A).toReal|≤
       ((1+ε)^Fintype.card (EffectivePathLifeKey L)-1)*((P.prod (Measure.pi ν)) A).toReal := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   intro P A
   let e : (Fin L→ℝ)→EffectivePathLifeKey L→Option ℝ := fun _ _=>none
   have hAE : MeasurableSet {z : EffectiveProbeTape L | guard z.1 ∧
@@ -34,11 +34,11 @@ private theorem adjacent_open_one_probe_relative {L : ℕ}
   have hEq : A = {z : EffectiveProbeTape L | guard z.1 ∧
       ∀ i,z.2 i∈effectiveDeadlineSet (d z.1 i) ∧ z.2 i∈effectiveDeadlineSet (e z.1 i)} := by
     ext z
-    simp only [A,e,effectiveDeadlineSet,mem_setOf_eq,Set.mem_univ,and_true]
+    simp only [A,e,effectiveDeadlineSet,mem_ofPred_eq,Set.mem_univ,and_true]
   have hX : ∀ᵐ x ∂P,∀ i,x i∈Ioc (0:ℝ) 1 := iid_clock_coordinates_unit
   have hD := hX.mono (fun x hx=>hU x hx)
   have hE : ∀ᵐ x ∂P,guard x→∀ i a,e x i=some a→a∈Icc (0:ℝ) 1 :=
-    Eventually.of_forall fun _ _ _ _ hn=>Option.noConfusion hn
+    Eventually.of_forall fun _ _ _ _ hn => by cases hn
   rw [hEq,effective_marked_lifetime_rectangle_real P μ guard d e hAE,
     effective_marked_lifetime_rectangle_real P ν guard d e hAE]
   exact adjacent_effective_masked_joint_deadline_relative P μ ν hε guard d e hD hE hRel

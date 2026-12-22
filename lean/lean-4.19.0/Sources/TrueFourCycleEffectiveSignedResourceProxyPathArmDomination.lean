@@ -21,7 +21,7 @@ theorem effective_proxy_uniform_arm_dominated
     0≤effectiveUniformArmMass w (effectiveLinkPhysicalTime D a) (effectiveLinkPhysicalTime D b) ∧
     effectiveUniformArmMass w (effectiveLinkPhysicalTime D a) (effectiveLinkPhysicalTime D b) ≤
       α^k*((b-a)^k/((k.factorial:ℝ)*D^k)) := by
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
   let P := Measure.pi (fun _ : Fin k=>clockMeasure)
   let A := effectiveLinkPhysicalTime D a
   let B := effectiveLinkPhysicalTime D b
@@ -41,7 +41,7 @@ theorem effective_proxy_uniform_arm_dominated
     rw [Real.norm_eq_abs,abs_of_nonneg (h₀ x)]
     unfold L
     split
-    · exact Finset.prod_le_one (fun i _=>(h₁ i _).1) (fun i _=>(h₁ i _).2)
+    · exact Finset.prod_le_one₀ (fun i _=>(h₁ i _).1) (fun i _=>(h₁ i _).2)
     · norm_num
   have hBound (t : ℝ) : Q t^2≤1 := by
     have h0 : 0 ≤ max (0:ℝ) t := le_max_left _ _
@@ -62,14 +62,14 @@ theorem effective_proxy_uniform_arm_dominated
     unfold R
     split
     · rw [Real.norm_eq_abs,abs_of_nonneg (Finset.prod_nonneg fun i _=>sq_nonneg (Q (x i)))]
-      exact Finset.prod_le_one (fun i _=>sq_nonneg _) (fun i _=>hBound (x i))
+      exact Finset.prod_le_one₀ (fun i _=>sq_nonneg _) (fun i _=>hBound (x i))
     · simp
   have hUp (x : Fin k→ℝ) : L x≤α^k*R x := by
     by_cases hx : EffectiveOrderedMarkWindow x k A B
-    · simp only [L,R,hx,if_true]
+    · simp only [L,R,hx,ite_true]
       calc
         _ ≤ ∏ i,α*Q (x i)^2 := by
-          refine Finset.prod_le_prod (fun i _=>(h₁ i _).1) (fun i _=>?_ )
+          refine Finset.prod_le_prod₀ (fun i _=>(h₁ i _).1) (fun i _=>?_ )
           exact hW i _ ⟨(hx.2 i i.isLt).le,(hx.1.1 i i.isLt).le⟩
         _ = _ := by rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
     · simp [L,R,hx]

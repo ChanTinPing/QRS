@@ -36,7 +36,7 @@ private theorem existing_offer_third_vertex {T : Offer} {x y : ℕ}
     · exact h.2.1
     · exact hz
   · rw [faceVerts_card]
-    simp [hxy,hzx,hzy,Ne.symm hzx,Ne.symm hzy]
+    simp [hxy,Ne.symm hzx,Ne.symm hzy]
 
 /-- If every edge of a physical candidate is either ordinary or the
 one designated extra, its other two adjacencies are ordinary. -/

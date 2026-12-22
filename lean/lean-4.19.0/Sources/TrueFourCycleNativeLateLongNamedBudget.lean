@@ -43,7 +43,7 @@ theorem named_old_plus_usable_fresh_loses_at_most_114
       · exact hn (Finset.mem_union_right _ (Finset.mem_inter.mpr ⟨hf,hk⟩))
     · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨hu,hk⟩)
   have h := (Finset.card_le_card hS).trans (Finset.card_union_le _ _)
-  rw [Finset.card_sdiff (Finset.subset_univ _),Finset.card_union_of_disjoint hD,
+  rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_union_of_disjoint hD,
     Finset.card_univ,Fintype.card_fin] at h
   omega
 

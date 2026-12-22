@@ -38,7 +38,7 @@ theorem privateBranchStep_filter_of_local (owner : V → K) (P F : Finset V)
     by_cases hP : F ⊆ P
     · have hp' := hSub.mp hP
       ext v
-      simp [privateBranchStep,hP,hp',and_assoc,and_left_comm,and_comm]
+      simp [privateBranchStep,hP,hp',and_assoc,and_comm]
     · have hp' : ¬ F ⊆ P.filter (fun v => owner v = i) :=
         fun h => hP (hSub.mpr h)
       simp [privateBranchStep,hP,hp']
@@ -46,7 +46,7 @@ theorem privateBranchStep_filter_of_local (owner : V → K) (P F : Finset V)
     have hn : owner v = j → v ∉ F := fun h hv => hij ((hF v hv).symm.trans h)
     by_cases hV : owner v = j
     · simp [privateBranchStep,hij,hV]
-      split <;> simp [hn hV,hV]
+      split <;> simp [hn hV]
     · simp [privateBranchStep,hij,hV]
 
 def aliveCore (s : SeparatedCoreReplayState K V) : Finset K :=
@@ -74,17 +74,17 @@ theorem separated_core_alive_step (root : K ↪ V) (s : SeparatedCoreReplayState
       (∀ i ∈ F, i ∉ s.killed ∧ root i ∈ s.privateLane) := by
     simpa only [Bool.and_eq_true,decide_eq_true_eq] using heq.symm
   by_cases hF : ∀ i ∈ F, i ∉ s.killed ∧ root i ∈ s.privateLane
-  · rw [SeparatedCoreReplayState.core,if_pos hF]
+  · rw [SeparatedCoreReplayState.core,ite_eq_left hF]
     unfold effectiveCoreJump
     change aliveCore ⟨s.actual \ F.map root,s.privateLane,s.killed ∪ F⟩ =
       (if (bareCoreOffer root s.privateLane F && decide (F ⊆ aliveCore s)) = true
        then aliveCore s \ F else aliveCore s)
-    rw [if_pos (hBool.mpr hF)]
+    rw [ite_eq_left (hBool.mpr hF)]
     ext i
     simp [aliveCore,Finset.mem_sdiff,not_or]
   · have hGate := fun h => hF (hBool.mp h)
-    simp only [SeparatedCoreReplayState.core,effectiveCoreJump,Prod.fst,Prod.snd,
-      if_neg hF,if_neg hGate]
+    simp only [SeparatedCoreReplayState.core,effectiveCoreJump,
+      ite_eq_right hF,ite_eq_right hGate]
 
 theorem separated_core_replay_alive (root : K ↪ V)
     (ls : List (SeparatedCoreEvent K V)) (s : SeparatedCoreReplayState K V) :

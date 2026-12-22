@@ -52,13 +52,13 @@ theorem effective_proxy_signed_physical_common_power {a v : ℝ}
     effective_proxy_mixed_actual_phase_scale, native_terminal_integer_bounds,
     eventually_ge_atTop (1:ℕ)] with n hAll hP hScale hNum hn
   intro r g hg all os D Γ hHost J K hK hPr hOp hWheel hChord law hLI hLawC hLaw U hU t S hSort F
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   have hD : 1≤D := hNum.1
   have hD₀ : 0≤D := zero_le_one.trans hD
   have hInv := effective_proxy_independent_word_inverse_absorbs_endpoint hD hU
   have hBase := hAll r g hg hHost J K hK hPr hOp hWheel hChord law hLawC hLaw U hU
   have hPoly := hP U hU.1 (hScale U hU).1
-  have HH := hBase.trans (add_le_add_right
+  have HH := hBase.trans (add_le_add_left
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hPoly hD₀)
       (Real.exp_nonneg _)) _)
   have hn1 : (1:ℝ)≤n := by exact_mod_cast hn
@@ -74,7 +74,7 @@ theorem effective_proxy_signed_physical_common_power {a v : ℝ}
       _ ≤ (n:ℝ)*(2*D*Real.exp (-U)) := by
         simpa only [mul_one] using mul_le_mul_of_nonneg_left hDQ hn0
       _ = _ := by ring
-  exact (HH.trans (add_le_add_left hChord' _)).trans_eq (by ring)
+  exact (HH.trans (add_le_add_right hChord' _)).trans_eq (by ring)
 
 #print axioms effective_proxy_signed_physical_common_power
 end

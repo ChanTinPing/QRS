@@ -96,7 +96,7 @@ private theorem effective_proxy_right_empty_endpoint_matrix
   change (∑ P,G P)=_
   rw [←e.sum_comp G]
   simp_rw [hOne]
-  rw [←Finset.mul_sum,←intervalIntegral.integral_finset_sum (fun x _=>hI x)]
+  rw [←Finset.mul_sum,←intervalIntegral.integral_finsetSum (fun x _=>hI x)]
   refine congrArg (fun z=>offLifetimeTail (m u) t*z) ?_
   apply intervalIntegral.integral_congr
   intro z _

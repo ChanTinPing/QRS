@@ -74,12 +74,12 @@ theorem eventually_adjacent_open_canonical_real_short_bills
   have hRel (i : EffectivePathLifeKey L) (t : ℝ) (ht : t∈Set.Icc (0:ℝ) 1) :
       |offLifetimeTail (μ i) t-offLifetimeTail (ν i) t|≤ε*offLifetimeTail (ν i) t :=
     (hPorts w.triangle L z X x.property hL hMissing hFace hSize y t ht).1 i
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI (i : EffectivePathLifeKey L) : IsProbabilityMeasure (μ i) := by
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let (i : EffectivePathLifeKey L) : IsProbabilityMeasure (μ i) := by
     unfold μ nativeEffectivePortLifeLaw PriorityClockLaw.clockMeasure
-    exact isProbabilityMeasure_map (measurable_effective_port_life_on_block ban _ (q/2-1)).aemeasurable
-  letI (e : CutEdge G) : IsProbabilityMeasure (law e) := hP e
-  letI (i : EffectivePathLifeKey L) : IsProbabilityMeasure (ν i) := by
+    infer_instance
+  let (e : CutEdge G) : IsProbabilityMeasure (law e) := hP e
+  let (i : EffectivePathLifeKey L) : IsProbabilityMeasure (ν i) := by
     unfold ν
     infer_instance
   have h1 : (1:ℝ)∈Set.Icc (0:ℝ) 1 := ⟨zero_le_one,le_rfl⟩

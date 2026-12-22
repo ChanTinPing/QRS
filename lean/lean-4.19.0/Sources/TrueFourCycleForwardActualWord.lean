@@ -50,7 +50,7 @@ theorem actual_forward_common_path_links
     have hFlag := (actual_active_parent_root_iff H L i).mp hp
     have hEmpty : commonForwardPath H L i=[] := by
       rw [commonForwardPath,actualActiveAncestry,hp]
-      simp only [List.filter_cons,List.filter_nil,decide_eq_false_iff_not.mpr hFlag,Bool.false_eq_true,if_false]
+      simp only [List.filter_cons,List.filter_nil,decide_eq_false_iff_not.mpr hFlag,Bool.false_eq_true,ite_false]
     rw [hEmpty]
     exact ⟨trivial,(hPivot i hFlag).symm⟩
   | some j =>
@@ -63,7 +63,7 @@ theorem actual_forward_common_path_links
     have hApp : commonForwardPath H L i=commonForwardPath H L j++[i] := by
       unfold commonForwardPath
       rw [actualActiveAncestry,hp,List.filter_append]
-      simp only [List.filter_cons,List.filter_nil,decide_eq_true hFlag,if_true]
+      simp only [List.filter_cons,List.filter_nil,decide_eq_true hFlag,ite_true]
     obtain ⟨hRel,hTip⟩ := actual_forward_common_path_links H L pivot lab hPhys hPivot j
     have hContact := (actual_active_parent_certificate H L i j hp).2
     rw [←hPhys j,←hPhys i,←hTip] at hContact

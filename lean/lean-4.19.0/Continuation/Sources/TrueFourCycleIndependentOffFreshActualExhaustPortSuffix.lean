@@ -23,7 +23,7 @@ theorem off_fresh_actual_exhaust_one_port_suffix
     (∀ q∈L.drop k,offFreshIncidentFormal a q.2) →
     degreeGatePaintEdge S.φ f=canonicalEdge (S.φ a) x →
     let Y := (degreeGateOrientedWords (S.φ a,x) (W.drop k)).map Prod.fst
-    (x::Y).Chain' (offFreshPhysicalLink G (S.φ a)) ∧
+    (x::Y).IsChain (offFreshPhysicalLink G (S.φ a)) ∧
     W.drop k=offFreshReverseWord (S.φ a) (offFreshTotalFace (S.φ a) base) x Y := by
   intro L f W hA hAnchor hP Y
   have hF : OffFreshFormalFocus S a x f := by

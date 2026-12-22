@@ -24,9 +24,14 @@ theorem native_C4_density_exact_edge_mass (n : ℕ) (r : ActualRank (physicalCom
   let g := actualRankTerminal (physicalCompleteOffers n) (physicalCompleteGraph n) r
   let A := nativeC4ObservedRoot n r
   have hB (x y : Fin n) : A x y=true↔G.Adj x y := by
-    dsimp [A,nativeC4ObservedRoot,terminalEdgeMask,c4PhaseHost]
-    rw [decide_eq_true_eq]
-    simp only [Finset.mem_filter,Finset.mem_univ,true_and,c4PhaseSite,Sym2.lift_mk,decide_eq_true_eq]
+    change decide (Sym2.mk x y ∈ c4PhaseHost n g)=true ↔ G.Adj x y
+    refine (Iff.of_eq (@decide_eq_true_eq (Sym2.mk x y ∈ c4PhaseHost n g) _)).trans ?_
+    unfold c4PhaseHost
+    rw [Finset.mem_filter]
+    have hMem : Sym2.mk x y ∈ @Finset.univ _ (c4Sym2Fintype n) := @Finset.mem_univ _ (c4Sym2Fintype n) _
+    rw [and_iff_right hMem]
+    simp only [c4PhaseSite,Sym2.lift_mk]
+    refine (Iff.of_eq (@decide_eq_true_eq (adjacent g x.val y.val) _)).trans ?_
     change adjacent g x.val y.val ↔ x.val≠y.val ∧ adjacent g x.val y.val
     refine ⟨fun hx=>⟨?_,hx⟩,And.right⟩
     intro hxy
@@ -67,7 +72,7 @@ theorem native_C4_density_prediction_tail (ε : ℝ) (hε : 0<ε) :
     have h1 : 0<(n:ℝ)-1 := by linarith
     rw [native_C4_density_exact_edge_mass, nativeC4PrefixPredictedDensity, ←sub_div,←mul_sub,abs_div,
       abs_of_pos (mul_pos h0 h1),abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)] at h
-    have he : ε/(n:ℝ)*((n:ℝ)*((n:ℝ)-1))=ε*((n:ℝ)-1) := by field_simp; ring
+    have he : ε/(n:ℝ)*((n:ℝ)*((n:ℝ)-1))=ε*((n:ℝ)-1) := by field_simp
     have H := (le_div_iff₀ (mul_pos h0 h1)).mp h
     rw [he] at H
     have hδ : ε/4*(n:ℝ)≤|nativeOriginalEdgeMassLateNoise n r| := by

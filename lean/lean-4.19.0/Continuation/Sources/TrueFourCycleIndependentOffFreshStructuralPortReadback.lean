@@ -13,14 +13,14 @@ Parent exclusion is a separate admission fact, so this identity
 can be used when decoding an already admitted original word. -/
 theorem off_fresh_reverse_word_tops_from_link
     (G : Graph) (a : ℕ) (base : Offer) (Y : List ℕ) :
-    ∀ x,(x::Y).Chain' (offFreshPhysicalLink G a) →
+    ∀ x,(x::Y).IsChain (offFreshPhysicalLink G a) →
       (degreeGateOrientedWords (a,x)
         (offFreshReverseWord a (offFreshTotalFace a base) x Y)).map Prod.fst=Y := by
   induction Y with
   | nil => intros; rfl
   | cons y Y ih =>
     intro x hPath
-    obtain ⟨hxy,hTail⟩ := List.chain'_cons.mp hPath
+    obtain ⟨hxy,hTail⟩ := List.isChain_cons_cons.mp hPath
     let τ := offFreshTotalFace a base x y
     have hThird : degreeGateThird (canonicalEdge a x) τ=y := by
       change degreeGateThird (canonicalEdge a x) (offFreshTotalFace a base x y)=y

@@ -32,7 +32,7 @@ theorem off_thin_original_bank_score_partition
     exact continuous_const.mul (off_native_retained_signed_dial_continuous N d G (A.filter (P j)) K 1)
   change (∫ b in (0:ℝ)..1,(1-b)*offNativeRetainedDialScore N d G (A.filter keep) K b) =
     ∑ j : I,∫ b in (0:ℝ)..1,(1-b)*F j b
-  rw [←intervalIntegral.integral_finset_sum (f:=fun j : I=>fun b : ℝ=>(1-b)*F j b)
+  rw [←intervalIntegral.integral_finsetSum (f:=fun j : I=>fun b : ℝ=>(1-b)*F j b)
     (fun j _=>(((continuous_const : Continuous (fun _ : ℝ=>(1:ℝ))).sub continuous_id).mul
       (hCont j)).intervalIntegrable _ _)]
   apply intervalIntegral.integral_congr
@@ -47,15 +47,15 @@ theorem off_thin_original_bank_score_partition
     obtain ⟨hExists,hKeep⟩ := hPart z hz
     by_cases hk : keep z
     · obtain ⟨j,hj,hUniq⟩ := hExists hk
-      rw [if_pos hk,sum_eq_single j]
-      · rw [if_pos hj]
+      rw [ite_eq_left hk,sum_eq_single j]
+      · rw [ite_eq_left hj]
       · intro j' _ hj'
-        rw [if_neg (fun hj''=>hj' (hUniq j' hj''))]
+        rw [ite_eq_right (fun hj''=>hj' (hUniq j' hj''))]
       · intro h
         exact (h (mem_univ j)).elim
-    · simp only [if_neg hk]
+    · simp only [ite_eq_right hk]
       symm
-      exact sum_eq_zero (fun j _=>if_neg (fun hj=>hk (hKeep j hj)))
+      exact sum_eq_zero (fun j _=>ite_eq_right (fun hj=>hk (hKeep j hj)))
   dsimp only
   unfold F offNativeRetainedDialScore
   rw [←mul_sum]

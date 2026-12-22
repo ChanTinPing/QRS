@@ -24,7 +24,7 @@ theorem effective_t4_actual_guard_loss {a : ℝ} (ha : 0<a) (hΓ : a<canonicalBF
   let g := actualRankGate T H G (t4ActualGood N a)
   have hProb : prob (actualRankLaw T) g=guardedSeedSurvival T ∅ (t4ActualGood N a) H 0 G := by
     have h := t4_prefix_guarded_event_exact N (t4ActualGood N a) (fun _=>True)
-    simp only [and_true,if_true] at h
+    simp only [and_true,ite_true] at h
     have h' : prob (actualRankLaw T) g = guardedHostMean T (t4ActualGood N a) (fun _=>1) H 0 G := h
     rw [h',←guardedHostMean_seed T (t4ActualGood N a) ∅ H 0 G]
     have hI : (fun _ : Graph => (1:ℝ)) = hostSeedIndicator (∅ : Finset Edge) := by

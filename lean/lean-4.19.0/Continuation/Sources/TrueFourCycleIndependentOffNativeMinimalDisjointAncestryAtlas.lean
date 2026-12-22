@@ -38,7 +38,7 @@ theorem off_native_actual_known_child_ancestry
   have hId : degreeGateOfferAddress C hs q hq=degreeGateOfferAddress C hs q' hq' :=
     Prod.ext (List.append_cancel_right hC) (congrArg Prod.fst hL)
   have hQ := degree_gate_offer_address_injective C hs q q' hq hq' hId
-  rw [degreeGateAncestralBirths,dif_neg hNot]
+  rw [degreeGateAncestralBirths,dite_eq_right hNot]
   change degreeGateAncestralBirths C hs (degreeGateBirthParent q') (C.live q' hq').1++[q']=_
   subst q
   rfl

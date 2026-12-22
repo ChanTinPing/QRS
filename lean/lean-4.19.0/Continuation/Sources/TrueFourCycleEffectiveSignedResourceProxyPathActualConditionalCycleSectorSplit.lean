@@ -31,7 +31,7 @@ theorem effective_proxy_independent_on_is_conditional_cycle
   refine sum_congr rfl fun a _ => sum_congr rfl fun b _ =>
     sum_congr rfl fun c _ => sum_congr rfl fun d _ => ?_
   by_cases H : distinctCycle a b c d
-  · simp only [H,if_pos]
+  · simp only [H,ite_eq_left]
     obtain ⟨hab,_,had,hbc,_,hcd⟩ := H
     let B := effectiveProxyActualConditionalMatrix n h
     let T := physicalCompleteOffers n
@@ -50,11 +50,12 @@ theorem effective_proxy_independent_on_is_conditional_cycle
     rw [Fin.prod_univ_succ, Fin.prod_univ_succ, Fin.prod_univ_succ,
       Fin.prod_univ_succ, Fin.prod_univ_zero]
     simp only [nativeRimEdges, Matrix.cons_val_zero, Matrix.cons_val_succ, terminalRimReadout, mul_one]
-    simp only [signedCenter,hab,hbc,hcd,had.symm,if_false,sub_zero]
+    simp only [signedCenter,hab,hbc,hcd,had.symm,ite_false,sub_zero]
     change _=(B a b-q)*(B b c-q)*(B c d-q)*(B d a-q)
     rw [hm a b hab,hm b c hbc,hm c d hcd,hm d a had.symm]
-    ring
-  · simp only [H,if_false]
+    simp only [T,g,mul_assoc]
+    congr
+  · simp only [H,ite_false]
 
 theorem effective_proxy_actual_natural_mean_four_sector
     (n : ℕ) (h : PrefixTrace (lowerCommonSteps n)) (q : ℝ)

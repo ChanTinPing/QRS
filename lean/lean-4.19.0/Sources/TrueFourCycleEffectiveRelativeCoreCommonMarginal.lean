@@ -22,7 +22,7 @@ theorem effective_core_marginal_band_closed {E T : Type} [DecidableEq T]
     have ht : Continuous (degreeGateTime h) := by unfold degreeGateTime; fun_prop
     have hm : Continuous (C.survive (extendMap K) e) := by
       unfold Catalog.survive
-      exact continuous_finset_prod _ (fun q _=>continuous_const.sub (continuous_extendMap K e q))
+      exact continuous_finsetProd _ (fun q _=>continuous_const.sub (continuous_extendMap K e q))
     exact hm.comp ht
   have hB (s : ℝ) (hs : s∈Set.Ico 0 R) : Real.exp (-s)/2≤ m s ∧ m s≤2*Real.exp (-s) := by
     have hEq : m s=Real.exp (-s+C.degreeGateNormalLog K h e s) := by
@@ -46,7 +46,8 @@ theorem effective_core_marginal_band_closed {E T : Type} [DecidableEq T]
   have hCut : IsClosed {s | Real.exp (-s)/2≤ m s ∧ m s≤2*Real.exp (-s)} := by
     have he : Continuous (fun s : ℝ=>Real.exp (-s)) := Real.continuous_exp.comp continuous_neg
     exact (isClosed_le (he.div_const 2) hCont).inter (isClosed_le hCont (continuous_const.mul he))
-  have hT := closure_minimal hB hCut
+  have hT : closure (Set.Ico 0 R) ⊆ {s | Real.exp (-s)/2≤m s ∧ m s≤2*Real.exp (-s)} :=
+    closure_minimal (by intro s hs; exact hB s hs) hCut
   rw [closure_Ico hR.ne] at hT
   exact hT
 

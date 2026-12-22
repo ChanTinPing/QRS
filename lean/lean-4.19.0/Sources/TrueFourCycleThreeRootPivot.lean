@@ -28,7 +28,7 @@ theorem pointSwap_measurable {d : ℕ} (i : Fin d) : Measurable (pointSwap i) :=
   (MeasurableEquiv.piCongrLeft (fun _ : Fin d × Bool => ℝ) (pointSwapIndex i)).symm.measurable
 
 theorem hybrid_measurable {d : ℕ} (j : ℕ) : Measurable (fun x : RawTwoTape d => hybrid x j) :=
-  measurable_pi_lambda _ fun i => measurable_pi_apply (i,if i.val < j then false else true)
+  Measurable.of_eval fun i => measurable_pi_apply (i,if i.val < j then false else true)
 
 theorem pointSwap_apply {d : ℕ} (i : Fin d) (x : RawTwoTape d) (k : Fin d × Bool) :
     pointSwap i x k = x (pointSwapIndex i k) := by

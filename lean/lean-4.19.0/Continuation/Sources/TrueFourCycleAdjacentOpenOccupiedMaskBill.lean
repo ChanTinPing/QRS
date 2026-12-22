@@ -30,7 +30,7 @@ theorem adjacent_open_private_occupied_mask_bill {n : ℕ}
     have h₂ : w.v≠w.c := w.property.2.1
     have h₃ : w.a≠w.c := w.property.2.2
     intro i j hij
-    fin_cases i <;> fin_cases j <;> simp_all [h₁,h₂,h₃,Ne.symm h₁,Ne.symm h₂,Ne.symm h₃]⟩
+    fin_cases i <;> fin_cases j <;> simp_all [Ne.symm h₁,Ne.symm h₂,Ne.symm h₃]⟩
   have hCard (p : Fin n→Prop) [DecidablePred p] :
       (∑ z,if p z then (1:ℝ) else 0)=((univ.filter p).card:ℝ) := by
     rw [←sum_filter]
@@ -46,8 +46,8 @@ theorem adjacent_open_private_occupied_mask_bill {n : ℕ}
       (if P w.v z then |B w.c z*B z w.a| else 0) ≤
         h w.v z*(c^2+c*β*h w.a z+c*β*h w.c z+β^2*h w.a z*h w.c z) := by
     by_cases hz : P w.v z
-    · rw [if_pos hz,abs_mul]
-      simp only [h,hz,if_true,one_mul]
+    · rw [ite_eq_left hz,abs_mul]
+      simp only [h,hz,ite_true,one_mul]
       refine (mul_le_mul (hA z) (hB z) (abs_nonneg _) (add_nonneg hc (mul_nonneg hβ (hh _ _)))).trans_eq ?_
       ring
     · simp [h,hz]

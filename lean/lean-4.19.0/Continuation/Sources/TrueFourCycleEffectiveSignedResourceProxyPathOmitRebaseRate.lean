@@ -53,7 +53,7 @@ theorem effective_proxy_private_omit_common_row_rate
   let F := fun s=>Γ.omit hit (Γ.left e q) q s*Γ.omit hit (Γ.right e q) q s
   have hContO (f : E) : Continuous (Γ.omit hit f q) := by
     unfold Catalog.omit
-    exact continuous_finset_prod _ fun b _=>continuous_const.sub (hCont f b)
+    exact continuous_finsetProd _ fun b _=>continuous_const.sub (hCont f b)
   have hFc : Continuous F := (hContO _).mul (hContO _)
   have hF (s : ℝ) (hs : s∈Icc (0:ℝ) t) : F s≤4*(effectiveProxySafeProfile D s)^2 := by
     have L := hBand s hs (Γ.left e q) q

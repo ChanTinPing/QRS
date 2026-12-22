@@ -55,7 +55,7 @@ theorem late_degree_portable_annealed_wedge_risk {η a : ℝ} (hη : 0<η) (hη1
       rw [hC]
       exact hErr
     · dsimp only [lateDegreePortableWedgeRisk]
-      simp only [if_neg h]
+      simp only [ite_eq_right h]
       exact hRisk _ (late_degree_wedge_card v y z h) _
   unfold lateDegreePortableAllWedgeRisk
   rw [prefix_sum]

@@ -20,7 +20,7 @@ theorem effective_proxy_port_tail_extension_univ (ν : Measure ℝ) :
   have H : ν (Iic (1:ℝ))+ν (Ioi (1:ℝ))=ν univ := by
     rw [←measure_union (Iic_disjoint_Ioi le_rfl) measurableSet_Ioi,Iic_union_Ioi]
   have hv : volume (Ioc (1:ℝ) 2)=1 := by rw [Real.volume_Ioc]; norm_num
-  simpa only [effectiveProxyPortTailExtension,Measure.add_apply,Measure.smul_apply,
+  simpa only [effectiveProxyPortTailExtension,add_apply,smul_apply,
     Measure.restrict_apply_univ,hv,smul_eq_mul,mul_one] using H
 
 instance effectiveProxyPortTailExtension_probability (ν : Measure ℝ)
@@ -46,8 +46,8 @@ theorem effective_proxy_port_tail_extension_below_one
       · exact Or.inl ⟨hx,h⟩
       · exact Or.inr (lt_of_not_ge h)
   unfold effectiveProxyPortTailExtension
-  simp only [Measure.add_apply,Measure.restrict_apply measurableSet_Ioi,
-    Measure.smul_apply,hV,smul_eq_mul,mul_one]
+  simp only [add_apply,Measure.restrict_apply measurableSet_Ioi,
+    smul_apply,hV,smul_eq_mul,mul_one]
   rw [←measure_union hDis measurableSet_Ioi,hU]
 
 theorem effective_proxy_port_tail_extension_same_physical
@@ -58,7 +58,7 @@ theorem effective_proxy_port_tail_extension_same_physical
 
 theorem effective_proxy_port_tail_extension_noAtoms
     (ν : Measure ℝ) (hν : ∀ t≤(1:ℝ),ν ({t}:Set ℝ)=0) :
-    NoAtoms (effectiveProxyPortTailExtension ν) := by
+    NullSingletonClass (effectiveProxyPortTailExtension ν) := by
   constructor
   intro t
   have hA : ν ({t}∩Iic (1:ℝ))=0 := by
@@ -69,21 +69,21 @@ theorem effective_proxy_port_tail_extension_noAtoms
         constructor
         · rintro ⟨hx,hx'⟩
           have hx₁ : x=t := Set.mem_singleton_iff.mp hx
-          exact (ht (by simpa only [←hx₁] using hx')).elim
+          exact (ht (hx₁ ▸ Set.mem_Iic.mp hx')).elim
         · intro hx
           exact False.elim hx
       rw [H,measure_empty]
   have hB : volume ({t}∩Ioc (1:ℝ) 2)=0 :=
     measure_mono_null inter_subset_left (measure_singleton t)
   unfold effectiveProxyPortTailExtension
-  simp only [Measure.add_apply,Measure.restrict_apply (measurableSet_singleton t),
-    Measure.smul_apply,hA,hB,smul_zero,add_zero]
+  simp only [add_apply,Measure.restrict_apply (measurableSet_singleton t),
+    smul_apply,hA,hB,smul_zero,add_zero]
 
 theorem effective_proxy_port_tail_extension_continuous
     (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hν : ∀ t≤(1:ℝ),ν ({t}:Set ℝ)=0) :
     Continuous (offLifetimeTail (effectiveProxyPortTailExtension ν)) := by
-  letI : NoAtoms (effectiveProxyPortTailExtension ν) :=
+  let : NullSingletonClass (effectiveProxyPortTailExtension ν) :=
     effective_proxy_port_tail_extension_noAtoms ν hν
   exact continuous_iff_continuousAt.mpr
     (fun t => effective_life_tail_continuous_at_no_atom _ (measure_singleton t))

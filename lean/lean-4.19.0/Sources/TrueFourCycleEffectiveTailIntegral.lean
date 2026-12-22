@@ -30,7 +30,7 @@ theorem columnAbs_entryIntegralMatrix_le {X : Type*} [MeasurableSpace X]
         norm_integral_le_integral_norm (fun x => K x i j) (μ := μ)
     _ = ∫ x, ∑ i, |K x i j| ∂μ := by
       symm
-      exact integral_finset_sum _ (fun i _ => (hInt i j).abs)
+      exact integral_finsetSum _ (fun i _ => (hInt i j).abs)
     _ ≤ ∫ _ : X,P ∂μ := by
       apply integral_mono_of_nonneg (Filter.Eventually.of_forall (fun _ =>
         Finset.sum_nonneg fun _ _ => abs_nonneg _)) (integrable_const P)

@@ -41,11 +41,10 @@ theorem effective_proxy_native_neutral_cell_exact
           (∫ x,effectivePathLeftRead s x ∂P)*(∫ x,effectivePathRightRead s x ∂P)
       else 0 := by
   intro g os q ban t y hy hyt ν P
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : ∀ i,IsProbabilityMeasure (ν i) := fun i=>by
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : ∀ i,IsProbabilityMeasure (ν i) := fun i=>by
     unfold ν nativeEffectivePortLifeLaw PriorityClockLaw.clockMeasure
-    exact isProbabilityMeasure_map
-      (measurable_effective_port_life_on_block ban (nativePathPort (NativeConeCfg.spoke y) (NativeConeCfg.rim y) i) _).aemeasurable
+    infer_instance
   have hz : ν (.inl (Fin.last L)) (Ioi (0:ℝ))=1 :=
     effective_tetra_native_life_on_timezero ban (nativePathPort (NativeConeCfg.spoke y) (NativeConeCfg.rim y) (.inl (Fin.last L))) _
   rw [effective_proxy_native_canonical_cone_readout n T v xs roots ![s,s,0] h

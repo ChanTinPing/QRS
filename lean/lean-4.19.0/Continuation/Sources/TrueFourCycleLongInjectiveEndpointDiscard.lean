@@ -31,13 +31,13 @@ theorem longInjective_endpoint_discard
         · exact longInjective_endpoint_word_nonneg K hK m x z u
         · exact le_rfl
       by_cases h : Clean u
-      · simp only [h,if_true,sub_self]
+      · simp only [h,ite_true,sub_self]
         exact sum_nonneg (fun j _=>hNN j)
       · obtain ⟨j,hj⟩ := hCover u h
         have H := single_le_sum (f := fun j : J=>
           if tag j u then longInjectiveEndpointWord K m x z u else 0)
           (fun j _=>hNN j) (Finset.mem_univ j)
-        simpa only [h,hj,if_false,if_true,sub_zero] using H
+        simpa only [h,hj,ite_false,ite_true,sub_zero] using H
     _ = ∑ j, ∑ u : Fin m→I, (if tag j u then longInjectiveEndpointWord K m x z u else 0) :=
       Finset.sum_comm
     _ ≤ _ := sum_le_sum (fun j _=>hBill j)

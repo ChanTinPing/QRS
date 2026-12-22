@@ -112,7 +112,7 @@ theorem off_long_root_actual_whole_clock_bill (q L : ℕ) :
   have hPS : |(∑ j∈range (J+1),(-2*S)^j/(j.factorial:ℝ))-(offNativeSignedShortArmPoly L S)^2|≤(N:ℝ)^a := by
     refine hP.trans ?_
     apply le_trans _ hPoly
-    apply add_le_add_left
+    apply add_le_add_right
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     exact pow_le_pow_left₀ (by have := hS; rw [←hS'] at this; linarith)
       (by have := hLog; rw [←hS'] at this; linarith) _

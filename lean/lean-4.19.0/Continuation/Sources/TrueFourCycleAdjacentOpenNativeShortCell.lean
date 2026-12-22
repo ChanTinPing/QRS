@@ -65,7 +65,7 @@ theorem adjacent_open_actual_short_head_physical_sum {n : ℕ} {D : ℝ} (hD : D
   let w := adjacentOpenSpokeWedgeKey n G u hG hN a b hDiff
   change adjacentOpenDenseWedge (fun q=>nativeAdjacentEffectiveBelowLogSquare q hist) w.v w.a w.c = _
   unfold adjacentOpenDenseWedge
-  rw [dif_pos (show w.v≠w.a ∧ w.v≠w.c ∧ w.a≠w.c from w.property)]
+  rw [dite_eq_left (show w.v≠w.a ∧ w.v≠w.c ∧ w.a≠w.c from w.property)]
   change nativeAdjacentEffectiveBelowLogSquare w hist=_
   have h := adjacent_open_native_short_physical_roster D hD hist w u.property hLengths hG hN
   dsimp only at h
@@ -75,7 +75,7 @@ theorem adjacent_open_actual_short_head_physical_sum {n : ℕ} {D : ℝ} (hD : D
   have hL₂ : 2≤L := (mem_filter.mp hL).2
   apply sum_congr rfl
   intro x _
-  simp only [adjacentOpenNativePhysicalShortCell,dif_pos hDiff,dif_pos hL₂,w]
+  simp only [adjacentOpenNativePhysicalShortCell,dite_eq_left hDiff,dite_eq_left hL₂,w]
   rfl
 
 set_option maxHeartbeats 5500000 in
@@ -127,7 +127,7 @@ theorem eventually_adjacent_open_native_physical_short_cell_bills {a v : ℝ}
   dsimp only at hWord
   have hCompare : |adjacentOpenNativePhysicalShortCell hist hG hN u i j L x-
       adjacentOpenPathCovariance ν 1 1|≤adjacentOpenTrimBill ν 1 1 ε := by
-    simp only [adjacentOpenNativePhysicalShortCell,dif_pos hDiff,dif_pos hL₂]
+    simp only [adjacentOpenNativePhysicalShortCell,dite_eq_left hDiff,dite_eq_left hL₂]
     unfold ν
     rw [←hWord]
     exact hNative

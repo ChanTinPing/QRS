@@ -68,7 +68,7 @@ theorem restore_actual_passive_row_stripes (n : ℕ) (hn : 12≤n) (G : Graph)
       have hh : 2*N^(-canonicalBFLError)*(N*p)≤|(degree G j.val:ℝ)-N*p| := h.le
       exact hDegree ⟨j.val,mem_range.mpr j.isLt,le_rfl,hh⟩
     rw [show (degree G j.val:ℝ)-(N-1)*p=((degree G j.val:ℝ)-N*p)+p by ring]
-    refine (abs_add _ _).trans ?_
+    refine (abs_add_le _ _).trans ?_
     rw [abs_of_nonneg hp.le]
     have hSmall : N⁻¹*(N*p)=p := by field_simp [hn0.ne']
     change |(degree G j.val:ℝ)-N*p|+p≤(C*ζ+2*N^(-canonicalBFLError)+N⁻¹)*N*p

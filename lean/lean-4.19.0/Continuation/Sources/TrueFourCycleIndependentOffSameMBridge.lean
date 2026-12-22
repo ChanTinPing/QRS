@@ -48,13 +48,25 @@ theorem native_unmasked_rim_marginal_fold (n : ℕ) (g : Graph) (q : ℝ) :
   apply sum_congr rfl; intro c _
   apply sum_congr rfl; intro d _
   by_cases h : distinctCycle a b c d
-  · rw [if_pos h,if_pos h]
+  · rw [ite_eq_left h,ite_eq_left h]
     obtain ⟨hab,_,had,hbc,_,hcd⟩ := h
     unfold cycleWeight
     dsimp only
+    have hMarginal (i : Fin 4) (u v : Fin n) (huv : u ≠ v)
+        (hi : nativeRimEdges a b c d i = edge u.val v.val) :
+        suffixMarginal (suffixLaw T g) (terminalRimReadout T g (nativeRimEdges a b c d)) i =
+          nativePrefixTrueMarginal n g u v := by
+      unfold nativePrefixTrueMarginal
+      rw [ite_eq_right huv]
+      unfold suffixMarginal terminalRimReadout mean
+      apply Finset.sum_congr rfl
+      intro w _
+      apply congrArg (fun e => (suffixLaw T g).weight w * bit e)
+      exact Bool.decide_congr (by rw [hi])
     rw [Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_zero]
-    simp only [nativePrefixTrueMarginal,if_neg hab,if_neg hbc,if_neg hcd,if_neg had.symm,
-      suffixMarginal,terminalRimReadout,nativeRimEdges,Matrix.cons_val_zero,Matrix.cons_val_succ,mul_one,T]
+    rw [hMarginal 0 a b hab rfl,hMarginal (0 : Fin 3).succ b c hbc rfl,
+      hMarginal (0 : Fin 2).succ.succ c d hcd rfl,
+      hMarginal (0 : Fin 1).succ.succ.succ d a had.symm rfl]
     ring
   · simp [h]
 

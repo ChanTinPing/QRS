@@ -57,8 +57,8 @@ theorem guarded_padded_prefix_capped_mixed_clock_series
   have hp : 0 ≤ p := by dsimp [p,paddedPrefixDensity]; positivity
   have hs (X : Finset Edge) (hX : X.card ≤ seed.card+q+2*M) :
       prob prefixes (fun h => guard h && decide (X ⊆ (host h).toFinset)) ≤ 1*p^X.card := by
-    simpa only [one_mul,bareSeed,host,prefixes,guard,p] using
-      (prefix_induced_spread_padded T g good cap steps hn hm hδ he hTracker hCanon hSmall X
+    rw [one_mul]
+    exact (prefix_induced_spread_padded T g good cap steps hn hm hδ he hTracker hCanon hSmall X
         (hX.trans hCap))
   simpa only [one_mul] using decoded_capped_mixed_clock_series prefixes host os guard seed seen
     B D n q C J W M fallback replica A hp hα zero_le_one hβ hs hWitness

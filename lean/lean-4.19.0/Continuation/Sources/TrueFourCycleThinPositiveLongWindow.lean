@@ -30,11 +30,11 @@ private theorem off_thin_retained_pos_long_roster_in_original (N d L J : ℕ)
     (hS : ∀ f : CutEdge G,f.val.1≤f.val.2) :
     longInjectiveActualSelectedRootRoster N d 0 L J G base⊆offThinOriginalBank N d G := by
   intro z hz
-  rw [longInjectiveActualSelectedRootRoster,dif_pos hS] at hz
+  rw [longInjectiveActualSelectedRootRoster,dite_eq_left hS] at hz
   obtain ⟨e,_,hRoot⟩ := mem_biUnion.mp hz
   have he : e.val∈(physicalCompleteGraph N).toFinset.filter (fun f=>f∈G) :=
     mem_filter.mpr ⟨hComp e.property,List.mem_toFinset.mp e.property⟩
-  obtain ⟨τ,hτ,hType⟩ := mem_biUnion.mp (mem_sdiff.mp hRoot).1
+  obtain ⟨τ,hτ,hType⟩ := Finset.mem_biUnion.mp (Finset.mem_sdiff.mp hRoot).1
   obtain ⟨k,_,hk⟩ := mem_biUnion.mp hType
   obtain ⟨heq,hτeq,_⟩ := longInjective_actual_oriented_root_type N d 0 J J k G base τ e hS he hk
   have hMark : z∈longInjectiveOriginalRootMarkBank N d G e.val τ :=
@@ -187,7 +187,7 @@ theorem off_thin_actual_positive_long_host_abs (r : ℕ) (base : Offer) :
   have hF : Continuous F := by
     unfold F offNativeRetainedDialScore
     exact (continuous_const.sub continuous_id).mul ((continuous_const.mul
-      (continuous_finset_sum _ fun w _=>continuous_const.mul
+      (continuous_finsetSum _ fun w _=>continuous_const.mul
         (longInjective_native_mark_dial_continuous N d G 1 w))).div_const _)
   refine (intervalIntegral.abs_integral_le_integral_abs zero_le_one).trans ?_
   refine (intervalIntegral.integral_mono_on (show (0:ℝ)≤1 by norm_num)

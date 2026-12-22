@@ -17,12 +17,16 @@ theorem effective_duhamel_kernel_add (right : Bool) (P : A) (R f g : ℝ→A)
     continuous_const.add ((((Real.continuous_exp.comp (continuous_id.sub continuous_const)).sub
       continuous_const)).smul continuous_const)
   cases right
-  · simp only [effectiveDuhamelKernel,Bool.false_eq_true,if_false,mul_add]
+  · simp only [effectiveDuhamelKernel,Bool.false_eq_true,ite_false,mul_add]
     rw [intervalIntegral.integral_add
+      (f := fun s => effectiveFlatBackward P b s * R s * f s)
+      (g := fun s => effectiveFlatBackward P b s * R s * g s)
       ((hK.mul hR).mul hf |>.intervalIntegrable a b)
       ((hK.mul hR).mul hg |>.intervalIntegrable a b), neg_add]
-  · simp only [effectiveDuhamelKernel,if_true,add_mul]
+  · simp only [effectiveDuhamelKernel,ite_true,add_mul]
     rw [intervalIntegral.integral_add
+      (f := fun s => f s * R s * effectiveFlatBackward P b s)
+      (g := fun s => g s * R s * effectiveFlatBackward P b s)
       ((hf.mul hR).mul hK |>.intervalIntegrable a b)
       ((hg.mul hR).mul hK |>.intervalIntegrable a b), neg_add]
 

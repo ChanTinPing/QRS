@@ -37,11 +37,11 @@ theorem retained_opened_order_eq_filtered_rank
   have hIn (u : Offer) (hu : u∈K) : u∈os.toFinset :=
     List.mem_toFinset.mpr (List.mem_filter.mp (List.mem_toFinset.mp hu)).1
   have hEq (u : Offer) (hu : u∈K) : c u=p u := by
-    simp only [c,p,rosterClock,dif_pos hu,Function.comp_apply,physicalTapeExtend,dif_pos (hIn u hu)]
+    simp only [c,p,rosterClock,dite_eq_left hu,Function.comp_apply,physicalTapeExtend,dite_eq_left (hIn u hu)]
     rfl
   have hUnit (u : Offer) (hu : u∈K) : c u≤1 := by
     unfold c
-    rw [rosterClock,dif_pos hu]
+    rw [rosterClock,dite_eq_left hu]
     exact hOne _
   have hI : Set.InjOn c {u | u∈K.toList} := by
     intro a ha b hb hab
@@ -66,9 +66,9 @@ theorem retained_opened_order_eq_filtered_rank
       change p a<p b at hab
       rw [hEq a ((hMem a).mp ha),hEq b ((hMem b).mp hb)]
       exact hab)
-  letI : IsAntisymm Offer (fun a b=>c a<c b) :=
+  let : Std.Antisymm (fun a b=>c a<c b) :=
     ⟨fun _ _ h h' => (lt_asymm h h').elim⟩
-  exact List.eq_of_perm_of_sorted hPerm
+  exact hPerm.eq_of_pairwise'
     (openedOrder_sorted (Finset.nodup_toList K) c hI 1) hSorted
 
 theorem raw_resource_marginal_original_filtered_rank
@@ -97,7 +97,7 @@ theorem raw_resource_marginal_original_filtered_rank
     rw [←hM.map_eq]
     exact integral_map_of_stronglyMeasurable hM.measurable hMf.stronglyMeasurable
   rw [hPull]
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hAE : ∀ᵐ x ∂μ, f (x ∘ inc) = A.indicator (fun _=>1) x := by
     filter_upwards [PriorityClockLaw.ae_injective (I:=OfferType os) clockMeasure,
       iid_clock_coordinates_unit (I:=OfferType os)] with x hx hU
@@ -117,7 +117,7 @@ theorem raw_resource_marginal_original_filtered_rank
     rw [hOrder]
     by_cases h : e∈(scan g ((rankList r).filter keep)).1
     · simp [h,pind,Set.indicator_of_mem (hMem.mpr h)]
-    · simp [h,pind,Set.indicator_of_not_mem (fun hz=>h (hMem.mp hz))]
+    · simp [h,pind,Set.indicator_of_notMem (fun hz=>h (hMem.mp hz))]
   rw [integral_congr_ae hAE,integral_indicator hA]
   simp only [integral_const,Measure.real,smul_eq_mul,mul_one]
   rw [Measure.restrict_apply MeasurableSet.univ,Set.univ_inter]

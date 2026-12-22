@@ -42,7 +42,8 @@ theorem actual_static_six_keep_tends_zero_portable
   · have hCy := t4_actual_carrier_cycles_fixed_cap_portable hInf (2*L+2)
     filter_upwards [fullKeep_loss_eventually hInf' P hP (fun i=>(actualPhysicalStaticMass_total _).le)
       L 2 (by norm_num) hCy] with i hi
-    simpa only [neg_div] using (t4ActualSixKeep_loss L (P i) (hP i)).trans (add_le_add_right hi _)
+    simpa only [neg_div, P, Function.comp_def] using
+      (t4ActualSixKeep_loss L (P i) (hP i)).trans (add_le_add_left hi _)
 
 end
 end JSP960.BookPrivateCavity.SameM

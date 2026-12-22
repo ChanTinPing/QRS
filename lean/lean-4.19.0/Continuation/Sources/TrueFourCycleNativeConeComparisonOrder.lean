@@ -41,7 +41,7 @@ theorem native_cone_comparison_order_exact
       · exact hj
       · exact (h0 2 (by decide) hj).elim
       · exact ((by decide : (2:Fin 3)≠1) (hInj (hj.trans h1.symm))).elim
-    simpa only [ρ,nativeConeComparisonOrder,if_pos h1,Equiv.refl_apply] using ⟨hFirst,h1,h2⟩
+    simpa only [ρ,nativeConeComparisonOrder,ite_eq_left h1,Equiv.refl_apply] using ⟨hFirst,h1,h2⟩
   · have h12 : root 1=conePathClosure xs := by
       rcases hR 1 with hj|hj|hj
       · exact hj
@@ -55,7 +55,7 @@ theorem native_cone_comparison_order_exact
     have hσ₀ : swapSecondaryRoot 0=0 := by decide
     have hσ₁ : swapSecondaryRoot 1=2 := by decide
     have hσ₂ : swapSecondaryRoot 2=1 := by decide
-    simp only [ρ,nativeConeComparisonOrder,if_neg h1,hσ₀,hσ₁,hσ₂]
+    simp only [ρ,nativeConeComparisonOrder,ite_eq_right h1,hσ₀,hσ₁,hσ₂]
     exact ⟨hFirst,h21,h12⟩
 
 theorem native_owned_cell_compare_order_invariant

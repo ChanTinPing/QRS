@@ -87,19 +87,19 @@ theorem effective_factor_assemble_injective_iff {L : ℕ} (j : Fin L) {I : Type*
       exact Sum.inr.inj ((effectiveFactorVertexEquiv j).injective (h he))
     refine ⟨hL,hR,fun i k he=>?_⟩
     rw [←effective_factor_assemble_left j u v x y i,←effective_factor_assemble_right j u v x y k] at he
-    exact Sum.noConfusion ((effectiveFactorVertexEquiv j).injective (h he))
+    exact Sum.inl_ne_inr ((effectiveFactorVertexEquiv j).injective (h he))
   · rintro ⟨hL,hR,hSep⟩ i k he
     apply (effectiveFactorVertexEquiv j).symm.injective
     unfold effectiveFactorAssemble at he
     rcases hi : (effectiveFactorVertexEquiv j).symm i with a|a <;>
       rcases hk : (effectiveFactorVertexEquiv j).symm k with b|b
-    · simp only [hi,hk,Sum.elim_inl,Sum.elim_inr] at he
+    · simp only [hi,hk,Sum.elim_inl] at he
       exact congrArg Sum.inl (hL he)
     · simp only [hi,hk,Sum.elim_inl,Sum.elim_inr] at he
       exact (hSep a b he).elim
     · simp only [hi,hk,Sum.elim_inl,Sum.elim_inr] at he
       exact (hSep b a he.symm).elim
-    · simp only [hi,hk,Sum.elim_inl,Sum.elim_inr] at he
+    · simp only [hi,hk,Sum.elim_inr] at he
       exact congrArg Sum.inr (hR he)
 
 #print axioms effectiveFixedFactorVerticesEquiv

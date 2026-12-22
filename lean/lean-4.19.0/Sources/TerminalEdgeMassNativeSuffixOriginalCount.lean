@@ -21,7 +21,7 @@ theorem native_terminal_edge_score_eq_original_count (n : ℕ) (r : OriginalRank
   congr 2
   ext e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [SimpleGraph.mem_edgeFinset]
     simp only [c4PhaseHost,Finset.mem_filter,Finset.mem_univ,true_and]
     change decide (adjacent G x.val y.val)=true ↔ (terminalSampleHost n r).Adj x y

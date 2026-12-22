@@ -56,7 +56,7 @@ theorem actual_timed_batch_positional_capture
         exact Or.inl ⟨v,rfl,List.mem_cons_self,hv,by rw [hNil],by rw [hNil]⟩
       | cons b pre =>
         cases hc : (rc a v).2
-        · simp only [timedBatch,hv,hc,Bool.false_eq_true,if_true,if_false,
+        · simp only [timedBatch,hv,hc,Bool.false_eq_true,ite_true,ite_false,
             List.cons_append,List.cons.injEq] at hAt
           obtain ⟨rfl,hAt⟩ := hAt
           rcases selected_in_append (Action.invoke d o) (rc a v).1 (timedBatch rc c t ps).1 pre post hAt with
@@ -68,22 +68,22 @@ theorem actual_timed_batch_positional_capture
               · by_cases hv' : v<s
                 · obtain ⟨u,hU⟩ := hsPre
                   refine ⟨u,?_⟩
-                  simp only [timedBatch,hv',if_true,hc,Bool.false_eq_true,if_false,List.cons_append,List.append_assoc,hU]
+                  simp only [timedBatch,hv',ite_true,hc,Bool.false_eq_true,ite_false,List.cons_append,List.append_assoc,hU]
                 · have hnil := timedBatch_nil_of_no_before rc c s ps
                     (fun q hq=>(le_of_not_gt hv').trans (hLow q hq))
                   simp [timedBatch,hv',hnil]
             · exact Or.inr ⟨q,List.mem_cons_of_mem _ hq,hQ,
                 Action.invoke c a::((rc a v).1++early),childPre,childPost,
                 by simp only [hPre,List.cons_append,List.append_assoc],hChild⟩
-        · simp only [timedBatch,hv,hc,if_true,List.cons_append,List.cons.injEq] at hAt
+        · simp only [timedBatch,hv,hc,ite_true,List.cons_append,List.cons.injEq] at hAt
           obtain ⟨rfl,hC⟩ := hAt
           exact Or.inr ⟨(a,v),List.mem_cons_self,hv,[Action.invoke c a],pre,post,rfl,hC⟩
     · have hTail : (timedBatch rc c t ps).1=pre++Action.invoke d o::post :=
-        by simpa only [timedBatch,hv,if_false] using hAt
+        by simpa only [timedBatch,hv,ite_false] using hAt
       rcases ih hSort hTail with ⟨s,dc,hO,hs,hsPass,hsPre⟩|⟨q,hq,hQ,early,childPre,childPost,hPre,hChild⟩
       · have hv' : ¬v<s := fun h=>hv (h.trans hs)
-        exact Or.inl ⟨s,dc,List.mem_cons_of_mem _ hO,hs,by simpa only [timedBatch,hv',if_false] using hsPass,
-          by simpa only [timedBatch,hv',if_false] using hsPre⟩
+        exact Or.inl ⟨s,dc,List.mem_cons_of_mem _ hO,hs,by simpa only [timedBatch,hv',ite_false] using hsPass,
+          by simpa only [timedBatch,hv',ite_false] using hsPre⟩
       · exact Or.inr ⟨q,List.mem_cons_of_mem _ hq,hQ,early,childPre,childPost,hPre,hChild⟩
 
 

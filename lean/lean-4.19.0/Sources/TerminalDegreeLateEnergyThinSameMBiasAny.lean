@@ -42,7 +42,9 @@ theorem degree_gate_C4_bias_window_of_energy_radius {V : Type*} [Fintype V] [Dec
   simp only [decide_eq_false_iff_not,not_not]
   constructor
   · exact (by positivity : 0<d^5/1024).trans_le hScale
-  · exact hB.trans_le (mul_le_mul_of_nonneg_left hScale hρ.le)theorem degree_gate_C4_window_of_natural_inputs_radius {V : Type*} [Fintype V] [DecidableEq V]
+  · exact hB.trans_le (mul_le_mul_of_nonneg_left hScale hρ.le)
+
+theorem degree_gate_C4_window_of_natural_inputs_radius {V : Type*} [Fintype V] [DecidableEq V]
     (A : V→V→Bool) (hz : ∀ v,A v v=false) (hs : ∀ u v,A u v=A v u) (hT : noTriple A)
     (hn : 6≤Fintype.card V) (ε γ ρ : ℝ) (hγ : 0≤γ) (hρ : 0<ρ)
     (hd : let d := Real.sqrt (Fintype.card V:ℝ)
@@ -69,11 +71,11 @@ theorem degree_gate_C4_bias_window_of_energy_radius {V : Type*} [Fintype V] [Dec
   have hLo : (7/10:ℝ)*d≤D := by
     have H := sum_le_sum (s:=(univ : Finset V)) fun x _=>(hd x).1
     rw [hsum',sum_const,card_univ,nsmul_eq_mul] at H
-    exact (mul_le_mul_left hn0).mp H
+    exact (mul_le_mul_iff_right₀ hn0).mp H
   have hHi : D≤Δ := by
     have H := sum_le_sum (s:=(univ : Finset V)) fun x _=>(hd x).2
     rw [hsum',sum_const,card_univ,nsmul_eq_mul] at H
-    exact (mul_le_mul_left hn0).mp H
+    exact (mul_le_mul_iff_right₀ hn0).mp H
   have hRel : p=D/(n-1) := by
     apply (eq_div_iff (by linarith : n-1≠0)).mpr
     dsimp only [D]
@@ -96,7 +98,9 @@ theorem degree_gate_C4_bias_window_of_energy_radius {V : Type*} [Fintype V] [Dec
   have hdLo : d/2≤D := by linarith only [hLo,hd2]
   have hDelta : Δ≤2*d := by dsimp only [Δ]; linarith only [hd2]
   exact ⟨hd1,hdLo,hP,hp1,hK,hHi.trans hDelta,hDelta,
-    fun v=>(hd v).2,hU,degree_gate_spectral_on_energy A hs hz (by omega) _ hSpec⟩theorem degree_energy_carrier_bias_good_radius (V : Type*) [Fintype V] [DecidableEq V]
+    fun v=>(hd v).2,hU,degree_gate_spectral_on_energy A hs hz (by omega) _ hSpec⟩
+
+theorem degree_energy_carrier_bias_good_radius (V : Type*) [Fintype V] [DecidableEq V]
     (r : ActualRank (physicalCompleteOffers (Fintype.card V+2))) (ε ρ : ℝ) (hρ : 0<ρ)
     (hn : 6≤Fintype.card V+2)
     (hD : degreeEnergyNativeWindowBad (Fintype.card V+2) r=false)

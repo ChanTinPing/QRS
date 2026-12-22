@@ -33,14 +33,13 @@ theorem longInjective_actual_spoke_nominal_degree (N : ℕ) (hn : 12≤N)
   have H : |c/p-(N:ℝ)|≤longInjectiveDegreeThreshold N j+1 := by
     have HH := abs_sub_le (c/p) ((N:ℝ)-1) (N:ℝ)
     rw [show (N:ℝ)-1-(N:ℝ)= -1 by ring,abs_neg,abs_one] at HH
-    exact HH.trans (add_le_add_right h _)
+    exact HH.trans (add_le_add_left h _)
   change |c-(N:ℝ)*p|≤_
-  rw [show c-(N:ℝ)*p=(c/p-(N:ℝ))*p by field_simp [hp.ne']; ring,
+  rw [show c-(N:ℝ)*p=(c/p-(N:ℝ))*p by field_simp [hp.ne'],
     abs_mul,abs_of_pos hp]
   refine (mul_le_mul_of_nonneg_right H hp.le).trans_eq ?_
   unfold longInjectiveDegreeRelative d j p
   field_simp [hn₀.ne']
-  ring
 
 def longInjectiveLinkBaseError (N i q : ℕ) : ℝ :=
   (2*(q:ℝ)*3^q+1)*longInjectiveDelta N i
@@ -84,7 +83,7 @@ theorem longInjective_actual_nominal_link_window
         longInjectiveLinkBaseError N z.index q*(Fintype.card (effectivePhysicalSpoke z.graph u):ℝ)⁻¹ := by
     let c := (Fintype.card (effectivePhysicalSpoke z.graph u):ℝ)
     have hc : 0<c := by
-      letI : Nonempty (effectivePhysicalSpoke z.graph u) := ⟨s⟩
+      let : Nonempty (effectivePhysicalSpoke z.graph u) := ⟨s⟩
       unfold c
       exact_mod_cast Fintype.card_pos
     have H := longInjective_actual_live_row hn z hi hz hStripe
@@ -97,7 +96,7 @@ theorem longInjective_actual_nominal_link_window
     have hF := longInjective_actual_fixed_relative_block N hn z hi hz hStripe hδ hδ₁ u η hη (hSpec u) q s t
     refine hF.trans ?_
     change 2*longInjectiveDelta N z.index*c⁻¹*(q:ℝ)*3^q+η^(q+1)≤_
-    refine (add_le_add_left hE _).trans_eq ?_
+    refine (add_le_add_right hE _).trans_eq ?_
     unfold longInjectiveLinkBaseError
     rw [div_eq_mul_inv]
     ring

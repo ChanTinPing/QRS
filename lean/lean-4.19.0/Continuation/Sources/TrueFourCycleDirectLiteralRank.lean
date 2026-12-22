@@ -40,7 +40,6 @@ theorem direct_terminal_center_mem_window (n : ℕ) (hn : 2≤n) (r : OriginalRa
     rw [←hs]
     change N*D/(N*(N-1))=_
     field_simp [hN0.ne',h1.ne']
-    ring
   have hb0 : 0≤b := by unfold b nativeDegreeScale; positivity
   have hbu : b≤Real.sqrt N := by
     unfold b nativeDegreeScale
@@ -97,8 +96,8 @@ theorem original_jsp960_late_independent_debt_rank_o_n32 (ε : ℝ) (hε : 0<ε)
       · have hG : terminalHostDegreeBad n r=false := hb
         have hC := direct_terminal_center_mem_window n hn r hG hk
         have hA : P r=true := decide_eq_true ⟨directRealizedTerminalCenter n r,hC,of_decide_eq_true h⟩
-        simp [hb,hA]
-      · simp [hb]
+        simp [hA]
+      · simp
     · have hTop := finite_prob_or_bound (actualRankLaw T) P Q
       have hEq : prob (actualRankLaw T) P=A n :=
         rank_accepted_prefix_probability T H g (completeInitial_nodup n) (F n)

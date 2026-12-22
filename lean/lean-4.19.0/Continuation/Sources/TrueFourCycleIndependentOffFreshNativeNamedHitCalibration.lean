@@ -21,7 +21,7 @@ theorem off_fresh_native_finite_named_hit_calibration (g : Graph) (T : Finset Of
     let C := physicalCatalog g T hT
     let H := degree_gate_physical_catalog_incident g T hT
     let K := degreeGateEdgeCatalog T
-    (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ℝ ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
+    (∀ w∈Set.Icc 0 (degreeGateNormHorizon h), ‖exp ((-w) • (C.degreeGateIncidence H).transition h)‖≤P) →
     (∀ e,((C.offers e).card:ℝ)/h≤B) →
     (∀ e,|1-((C.offers e).card:ℝ)/h|≤δ) →
     ∃ N,∀ n≥N,∀ (e : CutEdge g) (q : CutFace T),q∈C.offers e→∀ t∈Set.Icc (0:ℝ) 1,

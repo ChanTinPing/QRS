@@ -17,7 +17,7 @@ noncomputable section
 structure SeedAnchoredRimArm (E : Enrollment) (anchor root tip : ℕ) where
   rest : List ℕ
   simple : (root::rest).Nodup
-  edges : (root::rest).Chain' (ordinaryAnchorLink E anchor)
+  edges : (root::rest).IsChain (ordinaryAnchorLink E anchor)
   endAt : (root::rest).getLast?=some tip
 
 private theorem rim_arm_rest_cast {E : Enrollment} {v r t u : ℕ}

@@ -43,7 +43,7 @@ theorem actual_mark_acceptance_implies_paid_pair_assay
     (X.data c).focus.card=2 ∧
     (scannerVisits (X.catalog ∘ X.next) (prio ∘ X.kind) k (prio T) (X.catalog c)).2=true := by
   constructor
-  · rw [hFocus,Finset.card_sdiff (Finset.singleton_subset_iff.mpr he),faceEdges_card,Finset.card_singleton]
+  · rw [hFocus,Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr he),faceEdges_card,Finset.card_singleton]
   · apply (scannerVisits_eq_physical_focus X hg prio _ hOrd hSort k c _ hExhaust hParent).mpr
     intro f hf
     unfold ChronologicalScan.untouched
@@ -66,7 +66,6 @@ theorem shared_clock_prefix_graphs {d : ℕ} (g : Graph) (hg : g.Nodup)
       rw [List.map_cons,List.foldl_cons,ih]
       rfl
   rw [hp]
-  simp only [Prod.fst,Prod.snd]
   rw [finite_flagged_scan_projection (fun (q : Fin d × Bool) => label q.1) leftPriorityFlag P g hg,
       finite_flagged_scan_projection (fun (q : Fin d × Bool) => label q.1) (rightPriorityFlag i) P g hg]
 

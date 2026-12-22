@@ -44,7 +44,7 @@ theorem prefixAdjacency_literal_weighted_gradient (G : Graph) {N : ℕ}
       rw [hZero,abs_zero]
       norm_num
     · change |M a b-(q-if a=b then q else 0)|≤2
-      rw [if_neg h,sub_zero]
+      rw [ite_eq_right h,sub_zero]
       exact abs_le.mpr ⟨by linarith only [hM0 a b,hqu,hp1],
         by linarith only [hMu a b,hA1 a b,hq]⟩
   have hRow (a : Fin N) : (∑ b, |W a b|)≤12*X*H/2 := by
@@ -57,7 +57,7 @@ theorem prefixAdjacency_literal_weighted_gradient (G : Graph) {N : ℕ}
           rw [hZero,abs_zero]
           exact add_nonneg (mul_nonneg (by norm_num) (hA0 _ _)) (mul_nonneg (by norm_num) hp)
         · change |M a b-(q-if a=b then q else 0)|≤_
-          rw [if_neg h,sub_zero]
+          rw [ite_eq_right h,sub_zero]
           exact (abs_sub _ _).trans (add_le_add (by simpa [abs_of_nonneg (hM0 a b)] using hMu a b) (by simpa [abs_of_nonneg hq] using hqu))
       _ ≤ _ := by
         rw [sum_add_distrib,←mul_sum,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
@@ -70,7 +70,7 @@ theorem prefixAdjacency_literal_weighted_gradient (G : Graph) {N : ℕ}
       rw [hZero]
       simp [signedCenter,A,prefixAdjacency,mul_nonneg hδ hp]
     · have H : W a b-signedCenter A p a b=(M a b-A a b)-(q-p) := by
-        simp only [W,signedCenter,if_neg h,sub_zero]
+        simp only [W,signedCenter,ite_eq_right h,sub_zero]
         ring
       rw [H]
       exact (abs_sub _ _).trans ((add_le_add (hM a b) hqShift).trans_eq (by ring))

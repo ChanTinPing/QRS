@@ -55,7 +55,7 @@ theorem longInjective_native_ordinary_membership
     subst σ
     refine ⟨k,hA,hL,hR,hZ,?_⟩
     by_contra H
-    push_neg at H
+    push Not at H
     have hWin' : OffShortInjectiveNativeWindow 0 L (2*d) k z.2.1.1 z.2.1.2 := by
       unfold OffShortInjectiveNativeWindow at *
       exact ⟨hWin.1,H.1,H.2,hWin.2.2.2⟩

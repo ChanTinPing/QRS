@@ -93,7 +93,7 @@ theorem clean_forward_charged_second_moment
       obtain ⟨n,hn,w,hw,hp,hx⟩ := hCover p x hx
       refine mem_iUnion.mpr ⟨n,mem_iUnion.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hn),
         mem_iUnion.mpr ⟨w,mem_iUnion.mpr ⟨hw,?_⟩⟩⟩⟩
-      simpa only [part,if_pos hp] using hx
+      simpa only [part,ite_eq_left hp] using hx
     apply (ENNReal.toReal_mono (measure_ne_top ν _) (measure_mono hIncl)).trans
     apply (measureReal_biUnion_finset_le _ _).trans
     apply Finset.sum_le_sum
@@ -136,7 +136,7 @@ theorem clean_forward_paid_window_polynomial
   calc
     _ = ((B:ℝ)*β)*(9*Real.log (1+2*D)/(2*D)) := by ring
     _ ≤ (C*D*K)*(9*Real.log (1+2*D)/(2*D)) := hCalc
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp
 
 end
 end JSP960.TrueFourCycle

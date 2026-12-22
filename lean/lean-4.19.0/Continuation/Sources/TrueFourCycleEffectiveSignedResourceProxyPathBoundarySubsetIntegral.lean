@@ -45,9 +45,9 @@ theorem effective_proxy_boundary_long_subset_integral
       filter_upwards [hA] with z hz
       exact effective_proxy_boundary_long_subset_pointwise W hW hW0
         (C z) (hC0 z hz) s K u v hLong hz.2 hc hFcap
-    simp only [Matrix.sum_apply,effectiveEntryIntegral,←integral_finset_sum s (fun p _=>hQI p u v)]
+    simp only [Matrix.sum_apply,effectiveEntryIntegral,←integral_finsetSum s (fun p _=>hQI p u v)]
     exact ⟨integral_nonneg_of_ae (hP.mono fun _ h=>h.1),
-      integral_mono_ae (integrable_finset_sum _ (fun p _=>hQI p u v)) (hLI u v)
+      integral_mono_ae (integrable_finsetSum _ (fun p _=>hQI p u v)) (hLI u v)
         (hP.mono fun _ h=>h.2)⟩
   unfold effectiveOccupiedAbs
   apply sum_le_sum

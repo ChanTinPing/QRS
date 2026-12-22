@@ -21,7 +21,7 @@ abbrev LongExteriorPlans (seed : Finset Edge) (L : ℕ) :=
 theorem long_exterior_plans_card (seed : Finset Edge) (L : ℕ) :
     Fintype.card (LongExteriorPlans seed L)=4*6^20*(42*seed.card)*23^L := by
   unfold LongExteriorPlans
-  simp only [Fintype.card_prod,long_exterior_alphabet_card,arbitrarily_long_cone_named_plan_count,
+  simp only [Fintype.card_prod,arbitrarily_long_cone_named_plan_count,
     Fintype.card_fun,Fintype.card_fin,Fintype.card_bool,Fintype.card_coe]
   ring
 
@@ -42,7 +42,7 @@ theorem capped_exterior_phase_decoding_surjective (M : Finset Edge)
   funext i
   let h : ∃ z : M,e z=e i := ⟨i,rfl⟩
   change (if h : ∃ z : M,e z=e i then p h.choose else 0)=p i
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg p (e.injective h.choose_spec)
 
 def fixedExteriorFreshSelector (num : Q≃Fin d) (pivot : Fin d)

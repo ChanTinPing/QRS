@@ -44,7 +44,7 @@ theorem off_fresh_link_relative_propagate_finite
   apply abs_le.mpr
   constructor
   · have hA : -((ε+η+ε*η)/D) ≤ (1-η)/D*(1-ε)-D⁻¹ := by
-      apply (mul_le_mul_right hD).mp
+      apply (mul_le_mul_iff_left₀ hD).mp
       field_simp [hD.ne']
       nlinarith only [mul_nonneg hε hη]
     exact hA.trans (sub_le_sub_right hPowers.1 _)

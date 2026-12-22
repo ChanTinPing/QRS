@@ -38,10 +38,10 @@ theorem compiled_occurrences_respect_recorded_suffix [DecidableEq A]
     have hMore := (mem_recordedSuffixWords_iff _ _ _ _).mp (ih (k::back) hOpen.2)
     refine ⟨?_,hMore⟩
     by_cases h : k∈back
-    · rw [occurrenceScheduleSlot,if_pos h,exact_reopen_slot]
+    · rw [occurrenceScheduleSlot,ite_eq_left h,exact_reopen_slot]
       rw [List.getElem?_map,List.getElem?_idxOf h]
       rfl
-    · rw [occurrenceScheduleSlot,if_neg h]
+    · rw [occurrenceScheduleSlot,ite_eq_right h]
       cases hh : name k with
       | none => exact hOpen.1 h hh
       | some a => exact Finset.mem_singleton.mpr (hName k a hh)
@@ -64,7 +64,7 @@ theorem occurrence_schedule_new_count_exact
         by_cases h : j=k
         · subst j; simp [S,hk]
         · simp [S,h]
-      rw [hEq,occurrenceSchedule,occurrenceScheduleSlot,if_pos hk]
+      rw [hEq,occurrenceSchedule,occurrenceScheduleSlot,ite_eq_left hk]
       simpa [recordedNewCount,RecordedSuffixSlot.isNew] using hTail
     · cases hN : name k with
       | none =>
@@ -73,15 +73,17 @@ theorem occurrence_schedule_new_count_exact
           by_cases h : j=k
           · subst j; simp [S,hk,hN]
           · simp [S,h]
-        rw [hEq,Finset.card_insert_of_not_mem hS,occurrenceSchedule,occurrenceScheduleSlot,if_neg hk,hN]
-        simpa [recordedNewCount,RecordedSuffixSlot.isNew] using hTail
+        rw [hEq,Finset.card_insert_of_notMem hS,occurrenceSchedule,occurrenceScheduleSlot,ite_eq_right hk,hN]
+        have hNew : RecordedSuffixSlot.isNew (.new : RecordedSuffixSlot A) = true := rfl
+        simpa only [recordedNewCount, List.filter_cons_of_pos hNew, List.length_cons] using
+          congrArg (fun n : ℕ => n + 1) hTail
       | some a =>
         have hEq : (((k::ks).toFinset\back.toFinset).filter fun k=>(name k).isNone)=S := by
           ext j
           by_cases h : j=k
           · subst j; simp [S,hk,hN]
           · simp [S,h]
-        rw [hEq,occurrenceSchedule,occurrenceScheduleSlot,if_neg hk,hN]
+        rw [hEq,occurrenceSchedule,occurrenceScheduleSlot,ite_eq_right hk,hN]
         simpa [recordedNewCount,RecordedSuffixSlot.isNew] using hTail
 
 theorem compiled_occurrences_opening_count [DecidableEq A]

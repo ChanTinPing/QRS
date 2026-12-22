@@ -74,9 +74,9 @@ theorem actual_named_effective_raw_complement
   let raw := rawMarkerOf (g:=g) (os:=os) (B:=B) ban
   let num := groupedClockOrdinal raw phys localOrd
   let f (j : Fin 3) := routedBraceScore ban num q (r j) (t j)
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
-  letI : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
+  let : IsProbabilityMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
   have hMassF : μ badF≤((3*(6*row)^q:ℕ):ℝ≥0∞)*(q.factorial:ℝ≥0∞)⁻¹ :=
     actual_full_scoped_common_raw_cutoff seed ban row hw hW r hSup t q
   have hMassR : μ badR≤((3*(6*row)^q:ℕ):ℝ≥0∞)*(q.factorial:ℝ≥0∞)⁻¹ :=
@@ -139,7 +139,7 @@ theorem actual_named_effective_raw_complement
     exact (ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨measure_ne_top μ _,measure_ne_top μ _⟩)
       ((measure_mono_ae hAC).trans (measure_union_le (μ:=μ) _ _))).trans_eq
       (ENNReal.toReal_add (measure_ne_top μ _) (measure_ne_top μ _))
-  exact hCell.trans (add_le_add_left hMass _)
+  exact hCell.trans (add_le_add_right hMass _)
 
 end
 end JSP960.TrueFourCycle

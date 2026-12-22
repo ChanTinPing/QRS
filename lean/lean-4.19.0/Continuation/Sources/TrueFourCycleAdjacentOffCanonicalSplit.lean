@@ -42,7 +42,7 @@ theorem native_adjacent_off_open_occupied_exact (n : ℕ) (g : Graph) :
   by_cases hD : distinctCycle a b c d
   · by_cases hA : edge a.val c.val∈g <;> by_cases hB : edge b.val d.val∈g <;>
       simp [hD,hA,hB,nativeAdjacentOpenAllRim,nativeAdjacentOccupiedAllRim]
-  · simp only [if_neg hD]
+  · simp only [ite_eq_right hD]
 
 /-- The narrower true open-sector convergence is now the only adjacent input;
 the separately priced occupied full-rank piece is used without a new guard. -/

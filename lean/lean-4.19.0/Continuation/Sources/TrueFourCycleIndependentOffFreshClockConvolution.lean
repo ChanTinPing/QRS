@@ -18,12 +18,16 @@ theorem off_fresh_divided_power_continuous (m : ℕ) : Continuous (offFreshDivid
 theorem off_fresh_divided_power_deriv (m : ℕ) (x : ℝ) :
     HasDerivAt (offFreshDividedPower (m+1)) (offFreshDividedPower m x) x := by
   have hD := ((hasDerivAt_id x).pow (m+1)).div_const (Nat.factorial (m+1):ℝ)
-  convert hD using 1
-  simp only [offFreshDividedPower,id_eq,Nat.factorial_succ,Nat.cast_mul,Nat.cast_succ,
-    Nat.add_sub_cancel, mul_one]
-  have hm : (m:ℝ)+1≠0 := by positivity
-  have hfac : (Nat.factorial m:ℝ)≠0 := by exact_mod_cast (Nat.factorial_pos m).ne'
-  field_simp [hm,hfac]; ring
+  change HasDerivAt (offFreshDividedPower (m+1))
+    (((m+1:ℕ):ℝ) * x^m * 1 / (Nat.factorial (m+1):ℝ)) x at hD
+  have hDerivative : ((m+1:ℕ):ℝ) * x^m * 1 / (Nat.factorial (m+1):ℝ) =
+      offFreshDividedPower m x := by
+    unfold offFreshDividedPower
+    simp only [Nat.factorial_succ, Nat.cast_mul, mul_one]
+    have hm : ((m+1:ℕ):ℝ) ≠ 0 := by positivity
+    have hfac : (Nat.factorial m:ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
+    field_simp [hm, hfac]
+  exact hDerivative ▸ hD
 
 set_option maxHeartbeats 1100000 in
 /-- Exact convolution of the two factorial volumes in the log

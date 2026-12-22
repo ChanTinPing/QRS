@@ -11,7 +11,7 @@ noncomputable section
 
 theorem off_native_birth_parent_card (t : Offer) :
     (offExposeEndpoints (degreeGateBirthParent t)).card=2 := by
-  simp [offExposeEndpoints,degreeGateBirthParent,Finset.card_insert_of_not_mem,t.ab.ne]
+  simp [offExposeEndpoints,degreeGateBirthParent,Finset.card_insert_of_notMem,t.ab.ne]
 
 theorem off_native_exposed_inside_positive_support
     (C : DegreeGateCoverChart) (hs : DegreeGateTreeChart C)
@@ -58,10 +58,10 @@ theorem off_native_type_contains_painted_parent
   change C.φ z ∈ offExposeEndpoints (canonicalEdge (C.φ e.1) (C.φ e.2))
   by_cases hOrd : C.φ e.1≤C.φ e.2
   · rcases hz' with rfl|rfl <;>
-      simp [offExposeEndpoints,canonicalEdge,hOrd,min_eq_left hOrd,max_eq_right hOrd]
+      simp [offExposeEndpoints,canonicalEdge,hOrd]
   · have hr := le_of_not_ge hOrd
     rcases hz' with rfl|rfl <;>
-      simp [offExposeEndpoints,canonicalEdge,hOrd,min_eq_right hr,max_eq_left hr]
+      simp [offExposeEndpoints,canonicalEdge,min_eq_right hr,max_eq_left hr]
 
 theorem off_native_common_type_injective_disjoint_zero
     (C : DegreeGateCoverChart) (hs : DegreeGateTreeChart C)

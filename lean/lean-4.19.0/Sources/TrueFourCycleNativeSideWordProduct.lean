@@ -107,13 +107,13 @@ theorem side_tapes_and_pinned_clocks_joint_product
         (Measure.pi (fun _ : J=>
           (JSP960.PriorityClockLaw.clockMeasure μ : Measure (W→ℝ))))) := by
   classical
-  letI : IsProbabilityMeasure (JSP960.PriorityClockLaw.clockMeasure μ : Measure (P→ℝ)) := by
+  let : IsProbabilityMeasure (JSP960.PriorityClockLaw.clockMeasure μ : Measure (P→ℝ)) := by
     unfold JSP960.PriorityClockLaw.clockMeasure
     infer_instance
-  letI : IsProbabilityMeasure (JSP960.PriorityClockLaw.clockMeasure μ : Measure (J×W→ℝ)) := by
+  let : IsProbabilityMeasure (JSP960.PriorityClockLaw.clockMeasure μ : Measure (J×W→ℝ)) := by
     unfold JSP960.PriorityClockLaw.clockMeasure
     infer_instance
-  letI : ∀ _ : J, IsProbabilityMeasure (JSP960.PriorityClockLaw.clockMeasure μ : Measure (W→ℝ)) :=
+  let : ∀ _ : J, IsProbabilityMeasure (JSP960.PriorityClockLaw.clockMeasure μ : Measure (W→ℝ)) :=
     fun _=>by unfold JSP960.PriorityClockLaw.clockMeasure; infer_instance
   let k : P⊕(J×W)↪I := ⟨Sum.elim pin (fun p=>side p.1 p.2),by
     intro a b h

@@ -30,7 +30,7 @@ theorem effective_proxy_walk_is_positive_dyson
     ext i j
     rw [effective_ordered_dyson_matrix_recurrence false a (fun t=>-F t) (fun _=>1)
       hF.neg continuous_const,←intervalIntegral.integral_neg]
-    simp only [Bool.false_eq_true,if_false,effective_operator_matrix_negate,
+    simp only [Bool.false_eq_true,ite_false,effective_operator_matrix_negate,
       hChart,ih,neg_mul,Matrix.neg_apply,neg_neg]
     rw [effective_unrestricted_arm_succ W hW k a b i j]
 
@@ -81,14 +81,14 @@ theorem effective_proxy_joint_spoke_fixed_path_convolution {I : Type*} {p q : �
   rw [hL',hR',hL,hR,effectiveProxyJointSpokePhysicalCenter]
   simp only [ν,P,h0,h1,hm,hRL,hRR]
   by_cases hab : a<t ∧ b<s
-  · rw [if_pos hab,if_pos hab]
+  · rw [ite_eq_left hab,ite_eq_left hab]
     rw [effective_uniform_arm_eq_ordered_convolution _ (effective_lifetime_walk_weight_measurable m r u x)
         (effective_lifetime_walk_weight_abs m r u x) ha.1.le hab.1.le ht,
       effective_uniform_arm_eq_ordered_convolution _ (effective_lifetime_walk_weight_measurable m r v y)
         (effective_lifetime_walk_weight_abs m r v y) hb.1.le hab.2.le hs]
     unfold effectiveLifetimeCentral
     ring
-  · simp only [if_neg hab,zero_mul]
+  · simp only [ite_eq_right hab,zero_mul]
 
 theorem effective_proxy_joint_spoke_fixed_length_positive
     (p q : ℕ) (m : I→Measure ℝ) (r : I→I→Measure ℝ)
@@ -147,7 +147,7 @@ theorem effective_proxy_joint_spoke_fixed_length_positive
       effective_physical_clock_clip_continuous.comp continuous_snd
     have hMax : Continuous (fun z : ℝ×ℝ=>offLifetimeTail (m w)
         (max (effectivePhysicalClockClip z.1) (effectivePhysicalClockClip z.2))) :=
-      continuous_iff_continuousOn_univ.mpr ((hM w).comp (hc₁.max hc₂).continuousOn
+      continuousOn_univ.mp ((hM w).comp (hc₁.max hc₂).continuousOn
         (fun z _=>⟨(effective_physical_clock_clip_mem z.1).1.trans (le_max_left _ _),
           max_le (effective_physical_clock_clip_mem z.1).2 (effective_physical_clock_clip_mem z.2).2⟩))
     have hΦ : Continuous (fun z=>K*term x y w z) :=
@@ -163,9 +163,9 @@ theorem effective_proxy_joint_spoke_fixed_length_positive
     have hE : E x y w = {z : ℝ×ℝ | z.1<t ∧ z.2<s}.indicator (fun z=>K*term x y w z) := by
       funext z
       by_cases hz : z.1<t ∧ z.2<s
-      · exact (if_pos hz).trans (indicator_of_mem (show z∈{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
+      · exact (ite_eq_left hz).trans (indicator_of_mem (show z∈{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
           (fun z=>K*term x y w z)).symm
-      · exact (if_neg hz).trans (indicator_of_not_mem (show z∉{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
+      · exact (ite_eq_right hz).trans (indicator_of_notMem (show z∉{z : ℝ×ℝ | z.1<t ∧ z.2<s} from hz)
           (fun z=>K*term x y w z)).symm
     rw [hE]
     exact hi.indicator hCond
@@ -192,7 +192,7 @@ theorem effective_proxy_joint_spoke_fixed_length_positive
           effectiveArmOrderedConvolution (effectiveWalkStep W v y) b s := hRight
       have ha' := effective_physical_clock_clip_eq ⟨ha.1.le,ha.2⟩
       have hb' := effective_physical_clock_clip_eq ⟨hb.1.le,hb.2⟩
-      simp only [E,hab,and_self,if_true,hLL,hRR,term,K]
+      simp only [E,hab,and_self,ite_true,hLL,hRR,term,K]
       rw [ha',hb']
     · simp [E,hab]
   change (∑ y : Y,∑ x : X,∑ w : I,
@@ -203,19 +203,19 @@ theorem effective_proxy_joint_spoke_fixed_length_positive
   have hSum (x : X) (y : Y) :
       (∑ w : I,∫ z,E x y w z ∂effectiveClock.prod effectiveClock) =
       ∫ z,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock :=
-    (integral_finset_sum univ (fun w _=>hI x y w)).symm
+    (integral_finsetSum univ (fun w _=>hI x y w)).symm
   have hSumX (y : Y) :
       (∑ x : X,∫ z,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock) =
       ∫ z,∑ x : X,∑ w : I,E x y w z ∂effectiveClock.prod effectiveClock :=
-    (integral_finset_sum univ (fun x _=>integrable_finset_sum univ (fun w _=>hI x y w))).symm
+    (integral_finsetSum univ (fun x _=>integrable_finsetSum univ (fun w _=>hI x y w))).symm
   simp_rw [hSum,hSumX]
-  rw [←integral_finset_sum univ
-    (fun y _=>integrable_finset_sum univ (fun x _=>integrable_finset_sum univ (fun w _=>hI x y w))),
+  rw [←integral_finsetSum univ
+    (fun y _=>integrable_finsetSum univ (fun x _=>integrable_finsetSum univ (fun w _=>hI x y w))),
     ←integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with z
   by_cases hz : z.1<t ∧ z.2<s
-  · simp only [E,hz,and_self,if_true]
+  · simp only [E,hz,and_self,ite_true]
     have hFac : (∑ y : Y,∑ x : X,∑ w : I, K*term x y w z) =
         K*(∑ y : Y,∑ x : X,∑ w : I,term x y w z) := by
       simp_rw [Finset.mul_sum]

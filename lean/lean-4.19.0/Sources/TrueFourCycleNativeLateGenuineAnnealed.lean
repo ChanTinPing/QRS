@@ -89,8 +89,8 @@ theorem eventually_native_genuine_late_loss_mass :
   intro h hh
   apply mul_le_mul_of_nonneg_left _ ((prefixLaw all steps g).weight_nonneg h hh)
   rw [←nativeFin2Tape_measure_preimage (os h)]
-  letI : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure clockMeasure :
+  let : IsProbabilityMeasure clockMeasure := clockMeasure_isProbability
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure clockMeasure :
       Measure (RealKeys (os h) Bool→ℝ)) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance

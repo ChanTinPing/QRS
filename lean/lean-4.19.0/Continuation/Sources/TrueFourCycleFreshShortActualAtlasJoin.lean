@@ -34,21 +34,21 @@ theorem off_fresh_short_actual_atlas_join
     degreeGatePaintEdge S.φ FR=canonicalEdge (S.φ a) y →
     A.getLast?=some meet → B.getLast?=some meet →
     let J := A.dropLast++meet::B.dropLast.reverse
-    J.Chain' (offFreshPhysicalLink G (S.φ a)) ∧
+    J.IsChain (offFreshPhysicalLink G (S.φ a)) ∧
       J.head?=some x ∧ J.getLast?=some y := by
   intro EL ER FL FR A B hFL hFR hEL hER hPaintL hPaintR hLastL hLastR J
-  have hA : A.Chain' (offFreshPhysicalLink G (S.φ a)) :=
+  have hA : A.IsChain (offFreshPhysicalLink G (S.φ a)) :=
     (off_fresh_actual_exhaust_one_port_suffix S hs G T hTyped hLive hPool e he k a x
       baseL hFL hEL hPaintL).1
-  have hB : B.Chain' (offFreshPhysicalLink G (S.φ a)) :=
+  have hB : B.IsChain (offFreshPhysicalLink G (S.φ a)) :=
     (off_fresh_actual_exhaust_one_port_suffix S hs G T hTyped hLive hPool f hf k a y
       baseR hFR hER hPaintR).1
   have hLA : A.dropLast++[meet]=A :=
     List.dropLast_append_getLast? meet (by rw [hLastL]; simp)
   have hLB : B.dropLast++[meet]=B :=
     List.dropLast_append_getLast? meet (by rw [hLastR]; simp)
-  have hAL : (A.dropLast++[meet]).Chain' (offFreshPhysicalLink G (S.φ a)) := hLA.symm ▸ hA
-  have hBL : (B.dropLast++[meet]).Chain' (offFreshPhysicalLink G (S.φ a)) := hLB.symm ▸ hB
+  have hAL : (A.dropLast++[meet]).IsChain (offFreshPhysicalLink G (S.φ a)) := hLA.symm ▸ hA
+  have hBL : (B.dropLast++[meet]).IsChain (offFreshPhysicalLink G (S.φ a)) := hLB.symm ▸ hB
   refine ⟨off_fresh_short_join_real_arms G (S.φ a) meet _ _ hAL hBL, ?_⟩
   apply off_fresh_short_join_end_labels
   · rw [hLA]

@@ -17,7 +17,7 @@ theorem off_short_reroot_first_offer_exact
     degreeGateAllowedWord T e p (w::L) ↔
       degreeGateAllowedWord T e none (w::L) ∧ some w.1≠p := by
   rcases w with ⟨τ,f⟩
-  simp [degreeGateAllowedWord,and_assoc,and_left_comm,and_comm]
+  simp [degreeGateAllowedWord,and_left_comm,and_comm]
 
 theorem off_short_reroot_mark_word_exact
     (T : Finset Offer) (e : Edge) (d : ℕ) (P Q : DegreeGateWord)
@@ -34,7 +34,7 @@ theorem off_short_reroot_mark_word_exact
     unfold degreeGateWordLast
     cases h : ((τ,f)::Q).getLast? with
     | none => exact False.elim (List.cons_ne_nil _ _ (List.getLast?_eq_none_iff.mp h))
-    | some x => simp [h]
+    | some x => simp
   rw [hLast]
   have hLen : P.length+((τ,f)::Q).length<d ↔ ((τ,f)::Q).length<d-P.length := by omega
   rw [hLen]

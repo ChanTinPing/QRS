@@ -44,7 +44,7 @@ theorem timedBatch_labels_in_successful_family
       refine ⟨?_,?_⟩
       · simp [timedBatch,ht,hA,hR]
       · intro z hz
-        simp only [timedBatch,ht,if_pos,hA,Bool.false_eq_true,if_false,
+        simp only [timedBatch,ht,ite_eq_left,hA,Bool.false_eq_true,ite_false,
           invocationCode,invocations_invoke,invocations_append,List.map_cons,List.map_append,
           List.mem_cons,List.mem_append] at hz
         rcases hz with rfl|h|h

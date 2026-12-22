@@ -17,7 +17,7 @@ theorem off_short_actual_endpoint_birth_on_spine
     x≤1 ∨ ∃ t∈degreeGateAncestralBirths C hs e he,t.c=x := by
   generalize hK : e.2=k
   induction k using Nat.strong_induction_on generalizing e with
-  | h k ih =>
+  | ind k ih =>
     by_cases hR : e=(0,1)
     · subst e
       refine Or.inl ?_
@@ -29,7 +29,7 @@ theorem off_short_actual_endpoint_birth_on_spine
       have hp := degree_gate_tree_parent_decreases C e t ht.1 ht.2
       by_cases hTop : t.c=x
       · refine Or.inr ⟨t,?_,hTop⟩
-        rw [degreeGateAncestralBirths,dif_neg hR]
+        rw [degreeGateAncestralBirths,dite_eq_right hR]
         simp [t]
       · have hpx : x∈({p.1,p.2}:Finset ℕ) := by
           obtain h|h := ht.2
@@ -46,7 +46,7 @@ theorem off_short_actual_endpoint_birth_on_spine
         rcases ih p.2 (hp.2.trans_le hK.le) p hp.1 hpx rfl with h|⟨u,hu,hx⟩
         · exact Or.inl h
         · refine Or.inr ⟨u,?_,hx⟩
-          rw [degreeGateAncestralBirths,dif_neg hR]
+          rw [degreeGateAncestralBirths,dite_eq_right hR]
           exact List.mem_append_left _ hu
 
 /-- Shared formal ancestry implies one literal shared raw index

@@ -27,7 +27,7 @@ theorem effective_unrestricted_walk_is_signed_dyson
   | succ k ih =>
     ext i j
     rw [effective_ordered_dyson_matrix_recurrence false a F (fun _=>1) hF continuous_const]
-    simp only [Bool.false_eq_true,if_false,hChart,ih,Matrix.smul_apply,smul_eq_mul]
+    simp only [Bool.false_eq_true,ite_false,hChart,ih,Matrix.smul_apply,smul_eq_mul]
     rw [effective_unrestricted_arm_succ W hW k a b i j]
     simp_rw [Matrix.mul_smul,Matrix.smul_apply,smul_eq_mul]
     rw [intervalIntegral.integral_const_mul,pow_succ]

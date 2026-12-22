@@ -131,7 +131,7 @@ theorem eventually_direct_actual_anneal :
     have hf : ∀ T∈os h,¬faceVerts T⊆seen :=
       fun T ht=>of_decide_eq_true (List.mem_filter.mp ht).2
     let μ : Measure (OfferType (os h)→ℝ) := PriorityClockLaw.clockMeasure clockMeasure
-    letI : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
+    let : IsFiniteMeasure μ := by unfold μ PriorityClockLaw.clockMeasure; infer_instance
     have hDC : ((μ (directMixedOffDirt (L:=k) hInit U s S seen k)).toReal)≤dirt h :=
       ENNReal.toReal_mono (by unfold PriorityClockLaw.clockMeasure; exact measure_ne_top _ _) (measure_mono (by
         intro x hx
@@ -146,7 +146,7 @@ theorem eventually_direct_actual_anneal :
         (by omega) D η S seen (hCover 0) (fun _ hu=>HEnd.canonical _ (List.mem_toFinset.mp hu))
         (by rw [hExact]) hf (hPrice (Fin 3) 0 (U 0) 1 (by simp))
       rw [hEq,←hSingle.2] at hm
-      have H := hm.trans (add_le_add_right (add_le_add_left hDC _) _)
+      have H := hm.trans (add_le_add_left (add_le_add_right hDC _) _)
       have hFinal : (μ {x | (U 0).val∈(scan g (openedOrder (os h) (forwardNamedPrio x) 1)).1}).toReal -
           (1+η)*benchmark D 1 ≤ dirt h+raw h := by
         rw [sub_le_iff_le_add',← add_assoc]
@@ -157,8 +157,9 @@ theorem eventually_direct_actual_anneal :
       have hM := actual_direct_mixed_off_event_upper (L:=k) hInit HEnd.nodup hN U hInj k (by omega) s D η
         hs hD hη S seen hCover (fun _ hu=>HEnd.canonical _ (List.mem_toFinset.mp hu))
         (by rw [hExact]) hf (hPrice (Fin 3))
-      have H := hM.trans (add_le_add_right (add_le_add_left hDC _) _)
-      simpa [nativeDirectOffMixedMass,M,C,hT,directMixedOffEvent,μ,raw,U] using H
+      have H := hM.trans (add_le_add_left (add_le_add_right hDC _) _)
+      simp [nativeDirectOffMixedMass,M,C,hT,directMixedOffEvent,raw,U,nativeDirectOffRoster,g,G] at H ⊢
+      exact H
   · have hDirtyBound := hDirty seen S hSeen hS hPos E hE s
     refine le_trans ?_ hDirtyBound
     unfold mixedClockMass
@@ -167,12 +168,12 @@ theorem eventually_direct_actual_anneal :
     apply mul_le_mul_of_nonneg_left _ (Q.weight_nonneg h hh)
     by_cases ho : ok h=true
     · obtain ⟨hg,hExact⟩ := (hOK h).mp ho
-      simp only [ho,if_true,dirt]
+      simp only [ho,ite_true,dirt]
       rw [←direct_single_replica_measure]
       apply ENNReal.toReal_mono (by unfold PriorityClockLaw.clockMeasure; exact measure_ne_top _ _)
       exact measure_mono (fun x hx=>⟨hg,hExact,hx⟩)
     · simp only [Bool.not_eq_true] at ho
-      simp only [ho,if_false]
+      simp only [ho]
       exact ENNReal.toReal_nonneg
   · refine (Finset.sum_le_sum (f:=fun h=>Q.weight h*(if ok h then raw h else 0))
       (g:=fun h=>Q.weight h*(n:ℝ)^(-23:ℝ)) (fun h hh=>?_)).trans_eq ?_
@@ -181,7 +182,7 @@ theorem eventually_direct_actual_anneal :
       · obtain ⟨hg,_⟩ := (hOK h).mp ho
         have hC := hCal (host G h) seen hSeen (hEnd h hg)
         simpa [ho,raw,k] using hRaw (os h) hC.2.1 hC.2.2.1
-      · simp [ho,Real.rpow_nonneg (Nat.cast_nonneg n)]
+      · simp [ho]
     · rw [←Finset.sum_mul,Q.total,one_mul]
 
 #print axioms eventually_direct_actual_anneal

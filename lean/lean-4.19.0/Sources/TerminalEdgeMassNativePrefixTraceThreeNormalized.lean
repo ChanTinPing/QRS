@@ -29,7 +29,6 @@ theorem degree_gate_actual_trace_cube (N r : ℕ) (G : Graph)
   have hcard₀ := hc.trans (Nat.add_le_add_left hk _)
   have hcard : ((degreeGateTraceThreeRoster G T).card:ℝ) ≤
       (27+27*(r:ℝ))*(T.card:ℝ) := by
-    push_cast at *
     have H : ((degreeGateTraceThreeRoster G T).card:ℝ) ≤
         27*(T.card:ℝ)+(T.card:ℝ)*(27*(r:ℝ)) := by exact_mod_cast hcard₀
     nlinarith only [H]
@@ -40,7 +39,7 @@ theorem degree_gate_actual_trace_cube (N r : ℕ) (G : Graph)
     simp only [A,degreeGateNormalizedAdj,degree_gate_adj_is_indicator]
     by_cases h1 : degreeGateAdjWitness T e f <;> by_cases h2 : degreeGateAdjWitness T f j <;>
       by_cases h3 : degreeGateAdjWitness T j e <;> simp [h1,h2,h3]
-    all_goals ring
+    ring
   have hS : (∑ e∈R,∑ f∈R,∑ j∈R,A e f*A f j*A j e) =
       ((degreeGateTraceThreeRoster G T).card:ℝ)/h^3 := by
     have hP : (∑ e∈R,∑ f∈R,∑ j∈R,A e f*A f j*A j e) =

@@ -35,17 +35,17 @@ theorem eventually_native_raw_proxy_active_error_amount_le :
   have hDecomp (B : Offer→Fin 3→ℝ→ℝ) (hB : ∀ T i,Continuous (B T i)) :
       (∫ t in (0:ℝ)..1,∑ j : RawProxyFace n h,∑ i : Fin 3,B j.val i t) =
         ∑ j∈rawProxyFaces n h,∑ i : Fin 3,∫ t in (0:ℝ)..1,B j i t := by
-    rw [intervalIntegral.integral_finset_sum]
+    rw [intervalIntegral.integral_finsetSum]
     · have hInner (j : RawProxyFace n h) :
           (∫ t in (0:ℝ)..1,∑ i : Fin 3,B j.val i t) =
             ∑ i : Fin 3,∫ t in (0:ℝ)..1,B j.val i t :=
-        intervalIntegral.integral_finset_sum (fun i _=>(hB j.val i).intervalIntegrable 0 1)
+        intervalIntegral.integral_finsetSum (fun i _=>(hB j.val i).intervalIntegrable 0 1)
       simp_rw [hInner]
       let U (T : Offer) := ∑ i : Fin 3, ∫ t in (0:ℝ)..1,B T i t
       change (∑ j : RawProxyFace n h,U j.val) = ∑ j∈rawProxyFaces n h,U j
       rw [←Finset.attach_eq_univ]
       exact Finset.sum_attach (s:=rawProxyFaces n h) (f:=U)
-    · exact fun j _=>(continuous_finset_sum _ (fun i _=>hB j.val i)).intervalIntegrable 0 1
+    · exact fun j _=>(continuous_finsetSum _ (fun i _=>hB j.val i)).intervalIntegrable 0 1
   have hInc : rawProxyFaces n h⊆physicalCompleteOffers n := Finset.filter_subset _ _
   have hPos (j : Offer) (i : Fin 3) :
       0≤(∫ t in (0:ℝ)..1,G j i t)+(∫ t in (0:ℝ)..1,F j i t) := by

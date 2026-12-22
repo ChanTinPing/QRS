@@ -41,7 +41,10 @@ theorem off_fresh_short_clm_power_symmetric (A : OffShortEnd I)
   have hPow (m : ℕ) (u : I → ℝ) : (A^m) u = (fun u => A u)^[m] u := by
     induction m generalizing u with
     | zero => simp
-    | succ m ih => rw [pow_succ,ContinuousLinearMap.mul_apply,ih,Function.iterate_succ_apply]
+    | succ m ih =>
+        rw [pow_succ]
+        change (A^m) (A u) = (fun u => A u)^[m+1] u
+        rw [ih,Function.iterate_succ_apply]
   have h := off_fresh_short_pairing_iterate (fun u => A u) hPair k (Pi.single j 1) (Pi.single i 1)
   rw [←hPow,←hPow] at h
   simpa [offFreshShortPairing,Pi.single_apply] using h
@@ -49,16 +52,16 @@ theorem off_fresh_short_clm_power_symmetric (A : OffShortEnd I)
 theorem off_fresh_short_clm_exp_symmetric (A : OffShortEnd I)
     (hA : ∀ i j, A (Pi.single j 1) i = A (Pi.single i 1) j)
     (i j : I) :
-    (exp ℝ A) (Pi.single j 1) i = (exp ℝ A) (Pi.single i 1) j := by
+    (exp A) (Pi.single j 1) i = (exp A) (Pi.single i 1) j := by
   let f (m : ℕ) : OffShortEnd I := ((m.factorial:ℝ)⁻¹) • A^m
-  have hF : HasSum f (exp ℝ A) := exp_series_hasSum_exp' A
+  have hF : HasSum f (exp A) := exp_series_hasSum_exp' (𝕂 := ℝ) A
   refine off_fresh_short_basis_symmetry_limit (fun k => ∑ m∈Finset.range k, f m)
-    (exp ℝ A) hF.tendsto_sum_nat ?_ i j
+    (exp A) hF.tendsto_sum_nat ?_ i j
   intro k a b
-  simp only [ContinuousLinearMap.sum_apply,Finset.sum_apply]
+  simp only [sum_apply,Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro m _
-  simp only [f,ContinuousLinearMap.smul_apply,Pi.smul_apply,
+  simp only [f,smul_apply,Pi.smul_apply,
     off_fresh_short_clm_power_symmetric A hA m a b]
 
 end

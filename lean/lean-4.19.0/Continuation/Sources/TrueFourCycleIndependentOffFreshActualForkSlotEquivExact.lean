@@ -159,33 +159,33 @@ theorem off_fresh_actual_fork_slot_equiv_exact (T : Finset Offer) (d : ℕ)
     let L (i : ℕ) : ℝ := if hi : i<l then x (M (mL ⟨i,hi⟩)) else 0
     let R (i : ℕ) : ℝ := if hi : i<r then x (N (nR ⟨i,hi⟩)) else 0
     have hK (i j) (hi : i<k) (hj : j<k) (hij : i<j) : K j<K i := by
-      simp only [K,dif_pos hi,dif_pos hj]
+      simp only [K,dite_eq_left hi,dite_eq_left hj]
       have he : (⟨j,hj⟩ : Fin k).rev < (⟨i,hi⟩ : Fin k).rev :=
         Fin.rev_lt_rev.mpr hij
       have hp := hO.2.2.1 he
       change x (M (mT (⟨j,hj⟩ : Fin k).rev.rev)) < x (M (mT (⟨i,hi⟩ : Fin k).rev.rev)) at hp
       simpa using hp
     have hL (i j) (hi : i<l) (hj : j<l) (hij : i<j) : L j<L i := by
-      simp only [L,dif_pos hi,dif_pos hj]
+      simp only [L,dite_eq_left hi,dite_eq_left hj]
       have he : (⟨j,hj⟩ : Fin l).rev < (⟨i,hi⟩ : Fin l).rev :=
         Fin.rev_lt_rev.mpr hij
       have hp := hO.1 he
       change x (M (mL (⟨j,hj⟩ : Fin l).rev.rev)) < x (M (mL (⟨i,hi⟩ : Fin l).rev.rev)) at hp
       simpa using hp
     have hR (i j) (hi : i<r) (hj : j<r) (hij : i<j) : R j<R i := by
-      simp only [R,dif_pos hi,dif_pos hj]
+      simp only [R,dite_eq_left hi,dite_eq_left hj]
       have he : (⟨j,hj⟩ : Fin r).rev < (⟨i,hi⟩ : Fin r).rev :=
         Fin.rev_lt_rev.mpr hij
       have hp := hO.2.1 he
       change x (N (nR (⟨j,hj⟩ : Fin r).rev.rev)) < x (N (nR (⟨i,hi⟩ : Fin r).rev.rev)) at hp
       simpa using hp
     have hKL (i j) (hi : i<k) (hj : j<l) : L j<K i := by
-      simp only [K,L,dif_pos hi,dif_pos hj]
+      simp only [K,L,dite_eq_left hi,dite_eq_left hj]
       have hp := hO.2.2.2 (Sum.inl (⟨j,hj⟩ : Fin l).rev) (⟨i,hi⟩ : Fin k).rev
       change x (M (mL (⟨j,hj⟩ : Fin l).rev.rev)) < x (M (mT (⟨i,hi⟩ : Fin k).rev.rev)) at hp
       simpa using hp
     have hKR (i j) (hi : i<k) (hj : j<r) : R j<K i := by
-      simp only [K,R,dif_pos hi,dif_pos hj]
+      simp only [K,R,dite_eq_left hi,dite_eq_left hj]
       have hp := hO.2.2.2 (Sum.inr (⟨j,hj⟩ : Fin r).rev) (⟨i,hi⟩ : Fin k).rev
       change x (N (nR (⟨j,hj⟩ : Fin r).rev.rev)) < x (M (mT (⟨i,hi⟩ : Fin k).rev.rev)) at hp
       simpa using hp
@@ -193,19 +193,19 @@ theorem off_fresh_actual_fork_slot_equiv_exact (T : Finset Offer) (d : ℕ)
         C (degreeGateAncestorAt m.1 i)=(if i.1<k then K i.1 else L (i.1-k)) := by
       rw [show C (degreeGateAncestorAt m.1 i)=x (M i) from hVal (M i)]
       by_cases hi : i.1<k
-      · simp only [if_pos hi,K,dif_pos hi]
+      · simp only [ite_eq_left hi,K,dite_eq_left hi]
         exact congrArg (x∘M) (Fin.ext rfl)
       · have hi' : i.1-k<l := by have H := i.2; dsimp [l]; omega
-        simp only [if_neg hi,L,dif_pos hi']
+        simp only [ite_eq_right hi,L,dite_eq_left hi']
         exact congrArg (x∘M) (Fin.ext (by dsimp [mL]; omega))
     have hNR (i : Fin n.1.length) :
         C (degreeGateAncestorAt n.1 i)=(if i.1<k then K i.1 else R (i.1-k)) := by
       rw [show C (degreeGateAncestorAt n.1 i)=x (N i) from hVal (N i)]
       by_cases hi : i.1<k
-      · simp only [if_pos hi,K,dif_pos hi]
+      · simp only [ite_eq_left hi,K,dite_eq_left hi]
         exact congrArg x ((hMN' (mT ⟨i.1,hi⟩) i rfl hi).symm)
       · have hi' : i.1-k<r := by have H := i.2; dsimp [r]; omega
-        simp only [if_neg hi,R,dif_pos hi']
+        simp only [ite_eq_right hi,R,dite_eq_left hi']
         exact congrArg (x∘N) (Fin.ext (by dsimp [nR]; omega))
     have hML' := off_fresh_fork_order_chain_antitone k l K L hK hL hKL
     have hNR' := off_fresh_fork_order_chain_antitone k r K R hK hR hKR

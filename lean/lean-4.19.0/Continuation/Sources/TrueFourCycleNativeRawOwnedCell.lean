@@ -32,7 +32,7 @@ theorem owned_raw_stop_eq_complete_raw_cell
   classical
   intro good W
   have hEmpty : good [] := by
-    simp [good,extraSnapshot,timelineVisits,advance,hAll,firstIntroductions,listedBirthEdges]
+    simp [good,extraSnapshot,timelineVisits,advance,hAll,listedBirthEdges]
   have hSub : seed⊆within seen g.toFinset := hAll ▸ Finset.Subset.refl _
   by_cases hG : good (U.run x).1
   · have hRun : W.run x=((U.run x).1,.inl (U.run x).2) := by

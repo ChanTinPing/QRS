@@ -14,8 +14,8 @@ def effectiveSigmaBlockSplit {I : Type*} (J : I→Type*) :
   invFun x v := x v.1 v.2
   left_inv x := by funext v; cases v; rfl
   right_inv x := by funext i j; rfl
-  measurable_toFun := measurable_pi_lambda _ (fun i=>measurable_pi_lambda _ (fun j=>by exact (measurable_pi_apply (⟨i,j⟩ : Sigma J) : Measurable (fun x : (Sigma J→ℝ)=>x ⟨i,j⟩))))
-  measurable_invFun := measurable_pi_lambda _ (fun v=>(measurable_pi_apply v.2).comp (measurable_pi_apply v.1))
+  measurable_toFun := Measurable.of_eval (fun i=>Measurable.of_eval (fun j=>by exact (measurable_pi_apply (⟨i,j⟩ : Sigma J) : Measurable (fun x : (Sigma J→ℝ)=>x ⟨i,j⟩))))
+  measurable_invFun := Measurable.of_eval (fun v=>(measurable_pi_apply v.2).comp (measurable_pi_apply v.1))
 
 /-- A product of independent physical names factors exactly into
 independent full blocks; arbitrary measurable port evaluators then give

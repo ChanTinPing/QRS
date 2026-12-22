@@ -100,12 +100,12 @@ theorem eventually_ordinary_actual_window_negative_debit {a v : ℝ} (ha : 0<a)
         apply sum_le_sum
         intro i _
         by_cases hi : A ≤ i
-        · simp only [if_pos hi,degree_gate_guarded_mean_add]
-          exact add_le_add_left (degree_gate_guarded_mean_const_le T guard (b i) (hB i) i 0 G) _
-        · simp only [if_neg hi]
+        · simp only [ite_eq_left hi,degree_gate_guarded_mean_add]
+          exact add_le_add_right (degree_gate_guarded_mean_const_le T guard (b i) (hB i) i 0 G) _
+        · simp only [ite_eq_right hi]
           exact le_add_of_nonneg_right (hB i)
-      _ ≤ _ := add_le_add_left (ordinary_actual_cumulative_cost n hn v).1 _
-  exact hProb.trans (add_le_add_left (add_le_add (div_le_div_of_nonneg_right hBracket (sq_nonneg u))
+      _ ≤ _ := add_le_add_right (ordinary_actual_cumulative_cost n hn v).1 _
+  exact hProb.trans (add_le_add_right (add_le_add (div_le_div_of_nonneg_right hBracket (sq_nonneg u))
     (div_le_div_of_nonneg_right hCost hu.le)) _)
 
 #print axioms ordinary_quarter_cut_le_shared

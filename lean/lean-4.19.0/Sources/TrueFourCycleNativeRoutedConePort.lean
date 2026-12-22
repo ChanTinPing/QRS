@@ -34,17 +34,17 @@ theorem routed_cone_port_focus_eq_frontier
   | endpoint hFocus =>
     rw [hFocus]
     cases dir
-    · simp only [directionalFrontier,Bool.false_eq_true,if_false,coneBackwardReach]
+    · simp only [directionalFrontier,Bool.false_eq_true,ite_false,coneBackwardReach]
       have ht : (Finset.univ.filter (fun j : Fin L=>j.val=(Fin.last L).val))=∅ := by
         ext i
-        simp only [Finset.mem_filter,Finset.mem_univ,true_and,Fin.val_last,Finset.not_mem_empty]
+        simp only [Finset.mem_filter,Finset.mem_univ,true_and,Fin.val_last,Finset.notMem_empty]
         exact iff_false_intro (fun h=>by omega)
       rw [ht,Finset.image_empty,Finset.union_empty]
     · simp [directionalFrontier,coneForwardReach]
   | moved j hParent hFocus =>
     rw [hFocus]
     cases dir
-    · simp only [directionalFrontier,Bool.false_eq_true,if_false,coneBackwardReach,Fin.coe_castSucc]
+    · simp only [directionalFrontier,Bool.false_eq_true,ite_false,coneBackwardReach,Fin.val_castSucc]
       have ht : (Finset.univ.filter (fun i : Fin L=>i.val=j.val))={j} := by
         ext i
         simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_singleton]
@@ -52,7 +52,7 @@ theorem routed_cone_port_focus_eq_frontier
       rw [ht,Finset.image_singleton]
       ext f
       simp
-    · simp only [directionalFrontier,if_true,coneForwardReach,Fin.val_succ]
+    · simp only [directionalFrontier,ite_true,coneForwardReach,Fin.val_succ]
       have ht : (Finset.univ.filter (fun i : Fin L=>i.val+1=j.val+1))={j} := by
         ext i
         simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_singleton,Nat.add_right_cancel_iff]

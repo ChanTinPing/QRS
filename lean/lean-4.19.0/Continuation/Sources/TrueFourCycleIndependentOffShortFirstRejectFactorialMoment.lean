@@ -1,7 +1,7 @@
 module
 
 public import TrueFourCycleIndependentOffShortFirstActualBadLabel
-public import Mathlib.Data.Complex.Exponential
+public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
 
 namespace JSP960.TrueFourCycle
@@ -16,7 +16,6 @@ private theorem off_short_shift_factorial (x : ℝ) (k : ℕ) :
   have hJ : ((k+1:ℕ):ℝ)≠0 := by positivity
   rw [Nat.factorial_succ,Nat.cast_mul,pow_succ]
   field_simp
-  ring
 
 theorem off_short_first_factorial_moment (x : ℝ) (hx : 0≤x) (J : ℕ) :
     (∑ k∈range J,(k:ℝ)*(x^k/(k.factorial:ℝ))) ≤ x*Real.exp x := by

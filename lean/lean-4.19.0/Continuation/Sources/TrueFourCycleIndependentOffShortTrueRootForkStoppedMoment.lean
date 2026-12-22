@@ -58,7 +58,7 @@ theorem off_short_true_root_fork_actual_stopped_moment (L a b : ℕ) :
   have hq : 0≤q := by unfold q degreeGateModelQ; positivity
   have hA : 0≤A := by unfold A; positivity
   let w := ENNReal.ofReal dial
-  letI : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
+  let : Fact (w≤1) := ⟨by unfold w; simpa using ENNReal.ofReal_le_ofReal hDial.2⟩
   have hw : w.toReal=dial := ENNReal.toReal_ofReal hDial.1
   refine (off_fresh_short_guarded_host_mono_at_terminal (physicalCompleteOffers N)
     (offShortReleaseGood N) _ (fun G=>A*((offShortTrueRootForkRoster N d L a b G base).card:ℝ))

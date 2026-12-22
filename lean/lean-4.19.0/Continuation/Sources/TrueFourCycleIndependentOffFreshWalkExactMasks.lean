@@ -21,8 +21,8 @@ theorem off_fresh_walk_named_hit_exact {I : Type*} [Fintype I] [DecidableEq I]
         offFreshWalkClosedWeight K (s+t) x (offFreshJoinWalkCodes t s p q) y else 0)=
         offFreshWalkClosedWeight K t x p z*offFreshWalkClosedWeight K s z q y := by
     by_cases hp : offFreshWalkTapeLast t x p=z
-    · rw [if_pos hp,off_fresh_closed_weight_join,hp]
-    · rw [if_neg hp,off_fresh_closed_weight_zero_if_other_end K t x p z hp,zero_mul]
+    · rw [ite_eq_left hp,off_fresh_closed_weight_join,hp]
+    · rw [ite_eq_right hp,off_fresh_closed_weight_zero_if_other_end K t x p z hp,zero_mul]
   simp_rw [hPt,←Finset.mul_sum]
   rw [off_fresh_sum_native_walk_weight,←Finset.sum_mul,off_fresh_sum_native_walk_weight]
 
@@ -46,10 +46,10 @@ theorem off_fresh_walk_repeated_hit_exact {I : Type*} [Fintype I] [DecidableEq I
         offFreshWalkClosedWeight K b z r y) := by
     by_cases hp : offFreshWalkTapeLast a x p=z
     · by_cases hq : offFreshWalkTapeLast d z q=z
-      · rw [if_pos ⟨hp,hq⟩,off_fresh_closed_weight_join,hp,off_fresh_closed_weight_join,hq]
-      · rw [if_neg (fun h=>hq h.2),off_fresh_closed_weight_zero_if_other_end K d z q z hq,
+      · rw [ite_eq_left ⟨hp,hq⟩,off_fresh_closed_weight_join,hp,off_fresh_closed_weight_join,hq]
+      · rw [ite_eq_right (fun h=>hq h.2),off_fresh_closed_weight_zero_if_other_end K d z q z hq,
           zero_mul,mul_zero]
-    · rw [if_neg (fun h=>hp h.1),off_fresh_closed_weight_zero_if_other_end K a x p z hp,zero_mul]
+    · rw [ite_eq_right (fun h=>hp h.1),off_fresh_closed_weight_zero_if_other_end K a x p z hp,zero_mul]
   simp_rw [hPt,←Finset.mul_sum,off_fresh_sum_native_walk_weight,←Finset.sum_mul]
   simp only [off_fresh_sum_native_walk_weight,mul_assoc]
 

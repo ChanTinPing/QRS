@@ -88,7 +88,7 @@ theorem effectiveChronological_cut_split (clock : G → ℝ) (t : ℝ)
     effectiveScheduledBefore clock t (before++g::after) =
       before ++ g::effectiveScheduledBefore clock t after := by
   unfold effectiveScheduledBefore
-  rw [List.filter_append,List.filter_cons,if_pos (decide_eq_true hTime)]
+  rw [List.filter_append,List.filter_cons,ite_eq_left (decide_eq_true hTime)]
   rw [List.filter_eq_self.mpr]
   intro f hf
   exact decide_eq_true (((List.pairwise_append.mp hOrd).2.2 f hf g List.mem_cons_self).trans hTime)

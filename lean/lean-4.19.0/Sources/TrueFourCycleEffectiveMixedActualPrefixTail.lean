@@ -37,7 +37,7 @@ theorem effective_actual_prefix_pay_tail (N : ℕ) (P : ℕ→Graph→Prop)
     have hEq : actualRankGate T H G P x=decide (traceGood P 0 G (t4ActualPrefixTrace N x)) := rfl
     by_cases h₂ : traceGood P 0 G (t4ActualPrefixTrace N x) <;>
       by_cases h₃ : t<pay (t4ActualPrefixHost N x) <;> simp [E,F,hEq,bit,h₂,h₃]
-  refine hEF.trans (add_le_add_left ?_ _)
+  refine hEF.trans (add_le_add_right ?_ _)
   change prob (actualRankLaw T) (fun x=>decide (traceGood P 0 G (t4ActualPrefixTrace N x) ∧
     t<pay (t4ActualPrefixHost N x))) ≤ _
   rw [t4_prefix_guarded_event_exact N P (fun g=>t<pay g)]

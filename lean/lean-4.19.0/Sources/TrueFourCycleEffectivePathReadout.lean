@@ -31,9 +31,7 @@ theorem effectiveLeftTerm_determined {L k : ℕ} (s : ℝ) {x y : EffectivePathK
   have hx0 : x (0,0) = y (0,0) :=
     hxy _ ((effective_left_read_membership _ _).mpr (Or.inl ⟨rfl,Nat.zero_le _⟩))
   unfold effectiveLeftTerm
-  dsimp only [SeparatedEffectivePath.ofTape,Fin.val_zero]
-  rw [hx0]
-  congr 1
+  refine congrArg₂ (· * ·) (congrArg (fun z : ℝ => pathBoolWeight (decide (s < z))) hx0) ?_
   apply effectivePathProbe_eq_of_first
   unfold SeparatedEffectivePath.leftSteps
   apply List.ext_getElem
@@ -54,9 +52,7 @@ theorem effectiveRightTerm_determined {L l : ℕ} (t : ℝ) {x y : EffectivePath
   have hx0 : x (0,L) = y (0,L) :=
     hxy _ ((effective_right_read_membership _ _ _).mpr (Or.inl ⟨rfl,Nat.sub_le _ _,le_rfl⟩))
   unfold effectiveRightTerm
-  dsimp only [SeparatedEffectivePath.ofTape,Fin.val_last]
-  rw [hx0]
-  congr 1
+  refine congrArg₂ (· * ·) (congrArg (fun z : ℝ => pathBoolWeight (decide (t < z))) hx0) ?_
   apply effectivePathProbe_eq_of_first
   unfold SeparatedEffectivePath.rightSteps
   apply List.ext_getElem
@@ -67,7 +63,7 @@ theorem effectiveRightTerm_determined {L l : ℕ} (t : ℝ) {x y : EffectivePath
     have hLo : L-l ≤ L-(i+1) := by omega
     have hHi : L-(i+1) < L := by omega
     simp only [List.getElem_take,List.getElem_ofFn,SeparatedEffectivePath.ofTape,
-      Fin.coe_castSucc,Fin.val_rev]
+      Fin.val_castSucc,Fin.val_rev]
     rw [hxy (1,L-(i+1)) ((effective_right_read_membership _ _ _).mpr
         (Or.inr ⟨by change (1 : Fin 3) ≠ 0; decide,hLo,hHi⟩)),
       hxy (0,L-(i+1)) ((effective_right_read_membership _ _ _).mpr
@@ -118,12 +114,12 @@ theorem effective_concrete_disjoint_factorization {L k l : ℕ}
     intro i hi
     change i ∈ A at hi
     have hu : i ∈ U := Finset.mem_union_left B hi
-    simp only [extendEffectiveKeyRead,dif_pos hu,dif_pos hi]
+    simp only [extendEffectiveKeyRead,dite_eq_left hu,dite_eq_left hi]
   · apply effectiveRightTerm_determined
     intro i hi
     change i ∈ B at hi
     have hu : i ∈ U := Finset.mem_union_right A hi
-    simp only [extendEffectiveKeyRead,dif_pos hu,dif_pos hi]
+    simp only [extendEffectiveKeyRead,dite_eq_left hu,dite_eq_left hi]
 
 end
 end JSP960.TrueFourCycle

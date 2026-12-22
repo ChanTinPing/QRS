@@ -45,6 +45,7 @@ theorem off_short_release_fixed_step_price
     have hEq : Real.sqrt h/h=(Real.sqrt h)⁻¹ := by
       apply (div_eq_iff hh.ne').mpr
       field_simp [hS.ne']
+      exact Real.sq_sqrt hh.le
     rw [mul_div_assoc,hEq,div_eq_mul_inv,←mul_assoc]
     exact mul_le_mul_of_nonneg_left (inv_anti₀ (Real.rpow_pos_of_pos hN0 κ) hRoot)
       (mul_nonneg hCe (Real.rpow_nonneg hN0.le _))

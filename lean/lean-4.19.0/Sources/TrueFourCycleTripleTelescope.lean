@@ -57,10 +57,10 @@ theorem rootTripleConnected_eq_pivots {d : ℕ} (μ : Measure ℝ) [IsProbabilit
   rw [rootTripleConnected_eq_cov,
     rootCov_eq_pivots μ F (fun y => G y*H y) hF (hG.mul hH) zero_le_one bf hProd,
     rootCov_eq_pivots μ G H hG hH zero_le_one bg bh]
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) μ) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d) μ) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
-  letI : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d × Bool) μ) := by
+  let : IsProbabilityMeasure (PriorityClockLaw.clockMeasure (I:=Fin d × Bool) μ) := by
     unfold PriorityClockLaw.clockMeasure
     infer_instance
   have hFirst (i : Fin d) :
@@ -87,7 +87,7 @@ theorem measurable_physicalRootFunction {d : ℕ} {S : Finset Offer} (label : Fi
     (g : Graph) (e : Edge) (t : ℝ) :
     Measurable (physicalRootFunction label g e t) :=
   (measurable_offSurvival_array S g e t).comp
-    (measurable_pi_lambda _ fun u => measurable_pi_apply (label.symm u))
+    (Measurable.of_eval fun u => measurable_pi_apply (label.symm u))
 
 theorem physicalRootFunction_abs_bound {d : ℕ} {S : Finset Offer} (label : Fin d ≃ S)
     (g : Graph) (e : Edge) (t : ℝ) (x : Fin d → ℝ) :

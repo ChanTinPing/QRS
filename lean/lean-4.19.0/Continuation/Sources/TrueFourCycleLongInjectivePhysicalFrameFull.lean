@@ -55,7 +55,7 @@ theorem longInjective_positive_clean_word_to_native
           exact hl.trans_lt hh₀
       exact ⟨hv,hu ▸ p.property.1,hu ▸ p.property.2⟩
     intro s hs
-    simp only [List.mem_cons,List.mem_append,List.mem_singleton,List.not_mem_nil,or_false] at hs
+    simp only [List.mem_cons,List.mem_append,List.not_mem_nil,or_false] at hs
     rcases hs with hs|hs|hs
     · rw [hs,←hx]
       exact H x

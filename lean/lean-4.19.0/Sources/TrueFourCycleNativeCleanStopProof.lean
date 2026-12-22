@@ -24,7 +24,7 @@ theorem marker_guard_completes_on_safe_trace
     have hTail := ih (pref++[e]) (fun pre w hp=>by
       have hs := (List.prefix_cons_inj e).mpr hp
       simpa only [List.append_assoc,List.singleton_append] using h (e::pre) w hs)
-    simp only [stopAtMarkerGuard,hE,Bool.false_eq_true,if_false,run,hTail]
+    simp only [stopAtMarkerGuard,hE,Bool.false_eq_true,ite_false,run,hTail]
   | ask q e p ih =>
     have hE : guard pref e=false := by
       have h' := h [] e ⟨((p (get q)).run get).1,rfl⟩
@@ -32,7 +32,7 @@ theorem marker_guard_completes_on_safe_trace
     have hTail := ih (get q) (pref++[e]) (fun pre w hp=>by
       have hs := (List.prefix_cons_inj e).mpr hp
       simpa only [List.append_assoc,List.singleton_append] using h (e::pre) w hs)
-    simp only [stopAtMarkerGuard,hE,Bool.false_eq_true,if_false,run,hTail]
+    simp only [stopAtMarkerGuard,hE,Bool.false_eq_true,ite_false,run,hTail]
 
 theorem marker_guard_completed_exact
     (guard : List E→E→Bool) (get : Q→V) (pref : List E) (P : AnnotatedProgram Q V E A) (a : A)
@@ -44,13 +44,13 @@ theorem marker_guard_completed_exact
     exact congrArg (fun b=>([],b)) h
   | emit e p ih =>
     cases hG : guard pref e
-    · have hP := ih (pref++[e]) (by simpa only [stopAtMarkerGuard,hG,Bool.false_eq_true,if_false,run] using h)
-      simp only [stopAtMarkerGuard,hG,Bool.false_eq_true,if_false,run,hP]
+    · have hP := ih (pref++[e]) (by simpa only [stopAtMarkerGuard,hG,Bool.false_eq_true,ite_false,run] using h)
+      simp only [stopAtMarkerGuard,hG,Bool.false_eq_true,ite_false,run,hP]
     · simp [stopAtMarkerGuard,hG,run] at h
   | ask q e p ih =>
     cases hG : guard pref e
-    · have hP := ih (get q) (pref++[e]) (by simpa only [stopAtMarkerGuard,hG,Bool.false_eq_true,if_false,run] using h)
-      simp only [stopAtMarkerGuard,hG,Bool.false_eq_true,if_false,run,hP]
+    · have hP := ih (get q) (pref++[e]) (by simpa only [stopAtMarkerGuard,hG,Bool.false_eq_true,ite_false,run] using h)
+      simp only [stopAtMarkerGuard,hG,Bool.false_eq_true,ite_false,run,hP]
     · simp [stopAtMarkerGuard,hG,run] at h
 
 theorem group_owner_completes_on_compatible_trace [DecidableEq I] [DecidableEq K]
@@ -91,7 +91,7 @@ theorem group_owner_completes_on_compatible_trace [DecidableEq I] [DecidableEq K
         intro a ha i z hs
         exact hCompat a (List.mem_cons_of_mem _ ha) i z hs
       have he := ih (get q) s hc hTail
-      simp only [stopWithGroupOwner,show s (kind (base q))=some (i,z) from hs,hi,if_true,run,he]
+      simp only [stopWithGroupOwner,show s (kind (base q))=some (i,z) from hs,hi,ite_true,run,he]
 
 theorem group_owner_completed_exact [DecidableEq I] [DecidableEq K]
     (base : Q→I) (kind : I→K) (get : Q→V) (s : GroupSeen Q I K E)
@@ -113,7 +113,7 @@ theorem group_owner_completed_exact [DecidableEq I] [DecidableEq K]
     | some z =>
       obtain ⟨i,z⟩ := z
       by_cases hi : i=base q
-      · simp only [stopWithGroupOwner,hs,hi,if_true,run] at h ⊢
+      · simp only [stopWithGroupOwner,hs,hi,ite_true,run] at h ⊢
         rw [ih (get q) s h]
       · simp [stopWithGroupOwner,hs,hi,run] at h
 

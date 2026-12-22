@@ -42,13 +42,13 @@ theorem adjacent_predecessor_append_right {p q : ℕ}
       | succ p =>
         have h : (Fin.natAdd (p+1) (0:Fin (q+1))).castSucc =
             (Fin.castAdd (q+1) (Fin.last p)).succ := Fin.ext (by
-              simp only [Fin.coe_natAdd,Fin.coe_castAdd,Fin.coe_castSucc,Fin.val_succ,
+              simp only [Fin.val_natAdd,Fin.val_castAdd,Fin.val_castSucc,Fin.val_succ,
                 Fin.val_last,Fin.val_zero,Nat.add_zero])
         rw [h]
         simp only [Fin.cons_succ,Fin.append_left,Fin.castSucc_zero,Fin.cons_zero,effectiveWalkTarget]
     · have h : (Fin.natAdd p j.succ).castSucc =
           (Fin.natAdd p j.castSucc).succ := Fin.ext (by
-            simp only [Fin.coe_natAdd,Fin.coe_castSucc,Fin.val_succ]
+            simp only [Fin.val_natAdd,Fin.val_castSucc,Fin.val_succ]
             omega)
       simp only [h,←Fin.succ_castSucc,Fin.cons_succ,Fin.append_right]
 

@@ -33,7 +33,7 @@ theorem off_fresh_actual_off_no_extra_atom
   apply Finset.prod_eq_one
   intro o ho
   obtain ⟨hR,hVisit,hM,hN⟩ := mem_filter.mp ho
-  rw [if_neg (fun he=>(hType o hR hVisit he).elim hM hN)]
+  rw [ite_eq_right (fun he=>(hType o hR hVisit he).elim hM hN)]
 
 /-- Any formal selected occurrence with a different type has a raw
 ordinary clock, regardless of the zero-atom dial. -/

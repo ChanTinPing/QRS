@@ -35,7 +35,9 @@ theorem effective_selected_lifetime_tail_lipschitz {I : Type*} [Fintype I] [Deci
       (offLifetimeTail (Measure.map f (Measure.pi fun _ : I=>effectiveClock))) (Icc (0:ℝ) 1) := by
   let μ := Measure.pi fun _ : I=>effectiveClock
   let ν := Measure.map f μ
-  letI : IsProbabilityMeasure ν := isProbabilityMeasure_map hf.aemeasurable
+  let : IsProbabilityMeasure ν := by
+    unfold ν
+    infer_instance
   have hAux (a b : ℝ) (ha : 0≤a) (hab : a≤b) (hb : b≤1) :
       |offLifetimeTail ν a-offLifetimeTail ν b|≤(pool.card:ℝ)*(b-a) := by
     have hEq : Ioi a=Ioc a b ∪ Ioi b := by

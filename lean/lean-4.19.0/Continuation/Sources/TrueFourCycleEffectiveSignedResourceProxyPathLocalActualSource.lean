@@ -51,7 +51,7 @@ theorem eventually_effective_proxy_actual_local_source_fixed_triple {v : ℝ}
   have hBase : NativeTerminalEndpoint n nativeC4CutA (physicalCompleteOffers n) g :=
     (hHost _ hEnd.1.1.1 hEnd.1.2 (native_c4_wheels_restrict hEnd.1.1.2)).1
   obtain ⟨K,law,hK,_hPr,hLI,_hLC,hLaw,_⟩ := hF r g hg
-  letI : ∀ e,IsProbabilityMeasure (law e) := hLI
+  let : ∀ e,IsProbabilityMeasure (law e) := hLI
   let Z := 1+20*Real.log (n:ℝ)
   let W := c*(1+Real.log (n:ℝ))^2
   let P := (4*c+4)*(1+Real.log (n:ℝ))^4

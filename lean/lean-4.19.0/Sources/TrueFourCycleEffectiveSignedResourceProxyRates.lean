@@ -32,7 +32,7 @@ theorem effective_proxy_rate_root_cont (Γ : Catalog (E:=E) (T:=T))
     ∀ e,ContinuousOn (fun u=>effectiveProxyRateRoot Γ z Z w H u e) A := by
   intro e
   unfold effectiveProxyRateRoot
-  refine ((continuousOn_finset_sum _ fun q _=>?_).neg).sub (continuousOn_finset_sum _ fun q _=>hH e q)
+  refine ((continuousOn_finsetSum _ fun q _=>?_).neg).sub (continuousOn_finsetSum _ fun q _=>hH e q)
   exact (hw e q).mul
     ((((continuousOn_const.add (hZ e q)).mul (continuousOn_const.add (hZ (Γ.left e q) q))).mul
       (continuousOn_const.add (hZ (Γ.right e q) q))).sub (continuousOn_const.add (hz e)))
@@ -44,7 +44,7 @@ theorem effective_proxy_rate_history_cont (Γ : Catalog (E:=E) (T:=T))
     ∀ e q,ContinuousOn (fun u=>effectiveProxyRateHistory Γ Z M D u e q) A := by
   intro e q
   by_cases hq : q∈Γ.offers e
-  · simp only [effectiveProxyRateHistory,if_pos hq]
+  · simp only [effectiveProxyRateHistory,ite_eq_left hq]
     have hE : Continuous (fun u : ℝ=>Real.exp (2*u)/D) := by fun_prop
     exact (hE.continuousOn.mul ((hM (Γ.left e q) q).mul (hM (Γ.right e q) q))).mul
       (((continuousOn_const.add (hZ (Γ.left e q) q)).mul (continuousOn_const.add (hZ (Γ.right e q) q)))

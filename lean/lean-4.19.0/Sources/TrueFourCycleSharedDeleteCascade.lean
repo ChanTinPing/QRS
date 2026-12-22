@@ -51,9 +51,9 @@ theorem true_delete_difference_grows_only_at_active_marks
       actualDeleteDifference G ∪ (if acceptLeft G.1 T ≠ acceptRight G.2 T then T.faces else ∅) := by
   intro e he
   cases h₁ : acceptLeft G.1 T <;> cases h₂ : acceptRight G.2 T <;>
-    simp only [commonDeleteStep,h₁,h₂,Bool.false_eq_true,if_false,if_true,
+    simp only [commonDeleteStep,h₁,h₂,Bool.false_eq_true,ite_false,ite_true,
       actualDeleteDifference,Finset.mem_union,Finset.mem_sdiff,not_false_eq_true,not_true_eq_false,
-      ne_eq,Finset.not_mem_empty,false_or,or_false] at he ⊢ <;> tauto
+      ne_eq,Finset.notMem_empty,or_false] at he ⊢ <;> tauto
 
 def actualActiveDeleteTrace : (Finset E × Finset E) → List (SharedDeleteMark E) →
     List (SharedDeleteMark E)
@@ -91,10 +91,10 @@ theorem true_final_difference_in_discrepant_union (G : Finset E × Finset E)
     by_cases hA : acceptLeft G.1 T ≠ acceptRight G.2 T
     · have hOne' : actualDeleteDifference (commonDeleteStep G T) ⊆ actualDeleteDifference G ∪ T.faces := by
         simpa [hA] using hOne
-      simp only [actualActiveDeleteTrace,if_pos hA,usedDeleteFaces_cons]
+      simp only [actualActiveDeleteTrace,ite_eq_left hA,usedDeleteFaces_cons]
       rw [←Finset.union_assoc]
       exact Finset.union_subset_union_left hOne'
-    · simp only [actualActiveDeleteTrace,if_neg hA]
+    · simp only [actualActiveDeleteTrace,ite_eq_right hA]
       exact Finset.union_subset_union_left (by simpa [hA] using hOne)
 
 theorem usedDeleteFaces_card_le (Ts : List (SharedDeleteMark E)) (b : ℕ)

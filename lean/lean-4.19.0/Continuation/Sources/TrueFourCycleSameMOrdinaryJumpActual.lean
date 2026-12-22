@@ -81,15 +81,15 @@ theorem eventually_ordinary_actual_jump_and_taylor {a v : ℝ} (ha : 0<a)
     have hB : 0≤B := Real.exp_nonneg _
     have hB' : B≤k⁻¹ := degree_gate_model_q_le_inverse_sqrt (zero_lt_one.trans_le hh)
     unfold nativePrefixGradientField
-    rw [if_neg hu]
+    rw [ite_eq_right hu]
     let C := degreeGatePhysicalRootPay clockMeasure (canonicalEdge u.val w.val).1
       (canonicalEdge u.val w.val).2 base (physicalCompleteOffers n) G
     change |C| ≤ 2/k
     calc
       |C| = |(C-B)+B| := congrArg abs (sub_add_cancel C B).symm
-      _ ≤ |C-B|+B := by simpa only [abs_of_nonneg hB] using abs_add (C-B) B
-      _ ≤ B*(1000*Y^3*ζ)+B := add_le_add_right H _
-      _ ≤ B*1+B := add_le_add_right (mul_le_mul_of_nonneg_left hSmall hB) _
+      _ ≤ |C-B|+B := by simpa only [abs_of_nonneg hB] using abs_add_le (C-B) B
+      _ ≤ B*(1000*Y^3*ζ)+B := add_le_add_left H _
+      _ ≤ B*1+B := add_le_add_left (mul_le_mul_of_nonneg_left hSmall hB) _
       _ = 2*B := by ring
       _ ≤ 2*k⁻¹ := mul_le_mul_of_nonneg_left hB' (by norm_num)
       _ = 2/k := by ring
@@ -102,11 +102,11 @@ theorem eventually_ordinary_actual_jump_and_taylor {a v : ℝ} (ha : 0<a)
     have hPnt : f e≤∑ z∈G.toFinset,f z :=
       single_le_sum (fun z _=>abs_nonneg _) (List.mem_toFinset.mpr he)
     have hΔ : |m u w|≤k⁻¹*P := by
-      simpa only [m,ordinaryPrivateFieldJump,nativePrefixGradientField,if_neg hu,e,f] using hPnt.trans hN
+      simpa only [m,ordinaryPrivateFieldJump,nativePrefixGradientField,ite_eq_right hu,e,f] using hPnt.trans hN
     have H : |nativePrefixGradientField n (removeOffer G t) base u w|≤
         |m u w|+|nativePrefixGradientField n G base u w| := by
       unfold m ordinaryPrivateFieldJump
-      convert abs_add (_-nativePrefixGradientField n G base u w) (nativePrefixGradientField n G base u w) using 1
+      convert abs_add_le (_-nativePrefixGradientField n G base u w) (nativePrefixGradientField n G base u w) using 1
       ring
     have hRate : k⁻¹*P+2/k≤α := by
       unfold α
@@ -122,7 +122,7 @@ theorem eventually_ordinary_actual_jump_and_taylor {a v : ℝ} (ha : 0<a)
       · have H := hOld u w hEq he
         have hScale' : 2/k≤α := (div_le_div_of_nonneg_right (by linarith only [hP1]) hkPos.le)
         have hL : u≠w ∧ canonicalEdge u.val w.val∈G := ⟨hEq,he⟩
-        simp only [S,W,prefixAdjacency,if_pos hL,mul_one,signedCenter,if_neg hEq,sub_zero]
+        simp only [S,W,prefixAdjacency,ite_eq_left hL,mul_one,signedCenter,ite_eq_right hEq,sub_zero]
         exact (abs_sub _ _).trans (add_le_add (H.trans hScale') (by rw [abs_of_nonneg hq]))
       · simp [signedCenter,S,W,prefixAdjacency,hEq,he,ordinary_native_private_vanish n base G u w he,abs_of_nonneg hq]
   have hAfter (u w : Fin n) : |signedCenter (nativePrefixGradientField n (removeOffer G t) base) q₀ u w|≤S u w := by
@@ -131,7 +131,7 @@ theorem eventually_ordinary_actual_jump_and_taylor {a v : ℝ} (ha : 0<a)
       simp [signedCenter,nativePrefixGradientField,S,W,prefixAdjacency,hq]
     · by_cases he : canonicalEdge u.val w.val∈G
       · have hL : u≠w ∧ canonicalEdge u.val w.val∈G := ⟨hEq,he⟩
-        simp only [S,W,prefixAdjacency,if_pos hL,mul_one,signedCenter,if_neg hEq,sub_zero]
+        simp only [S,W,prefixAdjacency,ite_eq_left hL,mul_one,signedCenter,ite_eq_right hEq,sub_zero]
         exact (abs_sub _ _).trans (add_le_add (hNew u w hEq he) (by rw [abs_of_nonneg hq]))
       · have he' : canonicalEdge u.val w.val∉removeOffer G t := fun h=>he (mem_of_mem_remove h)
         simp [signedCenter,S,W,prefixAdjacency,hEq,he,ordinary_native_private_vanish n base _ u w he',abs_of_nonneg hq]

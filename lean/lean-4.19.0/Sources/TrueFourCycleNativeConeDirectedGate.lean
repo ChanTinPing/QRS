@@ -37,7 +37,7 @@ theorem coneRim_injective (vs : Fin (L+1) ↪ ℕ) : Function.Injective (coneRim
   · exact Fin.ext (congrArg (fun i : Fin (L+1)=>i.val) (vs.injective h.1))
   · have h₁ := congrArg Fin.val (vs.injective h.1)
     have h₂ := congrArg Fin.val (vs.injective h.2)
-    simp only [Fin.val_succ,Fin.coe_castSucc] at h₁ h₂
+    simp only [Fin.val_succ,Fin.val_castSucc] at h₁ h₂
     omega
 
 theorem coneFace_exact_edges (v : ℕ) (vs : Fin (L+1) ↪ ℕ) (hv : ∀ i,v≠vs i)
@@ -47,7 +47,7 @@ theorem coneFace_exact_edges (v : ℕ) (vs : Fin (L+1) ↪ ℕ) (hv : ∀ i,v≠
   exact faceEdges_eq_of_three (h.symm ▸ (by simp)) (h.symm ▸ (by simp)) (h.symm ▸ (by simp))
     (hv _) (hv _) (fun he => by
       have hj := congrArg Fin.val (vs.injective he)
-      simp only [Fin.val_succ,Fin.coe_castSucc] at hj
+      simp only [Fin.val_succ,Fin.val_castSucc] at hj
       omega)
 
 theorem coneSpoke_incident_gate_iff (v : ℕ) (vs : Fin (L+1) ↪ ℕ) (hv : ∀ i,v≠vs i)
@@ -100,7 +100,7 @@ theorem native_cone_next_gate_forward
     rcases (by simpa only [Finset.mem_insert,Finset.mem_singleton] using hF h :
         coneSpoke v vs next.succ=coneSpoke v vs prev.succ ∨ coneSpoke v vs next.succ=coneRim vs prev) with h'|h'
     · have hh := congrArg Fin.val (coneSpoke_injective v vs hv h')
-      simp only [Fin.val_succ,Fin.coe_castSucc] at hh hVal
+      simp only [Fin.val_succ,Fin.val_castSucc] at hh hVal
       omega
     · exact coneSpoke_ne_coneRim v vs hv _ _ h'
   have hNonR : coneRim vs next∉(P.data c).focus := by
@@ -160,7 +160,7 @@ theorem native_cone_next_gate_backward
     rcases (by simpa only [Finset.mem_insert,Finset.mem_singleton] using hF h :
         coneSpoke v vs next.castSucc=coneSpoke v vs prev.castSucc ∨ coneSpoke v vs next.castSucc=coneRim vs prev) with h'|h'
     · have hh := congrArg Fin.val (coneSpoke_injective v vs hv h')
-      simp only [Fin.val_succ,Fin.coe_castSucc] at hh hVal
+      simp only [Fin.val_succ,Fin.val_castSucc] at hh hVal
       omega
     · exact coneSpoke_ne_coneRim v vs hv _ _ h'
   have hNonR : coneRim vs next∉(P.data c).focus := by

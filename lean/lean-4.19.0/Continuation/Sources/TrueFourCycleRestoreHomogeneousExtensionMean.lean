@@ -77,7 +77,7 @@ theorem eventually_restore_homogeneous_ext_cell :
             simpa only [restoreCommonGuard, Bool.and_eq_true] using hKeep
           exact hBoth.1
         simp only [higherOffNativeKeep,Bool.and_eq_true,decide_eq_true_eq] at hKeep'
-        rw [if_pos hKeep]
+        rw [ite_eq_left hKeep]
         change |if distinctCycle v.1 v.2.1 v.2.2.1 v.2.2.2 ∧
           M=higherOffNativeCell G v ∧ 1∈M ∧ 4∈M then
             restoreHomogeneousAxisTerm n G v.1 v.2.1 v.2.2.1 v.2.2.2
@@ -105,13 +105,13 @@ theorem eventually_restore_homogeneous_ext_cell :
           have hRaw := restore_homogeneous_extension_missing_bound n v G hV.1 F hSeed hNums.1 hb hBQ
           have hCond : distinctCycle v.1 v.2.1 v.2.2.1 v.2.2.2 ∧
               M=higherOffNativeCell G v ∧ 1∈M ∧ 4∈M := ⟨hV.1,hMask,hV.2⟩
-          rw [if_pos hCond,hS]
-          simpa only [bit,if_true,mul_one] using
+          rw [ite_eq_left hCond,hS]
+          simpa only [bit,ite_true,mul_one] using
             hRaw.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hb0 hbQ _) (by norm_num))
         · have hNot : ¬(distinctCycle v.1 v.2.1 v.2.2.1 v.2.2.2 ∧
               M=higherOffNativeCell G v ∧ 1∈M ∧ 4∈M) := fun h=>hMask h.2.1
-          simpa only [if_neg hNot,abs_zero] using hPay
-      · simpa only [if_neg hKeep] using hPay
+          simpa only [ite_eq_right hNot,abs_zero] using hPay
+      · simpa only [ite_eq_right hKeep] using hPay
     calc
       _ ≤ (22*q^m)*p^r := hBound.trans (mul_le_mul_of_nonneg_left (hP F hr)
         (mul_nonneg (by norm_num) (pow_nonneg hq _)))
@@ -130,7 +130,7 @@ theorem eventually_restore_homogeneous_ext_cell :
   · have hZero (w : PrefixTrace J) : restoreHomogeneousExtCell n v M w=0 := by
       unfold restoreHomogeneousExtCell
       dsimp only
-      rw [if_neg (fun h=>hV ⟨h.1,h.2.2⟩)]
+      rw [ite_eq_right (fun h=>hV ⟨h.1,h.2.2⟩)]
     have hMean : mean Λ (fun w=>if restoreCommonGuard n w then
         |restoreHomogeneousExtCell n v M w| else 0)=0 := by
       unfold mean

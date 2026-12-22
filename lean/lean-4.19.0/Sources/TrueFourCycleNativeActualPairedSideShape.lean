@@ -54,7 +54,7 @@ theorem ordinary_paired_child_keeps_parent_in_private_reroot
   have hSpawn : (nextCall o).history.back=o.2::o.1.history.back := History.push_back_of_lt _ _ hDepth
   have heq : ordinaryPrivateTail ban (nextCall o).history.back=
       p::ordinaryPrivateTail ban o.1.history.back := by
-    rw [hSpawn,ordinaryPrivateTail,dif_neg hoff]
+    rw [hSpawn,ordinaryPrivateTail,dite_eq_right hoff]
   have hNewPa : k.parent=some p := by
     change (ordinaryPrivateTail ban (nextCall o).history.back).head?=some p
     rw [heq,List.head?_cons]

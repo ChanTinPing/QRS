@@ -63,14 +63,16 @@ theorem pinned_section_assays_upper
       intro c hc
       have hh := hPin j c hc
       change (freeOrDummy key dummy (physical ⟨j,c⟩)).val=physical ⟨j,c⟩
-      unfold freeOrDummy
-      rw [dif_neg hh]
+      have hFree : freeOrDummy key dummy (physical ⟨j,c⟩) = (⟨physical ⟨j,c⟩,hh⟩ : freeIndices key) := by
+        exact dite_eq_right hh
+      exact congrArg (Subtype.val : freeIndices key → I) hFree
     refine ⟨fun j=>hEq j ▸ hC.1 j,?_,?_⟩
     · intro j
       rw [hEq j]
       have hn := (hProj j).symm ▸ hC.2.1 j
-      exact (by simpa only [List.map_map,Function.comp_def] using hn :
-        (((raw j ()).1.map (fun c=>pick ⟨j,c⟩)).map Subtype.val).Nodup).of_map _
+      have hMap : ((raw j ()).1.map (fun c => pick ⟨j,c⟩)).map (Subtype.val : K → I) =
+          (raw j ()).1.map (fun c => (pick ⟨j,c⟩).val) := List.map_map
+      exact (hMap.symm ▸ hn).of_map _
     · intro j k hne
       rw [hEq j,hEq k]
       apply List.disjoint_left.mpr

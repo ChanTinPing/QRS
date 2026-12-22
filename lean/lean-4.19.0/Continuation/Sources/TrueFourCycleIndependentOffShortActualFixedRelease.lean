@@ -11,7 +11,7 @@ open JSP960.BookSingleSurvival.IntegerCut
 open scoped Classical Topology BigOperators Interval ENNReal
 noncomputable section
 
-private def offShortReadyDepth (N i D : ℕ) : Prop :=
+def offShortReadyDepth (N i D : ℕ) : Prop :=
     let h := sharedBFLD N i
     let S := degreeGateNormHorizon h
     let ζ := offShortReleaseStripe N i
@@ -31,7 +31,7 @@ private def offShortReadyDepth (N i D : ℕ) : Prop :=
       (∀ (e : CutEdge G) (q : CutFace T),q∈C.offers e→∀ t∈Icc (0:ℝ) 1,
         (K.gatedRegularHit (degreeGateFixedTypeClock τ.1 a) j e.1 q.1 t).toReal≤ρ+ζ)
 
-private def offShortReadyBase (N i : ℕ) : ℕ :=
+def offShortReadyBase (N i : ℕ) : ℕ :=
   if h : ∃ D,offShortReadyDepth N i D then Classical.choose h else 0
 
 def offShortReleaseDepth (L N i : ℕ) : ℕ :=
@@ -139,7 +139,7 @@ theorem off_short_actual_fixed_injective_dial_price
     have hReady : offShortReadyDepth N i D := by
       have hD : ∃ j,offShortReadyDepth N i j := hDepth i hi.le
       unfold D offShortReadyBase
-      rw [dif_pos hD]
+      rw [dite_eq_left hD]
       exact Classical.choose_spec hD
     have hLo' : D+J N i+2≤d := hLo
     have hFuel : J N i<d := by omega
@@ -167,7 +167,7 @@ theorem off_short_actual_fixed_injective_dial_price
     · intro b hb
       let a := ENNReal.ofReal b
       have ha : a.toReal=b := ENNReal.toReal_ofReal hb.1
-      letI : Fact (a≤1) := ⟨by unfold a; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
+      let : Fact (a≤1) := ⟨by unfold a; simpa using ENNReal.ofReal_le_ofReal hb.2⟩
       have hFirst := off_short_release_actual_relative_moment N i d B L (J N i) base b
         h0 ζ η rfl hFuel (offShortReleaseGood N) hGeom hh hζ hSmall hClock hη0 hq
         hRows (hWidth i hi.le d) (fun G hg e τ hτ k hk l hl r hr=>?_ )
@@ -176,12 +176,12 @@ theorem off_short_actual_fixed_injective_dial_price
           (fun _ hg=>hg.1) hGeom hh hζ hSmall hClock hq hδa hSmallOld
           (fun G _ a ha b hb p=>off_short_release_actual_old_cap N d L G base a b ha hb p)
           hRows (hWidth i hi.le d)
-        have hR := off_short_release_relaxation_scalar B L
         have hMEq : (12*Real.exp 1)*offShortReleaseMAt B L N i*S=
           offShortReleaseRelaxationPrice B L N h0 ζ := by
-          unfold offShortReleaseMAt offShortReleaseEffectiveM
-          field_simp [hS.ne',Real.exp_ne_zero]
-          ring
+          change (12*Real.exp 1)*(offShortReleaseRelaxationPrice B L N h0 ζ/(12*Real.exp 1*S))*S =
+            offShortReleaseRelaxationPrice B L N h0 ζ
+          have hPositive : 0 < 12*Real.exp 1*S := mul_pos (by positivity) hS
+          rw [mul_comm (12*Real.exp 1),mul_assoc,div_mul_cancel₀ _ hPositive.ne']
         refine ⟨hFirst,?_,?_⟩
         · rw [hMEq]
           exact hSecond
@@ -210,7 +210,7 @@ theorem off_short_actual_fixed_injective_dial_price
             (fun τ j hj e Z hZ s hs=>(hRow j hj τ a).1 e Z hZ s hs)
             (fun τ j hj e t ht s hs=>(hRow j hj τ a).2 e t ht s hs)
         · have hEmpty : offShortActualOrderedLengthCell N d k B L (J N i) l r G base τ e (hGeom G hg).2=∅ := by
-            apply Finset.eq_empty_iff_forall_not_mem.mpr
+            apply Finset.eq_empty_iff_forall_notMem.mpr
             exact fun z hz=>hK (hLegal z hz).2
           simp [hEmpty]
   exact off_short_actual_injective_retained_dial_price v hv B L base depth J (fun n i=>J n i+1)

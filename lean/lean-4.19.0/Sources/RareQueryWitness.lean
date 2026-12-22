@@ -61,7 +61,7 @@ theorem ScanTree.measurableSet_read {Ω : Type v} [MeasurableSpace Ω]
     MeasurableSet {x | q ∈ (tree.eval x).1} := by
   classical
   induction tree with
-  | stop _ => simpa only [eval, List.not_mem_nil, Set.setOf_false] using
+  | stop _ => simpa only [eval, List.not_mem_nil, Set.ofPred_false] using
       (MeasurableSet.empty : MeasurableSet (∅ : Set Ω))
   | read q' next ih =>
     by_cases h : q = q'
@@ -153,7 +153,7 @@ theorem runOrder_positive_iff (trees : ∀ i, ScanTree (Ω i) Coord Kind)
   | nil => simp [runOrder]
   | cons i is ih =>
     cases h : ((trees i).eval (x i)).2 <;>
-      simp [runOrder, h, ih, List.forall_mem_cons]
+      simp [runOrder, h, ih]
 
 variable [DecidableEq I]
 
@@ -214,7 +214,7 @@ theorem measurable_pairHit [∀ i, MeasurableSpace (Ω i)]
       r ∈ ((trees j).eval (y (secondOwner i j))).1 ∧ Conflict i j q r}
   have heq : {y | pairHit trees i j y} = ⋃ q, ⋃ r, E q r := by
     ext y
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, pairHit, E]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, pairHit, E]
     tauto
   rw [heq]
   refine MeasurableSet.iUnion (fun q => MeasurableSet.iUnion (fun r => ?_))
@@ -229,7 +229,7 @@ theorem measurable_pairHit [∀ i, MeasurableSpace (Ω i)]
         ((fun y : (∀ a : {a // a ∈ pairSupport i j}, Ω a) => y (secondOwner i j)) ⁻¹'
           {x : Ω j | r ∈ ((trees j).eval x).1}) := by
       ext y
-      simp only [E, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage, h, and_true]
+      simp only [E, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, h, and_true]
       rfl
     rw [he]
     exact h₁.inter h₂

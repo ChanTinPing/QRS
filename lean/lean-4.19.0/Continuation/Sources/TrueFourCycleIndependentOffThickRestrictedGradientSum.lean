@@ -34,7 +34,8 @@ theorem off_thick_restricted_gradient_sum
     exact (Real.le_sqrt (by unfold P; positivity) hT).mpr hSq
   have hOne (u i : I) :
       |signedGradient (fun a b=>r*W a b) i u|≤r^3*(|(W^3) i u|+B*(2*D+B^2)) := by
-    rw [signedGradient_scale,abs_mul,abs_of_nonneg (pow_nonneg hr 3)]
+    rw [signedGradient_scale (fun a b => W a b) i u r, abs_mul,
+      abs_of_nonneg (pow_nonneg hr 3)]
     exact mul_le_mul_of_nonneg_left
       (off_thick_signed_gradient_err_of_cubic W B D hB h0 hWE hDiag i u) (by positivity)
   refine (Finset.sum_le_sum (fun u _=>Finset.sum_le_sum (fun i _=>hOne u i))).trans ?_
@@ -42,7 +43,7 @@ theorem off_thick_restricted_gradient_sum
   have hSum : (∑ u,((R u).card:ℝ)*(B*(2*D+B^2)))=M*(B*(2*D+B^2)) := by rw [Finset.sum_mul]
   rw [hSum]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
-  exact add_le_add_right hS _
+  exact add_le_add_left hS _
 
 end
 end JSP960.BookPrivateCavity.SameM.DegreeEnergy

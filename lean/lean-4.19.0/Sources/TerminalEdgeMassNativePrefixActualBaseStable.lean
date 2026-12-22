@@ -34,14 +34,14 @@ theorem degree_gate_actual_signed_base_log_mean (g : Graph) (T : Finset Offer)
   let Zsum (t : ℝ) := ∑ e∈g.toFinset,z t e
   let F (t : ℝ) := (g.toFinset.card:ℝ)-(∑ q∈T,∑ e∈q.edges.toFinset,P t q e)/h+2*Zsum t
   have hCont : Continuous Zsum := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro e he
     let e₀ : CutEdge g := ⟨e,he⟩
     have hJ := degree_gate_parameter_clamped_log_joint C τ M hM h S hh hS hCut e₀
     have hV : Continuous (fun p : ℝ×ℝ=>(Z p.2 e₀).v p.1) := hJ.1
     have hPair : Continuous (fun u : ℝ=>((0:ℝ),u)) := continuous_const.prodMk continuous_id
     have H : Continuous ((fun p : ℝ×ℝ=>(Z p.2 e₀).v p.1) ∘ (fun u : ℝ=>((0:ℝ),u))) := hV.comp hPair
-    simpa only [z,degreeGateLiftCutEdge,dif_pos he] using H
+    simpa only [z,degreeGateLiftCutEdge,dite_eq_left he] using! H
   have hInit : Zsum 0=0 := by
     have H := degree_gate_parameter_actual_flow C τ M hM h S hh hS hCut
       (fun i q hq=>degree_gate_physical_catalog_incident g T hw i q hq) 0 (show (0:ℝ)∈Set.Icc 0 S from ⟨le_rfl,hS⟩)
@@ -49,7 +49,7 @@ theorem degree_gate_actual_signed_base_log_mean (g : Graph) (T : Finset Offer)
     intro e he
     have H₀ := (H.1 ⟨e,he⟩).1 (show (0:ℝ)∈Set.Icc 0 1 by simp)
     change (Z 0 ⟨e,he⟩).v 0=∫ _ in (0:ℝ)..0, _ at H₀
-    simpa only [z,degreeGateLiftCutEdge,dif_pos he,intervalIntegral.integral_same] using H₀
+    simpa only [z,degreeGateLiftCutEdge,dite_eq_left he,intervalIntegral.integral_same] using H₀
   have hODE (t : ℝ) (ht : t∈Set.Ioo 0 S) : HasDerivAt Zsum (-2*Zsum t+F t) t := by
     have H := degree_gate_physical_base_mean_deriv g T hw τ M hM h S hh hS hCut t ht
     have hEq : -2*Zsum t+F t=(g.toFinset.card:ℝ)-(∑ q∈T,∑ e∈q.edges.toFinset,P t q e)/h := by

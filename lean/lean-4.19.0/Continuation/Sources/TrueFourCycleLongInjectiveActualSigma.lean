@@ -20,7 +20,7 @@ def longInjectiveActualCompatibleSigmaEquiv
     (hB : B≤k) (hCut : k+1+a+b≤J) (hD : J<d) (hout : L<a ∨ L<b) :
     OffShortNativeCompatibleSigma N d a b k G τ e ≃
       longInjectiveOrderedCell N d k B L J a b G base τ e hSort := by
-  simpa only [longInjectiveOrderedCell,if_pos hout] using
+  simpa only [longInjectiveOrderedCell,ite_eq_left hout] using
     offShortActualCompatibleSigmaEquiv N d k B J J a b G base τ e hSort
       hComplete hB hCut hD (by omega) (by omega)
 
@@ -33,11 +33,11 @@ theorem longInjective_actual_leading_sigma_readout
     (∑ z∈longInjectiveOrderedCell N d k B L J a b G base τ e hSort,
       offShortActualNativeLeadingWeight h k z) =
       offShortActualLeadingSigmaCellSum N d k B J J a b G base τ e hSort hComplete hD h := by
-  rw [offShortActualLeadingSigmaCellSum,dif_pos ⟨hB,hCut,by omega,by omega⟩]
-  rw [longInjectiveOrderedCell,if_pos hout]
+  rw [offShortActualLeadingSigmaCellSum,dite_eq_left ⟨hB,hCut,by omega,by omega⟩]
+  rw [longInjectiveOrderedCell,ite_eq_left hout]
   let E := offShortActualCompatibleSigmaEquiv N d k B J J a b G base τ e hSort hComplete
     hB hCut hD (by omega) (by omega)
-  letI : Fintype (OffShortNativeCompatibleSigma N d a b k G τ e) := Fintype.ofEquiv _ E.symm
+  let : Fintype (OffShortNativeCompatibleSigma N d a b k G τ e) := Fintype.ofEquiv _ E.symm
   let F (z : offShortActualOrderedLengthCell N d k B J J a b G base τ e hSort) :=
     offShortActualNativeLeadingWeight h k z.val
   have hSum := E.sum_comp F

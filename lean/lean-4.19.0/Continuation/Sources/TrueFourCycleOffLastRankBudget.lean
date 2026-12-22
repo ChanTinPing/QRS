@@ -43,11 +43,10 @@ theorem fixed_off_one_rank_event_mass
       PriorityClockLaw.clockMeasure clockMeasure
         (PriorityClockLaw.rankingEvent (S.map (appendOffPivotLast m))) * (m+1:ℝ≥0∞) := by
   classical
-  letI : NoAtoms clockMeasure := by unfold clockMeasure; infer_instance
+  let : NullSingletonClass clockMeasure := by unfold clockMeasure; infer_instance
   have hEq : (offClockOne ⁻¹' PriorityClockLaw.rankingEvent (S.map (appendOffPivotLast m)))
       =ᵐ[PriorityClockLaw.clockMeasure clockMeasure] PriorityClockLaw.rankingEvent S := by
     filter_upwards [iid_clocks_below_one (I:=J)] with x hx
-    apply propext
     change offClockOne x∈PriorityClockLaw.rankingEvent (S.map (appendOffPivotLast m)) ↔
       x∈PriorityClockLaw.rankingEvent S
     simp only [PriorityClockLaw.rankingEvent,Set.mem_iUnion]

@@ -58,7 +58,7 @@ theorem brace_swapped_full_slot_eq {d : ℕ} {os : List Offer}
   have hEq : hybrid (pointSwap i (braceTape label x)) d =
       fun j => braceTape label x (j,decide (j = i)) := by
     funext j
-    simp only [hybrid,j.isLt,if_true,pointSwap_apply,h]
+    simp only [hybrid,j.isLt,ite_true,pointSwap_apply,h]
   rw [hEq]
   exact brace_hybrid_slot_eq label i x _
 
@@ -86,7 +86,7 @@ theorem six_brace_jobs_are_exactly_rawReplica
     congrArg (fun f : Offer → ℝ => f ∘ P.kind) (brace_swapped_full_slot_eq label i x)
   have hf : hybrid (braceTape label x) d = fun j => braceTape label x (j,false) := by
     funext j
-    simp only [hybrid,j.isLt,if_true]
+    simp only [hybrid,j.isLt,ite_true]
   fin_cases k
   · change queryClock label (hybrid (braceTape label x) d) ∘ P.kind = _
     rw [hf]

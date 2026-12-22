@@ -76,8 +76,8 @@ theorem eventually_ordinary_actual_thick_raw_step_rates {a : ℝ} (ha : 0<a) :
     change (G.toFinset.card:ℝ)=M-3*(i:ℝ) at H
     unfold m
     rw [H]
-    unfold p sharedBFLp bflNoiseDensity M
-    field_simp [hM.ne']
+    change M - 3 * (i:ℝ) = M * ((M - 3 * (i:ℝ)) / M)
+    rw [←mul_div_assoc, mul_div_cancel_left₀ _ hM.ne']
   have hm0 : 0<m := by rw [hm]; exact mul_pos hM hp
   have hPfloor : N^(-(1/4:ℝ))≤p := by
     refine (ordinary_quarter_density_floor hn).trans ?_
@@ -128,7 +128,6 @@ theorem eventually_ordinary_actual_thick_raw_step_rates {a : ℝ} (ha : 0<a) :
     rw [longInjective_delta_exact hn hI,←hdk,←hk2]
     unfold longInjectivePower
     field_simp [hkPos.ne']
-    ring
   have hShape : ¬ordinaryThickBad n i G := hg.2
   have hStrip : longInjectiveStripe n (ordinaryThickState i G) :=
     not_not.mp (fun H=>hShape (Or.inr H))

@@ -85,7 +85,7 @@ theorem ordinary_thick_actual_adjacency_linear_drift (n : ℕ) (T : Finset Offer
     by_cases h : i=j
     · subst j
       simp [prefixAdjacency,signedCenter,ordinaryThickOffDiag]
-    · simp only [ordinaryThickOffDiag,signedCenter,if_neg h,sub_zero,mul_one]
+    · simp only [ordinaryThickOffDiag,signedCenter,ite_eq_right h,sub_zero,mul_one]
       let x := prefixAdjacency G i j
       let w := ((trackingWedges T G (canonicalEdge i.val j.val)).card:ℝ)
       let q := (Q.card:ℝ)
@@ -98,7 +98,7 @@ theorem ordinary_thick_actual_adjacency_linear_drift (n : ℕ) (T : Finset Offer
     by_cases h : i=j
     · subst j
       rfl
-    · simp only [B,signedCenter,if_neg h,if_neg (Ne.symm h),prefixAdjacency_symm G i j]
+    · simp only [B,signedCenter,ite_eq_right h,ite_eq_right (Ne.symm h),prefixAdjacency_symm G i j]
   rw [ordinary_thick_differential_mean Q B E]
   simp_rw [hAvg]
   rw [ordinary_thick_differential_add,ordinary_thick_differential_scale,ordinary_thick_differential_scale,
