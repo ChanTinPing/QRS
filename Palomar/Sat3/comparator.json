@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.Sat3.Challenge",
+  "solution_module": "Palomar.Sat3.Solution",
+  "theorem_names": [
+    "Palomar.Sat3.root_spec",
+    "Palomar.Sat3.random_3sat_threshold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

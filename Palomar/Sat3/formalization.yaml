@@ -1,0 +1,80 @@
+version: "v0.4"
+project:
+  name: "The exact random 3-SAT threshold in the proper-clause models"
+  description: >-
+    A unique stationary survey-score zero in a certified numerical interval
+    determines the random 3-SAT threshold. Satisfiability tends to one at every
+    smaller limiting clause density and to zero at every larger density, for
+    clauses on three distinct variables sampled with or without replacement of
+    signed clauses. Above the threshold, having an assignment with only a
+    sufficiently small linear number of violated clauses is exponentially unlikely.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR", "math.CO", "cs.DM"]
+sources:
+  - title: "The exact threshold for random 3-SAT"
+    authors: ["Chan Tin Ping"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/sat3/standalone/threshold-body.tex"
+    note: "The first public QRS release, December 15, 2026, §1 and (1)–(2). The original paper credits ChatGPT in the byline. Lean selects the unique stationary root in a certified moment box."
+  - title: "Threshold values of Random K-SAT from the cavity method"
+    authors: ["Stephan Mertens", "Marc Mézard", "Riccardo Zecchina"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/cs/0309020v2"
+    note: "Predicts the threshold through the survey-propagation score."
+  - title: "The random k-SAT threshold is at most the survey propagation prediction"
+    authors: ["Dimitris Achlioptas", "Fedor Vorobyev"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2611.40512v2"
+    note: "Gives the upper bound and the enclosure of the scalar zero. The QRS manuscript also uses the convergence result in Section 2."
+  - title: "The Random k-SAT threshold"
+    authors: ["Dimitris Achlioptas", "Fedor Vorobyev"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2612.21251v2"
+    note: "Theorem 1.1 gives the exact threshold for every fixed k at least three, including the same survey zero for k=3. Version 1 predates the public QRS release."
+related_formalizations:
+  - id: "https://arxiv.org/src/2611.40512v2"
+    relationship: "independent"
+    note: "Achlioptas and Vorobyev report accompanying Lean proofs of convergence from the half-initialized law and uniqueness of the selected zero on their interval for every k at least three. QRS formalizes a stationary moment-box criterion for k=3 and does not import those Lean sources."
+  - id: "https://doi.org/10.5281/zenodo.25277249"
+    relationship: "independent"
+    note: "Achlioptas and Vorobyev, arXiv:2612.21251v2, report Lean verification of the exact threshold in both sampling models for k at least three, including the numerical bound at k=3. Their first paper version already included k=3, with Lean verification then reported for k at least five. QRS proves the k=3 result via a separate argument."
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/235.md"
+    relationship: "independent"
+    note: "OpenAI #235 formalizes threshold existence for fixed k at least three under independent sampling with replacement and computability for k=3. The present development addresses the exact stationary zero and strict-side probabilities."
+status:
+  scope: "The unique stationary zero in the certified moment box, its strict numerical enclosure, the probability limits with and without replacement, and the exponential violation bound. Half-initialized orbit convergence and the limiting satisfiability probability at equality are outside the comparison."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT and Codex"
+      tool_setup: "Developed arguments, proofs and computational checks, formalized results in Lean, drafted and revised the manuscript, and prepared Palomar statement files."
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent compared both statements with the repository
+    manuscript. The review covered the open root bracket, the two proper-clause
+    sampling laws, strict sides and the scaling of the violation bound.
+    Historical kernel replay and axiom checks refer to the recorded source
+    revision. This review concerned the statements and did not independently
+    verify the full proof or certificates.
+alignment:
+  statements:
+    - source: "QRS manuscript §1, (1)–(2), root in the certified stationary moment box"
+      lean: "Palomar.Sat3.root_spec"
+      module: "Palomar.Sat3.Solution"
+      status: "proved"
+    - source: "QRS manuscript §1, strict threshold and exponential minimum-violation gap"
+      lean: "Palomar.Sat3.random_3sat_threshold"
+      module: "Palomar.Sat3.Solution"
+      status: "proved"
