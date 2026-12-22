@@ -1,6 +1,7 @@
 module
 
 public import Response.SumFree.Core.Mixing
+import Mathlib.Data.Nat.Choose.Bounds
 @[expose] public section
 
 namespace Response.SumFree

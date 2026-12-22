@@ -1,40 +1,91 @@
 version: "v0.4"
 project:
-  name: "Finite nonnegative query–response table representation"
+  name: "Finite query–response systems under coarsening and selection"
   description: >-
-    A response on independently indexed finite input alphabets, with
-    nonnegative masses, satisfies the merge law in every slot if and only
-    if it is represented by a unique nonnegative table. No continuity or
-    normalization hypothesis is imposed. The formal statement does not
-    require a finite output type.
+    For finite input alphabets, separate additivity on nonnegative masses
+    characterizes a unique response table. With finitely many outputs it
+    admits a stochastic realization with rejection. One-output tests suffice
+    to decide when changing records preserves every merging response.
+    Under a positive coarse mass, the coarse posterior is the average of the
+    fine posteriors with weights corrected for retained mass.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"
 classification:
-  arxiv: ["math.RA", "math.PR"]
+  arxiv: ["math.PR", "math.ST"]
 sources:
-  - title: "Query–Response Systems, Section 1: Representation"
+  - title: "Query–Response Systems"
     type: "paper"
     relationship: "formalizes"
-    location: "https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/papers/qrs/standalone/theory-body.tex"
-    note: "This is a named result in the public QRS manuscript. No claim of priority over classical finite multilinear representation is made."
+    authors: ["Chan Tin Ping"]
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L26-L73"
+    note: >-
+      Public release of 15 December 2026, §§1–3. The manuscript credits
+      ChatGPT and CHAN TIN PING. The proof and source appeared together
+      in QRS. The statement map identifies each unnumbered result.
+  - title: "Equivalent Comparisons of Experiments"
+    type: "paper"
+    authors: ["David Blackwell"]
+    relationship: "background"
+    location: "https://doi.org/10.1214/aoms/1177729032"
+    note: >-
+      Annals of Mathematical Statistics 24 (1953), 265–272. Comparison by
+      randomization is background to §3. The declarations here check the
+      finite selected-mass identities and do not prove Blackwell's general theorem.
+related_formalizations:
+  - id: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Coarse.lean"
+    relationship: "builds-on"
+    note: "The same project's original proofs have been ported to Lean 4.37.1 and are directly imported by Solution."
 status:
-  scope: "The finite table-representation equivalence only. The stochastic realization, Gram theory, moments and applications are not compared by this configuration."
+  scope: >-
+    Representation, realization, the universal record test, independent
+    record transport and posterior averaging. The vector direction takes
+    the joint identity as a hypothesis. Conditional averaging assumes
+    nonzero coarse mass. Moment, Gram and asymptotic conclusions are
+    outside this configuration.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: "agent"
-      framework: "ChatGPT/Codex"
-      tool_setup: "AI-assisted formalization, statement alignment and Lean builds."
+      framework: "ChatGPT and Codex"
+      tool_setup: >-
+        AI assistance in mathematical development, proofs, Lean code,
+        manuscript writing, porting, statement comparison and checking.
+        Chan Tin Ping initiated and directed the research programme.
 review:
   status: "unchecked"
-  notes: "Mechanical verification and AI-assisted checks do not constitute human proof review."
+  notes: >-
+    Authoring agents checked scope and ran mechanical comparisons. This
+    reports no independent human review of the formalization.
 alignment:
-  namespace: "Response.QRS"
   statements:
-    - source: "QRS manuscript, Section 1, Representation"
+    - source: "§1, Representation"
       lean: "Response.QRS.merge_iff_unique_table"
+      module: "Solution"
+      status: "proved"
+    - source: "§1, realization with rejection"
+      lean: "Response.QRS.realizeColumn_total"
+      module: "Solution"
+      status: "proved"
+    - source: "§1, restoring the scale"
+      lean: "Response.QRS.realize_weighted"
+      module: "Solution"
+      status: "proved"
+    - source: "§2, Universal test (2) iff (3)"
+      lean: "Response.QRS.universal"
+      module: "Solution"
+      status: "proved"
+    - source: "§2, Universal test (3) implies (1)"
+      lean: "Response.QRS.MergeLaw.joint_transport"
+      module: "Solution"
+      status: "proved"
+    - source: "§2, product randomizations"
+      lean: "Response.QRS.MergeLaw.transport"
+      module: "Solution"
+      status: "proved"
+    - source: "§3, posterior averaging"
+      lean: "Response.QRS.calibrated"
       module: "Solution"
       status: "proved"

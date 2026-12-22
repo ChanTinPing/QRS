@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: "The final size of the square-free process on the hypercube"
+  description: >-
+    Start with no edges on the d-dimensional Boolean cube. Repeatedly
+    add a uniformly chosen missing edge whose addition creates no
+    four-cycle, and stop when all remaining edges are illegal. The final
+    edge count lies between positive absolute multiples of
+    2^d d^(2/3) (log d)^(1/3) with probability tending to one, as
+    conjectured by Johnson and Pinto. Both sides concern the original
+    process with successive uniform legal choices.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C35", "05C80"]
+sources:
+  - title: "The final size of the square-free process on the hypercube"
+    authors: ["Chan Tin Ping"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://hexagonmath.org/2612.05240v1"
+    note: >-
+      Theorem 1 and Appendix B, Hexagon version 1, 2026-12-21. The
+      public QRS release e3a21c59f07c6683a72cd44319a7de598ff9e266 already contained
+      a manuscript and the Lean endpoint. The published revision describes
+      that formalization, whose existing proof this entry reuses.
+  - title: "The Q_2-free process in the hypercube"
+    authors: ["J. Robert Johnson", "Trevor Pinto"]
+    type: "paper"
+    relationship: "background"
+    location: "https://doi.org/10.37236/8864"
+    note: >-
+      Theorem 2 proves a high-probability lower bound of order
+      2^d d^(2/3) in the same process. Conjecture 4 gives the two-sided
+      scale in this entry, including the logarithmic factor.
+  - title: "A note on the random greedy independent set algorithm"
+    authors: ["Patrick Bennett", "Tom Bohman"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1308.3732v5"
+    note: >-
+      Theorem 1.1 requires the hypergraph degree to exceed a fixed
+      positive power of its vertex count. The cube square hypergraph's
+      degree only grows logarithmically in that count.
+  - title: "The differential equations method and independent sets in hypergraphs"
+    authors: ["Igor Albuquerque Araujo"]
+    type: "other"
+    relationship: "background"
+    location: "https://www.maxwell.vrac.puc-rio.br/45389/45389.PDF#page=74"
+    note: >-
+      Theorem 7.1 of this dissertation gives a lower bound for linear
+      uniform hypergraphs at degrees above a higher power of the logarithm
+      of their vertex count than the cube square hypergraph has.
+  - title: "Randomized greedy algorithm for independent sets in regular uniform hypergraphs with large girth"
+    authors: ["Jiaxi Nie", "Jacques Verstraëte"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2005.00064v2"
+    note: >-
+      Theorem 4 estimates the expected greedy independent set size via
+      a tree comparison for large-girth hosts. The square hypergraph
+      has short cycles even in large dimensions.
+  - title: "The final size of the C_4-free process"
+    authors: ["Michael E. Picollelli"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1010.5208v1"
+    note: >-
+      Section 2.3 uses an obstruction from a common neighbor to
+      bound the maximum degree in the corresponding complete-host process.
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Chan Tin Ping initiated the research programme and contributed to
+        its conceptual framework and the formulation of queries.
+    - method: "agent"
+      framework: "ChatGPT and Codex (OpenAI)"
+      tool_setup: >-
+        Developed the mathematical arguments and proofs, formalized
+        the result in Lean 4, and drafted and revised the manuscript.
+        Codex prepared the Challenge and aligned the statement and sources.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent compared the Challenge and README with
+    Theorem 1 of Hexagon v1. The review covered the edge representation,
+    four-cycle convention, finite sampling law, equivalence of the scales
+    for d > 1, and the fixed constants and joint probability limit. Its scope
+    was statement correspondence. Hexagon labels this revision primarily
+    AI-generated and reports "no parts" for human understanding. The
+    project audit records the underlying endpoint's Lean build and axiom check.
+status:
+  scope: >-
+    Both sides of the terminal edge-count bound for the original process.
+    The constants are existential. The sharper independent-tree
+    asymptotic and the precise early-count equivalent in Proposition 1
+    are outside this entry. The upper bound is on the total edge count.
+alignment:
+  namespace: "Response.Cube.Sequential"
+  statements:
+    - source: "Hexagon 2612.05240v1, Theorem 1 and Appendix B"
+      lean: "Response.Cube.Sequential.johnson_pinto_steps"
+      module: "Palomar.Cube.Solution"
+      status: "proved"
+      note: >-
+        The limit is over all natural dimensions. The exponential
+        expression for the scale gives the paper's expression for d > 1.
+        The same positive constants bound the terminal count jointly
+        with probability tending to one.

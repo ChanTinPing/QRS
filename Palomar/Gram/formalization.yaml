@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Finite Gram comparisons and converses for common linear insertions"
+  description: >-
+    Positive semidefinite matrix tests characterize when one common finite linear
+    insertion cannot amplify the raw logarithmic energy or the selected likelihood
+    energy. The forward statements include the normalized anchor test and the
+    selection barycentre. Under the terminal guard and stated nondegeneracy
+    assumptions, finite raw comparisons and calibrated comparisons at one
+    interior prior force the same positive matrix comparison scale.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR", "math.FA", "math.OC"]
+sources:
+  - title: "Query–Response Systems, Section 6"
+    authors: ["Chan Tin Ping"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L132"
+    note: "December 15, 2026 public release. The selected and raw finite matrix criteria and their converses."
+  - title: "Will one common insertion amplify a difference?"
+    authors: ["Chan Tin Ping"]
+    type: "other"
+    relationship: "formalizes"
+    location: "https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/attachments/GRAM-CHECK.md"
+    note: "Sections 1–2 give the matrix certificate, conditional selection and converse conditions."
+  - title: "A Survey of the S-Lemma"
+    authors: ["Imre Pólik", "Tamás Terlaky"]
+    type: "paper"
+    relationship: "background"
+    location: "https://doi.org/10.1137/S003614450444614X"
+    note: "Classical quadratic implications and semidefinite multipliers provide context for the algebraic scale test."
+  - title: "Metric Spaces and Positive Definite Functions"
+    authors: ["I. J. Schoenberg"]
+    type: "paper"
+    relationship: "background"
+    location: "https://doi.org/10.1090/S0002-9947-1938-1501980-0"
+    note: "Classical background on positive definiteness of kernels."
+status:
+  scope: "Finite alphabets and signed lists, forward tests for a common insertion, and converses under the stated terminal and nondegeneracy conditions. General prior laws, the rank-one exception, and reachable-output guard variants are outside the comparison."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "ChatGPT and Codex"
+      tool_setup: "Developed arguments, formalized the mathematics in Lean, drafted the manuscript and prepared the Palomar statement files."
+review:
+  status: "unchecked"
+  notes: "The local comparison checks declaration correspondence and axioms. It does not constitute human proof review."
+alignment:
+  statements:
+    - {source: "Gram-check §2, normalized anchor", lean: "Response.QRS.Gram.anchor_iff", module: "Palomar.Gram.Solution", status: "proved"}
+    - {source: "Gram-check §2, raw comparison", lean: "Response.QRS.Gram.raw_response", module: "Palomar.Gram.Solution", status: "proved"}
+    - {source: "Gram-check §2, conditional barycentre", lean: "Response.QRS.Gram.response_balance", module: "Palomar.Gram.Solution", status: "proved"}
+    - {source: "Gram-check §2, selected comparison", lean: "Response.QRS.Gram.response_energy", module: "Palomar.Gram.Solution", status: "proved"}
+    - {source: "Gram-check §2, positive scale test", lean: "Response.QRS.Gram.Scale.step_iff", module: "Palomar.Gram.Solution", status: "proved"}
+    - {source: "Gram-check §2, raw converse", lean: "Response.QRS.Gram.Probe.raw_iff_step", module: "Palomar.Gram.Solution", status: "proved"}
+    - {source: "Gram-check §2 and Gram projection §5, one-line raw converse", lean: "Response.QRS.Gram.Probe.LocalRaw.contracts", module: "Palomar.Gram.Solution", status: "proved"}
+    - {source: "Gram-check §2, calibrated converse", lean: "Response.QRS.Gram.Probe.trials_iff_step", module: "Palomar.Gram.Solution", status: "proved"}

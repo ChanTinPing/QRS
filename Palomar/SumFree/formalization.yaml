@@ -1,0 +1,104 @@
+version: "v0.4"
+project:
+  name: "The terminal size of the random greedy sum-free process on an even cyclic group"
+  description: >-
+    Starting from the empty set in the cyclic group of order 2n, repeatedly
+    insert a uniformly chosen unused residue whose insertion preserves
+    sum-freeness. A sum-free set forbids solutions to a + b = c even when
+    entries coincide. The terminal size divided by sqrt(n log n) converges
+    in probability to sqrt(2/3), settling the even cyclic case of Bennett's
+    conjecture. The finite probability law and the unconditional limit
+    use the original successive uniform choices.
+  authors: ["Chan Tin Ping"]
+  responsible_maintainers: ["Chan Tin Ping"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05D40", "11B75"]
+sources:
+  - title: "The terminal size of the random greedy sum-free process on an even cyclic group"
+    authors: ["Chan Tin Ping"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "https://hexagonmath.org/2612.05246v1"
+    note: >-
+      Theorem 1 and Appendix D, Hexagon version 1, 2026-12-21. The
+      public QRS release e3a21c59f07c6683a72cd44319a7de598ff9e266 already contained
+      a manuscript and the Lean endpoint. The published revision describes
+      that formalization, whose existing proof this entry reuses.
+  - title: "The sum-free process"
+    authors: ["Patrick Bennett"]
+    type: "paper"
+    relationship: "background"
+    location: "https://doi.org/10.37236/8095"
+    note: >-
+      The journal's Theorem 3 supplies the lower bound with constant 1/6.
+      Its Conjecture 4 predicts the limiting constant for the same model.
+      These are Theorem 1.3 and Conjecture 3.1 in arXiv:1502.01644v2.
+  - title: "The Sunflower-Free Process"
+    authors: ["Patrick Bennett", "Amanda Priestley"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2509.16355v1"
+    note: >-
+      Theorem 1.10 and Section 1.1.1 discuss correlated pairs and a
+      lower bound of the right order for the sum-free process.
+  - title: "A note on the random greedy independent set algorithm"
+    authors: ["Patrick Bennett", "Tom Bohman"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1308.3732v5"
+    note: >-
+      Theorem 1.1 gives a general lower bound under regularity and
+      codegree assumptions. The paper discusses how opposite residues
+      violate its codegree condition in the sum-free process.
+  - title: "Random sum-free subsets of Abelian groups"
+    authors: ["József Balogh", "Robert Morris", "Wojciech Samotij"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1103.2041v2"
+    note: >-
+      Theorem 1.1 concerns extremal sum-free subsets of an independently
+      sampled host. The threshold there gives the same order of size
+      in a different probability model.
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Chan Tin Ping initiated the research programme and contributed to
+        its conceptual framework and the formulation of queries.
+    - method: "agent"
+      framework: "ChatGPT and Codex (OpenAI)"
+      tool_setup: >-
+        Developed the mathematical arguments and proofs, formalized
+        the result in Lean 4, and drafted and revised the manuscript.
+        Codex prepared the Challenge and aligned the statement and sources.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex (independent statement review)"]
+  notes: >-
+    An independent Codex agent compared the Challenge and README with
+    Theorem 1 of Hexagon v1. The review covered the finite sampling law,
+    repeated entries, the absorbing terminal state, the normalization,
+    and the quantifiers and limit in the probability statement. Its scope
+    was statement correspondence. Hexagon labels this revision primarily
+    AI-generated and reports "no parts" for human understanding. The
+    project audit records the underlying endpoint's Lean build and axiom check.
+status:
+  scope: >-
+    The terminal-size limit for the original process on even cyclic groups.
+    The formal proof uses finite priority and return estimates.
+    Bennett's general prediction for hypergraphs, the continuous tree
+    argument and the manuscript's direct collision case analysis are
+    outside this entry.
+alignment:
+  namespace: "Response.SumFree"
+  statements:
+    - source: "Hexagon 2612.05246v1, Theorem 1 and Appendix D"
+      lean: "Response.SumFree.bennett"
+      module: "Palomar.SumFree.Solution"
+      status: "proved"
+      note: >-
+        The limit ranges over all n = k + 1 with k a natural number.
+        Each fixed positive tolerance uses the inclusive upper-tail
+        event for the absolute deviation, exactly as in Theorem 1.

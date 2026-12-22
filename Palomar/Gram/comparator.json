@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.Gram.Challenge",
+  "solution_module": "Palomar.Gram.Solution",
+  "theorem_names": [
+    "Response.QRS.Gram.anchor_iff",
+    "Response.QRS.Gram.raw_response",
+    "Response.QRS.Gram.response_balance",
+    "Response.QRS.Gram.response_energy",
+    "Response.QRS.Gram.Scale.step_iff",
+    "Response.QRS.Gram.Probe.raw_iff_step",
+    "Response.QRS.Gram.Probe.LocalRaw.contracts",
+    "Response.QRS.Gram.Probe.trials_iff_step"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

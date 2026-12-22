@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.Cube.Challenge",
+  "solution_module": "Palomar.Cube.Solution",
+  "theorem_names": [
+    "Response.Cube.Sequential.johnson_pinto_steps"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

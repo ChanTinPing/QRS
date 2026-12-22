@@ -4,3 +4,13 @@ lean/lean-4.19.0/**/*.tsv -text
 lean/lean-4.19.0/**/*.py text eol=lf
 lean/lean-4.34.1/** -text
 papers/spin-glass/standalone/build.sh text eol=lf
+/*.lean text eol=lf
+/lean-toolchain text eol=lf
+/lakefile.toml text eol=lf
+/lake-manifest.json text eol=lf
+/comparator.json text eol=lf
+/formalization.yaml text eol=lf
+Palomar/** text eol=lf
+docs/palomar/** text eol=lf
+scripts/*.py text eol=lf
+.github/workflows/*.yml text eol=lf

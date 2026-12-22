@@ -1,16 +1,43 @@
-# QRS representation: statement correspondence
+# When can records be changed without changing the response?
 
-| Paper conclusion | Lean declaration | Scope and exclusions |
+A statistician may observe a fine record, then randomize or forget part of
+it. Suppose a second procedure selects records according to their hidden
+answers and reports an output. Which record changes still work for **every**
+such procedure? A test that accepts one answer tuple at a time suffices.
+It gives an exact condition on joint masses, including when testing a
+single marginal would give a wrong answer.
+
+The [Challenge](../../Challenge.lean) states the seven results below. The
+[Solution](../../Solution.lean) imports the proofs from the QRS library.
+The [paper and proofs](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex)
+were released together on 15 December 2026. The theorem headings in this
+part of the manuscript are unnumbered.
+
+| Manuscript | Full theorem name | What the comparison checks |
 | --- | --- | --- |
-| [QRS manuscript, §1, “Representation”](https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/papers/qrs/standalone/theory-body.tex#L34-L37) | `Response.QRS.merge_iff_unique_table` | The slot set and every slot's input alphabet are finite. The output type need not be finite. Input and output masses are nonnegative functions, not necessarily normalized. Every slot must respect merging arbitrary nonnegative masses. Uniqueness is of the table, not the implementation. The following stochastic realization result is a separate theorem. |
+| [§1, Representation](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L26-L36) | `Response.QRS.merge_iff_unique_table` | Separate additivity is equivalent to existence and uniqueness of a nonnegative table. The slot set and each input alphabet are finite. Empty slot families are allowed. Outputs may be infinite. |
+| [§1, rejection construction](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L38) | `Response.QRS.realizeColumn_total` | For finite outputs, adjoining a rejection outcome and using the same scale in every column gives total mass one. |
+| §1, recovering the response | `Response.QRS.realize_weighted` | Multiplying by the common scale recovers every original output coordinate. Only the mass table is unique. |
+| [§2, Universal test (2) ⇔ (3)](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L40-L60) | `Response.QRS.universal` | For a fixed coarse record, all one-output merging tests commute with the change of records exactly when every completed answer tuple has the required weighted mass. |
+| §2, (3) ⇒ (1) | `Response.QRS.MergeLaw.joint_transport` | Given that mass identity, every vector response commutes. Taking the output alphabet to be a singleton gives (1) ⇒ (2). |
+| [§2, independent randomizations](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L62) | `Response.QRS.MergeLaw.transport` | The change factors by slot. The proof works for arbitrary nonnegative weights, including stochastic matrices. It does not replace a dependent joint law by independent marginals. |
+| [§3, conditioning and refinement](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L64-L73) | `Response.QRS.calibrated` | For finite outputs and fine records, assume the output mass identity and positive coarse mass. Weighting by each fine branch's surviving mass gives total weight one and the correct posterior average, including zero-weight branches. |
 
-The Challenge exposes the merge law and table evaluation explicitly and does
-not import QRS implementation files. The Solution's proof is drawn from
-[`Foundation.lean` at the pinned pre-module revision](https://github.com/ChanTinPing/QRS/blob/d8384d4afc7173b1db1984b8cdf80af478ed35c0/lean/lean-4.34.1/Response/QRS/Foundation.lean).
-Nonnegativity makes each additive ray monotone, so it is scalar-linear;
-expanding in the finite point-mass bases then determines the coefficients.
-The relationship to classical finite multilinear representation is material:
-this record identifies the exact QRS result but does not claim priority.
+## Proof and relation to earlier work
 
-The local build, Comparator verification, official full preflight and
-registry evaluation are separate. See the [acceptance record](ACCEPTANCE.md).
+[Foundation](../../lean/lean-4.34.1/Response/QRS/Foundation.lean) restricts
+each coordinate to a ray. Nonnegativity gives monotonicity, and integer
+bounds give homogeneity without assuming continuity. Expanding in point
+masses determines the table. [Records](../../lean/lean-4.34.1/Response/QRS/Records.lean)
+interchanges two finite sums. [Coarse](../../lean/lean-4.34.1/Response/QRS/Coarse.lean)
+tests each tuple separately for the converse. [Post](../../lean/lean-4.34.1/Response/QRS/Post.lean)
+shows why a branch of mass zero contributes zero even after normalization.
+
+Finite multilinear expansion and comparison by garbling are classical.
+[Blackwell (1953), pp. 265–272](https://doi.org/10.1214/aoms/1177729032)
+provides the comparison-of-experiments background. Here the condition is a
+coordinate identity for the given weights. After selection those weights
+must be adjusted for surviving mass. This configuration makes no priority
+claim and does not formalize the general Blackwell order or any asymptotic
+application. The [metadata](../../formalization.yaml) records the roles of
+the author and AI systems, the source release and the review status.

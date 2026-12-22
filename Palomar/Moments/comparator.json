@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.Moments.Challenge",
+  "solution_module": "Palomar.Moments.Solution",
+  "theorem_names": [
+    "Response.QRS.Separated.rows_iff",
+    "Response.QRS.Separated.rows_all_words",
+    "Response.QRS.Separated.conflict",
+    "Response.QRS.Separated.equalBits_fails",
+    "Response.QRS.MomentWT.closesAt_iff",
+    "Response.QRS.MomentWT.exists_finite_separation",
+    "Response.QRS.MomentWT.preservesOrder_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
