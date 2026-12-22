@@ -46,7 +46,14 @@ def restore_lf(path):
 def stage_template(src, dst):
     # The receipt pins the pre-module template. Reverse just the header in
     # the temporary file and subject it to the same exact Git blob check.
-    header, body = src.read_bytes().split(b"@[expose] public section\n", 1)
+    source = src.read_bytes()
+    if src.name == "NorthBytes.lean":
+        # The legacy elaborator needs public meta declarations in Lean 4.37.
+        old = b"public meta import Lean.Elab.Term\npublic meta section\n"
+        if source.count(old) != 1:
+            raise SystemExit("unexpected packed template header: " + src.name)
+        source = source.replace(old, b"@[expose] public section\n", 1)
+    header, body = source.split(b"@[expose] public section\n", 1)
     if not header.startswith(b"module\n\npublic import "):
         raise SystemExit("unexpected packed template header: " + src.name)
     dst.write_bytes(header.removeprefix(b"module\n\n").replace(b"public import ", b"import ") + body)

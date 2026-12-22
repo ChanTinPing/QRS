@@ -29,6 +29,29 @@ as the original hexadecimal macros. The first word is the least significant.
 The kernel still checks the arithmetic proofs. The codec introduces no
 trusted numerical decision procedure.
 
+### Checking one matrix row
+
+The archived integer matrix and the compact certificate can be checked
+independently. From the repository root, run
+
+```sh
+python3 -B lean/lean-4.34.1/proofs/sat3/inputs/packed/generate_row79.py --check
+lake build +NorthSameRow
+```
+
+The [Python check](inputs/packed/generate_row79.py) uses NumPy and the 30
+[original matrix pieces](inputs/matrix/matrix.npy.gz.parts/) to reproduce
+[the 2,496 entries of row 79](inputs/packed/NorthRow79Fixture.lean) with
+zero-based indexing. It checks the compressed and uncompressed hashes.
+To write the fixture to a new file, replace `--check` with `--output PATH`.
+
+The [Lean proof](inputs/packed/NorthSameRow.lean) shows that decoding every
+coordinate of `NorthCert.Block2.z79` gives the corresponding integer in
+that row. It checks signed bounds and packing with `decide +kernel`.
+This cross-check is independent of the threshold proof. The other
+`inputs/packed/` Lean files are historical generator templates.
+The compact build uses the [current decoder](NorthBytes.lean).
+
 ### Independent reproduction and strict replay
 
 Use Python 3.10 or newer with NumPy and a fresh scratch directory outside

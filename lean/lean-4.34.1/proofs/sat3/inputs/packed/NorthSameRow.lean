@@ -1,10 +1,15 @@
 module
 
-public import NorthRows79x32
-public import SATDotNorthActualRow
+public import NorthBlock2
+public import NorthRow79Fixture
 @[expose] public section
+
+/-! Compare all entries of the original matrix's zero-based row 79
+with the signed words stored in the compact North certificate.
+The fixture comes from the separately archived matrix. -/
 open Response.SATSign.Middle.NorthFinite Response.SATSign.Middle.NorthFinite.Pack
 open Response.SATSign.Middle.NorthFinite.Pack.Batch
+open NorthCert.Block2
 namespace NorthRaw
 set_option maxHeartbeats 0
 set_option maxRecDepth 80000

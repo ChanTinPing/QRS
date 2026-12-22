@@ -27,6 +27,9 @@ def groups():
     yield "TriangleModels", TRIANGLE / "Continuation", [
         "UniformDeletionLaw", "JSP960EndpointNormalization"
     ]
+    # This independent matrix check uses the original row and the compact
+    # NorthBlock2. Keep the old elaborator templates in the same folder out.
+    yield "SatReferenceRow", SAT / "inputs/packed", ["NorthRow79Fixture", "NorthSameRow"]
     rows = [r.split("\t") for r in (SAT / "SOURCE-ROOTS.tsv").read_text("utf-8").splitlines()
             if r and not r.startswith("#")]
     # The proof-specific versions of some Response.* modules must take

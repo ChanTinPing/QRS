@@ -3164,6 +3164,13 @@ roots = [
 ]
 
 [[lean_lib]]
+name = "SatReferenceRow"
+srcDir = "lean/lean-4.34.1/proofs/sat3/inputs/packed"
+roots = [
+  "NorthRow79Fixture", "NorthSameRow",
+]
+
+[[lean_lib]]
 name = "SatProof"
 srcDir = "lean/lean-4.34.1/proofs/sat3"
 roots = [
