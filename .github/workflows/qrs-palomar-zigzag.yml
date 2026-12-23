@@ -1,0 +1,18 @@
+name: Palomar preflight for Zigzag
+on:
+  push:
+    branches: ['preflight/palomar-203ac2a-zigzag']
+    paths: ['.github/workflows/qrs-palomar-zigzag.yml']
+permissions:
+  contents: read
+jobs:
+  verify-zigzag:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ChanTinPing/QRS
+      commit: '203ac2a343f524d389e9c9d2e320d960ba6a76b9'
+      pipeline_commit: '44e9b92236abf993fa0e97c7d01046bd661a8d61'
+      request_id: 'qrszigzag203'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Zigzag/comparator.json","formalization_metadata_path":"Palomar/Zigzag/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
