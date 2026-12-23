@@ -15,8 +15,9 @@ public import Mathlib.Data.Fintype.BigOperators
 /-!
 # The large fixed-palette Erdős–Rényi colourability threshold
 
-The threshold is the first real density admitting a negative variational
-test over all probability laws on the closed unit interval. A law describes
+The threshold is the infimum of the positive real densities at which some
+probability law on the closed unit interval gives a strictly negative
+variational score. At the threshold the minimum is zero. A law describes
 the wildcard probability of an incoming warning, with the remaining mass
 uniform over the palette. The same threshold governs both the independent-edge
 and the fixed-size models, taking the graph-order limit with the density and

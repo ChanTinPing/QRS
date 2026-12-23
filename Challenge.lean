@@ -461,7 +461,9 @@ def energy (K : X → X → ℝ) (c : ι → ℝ) (x : ι → X) := cross K c x 
 section
 variable {X : Type}
 
-/-- Cost for two raw records with positive compatibility. -/
+/-- Cost for any real compatibility t. Lean uses Real.log 0 = 0 and
+Real.log t = Real.log |t| for t < 0. Thus zero costs zero and a negative
+compatibility has the same cost as its absolute value. -/
 def logCost (b : X → X → ℝ) (x y : X) := -Real.log (b x y)
 end
 
@@ -582,7 +584,10 @@ def LocalRaw (A : Matrix I I ℝ) (C : Matrix J J ℝ) (M : Matrix J I ℝ) (x :
       energy (logCost (form C)) c (fun i => M *ᵥ point x v (u i*z)) ≤
       K * energy (logCost (form A)) c (fun i => point x v (u i*z))
 
-/-- The global comparison on positive oriented input records. -/
+/-- Global comparison on strictly positive input columns with positive
+input diagonals and positive terminal orientation. No pairwise positivity
+assumption is imposed. Both energies use the total real logarithm in
+logCost, with log 0 = 0 and log t = log |t| for negative t. -/
 def Raw (A : Matrix I I ℝ) (C : Matrix J J ℝ) (M : Matrix J I ℝ) (s : J → ℝ) (K : ℝ) : Prop :=
   ∀ (ι : Type) [Fintype ι] (p : ι → I → ℝ) (c : ι → ℝ), (∑ i, c i) = 0 →
     (∀ i j, 0 < p i j) → (∀ i, 0 < form A (p i) (p i)) →
@@ -591,7 +596,8 @@ def Raw (A : Matrix I I ℝ) (C : Matrix J J ℝ) (M : Matrix J I ℝ) (s : J �
 
 /-- A finite amplification bound on all admissible raw lists is equivalent
 to a positive matrix comparison scale, under the terminal guard and the
-positive base-point and negative pullback hypotheses. -/
+positive base-point and negative pullback hypotheses. The quantified lists
+use Raw's total logarithm convention, including nonpositive pairings. -/
 theorem raw_iff_step (a : A.IsHermitian) (k : C.IsHermitian) (g : Guard C s)
     (hx : 0 < q A x) (px : 0 < q (Mᵀ*C*M) x) (pn : ∃ z, q (Mᵀ*C*M) z < 0)
     (hs : 0 < (M *ᵥ x) ⬝ᵥ s) (xp : ∀ j, 0 < x j) :

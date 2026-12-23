@@ -120,6 +120,8 @@ $$
 
 [Palomar 比对项目](docs/palomar/README.md)按论文划分，QRS 理论和八篇应用论文各有一份配置，共 58 条定理。每篇都提供可独立阅读的定理陈述、单独的证明入口、来源说明和比对配置。请从仓库根目录运行复验命令。[逐项核验记录](docs/palomar/ACCEPTANCE.md)分别列出本地检查、官方验证和登记状态。
 
-## 人机协作
+## 论文署名与 AI 贡献
 
-[一维长程自旋玻璃](papers/spin-glass/README.md)、[Erdős–Rényi 图染色](papers/er/README.md)和[随机正则图染色](papers/regular/README.md)三篇论文署名 **CHAN TIN PING**，各篇首页说明了 ChatGPT 和 Codex 在研究、形式化与写作中的贡献。其余六篇论文由 **ChatGPT 和 CHAN TIN PING** 共同署名。
+本版本收录的一维长程自旋玻璃、Erdős–Rényi 图染色、随机正则图染色、随机删三角形、无和集与超立方体六篇稿件均只署名 **CHAN TIN PING**。各篇首页说明了作者在研究计划和思路上的贡献，并列出 ChatGPT 和 Codex 在数学论证、Lean 形式化与写作中的贡献。
+
+本版本的 QRS 理论、随机 3-SAT 与 Zigzag 三篇稿件署名 **ChatGPT 和 CHAN TIN PING**。[Zigzag 的 Hexagon 版本](https://hexagonmath.org/2612.04864v1)另有贡献者记录。引用时请以具体版本为准。

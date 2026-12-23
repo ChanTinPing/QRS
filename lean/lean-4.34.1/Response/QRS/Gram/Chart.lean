@@ -50,6 +50,9 @@ theorem dot_powers (u : X → J → ℝ) (x : ι → X) (n : ℕ) (c : ι → �
     rw [mul_sum,mul_sum]
     exact sum_congr rfl fun _ _ => by ring
 
+/-- Cost for any real compatibility t. Lean uses Real.log 0 = 0 and
+Real.log t = Real.log |t| for t < 0. Thus zero costs zero and a negative
+compatibility has the same cost as its absolute value. -/
 def logCost (b : X → X → ℝ) (x y : X) := -Real.log (b x y)
 
 theorem log_series {b : X → X → ℝ} (s : X → ℝ) (u : X → J → ℝ)

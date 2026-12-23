@@ -117,7 +117,10 @@ theorem LocalRaw.bound (a : A.IsHermitian) (k : C.IsHermitian) (g : Guard C s)
     rw [logCost,logCost,pull_form (B:=Mᵀ*C*M) (r:=1) (by rw [one_smul]),one_mul]
   simpa only [energy,cross,hp] using ht
 
-/-- The global comparison on positive oriented input records. -/
+/-- Global comparison on strictly positive input columns with positive
+input diagonals and positive terminal orientation. No pairwise positivity
+assumption is imposed. Both energies use the total real logarithm in
+logCost, with log 0 = 0 and log t = log |t| for negative t. -/
 def Raw (A : Matrix I I ℝ) (C : Matrix J J ℝ) (M : Matrix J I ℝ) (s : J → ℝ) (K : ℝ) : Prop :=
   ∀ (ι : Type) [Fintype ι] (p : ι → I → ℝ) (c : ι → ℝ), (∑ i, c i) = 0 →
     (∀ i j, 0 < p i j) → (∀ i, 0 < form A (p i) (p i)) →

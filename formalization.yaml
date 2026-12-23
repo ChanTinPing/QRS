@@ -149,7 +149,10 @@ status:
     all matched finite experiments is equivalent to a retention weight
     proportional to the fee to power k. The finite Gram comparisons use anchored positive
     semidefinite tests, with positive prior diagonals and calibration for the
-    selected energy. The converses impose their terminal guard and
+    selected energy. The global raw converse places no blanket positivity
+    condition on pairs of distinct records. Both sides use Lean’s real
+    logarithm, with log 0 = 0 and log t = log |t| for negative t.
+    The converses impose their terminal guard and
     nondegeneracy hypotheses, including the interior-prior condition for
     calibrated trials. Compression is uniform over finite binary trees. For
     natural numbers d and R the record bound is 2(d+3)(4(R+d+1)+2)+1 per node

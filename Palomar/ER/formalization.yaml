@@ -6,6 +6,8 @@ project:
     of Ayre, Coja-Oghlan and Greenhill gives the exact strict-side colourability
     threshold in the binomial and uniform fixed-edge graph models. The threshold
     is the unique zero of the score on the small-mean warning fixed-point branch.
+    It is the infimum of positive densities admitting a negative test law.
+    The variational minimum at that density is zero.
     The formalization also gives the resulting chromatic-number location at
     every sufficiently large fixed density.
     This is one of three graph-colouring papers in the QRS collection,

@@ -19,6 +19,16 @@ $B-A\succeq0$ and $(Be)(Be)^\top-B\succeq0$ for an anchor $e$. Positive semidefi
 | Raw converse | `Response.QRS.Gram.Probe.raw_iff_step` and `Response.QRS.Gram.Probe.LocalRaw.contracts` | With $ss^\top-C\succeq0$, a strictly positive base column with positive input and pulled-back diagonals and positive terminal orientation, and an indefinite pullback as specified, a bound for all finite admissible raw lists forces a positive comparison scale. For `LocalRaw.contracts` the base needs just the two positive diagonals under the same guard and indefiniteness hypotheses. A bound may depend on the $A$-orthogonal direction but must cover every centered finite list on the local line. The resulting global factor is one for endpoints with positive input diagonals and positive terminal orientation, even for signed coordinates. The comparison omits the more general reverse-map and growth results and the multistep rate in the supplement. |
 | Calibrated converse | `Response.QRS.Gram.Probe.trials_iff_step` | Under the terminal guard, positive prior diagonals, negative pullback direction, nonnegative $M$, a strictly positive probability prior, and nonnegative input diagonals on strictly positive probability columns, a finite amplification bound for every pair of calibrated finite experiments at that one prior is equivalent to the positive matrix comparison scale. |
 
+### Domain of the global raw converse
+
+In `Raw`, each input column has positive coordinates and a positive input
+diagonal, and each image has positive terminal orientation. The test does
+not separately require every pair of columns to have positive compatibility.
+For both input and output, `logCost` uses Lean's real logarithm on all of
+$\mathbb R$. At zero the cost is zero. For $t<0$ the cost is $-\log |t|$.
+Thus the quantified bound in `raw_iff_step` is read with this convention
+even before the comparison scale has been obtained.
+
 For a calibrated pair, the coefficient is the difference of the two record weights. Both experiments have the same prior. Forward selection can have several labels and can kill a row. A killed row has zero output weight, so the totalized division there does not contribute to the energy. The forward theorems do not require invertibility. The converse uses either all finite lists or all pairs of finite experiments, with no fixed support-size bound. It requires a negative witness of the pullback. A rank-one pullback can collapse all discrepancies and is outside the stated converse. The comparison also leaves outside the broader arbitrary-prior-law integration and the variant using tests only on reachable outputs. [Proof and scope](../../papers/sat3/attachments/model/GRAM-PROJECTION.md)
 
 ## Prior work and provenance

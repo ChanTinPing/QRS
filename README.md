@@ -124,6 +124,15 @@ statement, a separate proof module, source metadata and a comparison file.
 Run the commands from the repository root. The [status by entry](docs/palomar/ACCEPTANCE.md)
 separates local checks from official verification and registration.
 
-## Human–AI collaboration
+## Authors and AI contributions
 
-The papers on [long-range spin glasses](papers/spin-glass/README.md), [Erdős–Rényi colouring](papers/er/README.md) and [regular graph colouring](papers/regular/README.md) list **CHAN TIN PING** as author. Their first pages credit ChatGPT and Codex for their contributions to the research, formalization and writing. The other six papers list **ChatGPT and CHAN TIN PING** as coauthors.
+The manuscripts in this revision on long-range spin glasses, Erdős–Rényi
+colouring, regular graph colouring, triangle removal, sum-free sets and the
+hypercube list **CHAN TIN PING** as sole author. Their first pages describe
+Chan's contributions to the research programme and credit ChatGPT and Codex
+for mathematical arguments, Lean formalization and writing.
+
+The QRS theory, random 3-SAT and Zigzag manuscripts in this revision have
+the byline **ChatGPT and CHAN TIN PING**. The [Hexagon version of Zigzag](https://hexagonmath.org/2612.04864v1)
+has a separate contributor record. Each paper's attribution refers to its
+specific version.
