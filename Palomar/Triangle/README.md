@@ -57,9 +57,9 @@ The Hexagon manuscript cites the original proof at a fixed QRS revision.
 QRS records a prior strict Lean 4.37.1 replay and an axiom check of this
 endpoint. The recording is evidence for the referenced proof sources.
 The maximum-codegree theorem uses `propext`, `Classical.choice` and
-`Quot.sound`. The shared acceptance record identifies the exact commit
+`Quot.sound`. The shared verification guide identifies the exact commit
 and the checks performed for all 14 declarations.
-[Historical replay](../../lean/lean-4.19.0/checks/lean-4.37.1-first-root/README.md) · [Acceptance record](../../docs/palomar/ACCEPTANCE.md)
+[Historical replay](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.19.0/checks/lean-4.37.1-first-root/README.md) · [Verification records](../../docs/palomar/README.md#verification-records)
 
 Chan Tin Ping initiated the research programme and proposed the comparison
 across observation scales. ChatGPT and Codex developed the arguments,

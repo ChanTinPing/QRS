@@ -12,8 +12,11 @@ project:
     hypotheses. The companion compression theorem gives a uniform bound on the
     number of records needed at each node of a valid finite binary tree while
     preserving its prior and controlling the root response error.
-    The eight companion papers in this repository treat random satisfiability,
+    The eight companion applications treat random satisfiability,
     graph colouring, random greedy processes and long-range spin glasses.
+    Apache-2.0 covers the complete formalization snapshot, including its
+    metadata and documentation. Manuscripts are cited externally. See
+    LICENSE-SCOPE.md for attribution and redistribution terms.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

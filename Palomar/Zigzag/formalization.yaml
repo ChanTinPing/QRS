@@ -10,6 +10,9 @@ project:
     This is one of three graph-colouring papers in the QRS collection,
     which also covers finite response laws, random 3-SAT, greedy
     processes and long-range spin glasses.
+    Apache-2.0 covers the complete formalization snapshot, including its
+    metadata and documentation. Manuscripts are cited externally. See
+    LICENSE-SCOPE.md for attribution and redistribution terms.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"
@@ -22,7 +25,7 @@ sources:
     type: "paper"
     relationship: "formalizes"
     location: "https://hexagonmath.org/2612.04864v1"
-    note: "Version 1, December 20, 2026, Theorem 1(A) and 1(B), with the Lean proof correspondence in Section 5. The QRS manuscript and Lean endpoint appeared on December 15, 2026. The repository PDF is that earlier manuscript, with a different title and organization."
+    note: "Version 1, December 20, 2026, Theorem 1(A) and 1(B), with the Lean proof correspondence in Section 5. The QRS manuscript and Lean endpoint appeared on December 15, 2026. The PDF in the linked research collection is that earlier manuscript, with a different title and organization."
   - title: "How does the chromatic number of a random graph vary?"
     authors: ["Annika Heckel", "Oliver Riordan"]
     contributors:

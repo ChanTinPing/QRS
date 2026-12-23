@@ -92,12 +92,12 @@ The existing Lean 4.37.1 audit built 19 project modules and reported
 Papex Labs also records a build and axiom inspection of the same declaration
 at public commit `3cd7ef9420273dde3acc8369a464e9565c190d1a` on Lean 4.34.1.
 Its report describes the run as measurements only, with no statement compared.
-[QRS audit](../../lean/lean-4.34.1/proofs/sumfree-4.37.1/README.md) · [Papex replay record](https://papex.org/problems/bennett-sum-free-process-terminal-size-conjecture)
+[QRS audit](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.34.1/proofs/sumfree-4.37.1/README.md) · [Papex replay record](https://papex.org/problems/bennett-sum-free-process-terminal-size-conjecture)
 
 Use the repository root as the Lake project with
 `Palomar/SumFree/formalization.yaml` and `Palomar/SumFree/comparator.json`.
 The historical checks apply to their recorded source revisions. Exact-SHA
 Comparator and official full-preflight results belong in the
-[acceptance record](../../docs/palomar/ACCEPTANCE.md). The repository's
-[license scope](../../LICENSE-SCOPE.md) covers its Lean code. The Hexagon
+[verification guide](../../docs/palomar/README.md#verification-records). The repository's
+[license scope](../../LICENSE-SCOPE.md) covers the entire formalization snapshot. The Hexagon
 paper is licensed CC BY 4.0.

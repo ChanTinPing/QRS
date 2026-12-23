@@ -11,7 +11,7 @@ has independent Bernoulli-$q$ edges on those positions conditioned on
 triangle-freeness. The comparison uses the same realized host on both
 sides, so the reference density is $q$ even when the sample size is
 deterministic. The position labels remain visible and the host vertex
-identities are hidden. [Hexagon v1, Theorem 2](https://hexagonmath.org/pdf/2612.05250v1#page=2) · [Manuscript, What sampling preserves](../../papers/triangle-removal/standalone/manuscript-body.tex#L96)
+identities are hidden. [Hexagon v1, Theorem 2](https://hexagonmath.org/pdf/2612.05250v1#page=2) · [Manuscript, What sampling preserves](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/triangle-removal/standalone/manuscript-body.tex#L96)
 
 ## Statement mapping
 
@@ -50,14 +50,14 @@ order or the density falls outside $(0,1)$. Their distance is then zero.
 The paper clips sizes to $[0,n]$ and sets the tuned size to zero at
 $q=0$. The paper's high-probability validity estimate justifies ignoring
 these exceptional hosts in the limit. The `tuned_quenched` statement
-does not itself establish that estimate. [Finite-size conventions](../../papers/triangle-removal/standalone/triangle-removal.tex#L69-L74)
+does not itself establish that estimate. [Finite-size conventions](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/triangle-removal/standalone/triangle-removal.tex#L69-L74)
 
 The original proofs use the priority order representation of the
 deletion process. Existing exact-law identities transport its host
 events to literal successive uniform deletions in the Solution. The
 four historical modules also contain stronger or alternative outputs,
 including rank-level statements that serve as proof input here.
-[Original endpoint index](../../lean/lean-4.19.0/README.md#coverage-in-the-original-verification-records)
+[Original endpoint index](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.19.0/README.md#coverage-in-the-original-verification-records)
 
 ## Difference from the paper
 
@@ -72,7 +72,7 @@ improves the threshold to $c>c_2\approx 3.588047$. The Lean comparison contains
 no 3-core endpoint. The polynomial cap and the prescribed-mask theorem
 come from the original growing-window Lean module. Larger written
 windows, colored sampling laws and adaptive observation protocols are
-outside this comparison. [Hexagon v1, Theorem 2 and proof discussion](https://hexagonmath.org/abs/2612.05250v1) · [Size-lifting argument](../../papers/triangle-removal/standalone/manuscript-body.tex#L151)
+outside this comparison. [Hexagon v1, Theorem 2 and proof discussion](https://hexagonmath.org/abs/2612.05250v1) · [Size-lifting argument](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/triangle-removal/standalone/manuscript-body.tex#L151)
 
 ## Prior work and provenance
 
@@ -100,4 +100,4 @@ applying the original theorems. [Statement module](Statement.lean) · [Proof bri
 
 The Solution imports the preserved proof sources and requires a fresh check and
 Comparator run in the root project. Historical Lean 4.19 proof records
-cover the original endpoints. [Original verification scope](../../lean/lean-4.19.0/README.md) · [Palomar acceptance record](../../docs/palomar/ACCEPTANCE.md)
+cover the original endpoints. [Original verification scope](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.19.0/README.md) · [Verification records](../../docs/palomar/README.md#verification-records)

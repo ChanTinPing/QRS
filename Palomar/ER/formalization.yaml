@@ -13,6 +13,9 @@ project:
     This is one of three graph-colouring papers in the QRS collection,
     which also covers finite response laws, random 3-SAT, greedy
     processes and long-range spin glasses.
+    Apache-2.0 covers the complete formalization snapshot, including its
+    metadata and documentation. Manuscripts are cited externally. See
+    LICENSE-SCOPE.md for attribution and redistribution terms.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"
@@ -69,7 +72,7 @@ review:
   reviewers: ["Codex (independent statement review)"]
   notes: >-
     An independent Codex agent checked the three statements against sections 1
-    and 2 in the repository manuscript. The review covered the fixed-point
+    and 2 in the linked research manuscript. The review covered the fixed-point
     mean, closed density window, Poisson model and edge penalty, variational
     minimum, strict sides in both finite models and chromatic-number location
     in the binomial model. The review was limited to statement correspondence.

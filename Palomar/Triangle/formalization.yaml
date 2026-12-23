@@ -18,6 +18,9 @@ project:
     This is the triangle-removal paper in the QRS collection of finite
     response laws, random satisfiability and colouring, greedy processes
     and long-range spin glasses.
+    Apache-2.0 covers the complete formalization snapshot, including its
+    metadata and documentation. Manuscripts are cited externally. See
+    LICENSE-SCOPE.md for attribution and redistribution terms.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

@@ -16,6 +16,9 @@ project:
     on the probability of small absolute overlap.
     The other papers in the QRS collection address finite response laws,
     random satisfiability and colouring, and random greedy processes.
+    Apache-2.0 covers the complete formalization snapshot, including its
+    metadata and documentation. Manuscripts are cited externally. See
+    LICENSE-SCOPE.md for attribution and redistribution terms.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"

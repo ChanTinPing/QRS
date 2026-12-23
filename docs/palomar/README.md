@@ -1,12 +1,12 @@
 # QRS statements for Palomar
 
-[QRS](../../README.md) · [Verification records](ACCEPTANCE.md) · [Issue 34](https://github.com/ChanTinPing/sun-prize-research/issues/34) · [Palomar contributor guide](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
+[QRS](../../README.md) · [Licence and attribution](../../LICENSE-SCOPE.md) · [Palomar contributor guide](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
 Each of the nine papers has **one Comparator configuration**. Together
 they name 58 theorems. All entries use the repository root as their Lake
 project. Each row links to a paper-to-Lean guide, the statements and
 proofs, the Comparator input and the metadata for that paper.
-[按论文查找文件和填写路径](PAPERS.zh-CN.md)
+Use the JSON and YAML paths relative to the repository root. Leave `project_path` empty.
 
 | Paper | Compared results | Theorems | Files |
 | --- | --- | ---: | --- |
@@ -61,104 +61,9 @@ hours. Reduce `LEAN_NUM_THREADS` if memory is limited. `lake exe cache get`
 obtains third-party objects. A fresh clone has no project objects. Do not
 copy earlier QRS build products into it.
 
-## Audit and comparison commands
+## Verification records
 
-The [local checker](../../scripts/palomar.py) uses Python 3.11+ with PyYAML.
-It reads both manifests, checks installed package revisions, validates the
-entry files and scans recursive Challenge imports with Lean's header parser.
-The permitted imports come from Lean, Mathlib and the dependencies locked
-by that Mathlib revision. By default it checks all nine papers. It prints
-display warnings above 300 lines or 32 KiB and rejects Challenges over
-1,000 lines or 100 KiB. It can also check all source headers in the checkout,
-including unused files.
-
-```sh
-python3 -B scripts/check_lean_sources.py --list --ref HEAD
-python3 -B scripts/lake_roots.py
-lake env python3 -B scripts/palomar.py --snapshot --headers
-lake env python3 -B scripts/palomar.py --snapshot --compare QRS Cube
-```
-
-`--build` compiles both modules and checks `#print axioms` for every target.
-`--compare` includes that work and checks Comparator's verdict, exact target
-list, statement and axiom comparison, exports and Lean kernel result. The
-reports are local to `.lake/palomar/`. With `--snapshot --compare` the checker
-also writes one Chinese issue-34 checklist per selected entry, for example
-`.lake/palomar/Cube.md`. Each draft names the checked commit and the actual
-axioms of each theorem. It leaves the public URL check, rights assessment
-and platform decisions open.
-
-For a clean rebuild, prepare the dependencies in a fresh checkout at the
-intended SHA. Run this before any QRS target has been built.
-
-```sh
-lake exe cache get
-lake env python3 -B scripts/palomar.py --snapshot --headers --cold --compare
-```
-
-`--cold` requires `--snapshot` and either `--build` or `--compare`. It checks
-the standard project output directory before launching a single build
-for all selected entries. An existing nonempty `.lake/build` stops the
-run. The checker leaves every file in place. External dependency caches
-are allowed. Shared QRS modules compile once per batch. The JSON and each
-checklist record whether this initial check ran.
-
-For the upstream metadata parser, check
-out [PalomarSubmission at the pinned commit](https://github.com/PalomarRegistry/PalomarSubmission/tree/44e9b92236abf993fa0e97c7d01046bd661a8d61)
-separately and pass `--official /path/to/PalomarSubmission`. That option
-runs the metadata parser and, with `--headers` or `--snapshot`, the upstream
-source requirements check. The script reports local evidence only. Run
-`python3 -B scripts/test_palomar.py` for the checker’s regression tests.
-
-On Windows, ensure Git's `usr/bin` tools are available on `PATH`. Comparator's
-Linux sandbox is unavailable there. For code you have reviewed and trust,
-the following local-only command explicitly disables the sandbox.
-
-```powershell
-$env:PATH += ";C:\Program Files\Git\usr\bin"
-$env:LEAN_NUM_THREADS = "2"
-lake env python -X utf8 -B scripts/palomar.py --compare --no-sandbox QRS
-```
-
-### Source selection
-
-[The root generator](../../scripts/lake_roots.py) maps the flat replay
-modules to their source directories. Run it with `--write` after changing a
-module inventory. The triangle continuation's [provider list](../../lean/lean-4.19.0/Continuation/MODULES.tsv)
-selects the intended versions of eight overlapping modules. Its fork decoding
-compatibility lemma is also needed by the sample proof. The SAT-specific
-versions of shared names come last in the Lake configuration so that Lake
-uses the versions in the [SAT inventory](../../lean/lean-4.34.1/proofs/sat3/SOURCE-ROOTS.tsv).
-
-All 625 [compact 3-SAT certificates](../../lean/lean-4.34.1/proofs/sat3/certificates/)
-are ordinary Lean files in the checkout. They occupy 271,498,611 bytes.
-The [reproduction guide](../../lean/lean-4.34.1/proofs/sat3/README.md)
-checks the original generated blobs and the exact integer payload before
-comparing the compact files. No generator runs during the Lake build.
-
-## Official checks and publication
-
-Each paper is a separate prospective entry. Use the full 40-character
-SHA from a clean public checkout of `ChanTinPing/QRS` and leave `project_path`
-empty. Use the repository-relative JSON and YAML links from the same row
-above. For example, the two paths for Cube are `Palomar/Cube/comparator.json`
-and `Palomar/Cube/formalization.yaml`.
-
-GitHub requires the workflow file on the repository's default branch
-before it will accept a [manual dispatch](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
-On a review branch the file can be inspected and its input checks tested
-locally. Pushing a branch alone does not start a run.
-
-The [manual preflight workflow](../../.github/workflows/palomar-full-preflight.yml)
-calls the pinned verifier with `mode=full` and `execution_profile=palomar-standard-v1`.
-It uses a new 12-character lowercase alphanumeric request ID and requires an
-accurate authorization relationship. It defaults to the YAML beside the
-chosen JSON. Confirm the verifier revision on the intended run date. Record
-the public SHA, run URL and mechanical report for each row independently.
-
-The [Apache licence](../../LICENSE) has an explicit [scope](../../LICENSE-SCOPE.md).
-The project must confirm the right to archive and redistribute the entire
-snapshot, including papers and third-party material, before proceeding.
-Local checks cannot establish those rights. Official preflight, submission
-to the platform, editorial review and permanent public registration are
-separate steps. This branch grants no authority to submit or register.
+Read the exact revision from `git rev-parse HEAD`. A passing report covers
+only its named commit and configuration. Historical logs in the linked
+research collection apply to those earlier sources. Registration also
+requires a separate review and publication decision.

@@ -77,7 +77,7 @@ terminal endpoint module and both identifications to transport the
 conclusions to the Challenge's probability tables and formula.
 These historical records refer to the continuation's pinned manifest.
 Fresh Solution and Comparator verification in the Palomar root project
-is recorded separately. [Continuation replay](../../lean/lean-4.19.0/Continuation/checks/README.md) · [Audited types and axioms](../../lean/lean-4.19.0/Continuation/checks/windows-complete/endpoints.txt) · [Acceptance record](../../docs/palomar/ACCEPTANCE.md)
+is recorded separately. [Continuation replay](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.19.0/Continuation/checks/README.md) · [Audited types and axioms](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.19.0/Continuation/checks/windows-complete/endpoints.txt) · [Verification records](../../docs/palomar/README.md#verification-records)
 
 Chan Tin Ping initiated the research and proposed comparing observations
 at different scales. ChatGPT and Codex contributed mathematical arguments,

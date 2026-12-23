@@ -29,7 +29,7 @@ tests. The finite-variance Gibbs statement uses weak convergence of
 probability measures on infinite configurations. It checks the finite-region
 conditional probability identities against every integrable measurable
 exterior observable, with local fields obtained by distance-ordered
-truncations. [Original verification and statement links](../../papers/spin-glass/attachments/VERIFICATION.md)
+truncations. [Original verification and statement links](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/spin-glass/attachments/VERIFICATION.md)
 
 Corollary 2 starts from a fixed joint weak limit. The constant $a$ may
 depend on that limit. It is independent of the choice of disintegration,
@@ -70,4 +70,4 @@ paper in response to Chan Tin Ping's research prompt. It claims no
 human checking of the derivations. Historical builds and axiom checks
 cover the original Lean 4.34.1 proof. The comparison files require their
 own verification on the release snapshot. The code uses Apache-2.0 and
-the Hexagon manuscript is CC BY 4.0. [Hexagon provenance](https://hexagonmath.org/abs/2612.04728v1) · [Historical replay](../../lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) · [Code licence](../../LICENSE-SCOPE.md)
+the Hexagon manuscript is CC BY 4.0. [Hexagon provenance](https://hexagonmath.org/abs/2612.04728v1) · [Historical replay](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.34.1/proofs/spin-glass/checks/windows-2026-12-17-full/README.md) · [Code licence](../../LICENSE-SCOPE.md)

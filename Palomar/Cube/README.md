@@ -101,12 +101,12 @@ LEAN
 The existing Lean 4.37.1 audit built the endpoint and facade across 136
 project modules. It reported only `propext`, `Classical.choice` and
 `Quot.sound` for the stepwise endpoint and the two cycle-equivalence
-theorems. [QRS audit](../../lean/lean-4.34.1/proofs/cube-4.37.1/README.md)
+theorems. [QRS audit](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/lean/lean-4.34.1/proofs/cube-4.37.1/README.md)
 
 Use the repository root as the Lake project with
 `Palomar/Cube/formalization.yaml` and `Palomar/Cube/comparator.json`.
 The historical checks apply to their recorded source revisions. Exact-SHA
 Comparator and official full-preflight results belong in the
-[acceptance record](../../docs/palomar/ACCEPTANCE.md). The repository's
-[license scope](../../LICENSE-SCOPE.md) covers its Lean code. The Hexagon
+[verification guide](../../docs/palomar/README.md#verification-records). The repository's
+[license scope](../../LICENSE-SCOPE.md) covers the entire formalization snapshot. The Hexagon
 paper is licensed CC BY 4.0.

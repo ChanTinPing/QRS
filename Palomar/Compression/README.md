@@ -3,7 +3,7 @@
 [QRS paper](../../docs/palomar/QRS-REPRESENTATION.md) · [Shared Challenge](../../Challenge.lean) · [Proofs for this part](Solution.lean) · [Comparator](../../comparator.json) · [Metadata](../../formalization.yaml)
 
 The final target of the QRS comparison formalizes the **bounded binary reports** entry in the
-[QRS verification supplement](../../papers/qrs/attachments/VERIFICATION.md#error-propagation).
+[QRS verification supplement](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/qrs/attachments/VERIFICATION.md#error-propagation).
 The [public development of 15 December 2026](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/lean/lean-4.34.1/Response/QRS/Transfer/SparseReport.lean)
 already contained this result. It has no separate theorem number in the main
 paper. This [proof module](Solution.lean) imports its Lean 4.37.1 port.

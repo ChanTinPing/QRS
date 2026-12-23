@@ -11,6 +11,9 @@ project:
     This is one of three graph-colouring papers in the QRS collection,
     which also covers finite response laws, random 3-SAT, greedy
     processes and long-range spin glasses.
+    Apache-2.0 covers the complete formalization snapshot, including its
+    metadata and documentation. Manuscripts are cited externally. See
+    LICENSE-SCOPE.md for attribution and redistribution terms.
   authors: ["Chan Tin Ping"]
   responsible_maintainers: ["Chan Tin Ping"]
   license: "Apache-2.0"
