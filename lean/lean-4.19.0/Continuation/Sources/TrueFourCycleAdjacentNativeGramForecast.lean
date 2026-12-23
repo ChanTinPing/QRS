@@ -14,7 +14,42 @@ open JSP960.BookSingleSurvival.PrefixMixture JSP960.BookSingleSurvival.FirstMome
 open scoped Classical BigOperators Topology
 noncomputable section
 
--- Check the scalar estimates separately so the exported proof replays at the default kernel depth.
+-- Keep the analytic estimates independent of the graph and its local let bindings.
+private theorem forecast_weighted_stripe (N w ζ b : ℝ) (hn1 : 1 ≤ N)
+    (hw : 0 < w) (hζU : ζ ≤ w * N ^ (-canonicalBFLGamma))
+    (hlargeExp : 3 * nativeGradientV - canonicalBFLGamma ≤ -b) :
+    (N ^ nativeGradientV)^3 * ζ ≤ w * N ^ (-b) := by
+  have hn0 : 0 < N := zero_lt_one.trans_le hn1
+  refine (mul_le_mul_of_nonneg_left hζU (by positivity)).trans ?_
+  rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le]
+  have hMul : N ^ (nativeGradientV * (3 : ℕ)) * (w * N ^ (-canonicalBFLGamma)) =
+      w * N ^ (3 * nativeGradientV - canonicalBFLGamma) := by
+    rw [← mul_assoc, mul_comm _ w, mul_assoc, ← Real.rpow_add hn0]
+    push_cast
+    ring_nf
+  rw [hMul]
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn1 hlargeExp) hw.le
+
+private theorem forecast_error_sum (ζ w ρ x y : ℝ)
+    (hz : ζ ≤ w * ρ) (hx : x ≤ ρ) (hy : y ≤ ρ) :
+    ζ + 2 * x + y ≤ (w + 3) * ρ := by
+  linarith only [hz, hx, hy]
+
+private theorem forecast_stripe_budget (a ζ w ρ : ℝ)
+    (ha : a * ζ ≤ w * ρ) (hw : 0 ≤ w) (hr : 0 ≤ ρ) :
+    1000 * a * ζ ≤ (1001 * w + 9) * ρ := by
+  linarith only [ha, mul_nonneg hw hr, hr]
+
+private theorem forecast_shift_budget (w ρ x y : ℝ)
+    (hxy : x ≤ y) (hy : y ≤ w * ρ) (hw : 0 ≤ w) (hr : 0 ≤ ρ) :
+    2 * (4 * ρ) + x ≤ (1001 * w + 9) * ρ := by
+  linarith only [hxy, hy, mul_nonneg hw hr, hr]
+
+private theorem forecast_final_sum (B E w ρ : ℝ) :
+    28 * (B * ρ) + 3 * (E * ρ) + 2 * (w * ρ) =
+      (3 * E + 28 * B + 2 * w) * ρ := by
+  ring
+
 set_option maxHeartbeats 4500000 in
 theorem eventually_adjacent_native_gram_at_forecast :
     ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
@@ -111,23 +146,12 @@ theorem eventually_adjacent_native_gram_at_forecast :
     Real.rpow_le_rpow_of_exponent_le hn1 (by change -canonicalBFLGamma≤ -b; linarith only [hlargeExp,hV])
   have hζR : ζ≤w₀*ρ := hζU.trans (mul_le_mul_of_nonneg_left hRhoGamma hw.le)
   have hInvR : 1/h≤w₀*ρ := (hInv.trans hSqrt).trans hζR
-  have hXa : (N^nativeGradientV)^3*ζ≤w₀*ρ := by
-    as_aux_lemma =>
-      refine (mul_le_mul_of_nonneg_left hζU (by positivity)).trans ?_
-      rw [←Real.rpow_natCast,←Real.rpow_mul hn0.le]
-      have hMul : N^(nativeGradientV*(3:ℕ))*(w₀*N^(-canonicalBFLGamma)) =
-          w₀*N^(3*nativeGradientV-canonicalBFLGamma) := by
-        rw [←mul_assoc,mul_comm _ w₀,mul_assoc,←Real.rpow_add hn0]
-        push_cast
-        ring_nf
-      rw [hMul]
-      exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn1 hlargeExp) hw.le
+  have hXa : (N^nativeGradientV)^3*ζ≤w₀*ρ :=
+    forecast_weighted_stripe N w₀ ζ b hn1 hw hζU hlargeExp
   have hεU : ε≤E*ρ := by
-    as_aux_lemma =>
-      have hE' := Real.rpow_le_rpow_of_exponent_le hn1 hSmallExp
-      change N^(-canonicalBFLError)≤ρ at hE'
-      dsimp [ε,E]
-      linarith only [hζR,hE',hρL]
+    have hE' := Real.rpow_le_rpow_of_exponent_le hn1 hSmallExp
+    change N^(-canonicalBFLError)≤ρ at hE'
+    exact forecast_error_sum ζ w₀ ρ (N^(-canonicalBFLError)) (1/N) hζR hE' hρL
   have hB1 : B*ρ≤1 := (le_div_iff₀ hB).mp (hSmall.trans (min_le_left _ _)) |> fun H=>by
     simpa only [mul_comm] using H
   have hE1 : E*ρ≤1 := (le_div_iff₀ hE).mp
@@ -140,24 +164,18 @@ theorem eventually_adjacent_native_gram_at_forecast :
   have hShift := native_center_relative_shift_of_nominal hn0 hp hh (show h=N*p^2 by rfl)
     (show 0≤4*ρ by positivity) hc
   have hInv' : 1/(2*h)≤1/h := by
-    as_aux_lemma =>
-      apply div_le_div_of_nonneg_left (by norm_num) (zero_lt_one.trans_le hh)
-      linarith
+    apply div_le_div_of_nonneg_left (by norm_num) (zero_lt_one.trans_le hh)
+    linarith
   change |c/R-p|≤(2*(4*ρ)+1/(2*h))*p at hShift
-  have hδ : 1000*(N^nativeGradientV)^3*ζ≤B*ρ := by
-    as_aux_lemma =>
-      dsimp [B]
-      nlinarith only [hXa,mul_nonneg hw.le hrho0,hrho0]
-  have hShift' : |c/R-p|≤(B*ρ)*p := by
-    as_aux_lemma =>
-      refine hShift.trans (mul_le_mul_of_nonneg_right ?_ hp.le)
-      dsimp [B]
-      nlinarith only [hInv',hInvR,mul_nonneg hw.le hrho0,hrho0]
+  have hδ : 1000*(N^nativeGradientV)^3*ζ≤B*ρ :=
+    forecast_stripe_budget ((N^nativeGradientV)^3) ζ w₀ ρ hXa hw.le hrho0
+  have hShift' : |c/R-p|≤(B*ρ)*p :=
+    hShift.trans (mul_le_mul_of_nonneg_right
+      (forecast_shift_budget w₀ ρ (1/(2*h)) (1/h) hInv' hInvR hw.le hrho0) hp.le)
   have hPay (e : CutEdge g) : |Γ.survive (extendMap K) e 1-R|≤R*(B*ρ) := by
-    as_aux_lemma =>
-      have H := hField r i g hg os.toFinset (adjacent_native_suffix_equals_live_catalog n g)
-        (fun _ hU=>suffixCatalog_eligible _ _ _ hU) K hK e
-      exact H.trans (mul_le_mul_of_nonneg_left hδ (by unfold degreeGateModelQ; positivity))
+    have H := hField r i g hg os.toFinset (adjacent_native_suffix_equals_live_catalog n g)
+      (fun _ hU=>suffixCatalog_eligible _ _ _ hU) K hK e
+    exact H.trans (mul_le_mul_of_nonneg_left hδ (by unfold degreeGateModelQ; positivity))
   have hGr := native_adjacent_gram_of_common_edge_field hN hg
     (fun e=>Γ.survive (extendMap K) e 1) c (B*ρ)
     (mul_nonneg hB.le hrho0) hB1 (hεU.trans hE1) hShift' hPay
@@ -166,16 +184,15 @@ theorem eventually_adjacent_native_gram_at_forecast :
   intro x y hxy
   refine (hGr.2.2.1 x y hxy).trans ?_
   have hLast : 2*p/h≤2*(w₀*ρ) := by
-    as_aux_lemma =>
-      rw [div_eq_mul_inv]
-      have H := mul_le_mul_of_nonneg_right (show 2*p≤2 by linarith)
-        (inv_nonneg.mpr (zero_lt_one.trans_le hh).le)
-      have I : h⁻¹≤w₀*ρ := by simpa only [one_div] using hInvR
-      exact H.trans (mul_le_mul_of_nonneg_left I (by norm_num))
+    rw [div_eq_mul_inv]
+    have H := mul_le_mul_of_nonneg_right (show 2*p≤2 by linarith)
+      (inv_nonneg.mpr (zero_lt_one.trans_le hh).le)
+    have I : h⁻¹≤w₀*ρ := by simpa only [one_div] using hInvR
+    exact H.trans (mul_le_mul_of_nonneg_left I (by norm_num))
   calc
     _ ≤ 28*(B*ρ)+3*(E*ρ)+2*(w₀*ρ) :=
       add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left hεU (by norm_num))) hLast
-    _ = _ := by unfold C; ring
+    _ = _ := forecast_final_sum B E w₀ ρ
 
 #print axioms eventually_adjacent_native_gram_at_forecast
 end
