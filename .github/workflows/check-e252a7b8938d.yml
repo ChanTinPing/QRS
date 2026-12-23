@@ -1,0 +1,88 @@
+name: Verify QRS revisions e252a7b8
+on:
+  push:
+    branches: ['preflight/qrs-revisions-203ac2a']
+    paths: ['.github/workflows/check-e252a7b8938d.yml']
+permissions:
+  contents: read
+jobs:
+  check-zigzag:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'zigzage252a7'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Zigzag/comparator.json","formalization_metadata_path":"Palomar/Zigzag/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-er:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'ere252a7b893'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/ER/comparator.json","formalization_metadata_path":"Palomar/ER/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-regular:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'regulare252a'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Regular/comparator.json","formalization_metadata_path":"Palomar/Regular/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-qrs:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'qrse252a7b89'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-sumfree:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'sumfreee252a'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/SumFree/comparator.json","formalization_metadata_path":"Palomar/SumFree/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-cube:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'cubee252a7b8'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Cube/comparator.json","formalization_metadata_path":"Palomar/Cube/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-spinglass:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'spinglasse25'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/SpinGlass/comparator.json","formalization_metadata_path":"Palomar/SpinGlass/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-triangle:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'e252a7b8938d3393b3fc03cacb0f7000fa6e7265'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'trianglee252'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Triangle/comparator.json","formalization_metadata_path":"Palomar/Triangle/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
