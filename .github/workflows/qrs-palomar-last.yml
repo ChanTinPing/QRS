@@ -1,0 +1,28 @@
+name: Palomar preflight for Triangle, Sat3
+on:
+  push:
+    branches: ['preflight/palomar-203ac2a-zigzag']
+    paths: ['.github/workflows/qrs-palomar-last.yml']
+permissions:
+  contents: read
+jobs:
+  verify-triangle:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ChanTinPing/QRS
+      commit: '203ac2a343f524d389e9c9d2e320d960ba6a76b9'
+      pipeline_commit: '44e9b92236abf993fa0e97c7d01046bd661a8d61'
+      request_id: 'qrstriangle2'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Triangle/comparator.json","formalization_metadata_path":"Palomar/Triangle/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  verify-sat3:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ChanTinPing/QRS
+      commit: '203ac2a343f524d389e9c9d2e320d960ba6a76b9'
+      pipeline_commit: '44e9b92236abf993fa0e97c7d01046bd661a8d61'
+      request_id: 'qrssat3203ac'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Sat3/comparator.json","formalization_metadata_path":"Palomar/Sat3/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
