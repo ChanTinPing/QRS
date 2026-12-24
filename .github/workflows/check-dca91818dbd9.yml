@@ -1,0 +1,18 @@
+name: Verify QRS revisions dca91818
+on:
+  push:
+    branches: ['preflight/qrs-revisions-203ac2a']
+    paths: ['.github/workflows/check-dca91818dbd9.yml']
+permissions:
+  contents: read
+jobs:
+  check-triangle:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ChanTinPing/QRS
+      commit: 'dca91818dbd9e0b6d2e56cc72fc51941e143a394'
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: 'triangledca9'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Triangle/comparator.json","formalization_metadata_path":"Palomar/Triangle/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
