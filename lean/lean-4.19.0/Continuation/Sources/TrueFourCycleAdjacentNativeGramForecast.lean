@@ -200,52 +200,91 @@ private def forecast_catalog_bound (n : ℕ) (g : Graph) (T : Finset Offer)
       (∀ x y,x≠y→|∑ z,B x z*B z y|≤C*nativePrefixCenterRadius n) ∧
       (∀ x y z,|B x z*B z y|≤16/(sharedBFLD n (lowerCommonSteps n)))
 
-set_option maxHeartbeats 4500000 in
-private theorem forecast_all_catalogs :
-    ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
+private def forecast_W : ℝ := bflSignedWeight canonicalBFLM 1 0
+private def forecast_B : ℝ := 1001*forecast_W+9
+private def forecast_E : ℝ := forecast_W+3
+private def forecast_C : ℝ := 3*forecast_E+28*forecast_B+2*forecast_W
+
+private theorem forecast_W_pos : 0 < forecast_W := by
+  unfold forecast_W bflSignedWeight
+  positivity
+
+private theorem forecast_B_pos : 0 < forecast_B := by
+  have hw := forecast_W_pos
+  unfold forecast_B
+  positivity
+
+private theorem forecast_E_pos : 0 < forecast_E := by
+  have hw := forecast_W_pos
+  unfold forecast_E
+  positivity
+
+private theorem forecast_C_pos : 0 < forecast_C := by
+  have hw := forecast_W_pos
+  have hB := forecast_B_pos
+  have hE := forecast_E_pos
+  unfold forecast_C
+  positivity
+
+private theorem forecast_radius_limit : Tendsto nativePrefixCenterRadius atTop (𝓝 0) := by
+  have hb : 0 < terminalUniformDegreeExponent/2 :=
+    div_pos terminalUniformDegreeExponent_pos (by norm_num)
+  exact (tendsto_rpow_neg_atTop hb).comp tendsto_natCast_atTop_atTop
+
+private theorem forecast_radius_small (B E : ℝ) (hB : 0 < B) (hE : 0 < E) :
+    ∀ᶠ n in atTop, nativePrefixCenterRadius n ≤ min (1/B) (min (1/E) (1/4)) := by
+  exact forecast_radius_limit.eventually (eventually_le_nhds
+    (show 0 < min (1/B) (min (1/E) (1/4)) by positivity))
+
+private def forecast_field_at (n : ℕ) : Prop :=
+    ∀ r i : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA i g →
+      let D := sharedBFLD n i
+      let ζ := nativeDegreeMovingStripe n i
+      let Q := degreeGateModelQ D 1
       ∀ (T : Finset Offer),T=liveProposals (physicalCompleteOffers n) g →
-      ∀ (hw : ∀ U∈T,Eligible g U), forecast_catalog_bound n g T hw C := by
-  let w₀ := bflSignedWeight canonicalBFLM 1 0
-  let B : ℝ := 1001*w₀+9
-  let E : ℝ := w₀+3
-  let C : ℝ := 3*E+28*B+2*w₀
-  have hw : 0<w₀ := by
-    as_aux_lemma =>
-      unfold w₀ bflSignedWeight; positivity
-  have hB : 0<B := by
-    as_aux_lemma =>
-      dsimp [B]; positivity
-  have hE : 0<E := by
-    as_aux_lemma =>
-      dsimp [E]; positivity
-  have hC : 0<C := by
-    as_aux_lemma =>
-      dsimp [C]; positivity
-  have hA : 0<nativeGradientA := by
-    as_aux_lemma =>
-      norm_num [nativeGradientA,canonicalBFLGamma,canonicalBFLM]
-  have hAε : nativeGradientA/4≤2*sharedCutEta := by
-    as_aux_lemma =>
-      norm_num [nativeGradientA,canonicalBFLGamma,canonicalBFLM,sharedCutEta]
-  have hV : 0<nativeGradientV := by
-    as_aux_lemma =>
-      norm_num [nativeGradientV,canonicalBFLGamma,canonicalBFLM]
-  have hVε : nativeGradientV≤canonicalBFLGamma/10000 := by
-    as_aux_lemma =>
-      norm_num [nativeGradientV,canonicalBFLGamma,canonicalBFLM]
-  let b := terminalUniformDegreeExponent/2
-  have hb : 0<b := div_pos terminalUniformDegreeExponent_pos (by norm_num)
-  have hrho : Tendsto nativePrefixCenterRadius atTop (𝓝 0) :=
-    (tendsto_rpow_neg_atTop hb).comp tendsto_natCast_atTop_atTop
-  have hSmall := hrho.eventually (eventually_le_nhds (show 0 < min (1/B) (min (1/E) (1/4)) by positivity))
-  refine ⟨C,hC,?_⟩
-  filter_upwards [eventually_adjacent_native_terminal_field_profile hA hAε hV hVε,
-    hSmall,eventually_ge_atTop (12:ℕ)] with n hField hSmall hN
+      ∀ (hw : ∀ U∈T,Eligible g U),
+      let Γ := physicalCatalog g T hw
+      ∀ (K : C(ClockWindow,(CutEdge g×CutFace T)→ℝ)),Tendsto Γ.depthMap atTop (𝓝 K) →
+      ∀ e,|Γ.survive (extendMap K) e 1-Q|≤Q*(1000*((n:ℝ)^nativeGradientV)^3*ζ)
+
+private theorem forecast_a_pos : 0 < nativeGradientA := by
+  norm_num [nativeGradientA,canonicalBFLGamma,canonicalBFLM]
+
+private theorem forecast_a_le : nativeGradientA/4 ≤ 2*sharedCutEta := by
+  norm_num [nativeGradientA,canonicalBFLGamma,canonicalBFLM,sharedCutEta]
+
+private theorem forecast_v_pos : 0 < nativeGradientV := by
+  norm_num [nativeGradientV,canonicalBFLGamma,canonicalBFLM]
+
+private theorem forecast_v_le : nativeGradientV ≤ canonicalBFLGamma/10000 := by
+  norm_num [nativeGradientV,canonicalBFLGamma,canonicalBFLM]
+
+private theorem forecast_eventual_field : ∀ᶠ n : ℕ in atTop, forecast_field_at n :=
+  eventually_adjacent_native_terminal_field_profile
+    forecast_a_pos forecast_a_le forecast_v_pos forecast_v_le
+
+set_option maxHeartbeats 4500000 in
+private theorem forecast_from_field {n : ℕ} (hN : 12 ≤ n)
+    (hSmall : nativePrefixCenterRadius n ≤ min (1/forecast_B) (min (1/forecast_E) (1/4)))
+    (hField : forecast_field_at n) :
+    ∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
+      ∀ (T : Finset Offer),T=liveProposals (physicalCompleteOffers n) g →
+      ∀ (hw : ∀ U∈T,Eligible g U), forecast_catalog_bound n g T hw forecast_C := by
   intro r g hg T hT hwT
   let Γ := physicalCatalog g T hwT
   exact fun K hK hc => forecast_pointwise hN hg (fun e=>Γ.survive (extendMap K) e 1)
     (nativePrefixMeanDensity n g) hc hSmall
     (hField r (lowerCommonSteps n) g hg T hT hwT K hK)
+
+set_option maxHeartbeats 4500000 in
+private theorem forecast_all_catalogs :
+    ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
+      ∀ (T : Finset Offer),T=liveProposals (physicalCompleteOffers n) g →
+      ∀ (hw : ∀ U∈T,Eligible g U), forecast_catalog_bound n g T hw C := by
+  refine ⟨forecast_C,forecast_C_pos,?_⟩
+  exact ((forecast_eventual_field.and
+    (forecast_radius_small forecast_B forecast_E forecast_B_pos forecast_E_pos)).and
+    (eventually_ge_atTop (12:ℕ))).mono fun _ h => forecast_from_field h.2 h.1.2 h.1.1
 
 set_option maxHeartbeats 4500000 in
 theorem eventually_adjacent_native_gram_at_forecast :
