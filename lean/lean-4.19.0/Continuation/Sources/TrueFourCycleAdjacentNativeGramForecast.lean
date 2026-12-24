@@ -11,6 +11,8 @@ open Real Finset Filter MeasureTheory JSP960.BookPrivateCavity JSP960.BookJointS
 open JSP960.BookJointSurvival.Timeline JSP960.BookPrivateCavity.SameM JSP960.BookPrivateCavity.SameM.DegreeEnergy
 open JSP960.TerminalInvariants JSP960.RemovalProcess JSP960.RemovalTerminalLaw JSP960.TerminalDegreeAdaptive
 open JSP960.BookSingleSurvival.PrefixMixture JSP960.BookSingleSurvival.FirstMoment
+open JSP960.BookSingleSurvival.Actual JSP960.BookSingleSurvival.Catalog
+open JSP960.BookSingleSurvival.GlobalRankLaw
 open scoped Classical BigOperators Topology
 noncomputable section
 
@@ -184,12 +186,11 @@ private theorem forecast_pointwise {n r : ℕ} {g : Graph} (hN : 12 ≤ n)
   dsimp only at hGr
   exact ⟨hGr.1,hGr.2.1,fun x y hxy => (hGr.2.2.1 x y hxy).trans hBound,hGr.2.2.2⟩
 
-set_option maxHeartbeats 4500000 in
-theorem eventually_adjacent_native_gram_at_forecast :
-    ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
-      let os := suffixCatalog (physicalCompleteOffers n) g
-      let Γ := physicalCatalog g os.toFinset (fun _ hU=>suffixCatalog_eligible _ _ _ hU)
-      ∀ (K : C(ClockWindow,(CutEdge g×CutFace os.toFinset)→ℝ)),Tendsto Γ.depthMap atTop (𝓝 K) →
+-- Work with an abstract terminal catalog until the very last specialization.
+private def forecast_catalog_bound (n : ℕ) (g : Graph) (T : Finset Offer)
+    (hw : ∀ U∈T,Eligible g U) (C : ℝ) : Prop :=
+      let Γ := physicalCatalog g T hw
+      ∀ (K : C(ClockWindow,(CutEdge g×CutFace T)→ℝ)),Tendsto Γ.depthMap atTop (𝓝 K) →
       |nativePrefixMeanDensity n g-nativeDegreeScale n/(n:ℝ)|≤
         4*nativePrefixCenterRadius n*(nativeDegreeScale n/(n:ℝ)) →
       let B := signedCenter (adjacentNativePrivateAdjacency n g
@@ -197,7 +198,13 @@ theorem eventually_adjacent_native_gram_at_forecast :
       (∀ x,B x x=0) ∧
       (∀ x y,x≠y→(∑ z,|B x z*B z y|)≤28) ∧
       (∀ x y,x≠y→|∑ z,B x z*B z y|≤C*nativePrefixCenterRadius n) ∧
-      (∀ x y z,|B x z*B z y|≤16/(sharedBFLD n (lowerCommonSteps n))) := by
+      (∀ x y z,|B x z*B z y|≤16/(sharedBFLD n (lowerCommonSteps n)))
+
+set_option maxHeartbeats 4500000 in
+private theorem forecast_all_catalogs :
+    ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
+      ∀ (T : Finset Offer),T=liveProposals (physicalCompleteOffers n) g →
+      ∀ (hw : ∀ U∈T,Eligible g U), forecast_catalog_bound n g T hw C := by
   let w₀ := bflSignedWeight canonicalBFLM 1 0
   let B : ℝ := 1001*w₀+9
   let E : ℝ := w₀+3
@@ -234,11 +241,31 @@ theorem eventually_adjacent_native_gram_at_forecast :
   refine ⟨C,hC,?_⟩
   filter_upwards [eventually_adjacent_native_terminal_field_profile hA hAε hV hVε,
     hSmall,eventually_ge_atTop (12:ℕ)] with n hField hSmall hN
-  intro r g hg os Γ K hK hc
-  exact forecast_pointwise hN hg (fun e=>Γ.survive (extendMap K) e 1)
+  intro r g hg T hT hwT
+  let Γ := physicalCatalog g T hwT
+  exact fun K hK hc => forecast_pointwise hN hg (fun e=>Γ.survive (extendMap K) e 1)
     (nativePrefixMeanDensity n g) hc hSmall
-    (hField r (lowerCommonSteps n) g hg os.toFinset (adjacent_native_suffix_equals_live_catalog n g)
-      (fun _ hU=>suffixCatalog_eligible _ _ _ hU) K hK)
+    (hField r (lowerCommonSteps n) g hg T hT hwT K hK)
+
+set_option maxHeartbeats 4500000 in
+theorem eventually_adjacent_native_gram_at_forecast :
+    ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
+      let os := suffixCatalog (physicalCompleteOffers n) g
+      let Γ := physicalCatalog g os.toFinset (fun _ hU=>suffixCatalog_eligible _ _ _ hU)
+      ∀ (K : C(ClockWindow,(CutEdge g×CutFace os.toFinset)→ℝ)),Tendsto Γ.depthMap atTop (𝓝 K) →
+      |nativePrefixMeanDensity n g-nativeDegreeScale n/(n:ℝ)|≤
+        4*nativePrefixCenterRadius n*(nativeDegreeScale n/(n:ℝ)) →
+      let B := signedCenter (adjacentNativePrivateAdjacency n g
+          (fun e=>Γ.survive (extendMap K) e 1)) (nativePrefixMeanDensity n g)
+      (∀ x,B x x=0) ∧
+      (∀ x y,x≠y→(∑ z,|B x z*B z y|)≤28) ∧
+      (∀ x y,x≠y→|∑ z,B x z*B z y|≤C*nativePrefixCenterRadius n) ∧
+      (∀ x y z,|B x z*B z y|≤16/(sharedBFLD n (lowerCommonSteps n))) := by
+  obtain ⟨C,hC,h⟩ := forecast_all_catalogs
+  refine ⟨C,hC,h.mono ?_⟩
+  intro n hn r g hg os
+  exact hn r g hg os.toFinset (adjacent_native_suffix_equals_live_catalog n g)
+    (fun _ hU=>suffixCatalog_eligible _ _ _ hU)
 
 #print axioms eventually_adjacent_native_gram_at_forecast
 end
