@@ -276,15 +276,37 @@ private theorem forecast_from_field {n : ℕ} (hN : 12 ≤ n)
     (nativePrefixMeanDensity n g) hc hSmall
     (hField r (lowerCommonSteps n) g hg T hT hwT K hK)
 
-set_option maxHeartbeats 4500000 in
-private theorem forecast_all_catalogs :
-    ∃ C>0, ∀ᶠ n : ℕ in atTop,∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
+-- Abstract both the filter argument and the existential witness. The numerical
+-- value of the bound is irrelevant when combining the three eventual facts.
+private theorem forecast_lift (P Q : ℕ → Prop) (R : ℝ → ℕ → Prop)
+    (c : ℝ) (hc : 0 < c)
+    (hP : ∀ᶠ n in atTop, P n) (hQ : ∀ᶠ n in atTop, Q n)
+    (step : ∀ n, 12 ≤ n → Q n → P n → R c n) :
+    ∃ C>0, ∀ᶠ n in atTop, R C n := by
+  refine ⟨c,hc,?_⟩
+  filter_upwards [hP,hQ,eventually_ge_atTop (12:ℕ)] with n hp hq hn
+  exact step n hn hq hp
+
+private def forecast_all_at (C : ℝ) (n : ℕ) : Prop :=
+    ∀ r : ℕ,∀ g,degreeGateStrongPrefix n r nativeGradientA (lowerCommonSteps n) g →
       ∀ (T : Finset Offer),T=liveProposals (physicalCompleteOffers n) g →
-      ∀ (hw : ∀ U∈T,Eligible g U), forecast_catalog_bound n g T hw C := by
-  refine ⟨forecast_C,forecast_C_pos,?_⟩
-  exact ((forecast_eventual_field.and
-    (forecast_radius_small forecast_B forecast_E forecast_B_pos forecast_E_pos)).and
-    (eventually_ge_atTop (12:ℕ))).mono fun _ h => forecast_from_field h.2 h.1.2 h.1.1
+      ∀ (hw : ∀ U∈T,Eligible g U), forecast_catalog_bound n g T hw C
+
+private theorem forecast_small_at_top :
+    ∀ᶠ n : ℕ in atTop, nativePrefixCenterRadius n ≤ min (1/forecast_B) (min (1/forecast_E) (1/4)) :=
+  forecast_radius_small forecast_B forecast_E forecast_B_pos forecast_E_pos
+
+private theorem forecast_step (n : ℕ) (hn : 12 ≤ n)
+    (hq : nativePrefixCenterRadius n ≤ min (1/forecast_B) (min (1/forecast_E) (1/4)))
+    (hp : forecast_field_at n) : forecast_all_at forecast_C n :=
+  forecast_from_field hn hq hp
+
+private theorem forecast_all_catalogs :
+    ∃ C>0, ∀ᶠ n : ℕ in atTop, forecast_all_at C n :=
+  forecast_lift forecast_field_at
+    (fun n => nativePrefixCenterRadius n ≤ min (1/forecast_B) (min (1/forecast_E) (1/4)))
+    forecast_all_at forecast_C forecast_C_pos forecast_eventual_field
+    forecast_small_at_top forecast_step
 
 set_option maxHeartbeats 4500000 in
 theorem eventually_adjacent_native_gram_at_forecast :
