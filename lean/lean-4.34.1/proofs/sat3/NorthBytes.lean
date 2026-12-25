@@ -4,12 +4,14 @@ public import Lean.Elab.Term
 public meta import Lean.Elab.Term
 
 /-!
-The certificate literals elaborate to ordinary natural number literals. Each
+Each certificate elaborates to an exact natural-number expression. Each
 word is a big-endian string, and the first word is the least significant.
 The compact form stores either a word or its 64-bit complement, whichever
 fits in 63 bits. A length letter A–L (a–l for complements) precedes zero
 to eleven digits in the URL-safe base-64 alphabet. No IO or evaluation
-axiom is involved. The kernel checks the subsequent arithmetic proofs.
+axiom is involved. Large inputs use bounded numerals, additions and shifts
+so the exporter and verifier can process their decimal encodings efficiently.
+The kernel checks the subsequent arithmetic proofs.
 -/
 public meta section
 open Lean
@@ -79,10 +81,38 @@ def compactWords (s : String) : Option (Array Nat) := do
     i := i + len
   return words
 
+/-- Keep each exported decimal numeral small. Each block has 128 little-endian
+64-bit words, except possibly the last. Pairing adjacent blocks doubles their
+width until a join would need a shift above 65536 bits. Remaining blocks are
+combined from high to low at that fixed width. -/
+private def chunkExpr (words : Array Nat) : Expr := Id.run do
+  let chunkWords := 128
+  if words.size ≤ chunkWords then return mkRawNatLit (join words)
+  let mut terms : Array Expr := #[]
+  for chunk in [:(words.size + chunkWords - 1) / chunkWords] do
+    let lo := chunk * chunkWords
+    terms := terms.push (mkRawNatLit (join (words.extract lo (lo + chunkWords))))
+  let mut bits := 64 * chunkWords
+  while terms.size > 1 && bits ≤ 32768 do
+    let mut next : Array Expr := #[]
+    for i in [0:terms.size:2] do
+      let lo := terms[i]!
+      if let some hi := terms[i+1]? then
+        let up := mkApp2 (mkConst ``Nat.shiftLeft) hi (mkRawNatLit bits)
+        next := next.push (mkApp2 (mkConst ``Nat.add) lo up)
+      else
+        next := next.push lo
+    terms := next
+    bits := 2 * bits
+  let mut acc := terms.back!
+  for j in [1:terms.size] do
+    let up := mkApp2 (mkConst ``Nat.shiftLeft) acc (mkRawNatLit bits)
+    acc := mkApp2 (mkConst ``Nat.add) terms[terms.size - 1 - j]! up
+  return acc
+
 elab "packed64" x:str : term => do
   let some words := compactWords x.getString
     | throwError "invalid compact certificate literal"
-  return mkRawNatLit (join words)
+  return chunkExpr words
 
 end NorthBytes
-
