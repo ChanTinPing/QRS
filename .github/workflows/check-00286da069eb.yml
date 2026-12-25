@@ -1,0 +1,18 @@
+name: Verify QRS revisions 00286da0
+on:
+  push:
+    branches: ['preflight/qrs-revisions-203ac2a']
+    paths: ['.github/workflows/check-00286da069eb.yml']
+permissions:
+  contents: read
+jobs:
+  check-qrs:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ChanTinPing/QRS
+      commit: '00286da069eb03658e2fcd09ad04b428f8f23332'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: 'qrs00286da06'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","formalization_metadata_path":"formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
