@@ -2,10 +2,7 @@ version: "v0.4"
 project:
   name: "Query–Response Systems"
   description: >-
-    Finite nonnegative response tables represent separately additive merging
-    rules and admit stochastic realizations with rejection. Universal record
-    tests characterize admissible changes and the retained mass determines the
-    weights for averaging fine posteriors. Exact moment criteria characterize
+    The comparison covers sixteen results. Exact moment criteria characterize
     independent selected reports at fixed priors and the weights that preserve
     order under repeated success. Finite Gram tests certify energy contraction
     under a common insertion and give converses under guard and nondegeneracy
@@ -74,9 +71,8 @@ sources:
     authors: ["David Blackwell"]
     location: "https://doi.org/10.1214/aoms/1177729032"
     note: >-
-      Comparison by randomization is background to Section 3. The aligned
-      QRS declarations prove finite selected-mass identities under explicit
-      hypotheses. Blackwell's general decision comparison theorem is separate.
+      Comparison by randomization is background to Section 3. The selected
+      results study posterior moments, Gram comparisons and tree compression.
   - title: "Binomial mixtures: Geometric estimation of the mixing distribution"
     type: "paper"
     relationship: "background"
@@ -141,10 +137,7 @@ related_formalizations:
     note: "The Solution reuses the original dyadic binary compression theorem."
 status:
   scope: >-
-    Representation uses finite input alphabets and the stochastic realization
-    uses finitely many outputs. Vector transport takes the joint identity as
-    a hypothesis. Posterior averaging requires nonzero coarse mass.
-    The separate moment criteria concern finite independent experiments and
+    The moment criteria concern finite independent experiments and
     fixed full-support priors. The whole-table test uses positive rows for
     normalized answers and all rows for identifying where fees can vary.
     Repeated success concerns positive fees and weights on the closed
@@ -188,8 +181,7 @@ review:
   status: "agent-reviewed"
   reviewers: ["Codex (independent statement review)"]
   notes: >-
-    Separate independent reviews compared the representation and transport
-    statements with Sections 1–3, the moment statements with Section 5 and
+    Independent reviews compared the moment statements with Section 5 and
     the separated-gates companion, the Gram statements with the matrix
     supplements, and the compressor with the verification supplement and
     SparseReport.lean. The reviews covered finite hypotheses, normalization
@@ -200,34 +192,6 @@ review:
 
 alignment:
   statements:
-    - source: "§1, Representation"
-      lean: "Response.QRS.merge_iff_unique_table"
-      module: "Solution"
-      status: "proved"
-    - source: "§1, realization with rejection"
-      lean: "Response.QRS.realizeColumn_total"
-      module: "Solution"
-      status: "proved"
-    - source: "§1, restoring the scale"
-      lean: "Response.QRS.realize_weighted"
-      module: "Solution"
-      status: "proved"
-    - source: "§2, Universal test (2) iff (3)"
-      lean: "Response.QRS.universal"
-      module: "Solution"
-      status: "proved"
-    - source: "§2, Universal test (3) implies (1)"
-      lean: "Response.QRS.MergeLaw.joint_transport"
-      module: "Solution"
-      status: "proved"
-    - source: "§2, product randomizations"
-      lean: "Response.QRS.MergeLaw.transport"
-      module: "Solution"
-      status: "proved"
-    - source: "§3, posterior averaging"
-      lean: "Response.QRS.calibrated"
-      module: "Solution"
-      status: "proved"
     - source: "Separated gates, row criterion"
       lean: "Response.QRS.Separated.rows_iff"
       module: "Solution"
