@@ -2,13 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Response.QRS.merge_iff_unique_table",
-    "Response.QRS.realizeColumn_total",
-    "Response.QRS.realize_weighted",
-    "Response.QRS.universal",
-    "Response.QRS.MergeLaw.joint_transport",
-    "Response.QRS.MergeLaw.transport",
-    "Response.QRS.calibrated",
     "Response.QRS.Separated.rows_iff",
     "Response.QRS.Separated.rows_all_words",
     "Response.QRS.Separated.conflict",

@@ -3,14 +3,14 @@
 [QRS](../../README.md) · [Licence and attribution](../../LICENSE-SCOPE.md) · [Palomar contributor guide](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
 Each of the nine papers has **one Comparator configuration**. Together
-they name 58 theorems. All entries use the repository root as their Lake
+they name 51 theorems. All entries use the repository root as their Lake
 project. Each row links to a paper-to-Lean guide, the statements and
 proofs, the Comparator input and the metadata for that paper.
 Use the JSON and YAML paths relative to the repository root. Leave `project_path` empty.
 
 | Paper | Compared results | Theorems | Files |
 | --- | --- | ---: | --- |
-| [QRS](QRS-REPRESENTATION.md) | Finite responses, record transport, moments, Gram comparisons and tree compression | 23 | [Challenge](../../Challenge.lean) · [Solution](../../Solution.lean) · [JSON](../../comparator.json) · [YAML](../../formalization.yaml) |
+| [QRS](QRS-REPRESENTATION.md) | Posterior moments, Gram comparisons and converses, tree compression | 16 | [Challenge](../../Challenge.lean) · [Solution](../../Solution.lean) · [JSON](../../comparator.json) · [YAML](../../formalization.yaml) |
 | [Sat3](../../Palomar/Sat3/README.md) | Stationary root and strict threshold in both proper-clause models | 2 | [Challenge](../../Palomar/Sat3/Challenge.lean) · [Solution](../../Palomar/Sat3/Solution.lean) · [JSON](../../Palomar/Sat3/comparator.json) · [YAML](../../Palomar/Sat3/formalization.yaml) |
 | [ER](../../Palomar/ER/README.md) | Fixed-palette sparse Erdős–Rényi colourability | 3 | [Challenge](../../Palomar/ER/Challenge.lean) · [Solution](../../Palomar/ER/Solution.lean) · [JSON](../../Palomar/ER/comparator.json) · [YAML](../../Palomar/ER/formalization.yaml) |
 | [Zigzag](../../Palomar/Zigzag/README.md) | Chromatic fluctuation window for the dense random graph | 1 | [Challenge](../../Palomar/Zigzag/Challenge.lean) · [Solution](../../Palomar/Zigzag/Solution.lean) · [JSON](../../Palomar/Zigzag/comparator.json) · [YAML](../../Palomar/Zigzag/formalization.yaml) |

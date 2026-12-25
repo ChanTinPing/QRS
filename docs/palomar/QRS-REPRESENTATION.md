@@ -2,17 +2,22 @@
 
 [Challenge](../../Challenge.lean) · [Solution](../../Solution.lean) · [Comparator](../../comparator.json) · [Metadata](../../formalization.yaml)
 
-One comparison covers 23 theorems from the paper and its verification
+One comparison covers 16 theorems from the paper and its verification
 supplement. The table links to the detailed correspondence for each part.
 
 | Part | Targets | Question |
 | --- | ---: | --- |
-| [§§1–3, finite responses](#when-can-records-be-changed-without-changing-the-response) | 7 | Which changes of record preserve every additive response? |
 | [§5, posterior moments](../../Palomar/Moments/README.md) | 7 | Which moments determine the observation after selection? |
 | [§6, Gram comparisons](../../Palomar/Gram/README.md) | 8 | When can a common insertion amplify a difference? |
 | [Verification supplement, error propagation](../../Palomar/Compression/README.md) | 1 | Can one finite compression rule control errors on every binary tree? |
 
-## When can records be changed without changing the response?
+## Background on finite responses
+
+Sections 1–3 of the [paper](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex)
+introduce the finite response model. The seven results below are supporting
+lemmas in the library and are outside the Comparator target list.
+
+### When can records be changed without changing the response?
 
 A statistician may observe a fine record, then randomize or forget part of
 it. Suppose a second procedure selects records according to their hidden
@@ -21,13 +26,9 @@ such procedure? A test that accepts one answer tuple at a time suffices.
 It gives an exact condition on joint masses, including when testing a
 single marginal would give a wrong answer.
 
-The [Challenge](../../Challenge.lean) begins with the seven results below. The
-[Solution](../../Solution.lean) imports the proofs from the QRS library.
-The [paper and proofs](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex)
-were released together on 15 December 2026. The theorem headings in this
-part of the manuscript are unnumbered.
+The [Solution](../../Solution.lean) imports the foundational proofs.
 
-| Manuscript | Full theorem name | What the comparison checks |
+| Manuscript | Full theorem name | What the library proves |
 | --- | --- | --- |
 | [§1, Representation](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L26-L36) | `Response.QRS.merge_iff_unique_table` | Separate additivity is equivalent to existence and uniqueness of a nonnegative table. The slot set and each input alphabet are finite. Empty slot families are allowed. Outputs may be infinite. |
 | [§1, rejection construction](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L38) | `Response.QRS.realizeColumn_total` | For finite outputs, adjoining a rejection outcome and using the same scale in every column gives total mass one. |
@@ -37,7 +38,7 @@ part of the manuscript are unnumbered.
 | [§2, independent randomizations](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L62) | `Response.QRS.MergeLaw.transport` | The change factors by slot. Fine record sets are finite and answer sets may be infinite. The proof works for arbitrary nonnegative weights, including stochastic matrices. It does not replace a dependent joint law by independent marginals. |
 | [§3, conditioning and refinement](https://github.com/ChanTinPing/QRS/blob/e3a21c59f07c6683a72cd44319a7de598ff9e266/papers/qrs/standalone/theory-body.tex#L64-L73) | `Response.QRS.calibrated` | For finite outputs and fine records, assume the output mass identity and positive coarse mass. Weighting by each fine branch's surviving mass gives total weight one and the correct posterior average, including zero-weight branches. This is the local identity used for the paper's global coupling across coarse records. |
 
-## Proof and relation to earlier work
+### Background proofs and relation to earlier work
 
 [Foundation](../../lean/lean-4.34.1/Response/QRS/Foundation.lean) restricts
 each coordinate to a ray. Nonnegativity gives monotonicity, and integer

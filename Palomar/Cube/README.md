@@ -77,8 +77,9 @@ every terminal event.
   individual squares. [Picollelli, §2.3](https://arxiv.org/pdf/1010.5208v1#page=5)
 
 The December 15, 2026 QRS release contains both the earlier paper and the
-same Lean endpoint. The December 21 Hexagon revision describes the existing
-formalization, and this entry reuses that proof. Chan Tin Ping initiated the
+same Lean endpoint. The December 21 Hexagon revision lists **CHAN TIN PING**
+as the sole author and describes the existing Lean proof reused here.
+Chan Tin Ping initiated the
 research programme and contributed to its conceptual framework and query
 formulation. ChatGPT and Codex developed the mathematical arguments, Lean
 formalization and manuscript. Hexagon records primarily AI-generated text and
