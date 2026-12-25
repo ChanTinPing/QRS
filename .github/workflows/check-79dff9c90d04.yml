@@ -1,0 +1,18 @@
+name: Verify QRS revisions 79dff9c9
+on:
+  push:
+    branches: ['preflight/qrs-revisions-203ac2a']
+    paths: ['.github/workflows/check-79dff9c90d04.yml']
+permissions:
+  contents: read
+jobs:
+  check-sat3:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ChanTinPing/QRS
+      commit: '79dff9c90d043737bcddd93ef68dea4522c26009'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: 'sat379dff9c9'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"Palomar/Sat3/comparator.json","formalization_metadata_path":"Palomar/Sat3/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
