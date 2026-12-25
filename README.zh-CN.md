@@ -1,6 +1,6 @@
 # 查询响应系统的 Lean 形式化
 
-本版本包含九篇论文的 58 条定理及其证明。[定理索引](docs/palomar/README.md)列出了各篇的配置、适用范围与复验命令。论文和补充材料见[独立保存的研究版本](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/README.md)。
+九篇论文的 Comparator 配置共选取 51 条定理。QRS 理论选取矩保持、Gram 比较及逆定理和树压缩共 16 条结果，基础部分的 7 条证明仍保留在 Lean 库中。[定理索引](docs/palomar/README.md)列出了各篇的配置、适用范围与复验命令。论文和补充材料见[独立保存的研究版本](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/README.md)。
 
 全部项目使用 Lean 4.37.1，在仓库根目录运行。QRS 理论的命令见[英文说明](README.md)。应用论文采用各自目录下的 Comparator 配置和形式化元数据。
 
