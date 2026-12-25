@@ -1,5 +1,7 @@
 # Query–Response Systems (QRS)
 
+**CHAN TIN PING**
+
 [中文](README.zh-CN.md)
 
 Start with the complete graph on $n$ vertices. At each step, choose a triangle uniformly at random and delete its three edges. Stop when no triangles remain.
@@ -61,7 +63,7 @@ The first four problems concern random satisfiability and graph colouring. The n
 - **Question.** In $G(n,1/2)$, each pair of vertices is joined independently with probability $1/2$. How narrow an interval can contain the chromatic number with high probability?
 - **Our result.** We prove the [Zigzag Conjecture (Conjecture 10 in Heckel and Riordan)](https://arxiv.org/pdf/2103.14014#page=8). There are deterministic intervals of length $n^{\lambda(n)+o(1)}$ that contain the chromatic number with high probability. The exponent $\lambda(n)$ has liminf $1/4$ and limsup $1/2$. For any fixed $\varepsilon>0$, even the best interval of length $n^{\lambda(n)-\varepsilon}$ captures vanishing probability.
 - **Key idea.** Each colour class is an independent set. Large independent sets of two consecutive sizes can both contribute to fluctuations. We count collections of pairwise disjoint sets, weight them by estimates of how many ways the remaining vertices can be coloured, and analyse how this weighted sum fluctuates.
-- **Related work.** The [Howe–Huffman–Kohlmeyer–Kruer preprint](https://hexagonmath.org/2611.00582v1) gives the full-sequence $n^{1/4-\varepsilon}$ anti-concentration bound for fixed $0<\varepsilon<1/4$. Its [§§4–5](https://hexagonmath.org/pdf/2611.00582v1#page=11) compare chromatic fluctuations with counts of independent sets of one or two sizes in parts of the parameter range.
+- **Related work.** The [Howe–Huffman–Kohlmeyer–Kruer preprint](https://hexagonmath.org/2611.00582v1) gives the full-sequence $n^{1/4-\varepsilon}$ anti-concentration bound for fixed $0<\varepsilon<1/4$. Its [§§4–5](https://hexagonmath.org/pdf/2611.00582v1#page=11) compare chromatic fluctuations with counts of independent sets of one or two sizes in parts of the parameter range. [Section 3 of our Zigzag paper](https://hexagonmath.org/pdf/2612.04864v1#page=5) adapts the phase-dependent matching and Gaussian comparisons from those sections to derive the upper-range window exponents.
 
 [The zigzag of chromatic fluctuations in the dense random graph (PDF)](papers/zigzag/zigzag.pdf) · [Lean verification](lean/lean-4.34.1/proofs/zigzag/REPLAY.md)
 
@@ -116,6 +118,14 @@ The [paper index](papers/README.md) links to the LaTeX sources and supplementary
 
 The [Lean verification guide](VERIFICATION.md) covers [verification and replay status by paper](VERIFICATION.md#coverage) and [which versions of Lean and Mathlib to use](VERIFICATION.md#toolchain-policy).
 
-## Human–AI collaboration
+## Authorship and AI contributions
 
-The papers on [long-range spin glasses](papers/spin-glass/README.md), [Erdős–Rényi colouring](papers/er/README.md) and [regular graph colouring](papers/regular/README.md) list **CHAN TIN PING** as author. Their first pages credit ChatGPT and Codex for their contributions to the research, formalization and writing. The other six papers list **ChatGPT and CHAN TIN PING** as coauthors.
+**CHAN TIN PING** is the sole author and responsible maintainer of the nine
+QRS projects. He initiated and directed the research, developed its conceptual
+framework and formulated the queries. ChatGPT and Codex contributed to the
+mathematical arguments, Lean proofs, computational checks and writing.
+
+The [hypercube paper on Hexagon](https://hexagonmath.org/2612.05240v1) lists
+**CHAN TIN PING** as its sole author and describes the AI contributions
+separately. Some earlier manuscripts use a different byline. When citing a
+specific version, use the author information printed in that version.

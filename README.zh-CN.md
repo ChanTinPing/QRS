@@ -1,5 +1,7 @@
 # 查询响应系统（QRS）
 
+**CHAN TIN PING**
+
 [English](README.md)
 
 从一张有 $n$ 个顶点的完全图出发，每次均匀随机选取一个三角形，删除它的三条边，直到图中不再存在三角形。
@@ -61,7 +63,7 @@ $$
 - **问题**：在随机图 $G(n,1/2)$ 中，每对顶点独立地以概率 $1/2$ 连边。多窄的区间能以高概率容纳色数？
 - **我们的结果**：我们证明了 [Zigzag 猜想（Heckel 和 Riordan 文中的猜想 10）](https://arxiv.org/pdf/2103.14014#page=8)。存在长度为 $n^{\lambda(n)+o(1)}$ 的确定区间，以高概率包含色数。指数 $\lambda(n)$ 的下极限和上极限分别为 $1/4$ 和 $1/2$。对任意固定 $\varepsilon>0$，若把区间长度缩至 $n^{\lambda(n)-\varepsilon}$，即使选择最优区间，色数落在其中的概率也趋于零。
 - **关键技术**：每个颜色类都是独立集。大小相差 1 的两类大独立集都可能影响色数的波动。我们统计这些独立集中哪些可以同时作为颜色类，按剩余顶点的染色方案数估计值加权，再分析这个加权和的波动。
-- **相关工作**：[Howe、Huffman、Kohlmeyer 和 Kruer 的预印本](https://hexagonmath.org/2611.00582v1) 给出全序列的 $n^{1/4-\varepsilon}$ 反集中下界，其中 $0<\varepsilon<1/4$ 固定。其[第 4–5 节](https://hexagonmath.org/pdf/2611.00582v1#page=11)还在部分参数范围内将色数的波动与一种或两种大小的独立集计数作了比较。
+- **相关工作**：[Howe、Huffman、Kohlmeyer 和 Kruer 的预印本](https://hexagonmath.org/2611.00582v1) 给出全序列的 $n^{1/4-\varepsilon}$ 反集中下界，其中 $0<\varepsilon<1/4$ 固定。其[第 4–5 节](https://hexagonmath.org/pdf/2611.00582v1#page=11)还在部分参数范围内将色数的波动与一种或两种大小的独立集计数作了比较。[Zigzag 论文第 3 节](https://hexagonmath.org/pdf/2612.04864v1#page=5)借鉴并调整了这两节按相位进行匹配与高斯比较的方法，从而得到高相位区间的窗口指数。
 
 [The zigzag of chromatic fluctuations in the dense random graph（PDF）](papers/zigzag/zigzag.pdf) · [Lean 核验](lean/lean-4.34.1/proofs/zigzag/REPLAY.md)
 
@@ -116,6 +118,8 @@ $$
 
 [Lean 核验指南](VERIFICATION.md)列出了[各篇论文的核验范围与复跑状态](VERIFICATION.md#coverage)，并说明了 [Lean 和 Mathlib 的版本要求及例外情况](VERIFICATION.md#toolchain-policy)。
 
-## 人机协作
+## 署名与 AI 贡献
 
-[一维长程自旋玻璃](papers/spin-glass/README.md)、[Erdős–Rényi 图染色](papers/er/README.md)和[随机正则图染色](papers/regular/README.md)三篇论文署名 **CHAN TIN PING**，各篇首页说明了 ChatGPT 和 Codex 在研究、形式化与写作中的贡献。其余六篇论文由 **ChatGPT 和 CHAN TIN PING** 共同署名。
+九个 QRS 项目的唯一作者及负责维护者为 **CHAN TIN PING**。作者发起并主导研究，提出整体框架和查询思路。ChatGPT 和 Codex 参与数学论证、Lean 形式化、计算核验和写作。
+
+[超立方体论文的 Hexagon 版本](https://hexagonmath.org/2612.05240v1)仅署名 **CHAN TIN PING**，另列 AI 贡献。部分早期稿件采用了不同的署名，引用历史版本时请以该版本的原文为准。
