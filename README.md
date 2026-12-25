@@ -1,7 +1,9 @@
 # Query–Response Systems · Lean formalizations
 
-This snapshot contains 58 Lean theorem statements and their proofs across
-nine projects. The [statement index](docs/palomar/README.md) links each
+The nine Comparator configurations select 51 theorems from the Lean proofs.
+The QRS configuration selects 16 results on moments, Gram comparisons and
+tree compression. The library retains the seven foundational proofs.
+The [statement index](docs/palomar/README.md) links each
 paper to its Comparator configuration, hypotheses and proof modules.
 The [manuscripts and supplements](https://github.com/ChanTinPing/QRS/blob/2b7778a4ba12237683a0682e8395ad7beaf8b11a/papers/README.md)
 are maintained separately. [中文](README.zh-CN.md)
