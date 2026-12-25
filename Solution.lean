@@ -8,9 +8,7 @@ public import Palomar.Compression.Solution
 /-!
 # Query–Response Systems
 
-The implementation exposes the finite query–response laws, posterior-moment
-criteria, Gram comparisons, and uniform tree compression under the same names
-as the independent Challenge. Foundation, Records, Post, and Coarse supply the
-table representation, rejection construction, record transport, posterior
-identity, and scalar test. The companion modules provide the remaining proofs.
+The three companion modules supply seven posterior-moment results, eight
+Gram comparisons and converses, and one uniform tree-compression theorem.
+The finite response library provides their background definitions and lemmas.
 -/
