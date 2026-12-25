@@ -35,7 +35,10 @@ abbrev Mass (A : Type*) := A → ℝ≥0
 /-- One output vector for every completed tuple of answers. -/
 abbrev Table {J : Type*} (A : J → Type*) (B : Type*) := (∀ j, A j) → Mass B
 
-variable {B : Type*} [Fintype B]
+section Representation
+variable {J : Type*} {A : J → Type*} {B : Type*}
+variable [Fintype J] [∀ j, Fintype (A j)] [DecidableEq J]
+variable [Fintype B]
 
 /-- Total retained mass. -/
 def massTotal (x : Mass B) : ℝ≥0 := ∑ b, x b
@@ -43,6 +46,7 @@ def massTotal (x : Mass B) : ℝ≥0 := ∑ b, x b
 /-- Normalize a positive branch. A zero branch has zero weight below. -/
 def normalizeMass (x : Mass B) : Mass B := fun b => x b / massTotal x
 
+end Representation
 end Response.QRS
 end FiniteResponses
 
