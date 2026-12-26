@@ -1,0 +1,88 @@
+name: Map 3-SAT export positions to certificate families
+on:
+  push:
+    branches: ['preflight/qrs-revisions-203ac2a']
+    paths: ['.github/workflows/sat3-export-map-a6055118.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    name: Identify the declarations near slow replay intervals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '3'
+      MODULE: Palomar.Sat3.Solution
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 'a60551189a2b63a27361db1be80bac4698e14696'
+          persist-credentials: false
+      - name: Prepare hosted runner
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -c 1400 "$RUNNER_TEMP/cache.log"; exit 1; }
+      - name: Build unchanged 3-SAT solution
+        run: |
+          test "$(git rev-parse HEAD)" = "a60551189a2b63a27361db1be80bac4698e14696"
+          echo "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  $(lean --print-prefix)/bin/con-ron" | sha256sum -c -
+          /usr/bin/time -f "PROFILE build %e s %M KiB" lake build "$MODULE" > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|killed|Killed' "$RUNNER_TEMP/build.log" | cut -c1-470 | tail -20; tail -c 540 "$RUNNER_TEMP/build.log"; exit 1; }
+          tail -c 450 "$RUNNER_TEMP/build.log"
+      - name: Export both configured roots and comparator primitives
+        run: |
+          python3 - <<'PY'
+          import json
+          c=json.load(open("Palomar/Sat3/comparator.json"))
+          assert c["solution_module"] == "Palomar.Sat3.Solution"
+          assert c["theorem_names"] == ["Palomar.Sat3.root_spec","Palomar.Sat3.random_3sat_threshold"]
+          assert c["definition_names"] == []
+          assert c["permitted_axioms"] == ["propext","Classical.choice","Quot.sound"]
+          PY
+          /usr/bin/time -f "PROFILE export %e s %M KiB" lake env leanexport "$MODULE" -- \
+            Quot Quot.mk Quot.lift Quot.ind Palomar.Sat3.root_spec Palomar.Sat3.random_3sat_threshold propext Classical.choice Quot.sound \
+            Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight \
+            String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam > "$RUNNER_TEMP/proof.ndjson"
+          wc -c "$RUNNER_TEMP/proof.ndjson"
+          sha256sum "$RUNNER_TEMP/proof.ndjson"
+      - name: Report declaration ranges without another kernel run
+        run: |
+          python3 - "$RUNNER_TEMP/proof.ndjson" <<'PY'
+          import sys,json,re
+          names={0:''}
+          records=[]
+          for line in open(sys.argv[1],'rb'):
+              if line.startswith((b'{"ie":',b'{"il":')): continue
+              if b'"in":' in line and (b'"str":' in line or b'"num":' in line):
+                  d=json.loads(line)
+                  if "in" in d:
+                      obj=d.get('str') or d['num']
+                      leaf=obj.get('str',obj.get('i'))
+                      names[d['in']]=(names[obj['pre']]+'.'+str(leaf)).lstrip('.')
+                  continue
+              if not line.startswith((b'{"def":',b'{"opaque":',b'{"thm":',b'{"axiom":',b'{"inductive":')): continue
+              d=json.loads(line)
+              key=next(iter(d))
+              item=d[key]
+              if key=='inductive': item=item['types'][0]
+              records.append(names[item['name']])
+          print("MAP records",len(records))
+          for i,n in enumerate(records,1):
+              if i%2000==0 or (95000<i<=125000 and i%250==0) or (100510<=i<=100915) or n.endswith(('.off_diagonal','.zspec','.middle_actual','.actual_low_score','.root_spec','.random_3sat_threshold','.selected_upper393_sign')):
+                  print("MAP",i,n[:215])
+          PY
