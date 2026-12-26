@@ -145,7 +145,7 @@ theorem sumRow_digit (V : Fin 62 → ℕ) (h : Start (initTable V)) (i j : ℕ)
 #print axioms sumRow_digit
 def readAt (s z k : ℕ) := (z >>> (640*(s-k))) % lane
 
-def valid (P : ℕ → ℕ → ℕ → ℕ) (N : ℕ → ℕ → ℤ) (s t z : ℕ) : Bool :=
+def directValid (P : ℕ → ℕ → ℕ → ℕ) (N : ℕ → ℕ → ℤ) (s t z : ℕ) : Bool :=
   decide (z < 1 <<< (640*(s+1))) &&
     (List.range (s+1)).all (fun k =>
       decide (readAt s z k ≤ 2^372) &&
@@ -156,7 +156,7 @@ theorem read_eq (s z k : ℕ) : readAt s z k = digit lane z (s-k) := by
   rw [readAt,digit,lane,Nat.shiftRight_eq_div_pow,pow_mul]
 
 theorem valid_spec {P : ℕ → ℕ → ℕ → ℕ} {N : ℕ → ℕ → ℤ} (h : Enclosure P N)
-    {S T z : ℕ} (hs : S ≤ 120) (ht : T ≤ 120) (hz : valid P N S T z = true) :
+    {S T z : ℕ} (hs : S ≤ 120) (ht : T ≤ 120) (hz : directValid P N S T z = true) :
     ∃ F : Fin (S+1) → ℕ, z = reverse lane F ∧ (∀ k, F k ≤ 2^372) ∧
       ∀ k : Fin (S+1), k.val ≤ T →
         moments w u v (S-k.val) (T-k.val) (k.val+2) * (grid:ℝ) + bias ≤ (F k:ℝ) := by
