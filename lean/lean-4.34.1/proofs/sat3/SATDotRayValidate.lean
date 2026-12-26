@@ -1,7 +1,7 @@
 module
 
 public import SATDotRayPieces
-public import RayMomPackedAll
+public import NorthZAll
 @[expose] public section
 
 namespace Response.SATSign.Middle.NorthFinite.RayMoment
@@ -49,7 +49,7 @@ private theorem extend_reverse {s t : ℕ} (ht : t < s) (f : Fin (t+1) → ℕ) 
     simp [extendRow,e,h]
 
 def valid (P : ℕ → ℕ → ℕ → ℕ) (N : ℕ → ℕ → ℤ) (s t z : ℕ) : Bool :=
-  if t < s then z == (RayMom.z t s <<< (640*(s-t)))
+  if t < s then z == (NorthCert.Kernel.zView t s <<< (640*(s-t)))
   else directValid P N s t z
 
 def rowTests (V : ℕ → ℕ → ℕ) (W : ℕ → ℕ) (Z : ℕ → ℕ → ℕ) (S : ℕ) :=
@@ -69,7 +69,7 @@ theorem data_spec {V : ℕ → ℕ → ℕ} {W : ℕ → ℕ}
   by_cases hlt : T < S
   · have hr := checked T S ht' hs
     rw [valid, ite_eq_right (Nat.not_lt.mpr hlt.le)] at hr
-    rw [valid, ite_eq_left hlt] at hz
+    rw [valid, ite_eq_left hlt, NorthCert.Kernel.zProof T (Nat.zero_le _) (by omega) S (by omega)] at hz
     obtain ⟨f,hf,hb,hu⟩ := valid_spec h ht' hs hr
     refine ⟨extendRow (s:=S) f, ?_, ?_, ?_⟩
     · rw [extend_reverse hlt, ←hf]

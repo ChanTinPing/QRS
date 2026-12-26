@@ -115,4 +115,36 @@ elab "packed64" x:str : term => do
     | throwError "invalid compact certificate literal"
   return chunkExpr words
 
+
+/-- Proposed binomial products for a fixed row of the ray kernel.
+Only used as data. The ordinary coefficient formula checks every pair
+before any of these values can contribute to an inequality. -/
+private def kernelCoeff (d s r : Nat) : Expr := Id.run do
+  let mut coeff := if d = 2 then (s+1)*(s+2)/2 else 1
+  let mut total := 0
+  let mut packet := 0
+  for k in [:min s r + 1] do
+    total := total + coeff
+    packet := packet + (coeff <<< (640*k))
+    coeff := coeff * (s-k) * (r-k) / ((k+1)*(k+d+1))
+  let mut digits := #[]
+  while packet != 0 do
+    digits := digits.push (packet &&& 18446744073709551615)
+    packet := packet >>> 64
+  return mkApp4 (mkConst ``Prod.mk [.zero,.zero]) (mkConst ``Nat) (mkConst ``Nat)
+    (chunkExpr digits) (mkRawNatLit total)
+
+private partial def coeffTree (d s lo hi : Nat) : Expr :=
+  if lo+1 ≥ hi then kernelCoeff d s lo
+  else
+    let mid := (lo+hi)/2
+    let ty := mkApp2 (mkConst ``Prod [.zero,.zero]) (mkConst ``Nat) (mkConst ``Nat)
+    let b := mkApp2 (mkConst ``Nat.ble) (mkRawNatLit mid) (mkBVar 0)
+    mkApp4 (mkConst ``cond [.one]) ty b (coeffTree d s mid hi) (coeffTree d s lo mid)
+
+elab "north_coeff_row " d:num s:num : term => do
+  unless d.getNat = 0 || d.getNat = 2 do throwError "expected offset 0 or 2"
+  let hi := if d.getNat = 0 then 26 else s.getNat+1
+  return mkLambda `r .default (mkConst ``Nat) (coeffTree d.getNat s.getNat 0 hi)
+
 end NorthBytes
